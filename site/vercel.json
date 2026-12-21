@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/x",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/gh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/hn",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/reddit",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/issue",
+      "destination": "/index.html"
+    }
+  ]
+}
