@@ -1,0 +1,5 @@
+dive check MCLamportMutex.tla: profile dive, store fingerprint (fp 0), seed -6187206751684504806, 4 worker(s) requested, 4 used
+Model checking completed. No error has been found.
+2729079 states generated, 724274 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 61.
+Exit codes: tlc (process status 0)

@@ -1,0 +1,160 @@
+tla-mc: MCCheckpointCoordination (11 variables, 5 symmetry permutations), 4 workers, generated engine; loaded in 0.003s
+tla-mc: the seen set holds 180289536 fingerprints in memory (1834 MB of tables), then its shards spill to the metadir
+State 1:
+/\ IsNodeUp = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = NoNode
+/\ ReplicatedLog = (n1 :> <<NoNode, NoNode, NoNode>> @@ n2 :> <<NoNode, NoNode, NoNode>> @@ n3 :> <<NoNode, NoNode, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+State 2:
+/\ IsNodeUp = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = n1
+/\ ReplicatedLog = (n1 :> <<NoNode, NoNode, NoNode>> @@ n2 :> <<NoNode, NoNode, NoNode>> @@ n3 :> <<NoNode, NoNode, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+State 3:
+/\ IsNodeUp = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = n1
+/\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, NoNode, NoNode>> @@ n3 :> <<n2, NoNode, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> [node |-> n2, counter |-> 1] @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+State 4:
+/\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = NoNode
+/\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, NoNode, NoNode>> @@ n3 :> <<n2, NoNode, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+State 5:
+/\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = NoNode
+/\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, NoNode, NoNode>> @@ n3 :> <<n2, NoNode, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 1)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> NoCheckpointLease)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+State 6:
+/\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = n2
+/\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, NoNode, NoNode>> @@ n3 :> <<n2, NoNode, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 1)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> NoCheckpointLease)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+State 7:
+/\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = n2
+/\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, n3, NoNode>> @@ n3 :> <<n2, n3, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 1)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> [node |-> n3, counter |-> 2] @@ n3 :> NoCheckpointLease)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+State 8:
+/\ IsNodeUp = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = NoNode
+/\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, n3, NoNode>> @@ n3 :> <<n2, n3, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+State 9:
+/\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = NoNode
+/\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, n3, NoNode>> @@ n3 :> <<n2, n3, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+State 10:
+/\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = NoNode
+/\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, n3, NoNode>> @@ n3 :> <<n2, n3, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 1)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> NoCheckpointLease)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+State 11:
+/\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = NoNode
+/\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, n3, NoNode>> @@ n3 :> <<n2, n3, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 2)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> [node |-> n2, counter |-> 1])
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+State 12:
+/\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
+/\ Leader = NoNode
+/\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, n3, NoNode>> @@ n3 :> <<n2, n3, NoNode>>)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 3)
+/\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> [node |-> n3, counter |-> 2])
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ TimeoutCounter = 1
+/\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
+
+Error: Invariant SafetyInvariant is violated.
+1301160 states generated, 90654 distinct states found. Depth 11. Checked in 0.791s (114634 distinct/s).

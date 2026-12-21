@@ -1,0 +1,22 @@
+tlx version 0.3.2
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 7993MB fingerprint memory [pid: 25856] (linux x86_64, tlx 0.3.2).
+Starting... (2026-12-21 07:15:20)
+Computing initial states...
+compile: pre-run: 0.01s, 1003 states (layout settled)
+compile: lowering and code generation: 0.38s
+compile: materialized definitions: p2bMessages
+compile: layout: 41 words; 6/6 actions lowered, 6 fully typed; IR nodes 333 (0 boxed, 0 interpreter)
+compile: IR invariants: 2 lowered; IR nodes 218 (0 boxed, 0 interpreter)
+compile: IR action properties: 1 lowered; IR nodes 7 (0 boxed, 0 interpreter)
+compile: native code: 6/6 actions, 2/2 invariants, Init, 1/1 action properties
+compile: symmetry: permuting encodings
+Finished computing initial states: 1 distinct state generated at 2026-12-21 07:15:20.
+compile: native code (JIT) ready after 0.010s (compile 0.010s)
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.1E-10
+320053 states generated, 25617 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 22.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).
+Finished in 00s at (2026-12-21 07:15:20)

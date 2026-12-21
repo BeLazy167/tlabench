@@ -1,0 +1,38 @@
+TLC2 Version 0.0.22 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 61 and seed -1875666587615380126 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 6842] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z02/work/tla-ts/PaxosCommit/w1/spec/PaxosCommit.tla
+Parsing file /tmp/tlc-5855680576191316415/Integers.tla
+Parsing file /tmp/tlc-5855680576191316415/_TLCTrace.tla
+Parsing file /tmp/tlc-5855680576191316415/Naturals.tla
+Parsing file /bench/results/z02/work/tla-ts/PaxosCommit/w1/spec/TCommit.tla
+Parsing file /tmp/tlc-5855680576191316415/TLC.tla
+Parsing file /tmp/tlc-5855680576191316415/TLCExt.tla
+Parsing file /tmp/tlc-5855680576191316415/Sequences.tla
+Parsing file /tmp/tlc-5855680576191316415/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module TCommit
+Semantic processing of module PaxosCommit
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module TCommit
+Linting of module PaxosCommit
+Starting... (2026-12-21 04:46:04)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 04:46:04.
+Progress(13) at 2026-12-21 04:46:07: 765,837 states generated (765,837 s/min), 118,588 distinct states found (118,588 ds/min), 49,306 states left on queue.
+Progress(22) at 2026-12-21 04:47:07: 14,646,929 states generated (13,881,092 s/min), 1,253,884 distinct states found (1,135,296 ds/min), 84,945 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.1E-6
+  based on the actual fingerprints:  val = 6.6E-7
+16959159 states generated, 1321761 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 3).
+Finished in 01min 16s at (2026-12-21 04:47:21)

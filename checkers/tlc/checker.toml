@@ -1,0 +1,12 @@
+id = "tlc"
+name = "TLC"
+repo = "https://github.com/tlaplus/tlaplus"
+pinned = "v1.8.0 (tla2tools.jar), Temurin JDK 25.0.5.1+2"
+language = "Java"
+engine = "interpreter"
+workers = true
+# -XX:+UseParallelGC is what TLC's own launcher scripts and the community arena use.
+# tlapm-library matches tlaplus/Examples CI (needed by MCBakery, BinarySearch, EWD998PCal).
+run = ["{tools}/jdk/bin/java", "-XX:+UseParallelGC",
+       "-cp", "{tools}/tla2tools.jar:{tools}/CommunityModules-deps.jar:{tools}/tlapm-library", "tlc2.TLC",
+       "-workers", "{workers}", "-metadir", "{tmp}/states", "-config", "{config}", "{module}"]

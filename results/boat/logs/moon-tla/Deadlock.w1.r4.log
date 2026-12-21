@@ -1,0 +1,18 @@
+Module: Deadlock
+Status: Deadlock reached (no enabled Next transition)
+Stats:  distinct_states=6, states_generated=8, diameter=3, transitions=7
+Invariants: TypeOK
+
+Counterexample Trace (3 states):
+State 1: <Initial predicate>
+  /\ owner = <<0, 0>>
+  /\ pc = <<"start", "start">>
+State 2: <TakeFirst(1)>
+  /\ owner = <<1, 0>>
+  /\ pc = <<"one", "start">>
+  [diff] owner: <<0, 0>> -> <<1, 0>>; pc: <<"start", "start">> -> <<"one", "start">>
+State 3: <TakeFirst(2)>
+  /\ owner = <<1, 2>>
+  /\ pc = <<"one", "one">>
+  [diff] owner: <<1, 0>> -> <<1, 2>>; pc: <<"one", "start">> -> <<"one", "one">>
+

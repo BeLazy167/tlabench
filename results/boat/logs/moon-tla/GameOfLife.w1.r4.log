@@ -1,0 +1,5 @@
+Module: GameOfLife
+Status: No errors found (all invariants and properties satisfied)
+Stats:  distinct_states=65536, states_generated=131072, diameter=1, transitions=65536
+Invariants: TypeOK
+

@@ -1,0 +1,83 @@
+name: check
+
+# Builds the Docker image with the checkers a pull request touches and runs them on ten check models.
+# It judges verdicts and state counts only. Times from a shared runner are not published.
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      checkers:
+        description: Space-separated checker ids to check
+        default: everystate manyan
+
+permissions:
+  contents: read
+
+jobs:
+  adapters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pick the checkers
+        id: pick
+        env:
+          INPUT_CHECKERS: ${{ inputs.checkers }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$INPUT_CHECKERS" ]; then
+            ids="$INPUT_CHECKERS"
+          else
+            ids=$(git diff --name-only "$BASE_SHA"...HEAD -- checkers \
+              | awk -F/ 'NF > 2 { print $2 }' | sort -u \
+              | while read -r id; do [ -f "checkers/$id/checker.toml" ] && echo "$id"; done | xargs)
+            # A change outside checkers/ is checked with two checkers that install in seconds.
+            [ -n "$ids" ] || ids="everystate manyan"
+          fi
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "csv=$(echo "$ids" | tr ' ' ',')" >> "$GITHUB_OUTPUT"
+
+      # The ids come from folder names in the pull request, so they reach the shell only as
+      # environment variables, and only names made of letters, digits, dots, dashes and underscores pass.
+      - name: Build the image and install the checkers
+        env:
+          IDS: ${{ steps.pick.outputs.ids }}
+        run: |
+          case "$IDS" in *[!A-Za-z0-9._\ -]*) echo "unexpected checker id: $IDS"; exit 1 ;; esac
+          docker build --build-arg INSTALL_CHECKERS="$IDS" -t tlabench .
+
+      - name: Run the check models
+        env:
+          CSV: ${{ steps.pick.outputs.csv }}
+        run: |
+          mkdir -p ci-results
+          docker run --rm -e CSV -v "$PWD/ci-results:/bench/results/ci" tlabench bash -c \
+            'bun tlabench.ts run --out results/ci --checkers "$CSV" \
+               --models DiningPhilosophers,Queue,GameOfLife,Commit,TokenRing,FastPaxos,MCbtree,DieHard,Deadlock,ReplicatedLogLive \
+               --workers 1,4 --rounds 1 --timeout 180 && \
+             bun tlabench.ts report results/ci'
+
+      - name: Show the correctness table
+        env:
+          IDS: ${{ steps.pick.outputs.ids }}
+        run: |
+          {
+            echo "Checkers: $IDS"
+            echo
+            awk '/^## Correctness/ { show = 1 } /^## Wall time/ { show = 0 } show' ci-results/REPORT.md
+            echo
+            awk '/^## Every cell that was not correct/ { show = 1; print; next } /^## / { show = 0 } show' ci-results/REPORT.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check-results
+          path: |
+            ci-results/REPORT.md
+            ci-results/runs.jsonl
+            ci-results/logs

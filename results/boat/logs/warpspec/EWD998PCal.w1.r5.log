@@ -1,0 +1,43 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec: interpreter promoted: the compiled model was ready first
+warpspec: note: network: type inferred from Init and widened from Next ([3 keys -> function over a subset of 65 keys -> 0..?])
+warpspec: note: active: type inferred from Init and widened from Next ([3 keys -> BOOLEAN])
+warpspec: note: color: type inferred from Init and widened from Next ([3 keys -> enum of 2])
+warpspec: note: counter: type inferred from Init and widened from Next ([3 keys -> 0..?])
+warpspec: note: network[0][_]: no upper bound; encoded up to 31 (overflow is detected)
+warpspec: note: network[1][_]: no upper bound; encoded up to 31 (overflow is detected)
+warpspec: note: network[2][_]: no upper bound; encoded up to 31 (overflow is detected)
+warpspec: note: counter[0]: no upper bound; encoded up to 31 (overflow is detected)
+warpspec: note: counter[1]: no upper bound; encoded up to 31 (overflow is detected)
+warpspec: note: counter[2]: no upper bound; encoded up to 31 (overflow is detected)
+warpspec: note: 1 CONSTRAINT conjuncts are checked on each successor, not as bounds
+warpspec: note: PROPERTY line 151, col 30 to line 151, col 56 of module EWD998PCal: [][A]_v checked on every step
+warpspec: note: PROPERTY line 44, col 6 to line 44, col 33 of module EWD998: state predicate checked on the initial states
+warpspec: note: PROPERTY line 45, col 6 to line 45, col 30 of module EWD998: state predicate checked on the initial states
+warpspec: note: PROPERTY line 47, col 6 to line 47, col 33 of module EWD998: state predicate checked on the initial states
+warpspec: note: PROPERTY line 48, col 6 to line 48, col 33 of module EWD998: state predicate checked on the initial states
+warpspec: note: PROPERTY line 49, col 6 to line 49, col 54 of module EWD998: state predicate checked on the initial states
+warpspec: note: 15 slots check the invariants and [][A]_v conjuncts on the successors CONSTRAINT or ACTION_CONSTRAINT prune, as TLC does
+warpspec: note: Next self=0 node(0) to=1: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=0 node(0) to=2: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=0 node(0) msg=*: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=0 node(0): a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=0 node(0) tok=*: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=1 node(1) to=0: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=1 node(1) to=2: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=1 node(1) msg=*: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=1 node(1): a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=1 node(1) tok=*: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=2 node(2) to=0: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=2 node(2) to=1: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=2 node(2) msg=*: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=2 node(2): a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: Next self=2 node(2) tok=*: a counterexample trace ending in a successor it builds and CONSTRAINT or ACTION_CONSTRAINT prunes or fails on cannot print network (a function whose domain varies); the check itself still runs
+warpspec: note: an action's \E over a runtime set of more than 64 members walks them in a loop, as unrolling them is over the 16 MB limit (--max-code-mb)
+warpspec: note: PROPERTY EWD998Spec: state predicate checked on the initial states, [][A]_v checked on every step
+warpspec: note: the compiled pipeline refused the spec (--cpu-backend auto: the zero-rustc CPU backend cannot lower this model: the GPU lowering does not translate the generated model: build: a match value whose type the context does not give); the interpreter checked it instead
+warpspec 0.4.0: checking EWD998PCal.tla with EWD998PCal.cfg on the CPU (1 thread) with the interpreter
+Model checking completed. No error has been found.
+2808396 states generated, 321370 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 47.
+Search took 59.0 s (47.6K states/s, 5.4K distinct states/s).

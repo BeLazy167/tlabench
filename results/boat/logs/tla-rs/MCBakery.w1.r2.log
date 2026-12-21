@@ -1,0 +1,10 @@
+Checking spec: MCBakery.tla
+  Extends: Bakery
+  Variables: num, flag, pc, unchecked, max, nxt
+  Constants: N, MaxNat
+  Invariants: 3
+
+error: module TLAPS not found (no file TLAPS.tla in spec directory)
+   |
+   = note: error occurred while evaluating instance
+

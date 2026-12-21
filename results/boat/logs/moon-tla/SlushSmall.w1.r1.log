@@ -1,0 +1,5 @@
+Module: Slush
+Status: No errors found (all invariants and properties satisfied)
+Stats:  distinct_states=274678, states_generated=1621541, diameter=43, transitions=1621540
+Invariants: TypeInvariant
+

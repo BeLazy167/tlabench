@@ -1,0 +1,8 @@
+tla-mc: PaxosCommit (3 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.001s
+tla-mc: the seen set holds 181272576 fingerprints in memory (1844 MB of tables), then its shards spill to the metadir
+progress: depth 16, 4021942 generated, 498108 distinct (0 fingerprint spills), 144451 on queue (0 on disk), 12.1s
+progress: depth 18, 7651394 generated, 845361 distinct (0 fingerprint spills), 178463 on queue (0 on disk), 23.2s
+progress: depth 20, 11669386 generated, 1149701 distinct (0 fingerprint spills), 136593 on queue (0 on disk), 39.2s
+progress: depth 22, 14333920 generated, 1292519 distinct (0 fingerprint spills), 50183 on queue (0 on disk), 49.8s
+Model checking completed. No error has been found.
+15242979 states generated, 1321761 distinct states found. Depth 28. Checked in 52.920s (24976 distinct/s).

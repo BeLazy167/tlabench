@@ -1,0 +1,4 @@
+tla-mc: Slush (5 variables, 0 symmetry permutations), 4 workers, generated engine; loaded in 0.001s
+tla-mc: the seen set holds 180486144 fingerprints in memory (1836 MB of tables), then its shards spill to the metadir
+Model checking completed. No error has been found.
+1621541 states generated, 274678 distinct states found. Depth 43. Checked in 0.285s (962195 distinct/s).

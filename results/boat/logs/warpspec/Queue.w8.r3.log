@@ -1,0 +1,6 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec 0.4.0: checking Queue.tla with Queue.cfg on the CPU (1 thread) with the interpreter
+Model checking completed. No error has been found.
+87361 states generated, 44044 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 15.
+Search took 0.10 s (905.8K states/s, 456.7K distinct states/s).

@@ -1,0 +1,72 @@
+Checking spec: ACP_SB_TLC.tla
+  Extends: ACP_SB, TLC
+  Variables: participant, coordinator
+  Constants: participants, yes, no, undecided, commit, abort, waiting, notsent
+  Invariants: 0
+
+  Computing initial states...
+  Found 8 initial states
+  Starting exploration (limit: 1000000000000 states)...
+  Exploring states...
+  Progress: 10 states explored, queue: 60
+  Progress: 100 states explored, queue: 279
+  1000 states explored | 12480/s | depth: 5 | queue: 1211
+  2000 states explored | 12268/s | depth: 6 | queue: 1668
+  3000 states explored | 12543/s | depth: 6 | queue: 1954
+  4000 states explored | 12363/s | depth: 7 | queue: 2196
+  5000 states explored | 12496/s | depth: 7 | queue: 2483
+  6000 states explored | 12562/s | depth: 8 | queue: 2768
+  7000 states explored | 12469/s | depth: 8 | queue: 3166
+  8000 states explored | 12481/s | depth: 8 | queue: 3582
+  9000 states explored | 12532/s | depth: 9 | queue: 4014
+  10000 states explored | 12487/s | depth: 9 | queue: 4486
+  11000 states explored | 12437/s | depth: 9 | queue: 4968
+  12000 states explored | 12474/s | depth: 9 | queue: 5464
+  13000 states explored | 12501/s | depth: 10 | queue: 5786
+  14000 states explored | 12489/s | depth: 10 | queue: 6152
+  15000 states explored | 12517/s | depth: 10 | queue: 6510
+  16000 states explored | 12439/s | depth: 10 | queue: 6822
+  17000 states explored | 12402/s | depth: 10 | queue: 7162
+  18000 states explored | 12378/s | depth: 11 | queue: 7401
+  19000 states explored | 12288/s | depth: 11 | queue: 7545
+  20000 states explored | 12307/s | depth: 11 | queue: 7676
+  21000 states explored | 12248/s | depth: 11 | queue: 7795
+  22000 states explored | 12260/s | depth: 11 | queue: 7938
+  23000 states explored | 12282/s | depth: 11 | queue: 8074
+  24000 states explored | 12311/s | depth: 11 | queue: 8220
+  25000 states explored | 12374/s | depth: 12 | queue: 8270
+  26000 states explored | 12417/s | depth: 12 | queue: 8214
+  27000 states explored | 12356/s | depth: 12 | queue: 8141
+  28000 states explored | 12348/s | depth: 12 | queue: 8086
+  29000 states explored | 12370/s | depth: 12 | queue: 7999
+  30000 states explored | 12402/s | depth: 12 | queue: 7912
+  31000 states explored | 12436/s | depth: 12 | queue: 7827
+  32000 states explored | 12470/s | depth: 12 | queue: 7781
+  33000 states explored | 12472/s | depth: 12 | queue: 7704
+  34000 states explored | 12510/s | depth: 13 | queue: 7453
+  35000 states explored | 12527/s | depth: 13 | queue: 7204
+  36000 states explored | 12555/s | depth: 13 | queue: 6970
+  37000 states explored | 12531/s | depth: 13 | queue: 6723
+  38000 states explored | 12518/s | depth: 13 | queue: 6470
+  39000 states explored | 12559/s | depth: 13 | queue: 6224
+  40000 states explored | 12581/s | depth: 13 | queue: 5986
+  41000 states explored | 12609/s | depth: 14 | queue: 5729
+  42000 states explored | 12636/s | depth: 14 | queue: 5369
+  43000 states explored | 12652/s | depth: 14 | queue: 4997
+  44000 states explored | 12656/s | depth: 14 | queue: 4651
+  45000 states explored | 12676/s | depth: 14 | queue: 4304
+  46000 states explored | 12708/s | depth: 14 | queue: 3907
+  47000 states explored | 12737/s | depth: 15 | queue: 3498
+  48000 states explored | 12751/s | depth: 15 | queue: 3153
+  49000 states explored | 12777/s | depth: 15 | queue: 2731
+  50000 states explored | 12800/s | depth: 15 | queue: 2385
+  51000 states explored | 12776/s | depth: 16 | queue: 1983
+  52000 states explored | 12794/s | depth: 16 | queue: 1547
+  53000 states explored | 12830/s | depth: 17 | queue: 1125
+  54000 states explored | 12862/s | depth: 18 | queue: 634
+Model checking complete. No errors found.
+
+  Reachable states: 54944
+  Transitions: 201630
+  Max depth: 21
+  Time: 4.261s

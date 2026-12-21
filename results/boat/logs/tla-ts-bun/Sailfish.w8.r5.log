@@ -1,0 +1,45 @@
+TLC2 Version 0.0.22 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 105 and seed -4281850061747011566 with 8 workers on 8 cores with 570MB heap and 64MB offheap memory [pid: 25941] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z03/work/tla-ts-bun/Sailfish/w8/spec/TLCSailfish1.tla
+Parsing file /tmp/tlc-12999294226188039176/Integers.tla
+Parsing file /tmp/tlc-12999294226188039176/FiniteSets.tla
+Parsing file /tmp/tlc-12999294226188039176/_TLCTrace.tla
+Parsing file /tmp/tlc-12999294226188039176/Naturals.tla
+Parsing file /bench/results/z03/work/tla-ts-bun/Sailfish/w8/spec/Sailfish.tla
+Parsing file /tmp/tlc-12999294226188039176/Sequences.tla
+Parsing file /tmp/tlc-12999294226188039176/TLC.tla
+Parsing file /tmp/tlc-12999294226188039176/TLCExt.tla
+Parsing file /bench/results/z03/work/tla-ts-bun/Sailfish/w8/spec/BlockDag.tla
+Parsing file /bench/results/z03/work/tla-ts-bun/Sailfish/w8/spec/Utils.tla
+Parsing file /bench/results/z03/work/tla-ts-bun/Sailfish/w8/spec/Digraph.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Utils
+Semantic processing of module Digraph
+Semantic processing of module BlockDag
+Semantic processing of module Sailfish
+Semantic processing of module TLCSailfish1
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Utils
+Linting of module Digraph
+Linting of module BlockDag
+Linting of module Sailfish
+Linting of module TLCSailfish1
+Starting... (2026-12-21 06:06:43)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 06:06:43.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.2E-9
+  based on the actual fingerprints:  val = 9.2E-10
+314144 states generated, 109604 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 5).
+Finished in 02s at (2026-12-21 06:06:45)

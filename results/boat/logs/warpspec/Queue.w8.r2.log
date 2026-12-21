@@ -1,0 +1,9 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec: interpreter promoted: the compiled model was ready first
+warpspec: note: 1 slots check the invariants on the successors CONSTRAINT or ACTION_CONSTRAINT prune, as TLC does
+warpspec 0.4.0: checking Queue.tla with Queue.cfg on the CPU (8 threads) with the Cranelift JIT
+Model checking completed. No error has been found.
+87361 states generated, 44044 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 15.
+Search took 0.00 s (23.0M states/s, 11.6M distinct states/s).
+Times: generate 0.03 s, compile 0.01 s, run 0.01 s, total 0.15 s.

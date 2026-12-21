@@ -1,0 +1,23 @@
+Info: Transparent Huge Pages (THP) is set to 'madvise'.
+For best performance with large fingerprint stores, consider:
+  echo always > /sys/kernel/mm/transparent_hugepage/enabled
+Warning: Extended module 'TLAPS' not found at TLAPS.tla
+Starting... (2026-12-21 06:06:47)
+Computing initial states...
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+=== NUMA Topology Diagnostics ===
+NUMA nodes detected: 1
+Worker distribution across NUMA nodes:
+  Node 0: 4 workers (IDs: [0, 1, 2, 3])
+Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
+=================================
+Finished computing initial states: 627795 distinct states generated at 2026-12-21 06:06:52.
+Progress(1) at 2026-12-21 06:07:00: 1,805,151 states generated (10,825,384 s/min), 655,200 distinct states found (3,929,195 ds/min), 386,948 states left on queue.
+Progress(2) at 2026-12-21 06:07:10: 3,159,675 states generated (8,125,065 s/min), 655,200 distinct states found (0 ds/min), 53,124 states left on queue. ETA: 2s
+Exit checkpoint written and validated [keeping last 5]
+3,403,584 states generated, 655,200 distinct states found, 0 states left on queue.
+Finished in 22s at (2026-12-21 06:07:12)
+violation=false
+
+Model checking completed successfully!

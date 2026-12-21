@@ -1,0 +1,19 @@
+manyan version 0.31.1
+Finished computing initial states: 1 distinct state generated.
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ owner = <<0, 0>>
+/\ pc = <<"start", "start">>
+
+State 2: <TakeFirst(1) line 15, col 17 to line 18, col 49 of module Deadlock>
+/\ owner = <<1, 0>>
+/\ pc = <<"one", "start">>
+
+State 3: <TakeFirst(2) line 15, col 17 to line 18, col 49 of module Deadlock>
+/\ owner = <<1, 2>>
+/\ pc = <<"one", "one">>
+
+8 states generated, 6 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 3.
+Trace exploration spec path: ./Deadlock_TTrace_1797829254.tla

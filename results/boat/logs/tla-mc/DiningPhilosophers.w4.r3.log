@@ -1,0 +1,7 @@
+tla-mc: DiningPhilosophers (2 variables, 0 symmetry permutations), 4 workers, interp engine; loaded in 0.001s
+tla-mc: the seen set holds 179109888 fingerprints in memory (1822 MB of tables), then its shards spill to the metadir
+liveness: checking 6 property instances under 5 fairness instances
+liveness: graph of 58 nodes loaded in 0.0s
+liveness: all properties checked in 0.0s
+Model checking completed. No error has been found.
+174 states generated, 58 distinct states found. Depth 6. Checked in 0.017s (3426 distinct/s).

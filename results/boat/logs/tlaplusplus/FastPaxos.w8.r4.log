@@ -1,0 +1,30 @@
+Info: Transparent Huge Pages (THP) is set to 'madvise'.
+For best performance with large fingerprint stores, consider:
+  echo always > /sys/kernel/mm/transparent_hugepage/enabled
+Extracted 2 fairness constraints from specification
+  SF_<<messages, decision, maxBallot, maxVBallot, maxValue, cValue>>(FastDecide) - Strong fairness
+  SF_<<messages, decision, maxBallot, maxVBallot, maxValue, cValue>>(ClassicDecide) - Strong fairness
+Symmetry 'PaxosSymmetry' initialized from module definition: 2 groups, 7 total values
+  Group 0: 3 values (["v2", "v3", "v1"])
+  Group 1: 4 values (["r4", "r2", "r1", "r3"])
+Warning: Could not evaluate ASSUME 'PaxosAssume /\ FastAssume': expected BOOLEAN, got ModelValue("PaxosAssume")
+Starting... (2026-12-21 08:09:51)
+Computing initial states...
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+=== NUMA Topology Diagnostics ===
+NUMA nodes detected: 1
+Worker distribution across NUMA nodes:
+  Node 0: 8 workers (IDs: [0, 1, 2, 3, 4, 5, 6, 7])
+Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
+=================================
+Finished computing initial states: 1 distinct state generated at 2026-12-21 08:09:51.
+Progress(1) at 2026-12-21 08:10:01: 87,342 states generated (523,937 s/min), 11,888 distinct states found (71,312 ds/min), 3,883 states left on queue.
+Progress(2) at 2026-12-21 08:10:11: 176,354 states generated (533,996 s/min), 19,004 distinct states found (42,689 ds/min), 3,639 states left on queue. ETA: 2.5m
+Progress(3) at 2026-12-21 08:10:21: 263,361 states generated (521,958 s/min), 23,963 distinct states found (29,749 ds/min), 1,338 states left on queue. ETA: 6s
+Exit checkpoint written and validated [keeping last 5]
+320,053 states generated, 25,617 distinct states found, 0 states left on queue.
+Finished in 37s at (2026-12-21 08:10:28)
+violation=false
+
+Model checking completed successfully!

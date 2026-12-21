@@ -1,0 +1,38 @@
+Info: Transparent Huge Pages (THP) is set to 'madvise'.
+For best performance with large fingerprint stores, consider:
+  echo always > /sys/kernel/mm/transparent_hugepage/enabled
+Constraint propagation: 501500 valid records (from 1001x1001 = 1002001 total)
+Extracted 1 fairness constraints from specification
+  WF_<<can>>(Next) - Weak fairness
+Warning: Could not evaluate ASSUME 'MaxBeanFact == MaxBeanCount \in Nat /\ MaxBeanCount >= 1': unexpected trailing tokens in expr: MaxBeanFact == MaxBeanCount
+Starting... (2026-12-21 06:00:17)
+Computing initial states...
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+Fairness/graph-liveness properties detected - collecting labeled transitions
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+=== NUMA Topology Diagnostics ===
+NUMA nodes detected: 1
+Worker distribution across NUMA nodes:
+  Node 0: 1 workers (IDs: [0])
+Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
+=================================
+Finished computing initial states: 501500 distinct states generated at 2026-12-21 06:00:18.
+Exit checkpoint written and validated [keeping last 5]
+Checking fairness constraints on 501500 states with transitions...
+  Total transitions collected: 1498502 (flatten: 749.81ms, parallel via 32 shards)
+  Unique states in graph: 501500
+  Adjacency built in 121.75ms (1498502 edges, 501500 nodes)
+  Trivial-SCC pre-filter: 501500 → 501500 candidate nodes (2.11ms; avg-outdeg 2.99, trim skipped)
+  Found 501500 strongly connected components in 495.48ms
+  Non-trivial SCCs: 2 (filter: 71.55ms)
+  Per-action shard index: 4 actions (43.23ms)
+  Checking 1 fairness constraints against 2 SCCs
+  Fairness check: 2 constraint-on-SCC checks in 11.97µs
+  All fairness constraints satisfied
+  Liveness post-processing total: 1.48s
+2,000,002 states generated, 501,500 distinct states found, 0 states left on queue.
+Finished in 08s at (2026-12-21 06:00:27)
+Checking 4 temporal properties...
+violation=false
+
+Model checking completed successfully!

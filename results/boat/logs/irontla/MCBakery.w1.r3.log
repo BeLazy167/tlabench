@@ -1,0 +1,9 @@
+IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+Parsing file MCBakery.tla
+Parsing file Bakery.tla
+Computing initial states...
+Finished computing initial states: 655200 distinct states generated.
+Model checking completed. No error has been found.
+3403584 states generated, 655200 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+Finished in 06s

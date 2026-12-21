@@ -1,0 +1,8 @@
+tla-mc: ALIAS Alias ignored: traces are printed without it
+tla-mc: TokenRing (1 variables, 0 symmetry permutations), 1 workers, generated engine; loaded in 0.000s
+tla-mc: the seen set holds 180191232 fingerprints in memory (1833 MB of tables), then its shards spill to the metadir
+liveness: checking 1 property instances under 1 fairness instances
+liveness: graph of 46656 nodes loaded in 0.0s
+liveness: all properties checked in 0.0s
+Model checking completed. No error has been found.
+248832 states generated, 46656 distinct states found. Depth 1. Checked in 0.259s (180163 distinct/s).

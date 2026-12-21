@@ -1,0 +1,19 @@
+dive check Deadlock.tla: profile dive, store fingerprint (fp 0), seed -3292048667963320576, 8 worker(s) requested, 8 used
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ owner = <<0, 0>>
+/\ pc = <<"start", "start">>
+
+State 2: <TakeFirst(1) line 15, col 17 to line 18, col 49 of module Deadlock>
+/\ owner = <<1, 0>>
+/\ pc = <<"one", "start">>
+
+State 3: <TakeFirst(2) line 15, col 17 to line 18, col 49 of module Deadlock>
+/\ owner = <<1, 2>>
+/\ pc = <<"one", "one">>
+
+8 states generated, 6 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 3.
+note: The default profile explores sets in canonical order. When several violations are reachable at the same depth, which one is reported, and the counts at the stop, may differ under --compat=tlc; dive does not yet detect whether the order mattered in this run.
+Exit codes: tlc (process status 11)

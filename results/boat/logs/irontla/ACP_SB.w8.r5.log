@@ -1,0 +1,9 @@
+IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+Parsing file ACP_SB_TLC.tla
+Parsing file ACP_SB.tla
+Computing initial states...
+Finished computing initial states: 8 distinct states generated.
+Model checking completed. No error has been found.
+218352 states generated, 54944 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 21.
+Finished in 00s

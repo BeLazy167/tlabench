@@ -1,0 +1,12 @@
+id = "aemiformal"
+name = "AemiFormal"
+repo = "https://github.com/g-cqd/AemiFormal"
+pinned = "v1.1.9 (2431c53), Swift 6.4.0"
+language = "Swift"
+engine = "interpreter"
+workers = true
+# --max-states defaults to 250,000 and stops the search there; raise it so the search is exhaustive.
+run = ["{tools}/bin/aformal", "tlc", "{module}", "{config}", "--workers", "{workers}",
+       "--max-states", "1000000000"]
+# Its lines are TLC's ("No error has been found", "N distinct states found", "Invariant X is violated",
+# "Deadlock reached", "Temporal property X is violated"), except that it prints no "states generated".

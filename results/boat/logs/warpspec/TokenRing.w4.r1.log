@@ -1,0 +1,10 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec: interpreter promoted: the compiled model was ready first
+warpspec: note: PROPERTY Stab: 1 liveness checks over the state graph
+warpspec: note: fairness: 1 WF and 0 SF constraints
+warpspec 0.4.0: checking TokenRing.tla with TokenRing.cfg on the CPU (4 threads) with the Cranelift JIT
+Model checking completed. No error has been found.
+248832 states generated, 46656 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+Search took 0.05 s (4.9M states/s, 916.3K distinct states/s).
+Times: generate 0.19 s, compile 0.01 s, run 0.05 s, total 0.30 s.

@@ -1,0 +1,10 @@
+id = "tlago"
+name = "tlago"
+repo = "https://github.com/glycerine/tlago"
+pinned = "v0.1.10 (9120295), Go 1.26.12"
+language = "Go"
+engine = "interpreter"
+workers = true
+run = ["{tools}/bin/tlago", "-I", "{tools}/tla-library",
+       "-workers", "{workers}", "-metadir", "{tmp}/states",
+       "-config", "{config}", "{module}"]

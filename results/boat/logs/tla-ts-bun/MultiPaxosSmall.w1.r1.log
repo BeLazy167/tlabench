@@ -1,0 +1,36 @@
+TLC2 Version 0.0.22 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 123 and seed 7979287893673660049 with 1 worker on 8 cores with 570MB heap and 64MB offheap memory [pid: 7067] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z05/work/tla-ts-bun/MultiPaxosSmall/w1/spec/MultiPaxos_MC.tla
+Parsing file /bench/results/z05/work/tla-ts-bun/MultiPaxosSmall/w1/spec/MultiPaxos.tla
+Parsing file /tmp/tlc-2554208762837574024/_TLCTrace.tla
+Parsing file /tmp/tlc-2554208762837574024/FiniteSets.tla
+Parsing file /tmp/tlc-2554208762837574024/Sequences.tla
+Parsing file /tmp/tlc-2554208762837574024/Integers.tla
+Parsing file /tmp/tlc-2554208762837574024/TLC.tla
+Parsing file /tmp/tlc-2554208762837574024/Naturals.tla
+Parsing file /tmp/tlc-2554208762837574024/TLCExt.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Integers
+Semantic processing of module TLC
+Semantic processing of module MultiPaxos
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MultiPaxos_MC
+Linting of module MultiPaxos
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MultiPaxos_MC
+Starting... (2026-12-21 04:23:30)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 04:23:30.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 7.3E-9
+  based on the actual fingerprints:  val = 4.1E-9
+736012 states generated, 343796 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
+Finished in 03s at (2026-12-21 04:23:33)

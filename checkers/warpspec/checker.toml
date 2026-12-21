@@ -1,0 +1,16 @@
+id = "warpspec"
+name = "WarpSpec"
+repo = "https://github.com/praveenperera/warpspec"
+pinned = "v0.4.0 (67b6b00), release binary x86_64-unknown-linux-gnu"
+language = "Rust"
+engine = "jit"
+workers = true
+# --cpu: this benchmark measures the CPU path. --threads defaults to one per core, so it is always set.
+# The default CPU backend checks a cold model on its interpreter and moves a larger one to a Cranelift
+# JIT compiled in the same process; it runs no separate build. `--build-only` would only fill the cache
+# ahead of the run, and on a model it cannot generate in time (ReplicatedLogLive) it fails where a cold
+# check answers. warpspec caches models in ~/.cache/warpspec; --cache-dir in this run's empty {tmp}
+# makes every run cold.
+run = ["{tools}/bin/warpspec", "check", "--cpu", "--threads", "{workers}",
+       "--lib", "{tools}/tla-library", "--cache-dir", "{tmp}/warpspec-cache",
+       "{module}", "{config}"]

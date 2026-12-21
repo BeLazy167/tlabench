@@ -1,0 +1,46 @@
+TLC2 Version 2026.11.19.180144 (rev: bc1b506)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 37663] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Starting SANY...
+Parsing file /bench/results/z04/work/taehoon-tla-rs/DieHard/w4/spec/DieHard.tla
+Parsing file <standard-modules>/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module DieHard
+Linting of module DieHard
+SANY finished.
+Starting... (2026-12-21 06:17:34)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 06:17:34.
+Invariant NotSolved is violated.
+The behavior up to this point is:
+1: <Initial predicate>
+/\ big = 0
+/\ small = 0
+
+2: <FillBigJug line 68, col 18 to line 69, col 34 of module DieHard>
+/\ big = 5
+/\ small = 0
+
+3: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
+/\ big = 2
+/\ small = 3
+
+4: <EmptySmallJug line 71, col 18 to line 72, col 30 of module DieHard>
+/\ big = 2
+/\ small = 0
+
+5: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
+/\ big = 0
+/\ small = 2
+
+6: <FillBigJug line 68, col 18 to line 69, col 34 of module DieHard>
+/\ big = 5
+/\ small = 2
+
+7: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
+/\ big = 4
+/\ small = 3
+
+Progress(7) at 2026-12-21 06:17:34: 73 states generated, 14 distinct states found, 1 states left on queue.
+73 states generated, 14 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 7.
+Finished in 1ms at (2026-12-21 06:17:34)

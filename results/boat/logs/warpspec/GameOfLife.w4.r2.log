@@ -1,0 +1,8 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec: interpreter promoted: the compiled model was ready first
+warpspec 0.4.0: checking GameOfLife.tla with GameOfLife.cfg on the CPU (4 threads) with the Cranelift JIT
+Model checking completed. No error has been found.
+131072 states generated, 65536 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+Search took 0.00 s (34.5M states/s, 17.2M distinct states/s).
+Times: generate 0.77 s, compile 0.01 s, run 0.01 s, total 0.87 s.

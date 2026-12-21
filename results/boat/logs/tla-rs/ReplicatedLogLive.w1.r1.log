@@ -1,0 +1,10 @@
+Checking spec: MCDistributedReplicatedLog.tla
+  Extends: DistributedReplicatedLog, FiniteSetsExt
+  Variables: cLogs
+  Constants: Lag, Servers, Values
+  Invariants: 2
+
+error: module SequencesExt not found (no file SequencesExt.tla in spec directory)
+   |
+   = note: error occurred while evaluating instance
+

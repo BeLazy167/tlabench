@@ -1,0 +1,32 @@
+TLC2 Version 2026.10.27.132150 (rev: 9120295)
+Running breadth-first search Model-Checking with fp 116 and seed -5794493301659277128 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 461] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z01/work/tlago/Philosophers7/w1/spec/Philosophers.tla
+Parsing file /tmp/tlc-3173937599/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-3173937599/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-3173937599/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-3173937599/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-3173937599/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-3173937599/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-3173937599/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Philosophers
+Linting of module Philosophers
+Starting... (2026-12-21 04:07:21)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 04:07:21.
+Progress(11) at 2026-12-21 04:07:24: 138,536 states generated (138,536 s/min), 30,534 distinct states found (30,534 ds/min), 12,339 states left on queue.
+Progress(19) at 2026-12-21 04:08:24: 2,706,020 states generated (2,567,484 s/min), 518,399 distinct states found (487,865 ds/min), 132,969 states left on queue.
+Progress(21) at 2026-12-21 04:09:24: 5,229,721 states generated (2,523,701 s/min), 983,415 distinct states found (465,016 ds/min), 222,857 states left on queue.
+Progress(23) at 2026-12-21 04:10:24: 7,453,675 states generated (2,223,954 s/min), 1,375,305 distinct states found (391,890 ds/min), 279,113 states left on queue.
+Progress(24) at 2026-12-21 04:11:24: 9,631,488 states generated (2,177,813 s/min), 1,765,007 distinct states found (389,702 ds/min), 334,067 states left on queue.
+Progress(25) at 2026-12-21 04:12:24: 11,765,341 states generated (2,133,853 s/min), 2,145,580 distinct states found (380,573 ds/min), 382,500 states left on queue.
+Progress(26) at 2026-12-21 04:13:24: 13,902,971 states generated (2,137,630 s/min), 2,526,760 distinct states found (381,180 ds/min), 426,861 states left on queue.
+Progress(26) at 2026-12-21 04:14:24: 15,878,973 states generated (1,976,002 s/min), 2,868,225 distinct states found (341,465 ds/min), 460,620 states left on queue.
+Progress(27) at 2026-12-21 04:15:24: 17,044,875 states generated (1,165,902 s/min), 3,074,170 distinct states found (205,945 ds/min), 485,165 states left on queue.
+Progress(27) at 2026-12-21 04:16:24: 17,853,322 states generated (808,447 s/min), 3,219,280 distinct states found (145,110 ds/min), 494,846 states left on queue.

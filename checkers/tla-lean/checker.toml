@@ -1,0 +1,11 @@
+id = "tla-lean"
+name = "tla-lean"
+repo = "https://github.com/alok/tla-lean"
+pinned = "v0.1.0 (8500497), Lean 4.36.0"
+language = "Lean 4"
+engine = "interpreter"
+workers = true
+# Drop-in TLC mode. -metadir is accepted and ignored.
+run = ["{tools}/bin/tla-lean", "-I", "{tools}/tla-library",
+       "-workers", "{workers}", "-metadir", "{tmp}/states",
+       "-config", "{config}", "{module}"]

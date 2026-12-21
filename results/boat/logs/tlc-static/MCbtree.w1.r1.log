@@ -1,0 +1,45 @@
+TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 118 and seed 1846677085921000929 with 1 worker on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z05/work/tlc-static/MCbtree/w1/spec/MCbtree.tla
+Parsing file /bench/results/z05/work/tlc-static/MCbtree/w1/spec/btree.tla
+Parsing file /tmp/tlc-7005280543654209327/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-7005280543654209327/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-7005280543654209327/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-7005280543654209327/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /bench/.tools/tlc-static/tla-library/Relation.tla
+Parsing file /bench/results/z05/work/tlc-static/MCbtree/w1/spec/kvstore.tla
+Parsing file /tmp/tlc-7005280543654209327/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-7005280543654209327/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-7005280543654209327/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Relation
+Semantic processing of module kvstore
+Semantic processing of module btree
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MCbtree
+Linting of module Relation
+Linting of module kvstore
+Linting of module btree
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MCbtree
+Starting... (2026-12-21 03:59:17)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 03:59:17.
+Progress(16) at 2026-12-21 03:59:20: 162,691 states generated (162,691 s/min), 32,551 distinct states found (32,551 ds/min), 8,289 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.0E-8
+  based on the actual fingerprints:  val = 3.4E-9
+2820091 states generated, 374727 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 38.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 28 and the 95th percentile is 1).
+Finished in 46s at (2026-12-21 04:00:04)

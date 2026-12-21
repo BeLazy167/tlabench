@@ -1,0 +1,29 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec: interpreter promoted: the compiled model was ready first
+warpspec: note: meals[0]: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
+warpspec: note: meals[1]: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
+warpspec: note: meals[2]: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
+warpspec: note: meals[3]: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
+warpspec: note: meals[4]: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
+warpspec: note: meals[5]: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
+warpspec: note: meals[6]: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
+progress: depth 40, 63,733,559 states generated, 11,159,573 distinct, 497,553 on queue (31.9M states/s, 0:02)
+warpspec 0.4.0: checking Philosophers.tla with Philosophers.cfg on the CPU (4 threads) with the Cranelift JIT
+fingerprint table grown to 2^13 slots (64 KiB) at depth 7 with 3375 states
+fingerprint table grown to 2^14 slots (128 KiB) at depth 8 with 6960 states
+fingerprint table grown to 2^15 slots (256 KiB) at depth 9 with 12980 states
+fingerprint table grown to 2^16 slots (512 KiB) at depth 9 with 21599 states
+fingerprint table grown to 2^17 slots (1 MiB) at depth 10 with 36481 states
+fingerprint table grown to 2^18 slots (2 MiB) at depth 12 with 72724 states
+fingerprint table grown to 2^19 slots (4 MiB) at depth 14 with 132638 states
+fingerprint table grown to 2^20 slots (8 MiB) at depth 15 with 265184 states
+fingerprint table grown to 2^21 slots (16 MiB) at depth 18 with 535400 states
+fingerprint table grown to 2^22 slots (32 MiB) at depth 20 with 1052266 states
+fingerprint table grown to 2^23 slots (64 MiB) at depth 24 with 2106784 states
+fingerprint table grown to 2^24 slots (128 MiB) at depth 28 with 4200040 states
+fingerprint table grown to 2^25 slots (256 MiB) at depth 35 with 8395494 states
+Model checking completed. No error has been found.
+81295747 states generated, 14267241 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 71.
+Search took 2.38 s (34.2M states/s, 6.0M distinct states/s).
+Times: generate 0.04 s, compile 0.01 s, run 2.40 s, total 2.58 s.

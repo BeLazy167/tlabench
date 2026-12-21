@@ -1,0 +1,10 @@
+IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+Parsing file EWD998PCal.tla
+Parsing file EWD998.tla
+Parsing file AsyncTerminationDetection.tla
+Computing initial states...
+Finished computing initial states: 8 distinct states generated.
+Model checking completed. No error has been found.
+2224776 states generated, 321370 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 47.
+Finished in 14s

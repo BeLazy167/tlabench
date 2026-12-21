@@ -1,0 +1,4 @@
+tla-mc: MCbtree (12 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.003s
+tla-mc: the seen set holds 181665792 fingerprints in memory (1848 MB of tables), then its shards spill to the metadir
+Model checking completed. No error has been found.
+2820091 states generated, 374727 distinct states found. Depth 38. Checked in 4.362s (85917 distinct/s).

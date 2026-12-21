@@ -1,0 +1,5 @@
+IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+Parsing file CoffeeCan.tla
+Computing initial states...
+Error: Attempted to enumerate a set of size exceeding maxSetSize
+Error: Failed to evaluate initial states.

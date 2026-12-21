@@ -1,0 +1,5 @@
+Module: PaxosCommit
+Status: No errors found (all invariants and properties satisfied)
+Stats:  distinct_states=1321761, states_generated=16959159, diameter=28, transitions=16959158
+Invariants: PCTypeOK
+

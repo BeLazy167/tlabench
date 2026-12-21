@@ -1,0 +1,12 @@
+id = "tlc-static"
+name = "tlc-static"
+repo = "https://github.com/yashikota/tlc-static"
+pinned = "v2026.12.16.021107 (04c1701), upstream tlaplus 7c00e6c"
+language = "Java (GraalVM native-image)"
+engine = "interpreter"
+workers = true
+# Upstream tlc2.TLC as a static native binary: the `tlc` adapter's engine without the JVM.
+# Confirmed live on MCbtree that GraalVM native-image accepts -DTLA-Library=<dir>.
+run = ["{tools}/bin/tlc", "-DTLA-Library={tools}/tla-library",
+       "-workers", "{workers}", "-metadir", "{tmp}/states",
+       "-config", "{config}", "{module}"]

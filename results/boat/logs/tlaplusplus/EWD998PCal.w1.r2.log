@@ -1,0 +1,26 @@
+Info: Transparent Huge Pages (THP) is set to 'madvise'.
+For best performance with large fingerprint stores, consider:
+  echo always > /sys/kernel/mm/transparent_hugepage/enabled
+Warning: Extended module 'TLAPS' not found at TLAPS.tla
+Warning: Could not evaluate ASSUME 'NAssumption == N \in Nat \ {0}': unexpected trailing tokens in expr: NAssumption == N
+Starting... (2026-12-21 05:04:48)
+Computing initial states...
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+=== NUMA Topology Diagnostics ===
+NUMA nodes detected: 1
+Worker distribution across NUMA nodes:
+  Node 0: 1 workers (IDs: [0])
+Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
+=================================
+Finished computing initial states: 8 distinct states generated at 2026-12-21 05:04:48.
+Progress(1) at 2026-12-21 05:04:58: 669,908 states generated (4,017,825 s/min), 100,986 distinct states found (605,671 ds/min), 24,598 states left on queue.
+Progress(2) at 2026-12-21 05:05:08: 1,341,969 states generated (4,030,942 s/min), 179,237 distinct states found (469,340 ds/min), 26,076 states left on queue. ETA: queue growing
+Progress(3) at 2026-12-21 05:05:18: 2,005,650 states generated (3,980,774 s/min), 245,569 distinct states found (397,860 ds/min), 15,202 states left on queue. ETA: 14s
+Progress(4) at 2026-12-21 05:05:28: 2,660,044 states generated (3,925,061 s/min), 308,482 distinct states found (377,352 ds/min), 2,290 states left on queue. ETA: 2s
+Exit checkpoint written and validated [keeping last 5]
+2,808,396 states generated, 321,370 distinct states found, 0 states left on queue.
+Finished in 43s at (2026-12-21 05:05:32)
+violation=false
+
+Model checking completed successfully!

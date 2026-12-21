@@ -1,0 +1,49 @@
+TLC2 Version 2026.10.27.132150 (rev: 9120295)
+Running breadth-first search Model-Checking with fp 10 and seed 3229913043783437405 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 7575] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z06/work/tlago/EWD998PCal/w4/spec/EWD998PCal.tla
+Parsing file /tmp/tlc-2902948479/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-2902948479/Bags.tla (embedded:/tla2sany/StandardModules/Bags.tla)
+Parsing file /bench/.tools/tlago/tla-library/BagsExt.tla
+Parsing file /tmp/tlc-2902948479/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2902948479/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2902948479/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /bench/results/z06/work/tlago/EWD998PCal/w4/spec/EWD998.tla
+Parsing file /tmp/tlc-2902948479/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /bench/.tools/tlago/tla-library/Functions.tla
+Parsing file /bench/.tools/tlago/tla-library/TLAPS.tla
+Parsing file /bench/results/z06/work/tlago/EWD998PCal/w4/spec/Folds.tla
+Parsing file /tmp/tlc-2902948479/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2902948479/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /bench/results/z06/work/tlago/EWD998PCal/w4/spec/AsyncTerminationDetection.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Bags
+Semantic processing of module Folds
+Semantic processing of module BagsExt
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Functions
+Semantic processing of module TLAPS
+Semantic processing of module AsyncTerminationDetection
+Semantic processing of module EWD998
+Semantic processing of module EWD998PCal
+Linting of module Folds
+Linting of module BagsExt
+Linting of module Functions
+Linting of module TLAPS
+Linting of module AsyncTerminationDetection
+Linting of module EWD998
+Linting of module EWD998PCal
+Starting... (2026-12-21 04:12:04)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Finished computing initial states: 8 distinct states generated at 2026-12-21 04:12:04.
+Progress(6) at 2026-12-21 04:12:07: 8,673 states generated (8,673 s/min), 2,000 distinct states found (2,000 ds/min), 1,104 states left on queue.
+Progress(11) at 2026-12-21 04:13:07: 127,273 states generated (118,600 s/min), 21,312 distinct states found (19,312 ds/min), 6,888 states left on queue.
+Progress(13) at 2026-12-21 04:14:07: 245,089 states generated (117,816 s/min), 41,621 distinct states found (20,309 ds/min), 13,292 states left on queue.
+Progress(14) at 2026-12-21 04:15:07: 325,498 states generated (80,409 s/min), 54,232 distinct states found (12,611 ds/min), 16,632 states left on queue.
+Progress(14) at 2026-12-21 04:16:07: 446,682 states generated (121,184 s/min), 72,315 distinct states found (18,083 ds/min), 20,675 states left on queue.

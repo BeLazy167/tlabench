@@ -1,0 +1,4 @@
+Finished computing initial states: 1 distinct states generated.
+Model checking completed. No error has been found.
+2304538 states generated, 282251 distinct states found, 0 states left on queue.
+Finished in 0.02s (14268455 distinct states/s, 4 threads)

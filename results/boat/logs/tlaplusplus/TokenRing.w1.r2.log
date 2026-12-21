@@ -1,0 +1,38 @@
+Info: Transparent Huge Pages (THP) is set to 'madvise'.
+For best performance with large fingerprint stores, consider:
+  echo always > /sys/kernel/mm/transparent_hugepage/enabled
+Extracted 1 fairness constraints from specification
+  WF_<<vars>>(Next) - Weak fairness
+Warning: Could not evaluate ASSUME 'NAssumption == N \in Nat \ {0}': unexpected trailing tokens in expr: NAssumption == N
+Warning: Could not evaluate ASSUME 'MAssumption == M \in Nat \ {0}': unexpected trailing tokens in expr: MAssumption == M
+Warning: Could not evaluate ASSUME 'NMAssumption == N <= M + 1': unexpected trailing tokens in expr: NMAssumption == N
+Starting... (2026-12-21 05:17:24)
+Computing initial states...
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+Fairness/graph-liveness properties detected - collecting labeled transitions
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+=== NUMA Topology Diagnostics ===
+NUMA nodes detected: 1
+Worker distribution across NUMA nodes:
+  Node 0: 1 workers (IDs: [0])
+Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
+=================================
+Finished computing initial states: 44687 distinct states generated at 2026-12-21 05:17:25.
+Exit checkpoint written and validated [keeping last 5]
+Checking fairness constraints on 46656 states with transitions...
+  Total transitions collected: 202176 (flatten: 224.04ms, serial)
+  Unique states in graph: 46656
+  Adjacency built in 6.46ms (202176 edges, 46656 nodes)
+  Trivial-SCC pre-filter: 46656 → 46656 candidate nodes (21.95µs; avg-outdeg 4.33, trim skipped)
+  Found 46621 strongly connected components in 21.81ms
+  Non-trivial SCCs: 1 (filter: 3.66ms)
+  Graph-level liveness violation (<>[]Q / [](P => <>[]Q)) found in 23.93ms
+248,832 states generated, 46,656 distinct states found, 0 states left on queue.
+Finished in 01s at (2026-12-21 05:17:26)
+violation=true (1 violations found)
+
+--- Violation 1 ---
+  message: Temporal property violated: eventually-always liveness (<>[]Q, or [](P => <>[]Q))
+  state: {"c": Function(HashedArc { inner: {Int(0): Int(4), Int(1): Int(4), Int(2): Int(5), Int(3): Int(5), Int(4): Int(2), Int(5): Int(4)}, hash: 5505069142135089378 })}
+  trace (1 steps):
+    step 0: {"c": Function(HashedArc { inner: {Int(0): Int(4), Int(1): Int(4), Int(2): Int(5), Int(3): Int(5), Int(4): Int(2), Int(5): Int(4)}, hash: 5505069142135089378 })}

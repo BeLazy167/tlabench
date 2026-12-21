@@ -1,0 +1,37 @@
+TLC2 Version 2026.10.27.132150 (rev: 9120295)
+Running breadth-first search Model-Checking with fp 5 and seed -71909230812830716 with 8 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 17671] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z04/work/tlago/ACP_SB/w8/spec/ACP_SB_TLC.tla
+Parsing file /bench/results/z04/work/tlago/ACP_SB/w8/spec/ACP_SB.tla
+Parsing file /tmp/tlc-2342106670/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-2342106670/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2342106670/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2342106670/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2342106670/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2342106670/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-2342106670/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module ACP_SB
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module ACP_SB_TLC
+Linting of module ACP_SB
+Linting of module ACP_SB_TLC
+Starting... (2026-12-21 04:58:47)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Finished computing initial states: 8 distinct states generated at 2026-12-21 04:58:47.
+Progress(11) at 2026-12-21 04:58:50: 62,131 states generated (62,131 s/min), 19,403 distinct states found (19,403 ds/min), 5,984 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.9E-10
+  based on the actual fingerprints:  val = 1.5E-11
+218352 states generated, 54944 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 21.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 4).
+Finished in 10s at (2026-12-21 04:58:58)

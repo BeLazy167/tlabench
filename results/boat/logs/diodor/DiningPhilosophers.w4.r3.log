@@ -1,0 +1,8 @@
+Computing initial states...
+Progress(6) at 2026-12-21 06:58:47: 174 states generated, 58 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 58 total distinct states at (2026-12-21 06:58:47)
+Finished checking temporal properties in 00s at 2026-12-21 06:58:47
+Model checking completed. No error has been found.
+174 states generated, 58 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 6.
+Finished in 00s at (2026-12-21 06:58:47)

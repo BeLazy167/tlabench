@@ -1,0 +1,6 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec 0.4.0: checking MultiPaxos_MC.tla with MultiPaxos_MC_small.cfg on the CPU (1 thread) with the interpreter
+Model checking completed. No error has been found.
+736012 states generated, 343796 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+Search took 19.8 s (37.1K states/s, 17.4K distinct states/s).

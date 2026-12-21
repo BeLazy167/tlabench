@@ -1,0 +1,56 @@
+TLC2 Version 0.0.22 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 62 and seed 6545133538465972695 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 17040] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z06/work/tla-ts/EWD998PCal/w1/spec/EWD998PCal.tla
+Parsing file /tmp/tlc-13427149604327641932/Integers.tla
+Parsing file /tmp/tlc-13427149604327641932/Bags.tla
+Parsing file /bench/.tools/tla-ts/tla-library/BagsExt.tla
+Parsing file /tmp/tlc-13427149604327641932/_TLCTrace.tla
+Parsing file /tmp/tlc-13427149604327641932/Naturals.tla
+Parsing file /bench/results/z06/work/tla-ts/EWD998PCal/w1/spec/EWD998.tla
+Parsing file /tmp/tlc-13427149604327641932/FiniteSets.tla
+Parsing file /bench/.tools/tla-ts/tla-library/Functions.tla
+Parsing file /bench/.tools/tla-ts/tla-library/TLAPS.tla
+Parsing file /bench/results/z06/work/tla-ts/EWD998PCal/w1/spec/Folds.tla
+Parsing file /tmp/tlc-13427149604327641932/TLC.tla
+Parsing file /tmp/tlc-13427149604327641932/TLCExt.tla
+Parsing file /tmp/tlc-13427149604327641932/Sequences.tla
+Parsing file /bench/results/z06/work/tla-ts/EWD998PCal/w1/spec/AsyncTerminationDetection.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Bags
+Semantic processing of module Folds
+Semantic processing of module BagsExt
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Functions
+Semantic processing of module TLAPS
+Semantic processing of module AsyncTerminationDetection
+Semantic processing of module EWD998
+Semantic processing of module EWD998PCal
+Linting of module Folds
+Linting of module BagsExt
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Functions
+Linting of module TLAPS
+Linting of module AsyncTerminationDetection
+Linting of module EWD998
+Linting of module EWD998PCal
+Starting... (2026-12-21 05:04:36)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Finished computing initial states: 8 distinct states generated at 2026-12-21 05:04:36.
+Progress(20) at 2026-12-21 05:04:39: 1,718,476 states generated (1,718,476 s/min), 222,334 distinct states found (222,334 ds/min), 25,341 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.3E-8
+  based on the actual fingerprints:  val = 2.0E-9
+2808396 states generated, 321370 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 47.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).
+Finished in 04s at (2026-12-21 05:04:41)

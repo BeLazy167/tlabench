@@ -1,0 +1,27 @@
+TLC2 Version 2026.10.27.132150 (rev: 9120295)
+Running breadth-first search Model-Checking with fp 72 and seed 1359631154712998955 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 31675] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z04/work/tlago/SlushSmall/w4/spec/Slush.tla
+Parsing file /tmp/tlc-2777404293/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2777404293/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2777404293/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2777404293/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2777404293/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-2777404293/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-2777404293/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Slush
+Linting of module Slush
+Starting... (2026-12-21 06:08:46)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 06:08:46.
+Progress(11) at 2026-12-21 06:08:49: 18,318 states generated (18,318 s/min), 4,578 distinct states found (4,578 ds/min), 1,685 states left on queue.
+Progress(20) at 2026-12-21 06:09:49: 306,297 states generated (287,979 s/min), 64,889 distinct states found (60,311 ds/min), 12,459 states left on queue.
+Progress(23) at 2026-12-21 06:10:49: 585,792 states generated (279,495 s/min), 114,867 distinct states found (49,978 ds/min), 15,405 states left on queue.
+Progress(27) at 2026-12-21 06:11:49: 889,651 states generated (303,859 s/min), 165,136 distinct states found (50,269 ds/min), 15,174 states left on queue.
+Progress(30) at 2026-12-21 06:12:49: 1,189,127 states generated (299,476 s/min), 213,062 distinct states found (47,926 ds/min), 12,620 states left on queue.

@@ -1,0 +1,9 @@
+.cache/
+.tools/
+node_modules/
+site/dist/
+site/.vercel
+site/.env*
+results/*/work/
+results/*
+!results/boat/

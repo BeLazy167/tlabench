@@ -1,0 +1,11 @@
+id = "tla-ts"
+name = "tla-ts (Node)"
+repo = "https://github.com/aidenybai/tla-ts"
+pinned = "npm tla-ts@0.0.22"
+language = "TypeScript"
+engine = "interpreter"
+workers = true
+# Passing -DTLA-Library= puts tla-ts into JVM-argument mode, which requires `tlc2.TLC` before TLC flags.
+run = ["node", "{tools}/node_modules/tla-ts/dist/cli.js",
+       "-DTLA-Library={tools}/tla-library", "tlc2.TLC",
+       "-workers", "{workers}", "-config", "{config}", "{module}"]

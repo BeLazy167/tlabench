@@ -1,0 +1,5 @@
+Module: Commit
+Status: No errors found (all invariants and properties satisfied)
+Stats:  distinct_states=282251, states_generated=2304538, diameter=23, transitions=2304537
+Invariants: TypeOK, Consistent
+

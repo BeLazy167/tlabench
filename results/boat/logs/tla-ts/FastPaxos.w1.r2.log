@@ -1,0 +1,36 @@
+TLC2 Version 0.0.22 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 110 and seed -5356591023319102298 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 13923] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z02/work/tla-ts/FastPaxos/w1/spec/FastPaxos.tla
+Parsing file /bench/results/z02/work/tla-ts/FastPaxos/w1/spec/Paxos.tla
+Parsing file /tmp/tlc-5083377571161446361/_TLCTrace.tla
+Parsing file /tmp/tlc-5083377571161446361/TLC.tla
+Parsing file /tmp/tlc-5083377571161446361/Naturals.tla
+Parsing file /tmp/tlc-5083377571161446361/FiniteSets.tla
+Parsing file /tmp/tlc-5083377571161446361/Integers.tla
+Parsing file /tmp/tlc-5083377571161446361/Sequences.tla
+Parsing file /tmp/tlc-5083377571161446361/TLCExt.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module Paxos
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module FastPaxos
+Linting of module Paxos
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module FastPaxos
+Starting... (2026-12-21 05:48:19)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 05:48:20.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.1E-10
+  based on the actual fingerprints:  val = 5.7E-11
+320053 states generated, 25617 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 22.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).
+Finished in 01s at (2026-12-21 05:48:21)

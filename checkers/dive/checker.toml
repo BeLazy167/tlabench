@@ -1,0 +1,19 @@
+id = "dive"
+name = "dive"
+repo = "https://github.com/jeffreykentjr/dive"
+pinned = "v0.2.1 (7cf66ed), release binary"
+language = "Rust"
+engine = "interpreter"
+workers = true
+# `dive check` is the checker. The archive's `tlc` binary is its adapter for TLC's arguments.
+# Defaults kept: profile "dive" (not --compat=tlc), fingerprint store, no state or time limit.
+# --module-path is searched after the standard modules and before dive's bundled CommunityModules.
+run = ["{tools}/dive-v0.2.1-x86_64-unknown-linux-gnu/dive", "check", "{module}",
+       "--config", "{config}", "--workers", "{workers}",
+       "--module-path", "{tools}/tla-library"]
+
+[parse]
+# A safety-only run prints TLC's lines. A run with temporal properties prints
+# "Complete final temporal analysis: no error has been found." and "N distinct states, depth D."
+ok = '[Nn]o error has been found'
+distinct = '([\d,]+) distinct states'

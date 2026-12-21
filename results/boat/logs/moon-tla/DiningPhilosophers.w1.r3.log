@@ -1,0 +1,6 @@
+Module: DiningPhilosophers
+Status: No errors found (all invariants and properties satisfied)
+Stats:  distinct_states=58, states_generated=174, diameter=6, transitions=173
+Invariants: TypeOK, NoDeadlock
+Properties: NoLivelock, NoStarvation
+

@@ -1,0 +1,9 @@
+id = "bbcvc-tla-rs"
+name = "tla-rs (bbcvc)"
+repo = "https://github.com/bbcvc/tla-rs"
+pinned = "v0.3.0 (eeb29b6), release binary"
+language = "Rust"
+engine = "interpreter"
+workers = true
+run = ["{tools}/bin/tla-rs", "-workers", "{workers}", "-library", "{tools}/tla-library",
+       "-metadir", "{tmp}/states", "-config", "{config}", "{module}"]

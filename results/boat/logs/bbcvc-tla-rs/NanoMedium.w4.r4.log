@@ -1,0 +1,27 @@
+TLC2 Version 0.3.0 (rev: tla-rs)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 21422] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/z03/work/bbcvc-tla-rs/NanoMedium/w4/spec/MCNano.tla
+Parsing file /tmp/tlc-898916159279074713/Naturals.tla
+Parsing file /tmp/tlc-898916159279074713/FiniteSets.tla
+Parsing file /bench/results/z03/work/bbcvc-tla-rs/NanoMedium/w4/spec/Nano.tla
+Parsing file /tmp/tlc-898916159279074713/Bags.tla
+Parsing file /tmp/tlc-898916159279074713/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Bags
+Semantic processing of module Nano
+Semantic processing of module MCNano
+Linting of module Nano
+Linting of module MCNano
+Starting... (2026-12-21 05:51:58)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 05:51:58.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.7E-8
+1120079 states generated, 530587 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 11.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
+Finished in 05s at (2026-12-21 05:52:04)

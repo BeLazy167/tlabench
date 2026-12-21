@@ -1,0 +1,5 @@
+Module: MCLamportMutex
+Status: No errors found (all invariants and properties satisfied)
+Stats:  distinct_states=724274, states_generated=2729079, diameter=61, transitions=2729078
+Invariants: TypeOK, BoundedNetwork, Mutex
+

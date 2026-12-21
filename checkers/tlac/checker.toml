@@ -1,0 +1,14 @@
+id = "tlac"
+name = "tlac"
+repo = "https://github.com/sedited/tlac"
+pinned = "4ebd052 (no releases), Temurin JDK 21.0.13.1+2, tla2tools.jar v1.7.4"
+language = "Java + C"
+engine = "aot"
+workers = true
+# The build: TLC's parser (SANY) reads the spec, tlac writes C, and cc builds one binary per model.
+# tlac-build is a short script that install.sh writes; it runs the project's tlac.sh with
+# TLAC_BUILD_ONLY=1, with its binary cache and its resident Java process off.
+prepare = ["{tools}/bin/tlac-build", "{dir}", "{module}", "{config}", "{tmp}"]
+# The check: the built binary itself. It reads its thread count from TLAC_THREADS. It calls Java
+# (TlacReplay) only after a runtime error in the spec, to print TLC's own error message.
+run = ["/usr/bin/env", "TLAC_THREADS={workers}", "TLAC_NO_DAEMON=1", "PATH={tools}/jdk/bin:/usr/bin:/bin", "{tmp}/model"]

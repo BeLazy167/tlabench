@@ -1,0 +1,4 @@
+tla-mc: MCLamportMutex (5 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.001s
+tla-mc: the seen set holds 180781056 fingerprints in memory (1839 MB of tables), then its shards spill to the metadir
+Model checking completed. No error has been found.
+2729079 states generated, 724274 distinct states found. Depth 61. Checked in 9.862s (73438 distinct/s).

@@ -1,0 +1,46 @@
+TLC2 Version 0.0.22 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 118 and seed 4836244931526527324 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 104] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z03/work/tla-ts/Sailfish/w1/spec/TLCSailfish1.tla
+Parsing file /tmp/tlc-7144730872221216943/Integers.tla
+Parsing file /tmp/tlc-7144730872221216943/FiniteSets.tla
+Parsing file /tmp/tlc-7144730872221216943/_TLCTrace.tla
+Parsing file /tmp/tlc-7144730872221216943/Naturals.tla
+Parsing file /bench/results/z03/work/tla-ts/Sailfish/w1/spec/Sailfish.tla
+Parsing file /tmp/tlc-7144730872221216943/Sequences.tla
+Parsing file /tmp/tlc-7144730872221216943/TLC.tla
+Parsing file /tmp/tlc-7144730872221216943/TLCExt.tla
+Parsing file /bench/results/z03/work/tla-ts/Sailfish/w1/spec/BlockDag.tla
+Parsing file /bench/results/z03/work/tla-ts/Sailfish/w1/spec/Utils.tla
+Parsing file /bench/results/z03/work/tla-ts/Sailfish/w1/spec/Digraph.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Utils
+Semantic processing of module Digraph
+Semantic processing of module BlockDag
+Semantic processing of module Sailfish
+Semantic processing of module TLCSailfish1
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Utils
+Linting of module Digraph
+Linting of module BlockDag
+Linting of module Sailfish
+Linting of module TLCSailfish1
+Starting... (2026-12-21 03:47:22)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 03:47:22.
+Progress(15) at 2026-12-21 03:47:25: 132,750 states generated (132,750 s/min), 61,241 distinct states found (61,241 ds/min), 31,096 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.2E-9
+  based on the actual fingerprints:  val = 3.2E-10
+314144 states generated, 109604 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 5).
+Finished in 06s at (2026-12-21 03:47:28)

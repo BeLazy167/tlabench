@@ -1,0 +1,98 @@
+Module: MCDistributedReplicatedLog
+Status: Temporal property InSync is violated
+Stats:  distinct_states=37, states_generated=271, diameter=4, transitions=270
+Invariants: TypeOK, BoundedLag
+Properties: AllExtending, InSync
+
+Counterexample Trace (30 states):
+State 1: <Initial predicate>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<>> @@ n3 :> <<>>)
+State 2: <Extend(n1)>
+  /\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<>> @@ n3 :> <<>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+State 3: <Extend(n1)>
+  /\ cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>) -> (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+State 4: <Copy(n3)>
+  /\ cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+  [diff] cLogs: (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<>>) -> (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+State 5: <Extend(n1)>
+  /\ cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+  [diff] cLogs: (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>) -> (n1 :> <<v, v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+State 6: <Copy(n2)>
+  /\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+  [diff] cLogs: (n1 :> <<v, v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+State 7: <Copy(n3)>
+  /\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+State 8: <Extend(n3)>
+  /\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+State 9: <Copy(n1)>
+  /\ cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>) -> (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+State 10: <Copy(n2)>
+  /\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+  [diff] cLogs: (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+State 11: <Extend(n3)>
+  /\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+State 12: <Copy(n2)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v, v>> @@ n3 :> <<v, v>>)
+  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>) -> (n1 :> <<>> @@ n2 :> <<v, v>> @@ n3 :> <<v, v>>)
+State 13: <Extend(n2)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v, v>> @@ n3 :> <<v, v>>) -> (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>)
+State 14: <Copy(n1)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<>>)
+State 15: <Copy(n3)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)
+State 16: <Extend(n3)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)
+State 17: <Copy(n1)>
+  /\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+State 18: <Extend(n3)>
+  /\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+State 19: <Copy(n2)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)
+  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)
+State 20: <Extend(n3)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v, v>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v, v>>)
+State 21: <Copy(n1)>
+  /\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v, v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+State 22: <Copy(n2)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)
+  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)
+State 23: <Extend(n2)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>) -> (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v>>)
+State 24: <Copy(n3)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v>>) -> (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>)
+State 25: <Copy(n1)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<>>)
+State 26: <Copy(n3)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)
+State 27: <Extend(n3)>
+  /\ cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>) -> (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)
+State 28: <Copy(n1)>
+  /\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+  [diff] cLogs: (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+State 29: <Extend(n1)>
+  /\ cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+  [diff] cLogs: (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>) -> (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+State 30: <Copy(n2)>
+  /\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+  [diff] cLogs: (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v>>) -> (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+Back to State 2 (infinite cycle)
+

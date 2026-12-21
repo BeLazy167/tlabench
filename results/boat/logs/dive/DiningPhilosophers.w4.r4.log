@@ -1,0 +1,8 @@
+dive check DiningPhilosophers.tla: profile dive, store fingerprint (fp 0), seed 3415591239937874218, 4 worker(s) requested, 4 used
+Worker width applies to source expansion. Initial states, ordered commits, temporal analysis and trace validation each use one thread when run.
+Complete final temporal analysis: no error has been found.
+Deterministic liveness: 0 prefix checks, final check true, exhausted true.
+174 states generated, 58 distinct states, depth 6.
+Fingerprint storage (64-bit); collision probability not computed.
+Bounded short-lasso analysis: TLC-exact lasso selection and periodic timing are not claimed. Only independently validated periodic counterexamples are returned; prefix statistics describe the actual committed boundary.
+Exit codes: tlc (process status 0)

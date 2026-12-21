@@ -1,0 +1,20 @@
+warpspec: note: PROPERTY AllExtending: temporal formula checked over the state graph
+warpspec: note: PROPERTY InSync: temporal formula checked over the state graph
+warpspec 0.4.0: checking MCDistributedReplicatedLog.tla with MCDistributedReplicatedLog.cfg on the CPU (1 thread) with the interpreter
+Error: Temporal property InSync was violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+cLogs = (n1 :> <<>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 2: <Extend>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 3: <Extend>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 4: <Copy>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<v>> @@ n3 :> <<>>)
+
+Back to state 2: <Copy>

@@ -1,0 +1,4 @@
+Module: ACP_SB_TLC
+Status: No errors found (all invariants and properties satisfied)
+Stats:  distinct_states=54944, states_generated=218352, diameter=21, transitions=218344
+

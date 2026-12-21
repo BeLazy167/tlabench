@@ -1,0 +1,18 @@
+Computing initial states...
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ owner = <<0, 0>>
+/\ pc = <<"start", "start">>
+
+State 2: <TakeFirst line 15, col 17 to line 18, col 49 of module Deadlock>
+/\ owner = <<1, 0>>
+/\ pc = <<"one", "start">>
+
+State 3: <TakeFirst line 15, col 17 to line 18, col 49 of module Deadlock>
+/\ owner = <<1, 2>>
+/\ pc = <<"one", "one">>
+
+8 states generated, 6 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-21 06:21:01)

@@ -1,0 +1,8 @@
+id = "tlc-rs"
+name = "tlc-rs"
+repo = "https://github.com/samuraisatoshi/tlc-rs"
+pinned = "v0.4.0 (4ecfbb8)"
+language = "Rust"
+engine = "interpreter"
+workers = true
+run = ["{tools}/bin/tlc-rs", "-workers", "{workers}", "-config", "{config}", "{module}"]

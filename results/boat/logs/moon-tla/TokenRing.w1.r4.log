@@ -1,0 +1,6 @@
+Module: TokenRing
+Status: No errors found (all invariants and properties satisfied)
+Stats:  distinct_states=46656, states_generated=248832, diameter=1, transitions=202176
+Invariants: TypeOK
+Properties: Stab
+

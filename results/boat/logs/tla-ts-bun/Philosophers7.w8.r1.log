@@ -1,0 +1,34 @@
+TLC2 Version 0.0.22 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 107 and seed 3819028517306912823 with 8 workers on 8 cores with 571MB heap and 64MB offheap memory [pid: 5103] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z01/work/tla-ts-bun/Philosophers7/w8/spec/Philosophers.tla
+Parsing file /tmp/tlc-3957539895740770876/Naturals.tla
+Parsing file /tmp/tlc-3957539895740770876/_TLCTrace.tla
+Parsing file /tmp/tlc-3957539895740770876/TLC.tla
+Parsing file /tmp/tlc-3957539895740770876/TLCExt.tla
+Parsing file /tmp/tlc-3957539895740770876/Sequences.tla
+Parsing file /tmp/tlc-3957539895740770876/FiniteSets.tla
+Parsing file /tmp/tlc-3957539895740770876/Integers.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Philosophers
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Philosophers
+Starting... (2026-12-21 05:11:55)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 05:11:55.
+Progress(37) at 2026-12-21 05:11:58: 53,279,214 states generated (53,279,214 s/min), 9,354,135 distinct states found (9,354,135 ds/min), 625,110 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.2E-5
+  based on the actual fingerprints:  val = 1.2E-5
+81294851 states generated, 14267049 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 71.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 2).
+Finished in 04s at (2026-12-21 05:12:00)

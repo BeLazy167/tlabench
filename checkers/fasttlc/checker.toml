@@ -1,0 +1,10 @@
+id = "fasttlc"
+name = "fasttlc"
+repo = "https://github.com/danialhasan/fasttlc"
+pinned = "v0.7.0 (cf4fed2), release binary"
+language = "Rust"
+engine = "interpreter"
+workers = true
+# A TLC-compatible command line. Its bit-packed engine (on by default) changes how states are stored,
+# not which states are explored; the project reports the same counts with it on and off.
+run = ["{tools}/bin/fasttlc", "-workers", "{workers}", "-config", "{config}", "{module}"]

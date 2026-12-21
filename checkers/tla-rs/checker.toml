@@ -1,0 +1,21 @@
+id = "tla-rs"
+name = "tla-rs"
+repo = "https://github.com/fabracht/tla-rs"
+pinned = "tla-checker 0.24.12 (4bc7c52)"
+language = "Rust"
+engine = "interpreter"
+workers = false   # single-threaded; it has no worker option
+# tla-rs stops by default at 1,000,000 states and at depth 100, and then prints "State limit
+# reached" or "Depth limit exceeded" instead of a result. The two limits are raised so the search
+# covers the whole state space, as TLC's does. It checks the config's PROPERTY entries by default.
+run = ["{tools}/bin/tla", "--max-states", "1000000000000", "--max-depth", "1000000000",
+       "--config", "{config}", "{module}"]
+
+# tla-rs prints no TLC statistics line. "Reachable states" is its distinct state count, and it
+# prints only a transition count, not TLC's "states generated", so generated stays empty.
+[parse]
+distinct  = 'Reachable states: ([\d,]+)'
+ok        = 'Model checking complete\. No errors found\.'
+invariant = 'Invariant \S+ .*violated!'
+deadlock  = 'Deadlock detected!'
+liveness  = 'Liveness property violated'

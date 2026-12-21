@@ -1,0 +1,36 @@
+TLC2 Version 0.0.22 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 102 and seed 7851469977845135841 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 48524] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z07/work/tla-ts/MCLamportMutex/w1/spec/MCLamportMutex.tla
+Parsing file /bench/results/z07/work/tla-ts/MCLamportMutex/w1/spec/LamportMutex.tla
+Parsing file /tmp/tlc-10479719962819868474/_TLCTrace.tla
+Parsing file /tmp/tlc-10479719962819868474/Naturals.tla
+Parsing file /tmp/tlc-10479719962819868474/Sequences.tla
+Parsing file /tmp/tlc-10479719962819868474/TLC.tla
+Parsing file /tmp/tlc-10479719962819868474/TLCExt.tla
+Parsing file /tmp/tlc-10479719962819868474/FiniteSets.tla
+Parsing file /tmp/tlc-10479719962819868474/Integers.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module LamportMutex
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MCLamportMutex
+Linting of module LamportMutex
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MCLamportMutex
+Starting... (2026-12-21 06:31:36)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 06:31:36.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 7.9E-8
+  based on the actual fingerprints:  val = 1.8E-8
+2729079 states generated, 724274 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 61.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
+Finished in 03s at (2026-12-21 06:31:39)

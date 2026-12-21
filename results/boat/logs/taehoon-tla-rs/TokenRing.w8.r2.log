@@ -1,0 +1,29 @@
+TLC2 Version 2026.11.19.180144 (rev: bc1b506)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 12834] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Starting SANY...
+Parsing file /bench/results/z03/work/taehoon-tla-rs/TokenRing/w8/spec/TokenRing.tla
+Parsing file <standard-modules>/Naturals.tla
+Parsing file <standard-modules>/FiniteSets.tla
+Parsing file <standard-modules>/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TokenRing
+Linting of module TokenRing
+SANY finished.
+Starting... (2026-12-21 05:18:22)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 46656 distinct states generated at 2026-12-21 05:18:22.
+Progress(1) at 2026-12-21 05:18:22: 248832 states generated, 46656 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 46656 total distinct states at (2026-12-21 05:18:22)
+Finished checking temporal properties in 00s at 2026-12-21 05:18:22
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 0.0
+Progress(1) at 2026-12-21 05:18:22: 248832 states generated, 46656 distinct states found, 0 states left on queue.
+248832 states generated, 46656 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
+Finished in 401ms at (2026-12-21 05:18:22)

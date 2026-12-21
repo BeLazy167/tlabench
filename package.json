@@ -1,0 +1,16 @@
+{
+  "name": "tlabench",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "typecheck": "tsc --noEmit --strict --skipLibCheck --target esnext --module preserve --types bun tlabench.ts harness/*.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.1.2"
+  }
+}

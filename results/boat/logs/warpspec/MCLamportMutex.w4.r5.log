@@ -1,0 +1,18 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec: interpreter promoted: the compiled model was ready first
+warpspec: note: 6 slots check the invariants on the successors CONSTRAINT or ACTION_CONSTRAINT prune, as TLC does
+warpspec 0.4.0: checking MCLamportMutex.tla with MCLamportMutex.cfg on the CPU (4 threads) with the Cranelift JIT
+fingerprint table grown to 2^13 slots (64 KiB) at depth 10 with 2549 states
+fingerprint table grown to 2^14 slots (128 KiB) at depth 12 with 5516 states
+fingerprint table grown to 2^15 slots (256 KiB) at depth 14 with 11094 states
+fingerprint table grown to 2^16 slots (512 KiB) at depth 15 with 19571 states
+fingerprint table grown to 2^17 slots (1 MiB) at depth 18 with 35133 states
+fingerprint table grown to 2^18 slots (2 MiB) at depth 21 with 68762 states
+fingerprint table grown to 2^19 slots (4 MiB) at depth 23 with 134344 states
+fingerprint table grown to 2^20 slots (8 MiB) at depth 28 with 265709 states
+fingerprint table grown to 2^21 slots (16 MiB) at depth 35 with 527584 states
+Model checking completed. No error has been found.
+2729079 states generated, 724274 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 61.
+Search took 0.14 s (20.2M states/s, 5.4M distinct states/s).
+Times: generate 0.35 s, compile 0.04 s, run 0.14 s, total 0.57 s.

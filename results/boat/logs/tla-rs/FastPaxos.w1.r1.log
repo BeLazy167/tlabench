@@ -1,0 +1,10 @@
+Checking spec: FastPaxos.tla
+  Extends: Paxos
+  Variables: messages, decision, maxBallot, maxVBallot, maxValue, cValue
+  Constants: any, none, Replicas, Values, Ballots, Quorums, FastQuorums, FastBallots
+  Invariants: 2
+
+error: undefined variable `PaxosAssume`
+   |
+   = note: error occurred while evaluating ASSUME 0
+

@@ -1,0 +1,5 @@
+dive check PaxosCommit.tla: profile dive, store fingerprint (fp 0), seed -6144089349441267942, 8 worker(s) requested, 8 used
+Model checking completed. No error has been found.
+16959159 states generated, 1321761 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+Exit codes: tlc (process status 0)

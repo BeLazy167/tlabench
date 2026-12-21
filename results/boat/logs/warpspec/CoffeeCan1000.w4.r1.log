@@ -1,0 +1,15 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec: interpreter promoted: the compiled model was ready first
+warpspec: note: can.black: Next steps past the invariant's 0..1000; encoded as -1..1001 so the violation is checked
+warpspec: note: can.white: Next steps past the invariant's 0..1000; encoded as -2..1000 so the violation is checked
+warpspec: note: PROPERTY EventuallyTerminates: 1 liveness checks over the state graph
+warpspec: note: PROPERTY TerminationHypothesis: 1 liveness checks over the state graph
+warpspec: note: PROPERTY MonotonicDecrease: [][A]_v checked on every step
+warpspec: note: PROPERTY LoopInvariant: [][A]_v checked on every step
+warpspec: note: fairness: 1 WF and 0 SF constraints
+warpspec 0.4.0: checking CoffeeCan.tla with CoffeeCan1000Beans.cfg on the CPU (4 threads) with the Cranelift JIT
+Model checking completed. No error has been found.
+2000002 states generated, 501500 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+Search took 0.64 s (3.1M states/s, 787.2K distinct states/s).
+Times: generate 2.37 s, compile 0.05 s, run 0.65 s, total 3.15 s.

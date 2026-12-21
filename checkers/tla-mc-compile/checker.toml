@@ -1,0 +1,13 @@
+id = "tla-mc-compile"
+name = "tla-mc (compiled)"
+repo = "https://github.com/ddalton/tla-mc"
+pinned = "v0.4.3 (9ae9caf), -codegen AOT build"
+language = "Rust"
+engine = "aot"
+workers = true
+# Generates a per-model Rust crate via `tla-mc -codegen` and compiles it in `prepare` into {tmp}/model,
+# using a pre-warmed target dir inside $TOOLS (never touches ~/.cache/tla-mc).
+# The report shows check time alone and build+check time separately.
+prepare = ["{tools}/bin/tla-mc-build", "{dir}", "{module}", "{config}", "{tmp}"]
+run = ["{tmp}/model", "-workers", "{workers}", "-lib", "{tools}/tla-library",
+       "-metadir", "{tmp}/states", "-config", "{config}", "{module}"]

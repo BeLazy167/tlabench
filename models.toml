@@ -1,0 +1,275 @@
+# The models every checker runs, and the answer each must give.
+#
+# scenario: startup    a model of 58 states, so the time is process start-up and parsing
+#           safety     invariants only, no temporal property
+#           liveness   a temporal property checked on the whole state graph
+#           symmetry   the config declares SYMMETRY
+#           violation  the model is wrong, and the checker must report the violation
+#           large      over a million distinct states
+# expect:   ok, or the kind of violation: invariant, deadlock or liveness
+# distinct: distinct states of a correct model. For tlaplus/Examples it is the count in that
+#           repository's manifest.json, and Java TLC must reproduce it in the same run.
+
+[source.examples]
+repo = "https://github.com/tlaplus/Examples"
+rev = "ca168055339d5cbcee95b7eefcb97c1ee59f9914"
+
+[source.tla-ts]   # the three models of the benchmark table in the tla-ts README
+repo = "https://github.com/aidenybai/tla-ts"
+rev = "82f0499a9a835079c36eb63eba480a1b9ba0a6fb"
+
+[source.local]    # the models/ folder of this repository
+repo = "."
+rev = "."
+
+[[model]]
+id = "DiningPhilosophers"
+scenario = "startup"
+source = "examples"
+dir = "specifications/DiningPhilosophers"
+module = "DiningPhilosophers.tla"
+config = "DiningPhilosophers.cfg"
+expect = "ok"
+distinct = 58
+
+[[model]]
+id = "Queue"
+scenario = "safety"
+source = "tla-ts"
+dir = "packages/tla-ts/benchmarks/queue"
+module = "Queue.tla"
+config = "Queue.cfg"
+expect = "ok"
+distinct = 44044
+
+[[model]]
+id = "GameOfLife"
+scenario = "safety"
+source = "examples"
+dir = "specifications/GameOfLife"
+module = "GameOfLife.tla"
+config = "GameOfLife.cfg"
+expect = "ok"
+distinct = 65536
+
+[[model]]
+id = "Sailfish"
+scenario = "safety"
+source = "examples"
+dir = "specifications/dag-consensus"
+module = "TLCSailfish1.tla"
+config = "TLCSailfish1.cfg"
+expect = "ok"
+distinct = 109604
+
+[[model]]
+id = "Philosophers"
+scenario = "safety"
+source = "tla-ts"
+dir = "packages/tla-ts/benchmarks/philosophers"
+module = "Philosophers.tla"
+config = "Philosophers.cfg"
+expect = "ok"
+distinct = 128889
+
+[[model]]
+id = "SlushSmall"
+scenario = "safety"
+source = "examples"
+dir = "specifications/SlushProtocol"
+module = "Slush.tla"
+config = "SlushSmall.cfg"
+expect = "ok"
+distinct = 274678
+
+[[model]]
+id = "Commit"
+scenario = "safety"
+source = "tla-ts"
+dir = "packages/tla-ts/benchmarks/commit"
+module = "Commit.tla"
+config = "Commit.cfg"
+expect = "ok"
+distinct = 282251
+
+[[model]]
+id = "MCbtree"
+scenario = "safety"
+source = "examples"
+dir = "specifications/btree"
+module = "MCbtree.tla"
+config = "MCbtree.cfg"
+expect = "ok"
+distinct = 374727
+
+[[model]]
+id = "NanoMedium"
+scenario = "safety"
+source = "examples"
+dir = "specifications/NanoBlockchain"
+module = "MCNano.tla"
+config = "MCNanoMedium.cfg"
+expect = "ok"
+distinct = 530587
+
+[[model]]
+id = "MCBakery"
+scenario = "safety"
+source = "examples"
+dir = "specifications/Bakery-Boulangerie"
+module = "MCBakery.tla"
+config = "MCBakery.cfg"
+expect = "ok"
+distinct = 655200
+
+[[model]]
+id = "MCLamportMutex"
+scenario = "safety"
+source = "examples"
+dir = "specifications/lamport_mutex"
+module = "MCLamportMutex.tla"
+config = "MCLamportMutex.cfg"
+expect = "ok"
+distinct = 724274
+
+[[model]]
+id = "BinarySearch"
+scenario = "liveness"
+source = "examples"
+dir = "specifications/LoopInvariance"
+module = "MCBinarySearch.tla"
+config = "MCBinarySearch.cfg"
+expect = "ok"
+distinct = 27953
+
+[[model]]
+id = "TokenRing"
+scenario = "liveness"
+source = "examples"
+dir = "specifications/ewd426"
+module = "TokenRing.tla"
+config = "TokenRing.cfg"
+expect = "ok"
+distinct = 46656
+
+[[model]]
+id = "ACP_SB"
+scenario = "liveness"
+source = "examples"
+dir = "specifications/acp"
+module = "ACP_SB_TLC.tla"
+config = "ACP_SB_TLC.cfg"
+expect = "ok"
+distinct = 54944
+
+[[model]]
+id = "EWD998PCal"
+scenario = "liveness"
+source = "examples"
+dir = "specifications/ewd998"
+module = "EWD998PCal.tla"
+config = "EWD998PCal.cfg"
+expect = "ok"
+distinct = 321370
+
+[[model]]
+id = "CoffeeCan1000"
+scenario = "liveness"
+source = "examples"
+dir = "specifications/CoffeeCan"
+module = "CoffeeCan.tla"
+config = "CoffeeCan1000Beans.cfg"
+expect = "ok"
+distinct = 501500
+
+[[model]]
+id = "FastPaxos"
+scenario = "symmetry"
+source = "examples"
+dir = "specifications/SimplifiedFastPaxos"
+module = "FastPaxos.tla"
+config = "FastPaxos.cfg"
+expect = "ok"
+distinct = 25617
+
+[[model]]
+id = "MultiPaxosSmall"
+scenario = "symmetry"
+source = "examples"
+dir = "specifications/MultiPaxos-SMR"
+module = "MultiPaxos_MC.tla"
+config = "MultiPaxos_MC_small.cfg"
+expect = "ok"
+distinct = 343796
+
+[[model]]
+id = "DieHard"
+scenario = "violation"
+source = "examples"
+dir = "specifications/DieHard"
+module = "DieHard.tla"
+config = "DieHard.cfg"
+expect = "invariant"
+trace = 7
+
+[[model]]
+id = "SlidingPuzzles"
+scenario = "violation"
+source = "examples"
+dir = "specifications/SlidingPuzzles"
+module = "SlidingPuzzles.tla"
+config = "SlidingPuzzles.cfg"
+expect = "invariant"
+trace = 117
+
+[[model]]
+id = "CheckpointFailure"
+scenario = "violation"
+source = "examples"
+dir = "specifications/CheckpointCoordination"
+module = "MCCheckpointCoordination.tla"
+config = "MCCheckpointCoordinationFailure.cfg"
+expect = "invariant"
+trace = 12
+
+[[model]]
+id = "Deadlock"
+scenario = "violation"
+source = "local"
+dir = "deadlock"
+module = "Deadlock.tla"
+config = "Deadlock.cfg"
+expect = "deadlock"
+
+[[model]]
+id = "ReplicatedLogLive"
+scenario = "violation"
+source = "examples"
+dir = "specifications/FiniteMonotonic"
+module = "MCDistributedReplicatedLog.tla"
+config = "MCDistributedReplicatedLog.cfg"
+expect = "liveness"
+
+[[model]]
+id = "PaxosCommit"
+scenario = "large"
+source = "examples"
+dir = "specifications/transaction_commit"
+module = "PaxosCommit.tla"
+config = "PaxosCommit.cfg"
+expect = "ok"
+distinct = 1321761
+rounds = 3
+
+[[model]]
+id = "Philosophers7"
+scenario = "large"
+source = "local"
+dir = "philosophers7"
+module = "Philosophers.tla"
+config = "Philosophers.cfg"
+expect = "ok"
+distinct = 14267241
+rounds = 3
+timeout = 600
+

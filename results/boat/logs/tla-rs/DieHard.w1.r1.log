@@ -1,0 +1,58 @@
+Checking spec: DieHard.tla
+  Extends: Naturals
+  Variables: big, small
+  Invariants: 2
+
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000000000 states)...
+  Exploring states...
+  Progress: 10 states explored, queue: 1
+Invariant 1 (NotSolved) violated!
+
+Counterexample trace (7 states):
+  (* marks changed variables)
+
+State 0 of 6
+  big   = 0
+  small = 0
+
+  --[ FillBigJug ]-->
+
+State 1 of 6
+  big   = 5  (was: 0) *
+  small = 0
+
+  --[ BigToSmall ]-->
+
+State 2 of 6
+  big   = 2  (was: 5) *
+  small = 3  (was: 0) *
+
+  --[ EmptySmallJug ]-->
+
+State 3 of 6
+  big   = 2
+  small = 0  (was: 3) *
+
+  --[ BigToSmall ]-->
+
+State 4 of 6
+  big   = 0  (was: 2) *
+  small = 2  (was: 0) *
+
+  --[ FillBigJug ]-->
+
+State 5 of 6
+  big   = 5  (was: 0) *
+  small = 2
+
+  --[ BigToSmall ]-->
+
+State 6 of 6 [FINAL]
+  big   = 4  (was: 5) *
+  small = 3  (was: 2) *
+
+  States explored: 14
+  Transitions: 78
+  Time: 0.000s

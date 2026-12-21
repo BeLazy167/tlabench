@@ -1,0 +1,8 @@
+TLC2 Version 2.19 of 08 August 2024 (fasttlc 0.7.0)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory (fasttlc 0.7.0, Rust, HashFPSet, MemStateQueue).
+Parsing file /bench/results/z06/work/fasttlc/EWD998PCal/w4/spec/EWD998PCal.tla
+Parsing file /bench/results/z06/work/fasttlc/EWD998PCal/w4/spec/Folds.tla
+Parsing file /bench/results/z06/work/fasttlc/EWD998PCal/w4/spec/EWD998.tla
+Error: TLC can't handle real numbers.
+1.3
+Finished in 00s at (2026-12-21 04:11:21)

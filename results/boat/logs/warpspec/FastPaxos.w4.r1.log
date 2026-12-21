@@ -1,0 +1,10 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec: interpreter promoted: the compiled model was ready first
+warpspec: note: SYMMETRY PaxosSymmetry: fingerprints the least of each state's 144 images
+warpspec: note: PROPERTY PaxosConsistency: [][A]_v checked on every step
+warpspec 0.4.0: checking FastPaxos.tla with FastPaxos.cfg on the CPU (4 threads) with the Cranelift JIT
+Model checking completed. No error has been found.
+320053 states generated, 25617 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 22.
+Search took 0.56 s (573.7K states/s, 45.9K distinct states/s).
+Times: generate 3.06 s, compile 0.17 s, run 0.56 s, total 3.91 s.

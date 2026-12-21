@@ -1,0 +1,17 @@
+Finished computing initial states: 1 distinct states generated.
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ owner = <<0, 0>>
+/\ pc = <<"start", "start">>
+
+State 2:
+/\ owner = <<1, 0>>
+/\ pc = <<"one", "start">>
+
+State 3:
+/\ owner = <<1, 2>>
+/\ pc = <<"one", "one">>
+
+8 states generated, 6 distinct states found, 0 states left on queue.
+Finished in 0.00s (7381 distinct states/s, 4 threads)

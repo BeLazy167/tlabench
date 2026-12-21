@@ -1,0 +1,7 @@
+tla-mc: ALIAS Alias ignored: traces are printed without it
+tla-mc: EWD998PCal (4 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.007s
+tla-mc: the seen set holds 180879360 fingerprints in memory (1840 MB of tables), then its shards spill to the metadir
+progress: depth 17, 1041586 generated, 157982 distinct (0 fingerprint spills), 30924 on queue (0 on disk), 10.8s
+progress: depth 22, 2076206 generated, 268138 distinct (0 fingerprint spills), 12957 on queue (0 on disk), 21.5s
+Model checking completed. No error has been found.
+2609134 states generated, 321370 distinct states found. Depth 47. Checked in 26.914s (11941 distinct/s).

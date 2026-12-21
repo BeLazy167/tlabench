@@ -1,0 +1,12 @@
+id = "manyan-jit"
+name = "Manyan (JIT)"
+repo = "https://github.com/soasme/manyan"
+pinned = "v0.31.1 (f12c2ae), -jit, release binary linux-x86_64"
+language = "C"
+engine = "jit"
+workers = true
+# Manyan's -jit compiles to C mid-run under $TMPDIR/manyan-jit-XXXXXX.
+# Pointing TMPDIR at {tmp} isolates every timed run and keeps the compile cold.
+run = ["/usr/bin/env", "TMPDIR={tmp}",
+       "{tools}/bin/manyan", "-jit", "-allow-io", "-DTLA-Library={tools}/tla-library",
+       "-workers", "{workers}", "-config", "{config}", "{module}"]

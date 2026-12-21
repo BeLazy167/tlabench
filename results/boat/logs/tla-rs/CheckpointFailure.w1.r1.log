@@ -1,0 +1,3 @@
+  Warning: failed to parse operator 'IncorrectlyOptimizedShouldReplaceLease': unexpected `INSTANCE` (expected expression, found `INSTANCE`)
+    --> MCCheckpointCoordination.tla:15:13
+error applying MCCheckpointCoordinationFailure.cfg: CONSTANT `IncorrectlyOptimizedShouldReplaceLease` is defined, but its definition did not parse: line 15, column 13: unexpected `INSTANCE` (expected expression, found `INSTANCE`)

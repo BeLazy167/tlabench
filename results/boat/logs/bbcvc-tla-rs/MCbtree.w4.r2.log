@@ -1,0 +1,31 @@
+TLC2 Version 0.3.0 (rev: tla-rs)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 14917] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/z05/work/bbcvc-tla-rs/MCbtree/w4/spec/MCbtree.tla
+Parsing file /bench/results/z05/work/bbcvc-tla-rs/MCbtree/w4/spec/btree.tla
+Parsing file /tmp/tlc-898915232810309926/Naturals.tla
+Parsing file /tmp/tlc-898915232810309926/FiniteSets.tla
+Parsing file /tmp/tlc-898915232810309926/Sequences.tla
+Parsing file /bench/.tools/bbcvc-tla-rs/tla-library/Relation.tla
+Parsing file /bench/results/z05/work/bbcvc-tla-rs/MCbtree/w4/spec/kvstore.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Relation
+Semantic processing of module kvstore
+Semantic processing of module btree
+Semantic processing of module MCbtree
+Linting of module Relation
+Linting of module kvstore
+Linting of module btree
+Linting of module MCbtree
+Starting... (2026-12-21 05:21:05)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 05:21:05.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.0E-8
+2820091 states generated, 374727 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 38.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 28 and the 95th percentile is 1).
+Finished in 07s at (2026-12-21 05:21:13)

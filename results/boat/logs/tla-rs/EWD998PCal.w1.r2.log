@@ -1,0 +1,3 @@
+  Warning: failed to parse operator 'EWD998Spec': unexpected `!`
+    --> EWD998PCal.tla:151:52
+error applying EWD998PCal.cfg: PROPERTY `EWD998Spec` is defined, but its definition did not parse: line 151, column 52: unexpected `!`

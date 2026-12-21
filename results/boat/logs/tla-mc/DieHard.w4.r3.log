@@ -1,0 +1,32 @@
+tla-mc: DieHard (2 variables, 0 symmetry permutations), 4 workers, interp engine; loaded in 0.000s
+tla-mc: the seen set holds 180289536 fingerprints in memory (1834 MB of tables), then its shards spill to the metadir
+State 1:
+/\ big = 0
+/\ small = 0
+
+State 2:
+/\ big = 5
+/\ small = 0
+
+State 3:
+/\ big = 2
+/\ small = 3
+
+State 4:
+/\ big = 2
+/\ small = 0
+
+State 5:
+/\ big = 0
+/\ small = 2
+
+State 6:
+/\ big = 5
+/\ small = 2
+
+State 7:
+/\ big = 4
+/\ small = 3
+
+Error: Invariant NotSolved is violated.
+67 states generated, 13 distinct states found. Depth 6. Checked in 0.003s (4576 distinct/s).

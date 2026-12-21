@@ -1,0 +1,5 @@
+Module: MCBakery
+Status: No errors found (all invariants and properties satisfied)
+Stats:  distinct_states=655200, states_generated=3403584, diameter=1, transitions=2748384
+Invariants: MutualExclusion, TypeOK, Inv
+

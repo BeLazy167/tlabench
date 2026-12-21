@@ -1,0 +1,33 @@
+TLC2 Version 0.0.22 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 22 and seed -6732830154861583706 with 4 workers on 8 cores with 569MB heap and 64MB offheap memory [pid: 21916] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z04/work/tla-ts-bun/SlushSmall/w4/spec/Slush.tla
+Parsing file /tmp/tlc-5589314077323615227/Naturals.tla
+Parsing file /tmp/tlc-5589314077323615227/FiniteSets.tla
+Parsing file /tmp/tlc-5589314077323615227/Sequences.tla
+Parsing file /tmp/tlc-5589314077323615227/_TLCTrace.tla
+Parsing file /tmp/tlc-5589314077323615227/TLC.tla
+Parsing file /tmp/tlc-5589314077323615227/TLCExt.tla
+Parsing file /tmp/tlc-5589314077323615227/Integers.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Slush
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Slush
+Starting... (2026-12-21 05:30:17)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 05:30:17.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 2.0E-8
+  based on the actual fingerprints:  val = 5.3E-8
+1621541 states generated, 274678 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 43.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 2).
+Finished in 00s at (2026-12-21 05:30:18)

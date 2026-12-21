@@ -1,0 +1,149 @@
+# TLA+ model checker benchmark
+
+This repository compares 28 TLA+ model checker entries across 25 models in six scenarios, with Java TLC v1.8.0 as the reference. Every checker runs at a pinned version on the same machine, and `hyperfine` times the whole process.
+
+- Results as a website: https://tlabench.vercel.app
+- Results as a report: [results/boat/REPORT.md](results/boat/REPORT.md), with the raw output of every run in `results/boat/logs/`
+- Add your checker or dispute a result: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+The published run is in `results/boat`: 8,861 runs on 7 identical cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider. Each model ran on one VM, with all checkers taking turns on it.
+
+Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. Run-to-run spread was 22% to 59%, so a small gap between two checkers is not a difference.
+
+## Methodology
+
+1. **Correctness first.** A cell is timed only when every run in that cell gives the expected verdict. For a correct model, the distinct state count must also match `models.toml`. A wrong count, a missed violation, or a violation on a correct model is marked `wrong`.
+2. **Whole-process wall time.** `hyperfine` times each checker from start to exit, including start-up and parsing. Checkers take turns inside each round so drift or background activity hits them alike.
+3. **Cold runs and isolated caches.** Every run starts in a fresh copy of the model folder with an empty temp folder `{tmp}`. Checkers that cache compiled models or results (`tlx`, `warpspec`, `tla-mc-compile`, `ttla-aot`, `manyan-jit`, `tlac`, `statehound`) point their cache at `{tmp}` or disable caching.
+4. **Exact reductions off.** Automatic symmetry and projection modes stay off unless the model's `.cfg` declares `SYMMETRY` (`tlx` passes `-tlc`, `tlaplusplus` passes `--auto-tune false --bloom-auto-switch false`).
+5. **Uniform libraries.** Java TLC gets `CommunityModules-deps.jar` (tag `202612160103`) and `tlapm/library` (commit `342a744`), matching `tlaplus/Examples` CI. Every other checker with a documented library-folder flag receives `tla-library` via `checkers/_tla-lib.sh`. Both exclude `Bags.tla`, `FiniteSets.tla`, and `RealTime.tla` from `tlapm/library` so built-in standard modules are not shadowed. Checkers with no library-folder flag run as they ship.
+6. **Build time separate from check time.** Ahead-of-time compilers with a separate build step (`tlac`, `tla-mc-compile`) run their build in `prepare`. The report shows check time alone and build plus check time in separate tables.
+7. **Memory and scaling.** Every timed run records peak resident memory (RSS). Checkers with a worker option run at several worker counts. The published run used 1, 4 and 8, because its machines have 8 cores.
+
+## Scenarios and models
+
+`models.toml` pins `tlaplus/Examples` at `ca168055339d5cbcee95b7eefcb97c1ee59f9914`, `aidenybai/tla-ts` at `82f0499a9a835079c36eb63eba480a1b9ba0a6fb`, and two local models under `models/`.
+
+- **startup** (1 model): `DiningPhilosophers` (58 states), measures process start-up and parsing.
+- **safety** (10 models): `Queue`, `GameOfLife`, `Sailfish`, `Philosophers`, `SlushSmall`, `Commit`, `MCbtree`, `NanoMedium`, `MCBakery`, `MCLamportMutex`.
+- **liveness** (5 models): `BinarySearch`, `TokenRing`, `ACP_SB`, `EWD998PCal`, `CoffeeCan1000`.
+- **symmetry** (2 models): `FastPaxos`, `MultiPaxosSmall`.
+- **violation** (5 models): `DieHard`, `SlidingPuzzles`, `CheckpointFailure` (invariants), `Deadlock`, `ReplicatedLogLive` (liveness).
+- **large** (2 models): `PaxosCommit` (1,321,761 states) and `Philosophers7` (14,267,241 states).
+
+## Reproduce on Linux
+
+The pinned checker binaries need Linux on x86-64. Install Bun 1.4.5, `hyperfine` 2.0.0, Node 26 with npm, stable Rust, bash, curl, git, tar, xz, unzip, make, gcc, g++, clang, cmake, pkg-config and the DejaVu Sans fonts in `/usr/share/fonts`. Some checkers also need the libraries that the `Dockerfile` installs with apt (`libssl-dev`, `zlib1g-dev`, `libcurl4`, `libxml2-16`, `libsqlite3-0`, `libncurses6`). Bun runs the TypeScript commands directly.
+
+```bash
+bun install --frozen-lockfile
+bun tlabench.ts fetch
+bun tlabench.ts install
+bun tlabench.ts run --out results/final --workers 1,4,8 --rounds 5 --timeout 300 --max-load 4
+bun tlabench.ts report results/final
+```
+
+`bun tlabench.ts run` resumes from `runs.jsonl` in the output folder. It skips a cell after one timeout or two non-pass runs. Pass `--checkers a,b` or `--models x,y` to run a subset. `--max-load 4` makes it wait while the machine's load average is above 4. Set `TLABENCH_CACHE` and `TLABENCH_TOOLS` to override `.cache` and `.tools`.
+
+## Reproduce with Docker
+
+The `Dockerfile` uses `ubuntu:26.04` and pins SHA-256 hashes for `hyperfine` 2.0.0, Node `v26.14.0`, Bun `v1.4.5`, and `rustup-init`.
+
+```bash
+docker build --build-arg INSTALL_CHECKERS="everystate manyan" -t tlabench .
+docker run --rm -v "$PWD/results:/bench/results" tlabench bash -c \
+  "bun tlabench.ts run --out results/docker-smoke --checkers everystate,manyan --models DiningPhilosophers,Queue --workers 1 --rounds 1 && \
+   bun tlabench.ts report results/docker-smoke"
+```
+
+Pass `--build-arg INSTALL_CHECKERS=all` to install all 28 entries inside the image; that build takes over an hour. The container runs as root, so the files it writes in `results/` belong to root.
+
+## Participating checkers (28 entries)
+
+25 base checkers plus 3 opt-in fast modes (`tla-mc-compile`, `ttla-aot`, `manyan-jit`).
+
+| ID | Name | Language | Engine | Workers | Pinned version |
+|---|---|---|---|---|---|
+| `tlc` | TLC | Java | interpreter | yes | v1.8.0 (`tla2tools.jar`), Temurin JDK 25.0.5.1+2 |
+| `tlc-static` | tlc-static | Java (GraalVM native-image) | interpreter | yes | v2026.12.16.021107 (`04c1701`), upstream tlaplus `7c00e6c` |
+| `everystate` | everystate | Rust | interpreter | yes | npm `everystate@0.4.13` |
+| `tla-ts` | tla-ts (Node) | TypeScript | interpreter | yes | npm `tla-ts@0.0.22` |
+| `tla-ts-bun` | tla-ts (Bun) | TypeScript | interpreter | yes | npm `tla-ts@0.0.22` |
+| `manyan` | Manyan | C | interpreter | yes | v0.31.1 (`f12c2ae`) |
+| `manyan-jit` | Manyan (JIT) | C | jit | yes | v0.31.1 (`f12c2ae`), `-jit` |
+| `tlx` | tlx | Rust | jit | yes | v0.3.2 (`e290dd5`), `-tlc` |
+| `warpspec` | WarpSpec | Rust | jit | yes | v0.4.0 (`67b6b00`), `--cpu` |
+| `ttla` | tiger-tla | Zig | jit | yes | v0.14.0 (`1245c0a`) |
+| `ttla-aot` | tiger-tla (AOT) | Zig | aot | yes | v0.14.0 (`1245c0a`), `--aot` |
+| `tla-mc` | tla-mc | Rust | interpreter | yes | v0.4.3 (`9ae9caf`) |
+| `tla-mc-compile` | tla-mc (compiled) | Rust | aot | yes | v0.4.3 (`9ae9caf`), `-codegen` |
+| `fasttlc` | fasttlc | Rust | interpreter | yes | v0.7.0 (`cf4fed2`) |
+| `tlac` | tlac | Java + C | aot | yes | `4ebd052`, JDK 21.0.13.1+2, `tla2tools.jar` v1.7.4 |
+| `diodor` | diodor | Rust | interpreter | yes | v0.1.0 (`a6c84cf`) |
+| `statehound` | Statehound | Rust | interpreter | yes | v0.4.1 (`3d6aa0c`), patched everystate `28fd7c5` |
+| `bbcvc-tla-rs` | tla-rs (bbcvc) | Rust | interpreter | yes | v0.3.0 (`eeb29b6`) |
+| `taehoon-tla-rs` | tlc-rs (taehoon1lee/tla-rs) | Rust | interpreter | yes | v0.0.2 (`5c63f22`) |
+| `dive` | dive | Rust | interpreter | yes | v0.2.1 (`7cf66ed`) |
+| `irontla` | IronTLA | LLVM IR | interpreter | yes | v1.0.8 (`2eb6c97`), LLVM 21.1.8, `--no-gpu` |
+| `tlaplusplus` | TLA++ | Rust | interpreter | yes | v1.2.34 (`ff7ce8f`) |
+| `tlc-rs` | tlc-rs | Rust | interpreter | yes | v0.4.0 (`4ecfbb8`) |
+| `tla-rs` | tla-rs | Rust | interpreter | no | crate `tla-checker` 0.24.12 (`4bc7c52`) |
+| `tlago` | tlago | Go | interpreter | yes | v0.1.10 (`9120295`), Go 1.26.12 |
+| `tla-lean` | tla-lean | Lean 4 | interpreter | yes | v0.1.0 (`8500497`), Lean 4.36.0 |
+| `moon-tla` | moon-tla | MoonBit | interpreter | no | `main@dfc8abd` (0.8.0), MoonBit `1.0.0-rc2` |
+| `aemiformal` | AemiFormal | Swift | interpreter | yes | v1.1.9 (`2431c53`), Swift 6.4.0 |
+
+### Checker caveats
+
+- **statehound:** starts the exhaustive search plus guided hunter child processes (1 hunter at 1 worker, 2 at 2 or more). One worker can use two CPU cores. It bundles community modules and uses `STATEHOUND_CACHE=off`.
+- **taehoon-tla-rs:** parallel search does not cover liveness checking, so liveness models fall back to one thread.
+- **irontla:** its Linux x86-64 native-compile path fails at link time in v1.0.8 (`undefined symbol: memcpy` and `memset`, reproduced with the official release binary) and falls back to the interpreter. A fixed version caches compiled models in `/tmp/irontla_aot_<hash>.bin`.
+- **tlaplusplus:** reserves about 1.7 GB of memory even on a 58-state model. The adapter passes `--auto-tune false --bloom-auto-switch false` so worker count and exact state storage stay fixed.
+- **tlac:** compiles generated C with `-march=x86-64-v3` by default. `TLAC_NO_CACHE=1` and `TLAC_NO_DAEMON=1` disable its binary cache and resident Java front end.
+- **tla-mc and tla-mc-compile:** upstream `.cargo/config.toml` sets `-C target-cpu=native`. `tla-mc-compile` compiles each model in `prepare` with a pre-warmed target dir inside `.tools/tla-mc-compile/compile-target` so `~/.cache/tla-mc` is never touched.
+- **ttla-aot:** has no `--build-only` flag, so cold `cc -O3` compilation time stays inside wall time. `--aot-cache-dir {tmp}/aot --no-aot-cache` avoids `~/.cache/ttla`. `-metadir` is omitted because passing it makes ttla v0.14.0 disable `--aot` and fall back to its default engine. Specs declined by AOT lowering (including temporal properties, `SYMMETRY`/`VIEW`, and high-action specs) fall back to the default engine.
+- **manyan-jit:** sets `TMPDIR={tmp}` so generated C stays isolated per run. In v0.31.1, `-jit` crashes with exit 136 (SIGFPE) after initial states on some models (for example `FastPaxos` w1 and `MCbtree` w4).
+- **tla-ts and tla-ts-bun:** passing `-DTLA-Library=` puts `tla-ts` into JVM-argument mode, so both adapters place `tlc2.TLC` before TLC flags.
+- **dive:** uses its default `dive` profile (not `--compat=tlc`) and 64-bit fingerprints.
+- **tla-rs and tlc-rs:** neither exposes a library-folder flag, so models that import external modules fail on them.
+- **aemiformal:** has no `Package.resolved` (resolved dependencies are recorded in `.tools/aemiformal/VERSION`). Its parser rejects standard TLA+ syntax in our models, though it passes its own example model `Proofs/models/TLCCheckerBFS`.
+- **tlc-static:** runs GraalVM's default garbage collector rather than `-XX:+UseParallelGC`.
+- **fasttlc:** its bit-packed engine is on by default.
+
+## Excluded checkers (6)
+
+- **bboxy450-tlc:** Rust library with no `.tla` parser or CLI (`checkers/bboxy450-tlc/EXCLUDED.md`).
+- **formal-verification:** Earlier repository of `fasttlc` (`v0.5.0-bitpack`, differing from `fasttlc` v0.5.0 only in the binary name across 5 files) (`checkers/formal-verification/EXCLUDED.md`).
+- **jdanger-tla-mc:** Older fork of `tla-mc` whose head commit is an ancestor of `tla-mc` v0.4.3 (`checkers/jdanger-tla-mc/EXCLUDED.md`).
+- **spectacle:** Browser app with no `.cfg` reader, deadlock check, or temporal checking (`checkers/spectacle/EXCLUDED.md`).
+- **tla2:** Depends on three deleted GitHub repositories (`z4`, `tMIR`, `LLVM2`) (`checkers/tla2/EXCLUDED.md`).
+- **tlzig:** Source targets macOS only and fails to compile on Linux (`checkers/tlzig/EXCLUDED.md`).
+
+## Output files
+
+Run `bun tlabench.ts report results/NAME` to write these files in `results/NAME`.
+
+- `REPORT.md`: summary, scenario speedups, correctness table, wall times, peak memory, worker scaling, AOT build times, failures, run-to-run spread, versions, and exclusions.
+- `summary.json`: machine-readable cell medians, min, max, and counts.
+- `chart-ranking.png` and `chart-grid-w*.png`: ranking and model-by-checker heat maps.
+
+## Rebuild the site
+
+`bun tlabench.ts site` reads the recorded run in `results/boat` and writes `data.json`, `llms.txt` and `report.md` in `site/public`. The site has its own dependencies.
+
+```bash
+bun tlabench.ts site
+cd site && bun install && bun run build
+```
+
+To check the port against the published Boat files, start with a clean checkout. Run `bun install --frozen-lockfile`, `bun tlabench.ts fetch` and `bun tlabench.ts install tlc everystate tla-ts manyan`. Then run `bun harness/verify-port.ts`. It compares the report, summary, site and checker logs, runs a sample and repeats a fresh fetch and install. It writes `results/boat/port-verification.md`.
+
+## Repository layout
+
+- `tlabench.ts` runs the benchmark commands.
+- `harness/` contains the runner, log classifier, report and chart generators, site exporter and verification script.
+- `models.toml` and `models/`: model manifest and two local specs (`deadlock`, `philosophers7`).
+- `checkers/`: one folder per checker (`install.sh` and `checker.toml`, or `EXCLUDED.md`), `README.md`, and `_tla-lib.sh`.
+- `results/boat/`: the published run: `runs.jsonl`, `env.json`, the report, the charts and one log per run.
+- `site/`: the website, a Vite app that reads `site/public/data.json`.
+- `.github/workflows/check.yml`: the pull request check.

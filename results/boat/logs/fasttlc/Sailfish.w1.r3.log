@@ -1,0 +1,23 @@
+TLC2 Version 2.19 of 08 August 2024 (fasttlc 0.7.0)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 1 cores with 0MB heap and 0MB offheap memory (fasttlc 0.7.0, Rust, HashFPSet, MemStateQueue).
+Parsing file /bench/results/z03/work/fasttlc/Sailfish/w1/spec/TLCSailfish1.tla
+Parsing file /bench/results/z03/work/fasttlc/Sailfish/w1/spec/Sailfish.tla
+Parsing file /bench/results/z03/work/fasttlc/Sailfish/w1/spec/BlockDag.tla
+Parsing file /bench/results/z03/work/fasttlc/Sailfish/w1/spec/Utils.tla
+Parsing file /bench/results/z03/work/fasttlc/Sailfish/w1/spec/Digraph.tla
+Semantic processing of module Utils
+Semantic processing of module Digraph
+Semantic processing of module BlockDag
+Semantic processing of module Sailfish
+Semantic processing of module TLCSailfish1
+Starting... (2026-12-21 05:19:40)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 05:19:40.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.2E-9
+314144 states generated, 109604 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 5).
+Finished in 20s at (2026-12-21 05:20:01)

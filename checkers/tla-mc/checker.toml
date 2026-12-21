@@ -1,0 +1,11 @@
+id = "tla-mc"
+name = "tla-mc"
+repo = "https://github.com/ddalton/tla-mc"
+pinned = "v0.4.3 (9ae9caf), cargo build --release --locked"
+language = "Rust"
+engine = "interpreter"
+workers = true
+# The default engine, the interpreter. Its -compile mode is benchmarked separately as tla-mc-compile.
+# -lib points at the shared CommunityModules and tlapm library sources.
+run = ["{tools}/bin/tla-mc", "-workers", "{workers}", "-lib", "{tools}/tla-library",
+       "-metadir", "{tmp}/states", "-config", "{config}", "{module}"]

@@ -1,0 +1,11 @@
+id = "diodor"
+name = "diodor"
+repo = "https://github.com/enode/diodor"
+pinned = "v0.1.0 (a6c84cf), release binary"
+language = "Rust"
+engine = "interpreter"
+workers = true
+# Exact state identity is diodor's default. --fingerprint (128-bit fingerprints, safety only) is an
+# opt-in mode and stays off.
+run = ["{tools}/bin/diodor", "check", "-workers", "{workers}", "-I", "{tools}/tla-library",
+       "-metadir", "{tmp}/states", "-config", "{config}", "{module}"]

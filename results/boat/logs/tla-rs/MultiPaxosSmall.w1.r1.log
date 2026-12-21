@@ -1,0 +1,12 @@
+Checking spec: MultiPaxos_MC.tla
+  Extends: MultiPaxos
+  Variables: msgs, node, pending, observed, pc
+  Constants: Replicas, Writes, Reads, MaxBallot
+  Invariants: 2
+
+  Warning: SYMMETRY 'SymmetricPerms': 3 part(s) that are not Permutations of a set of constants, or a definition that is a union of them, are ignored
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000000000 states)...
+  Exploring states...
+  Progress: 10 states explored, queue: 22

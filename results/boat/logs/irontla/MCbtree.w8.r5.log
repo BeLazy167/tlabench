@@ -1,0 +1,10 @@
+IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+Parsing file MCbtree.tla
+Parsing file btree.tla
+Parsing file kvstore.tla
+Computing initial states...
+Finished computing initial states: 1 distinct state generated.
+Model checking completed. No error has been found.
+2820091 states generated, 374727 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 38.
+Finished in 01s

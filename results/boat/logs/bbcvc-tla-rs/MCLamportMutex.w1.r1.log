@@ -1,0 +1,23 @@
+TLC2 Version 0.3.0 (rev: tla-rs)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 36] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/z07/work/bbcvc-tla-rs/MCLamportMutex/w1/spec/MCLamportMutex.tla
+Parsing file /bench/results/z07/work/bbcvc-tla-rs/MCLamportMutex/w1/spec/LamportMutex.tla
+Parsing file /tmp/tlc-898912198743704173/Naturals.tla
+Parsing file /tmp/tlc-898912198743704173/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module LamportMutex
+Semantic processing of module MCLamportMutex
+Linting of module LamportMutex
+Linting of module MCLamportMutex
+Starting... (2026-12-21 03:39:57)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 03:39:57.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 7.9E-8
+2729079 states generated, 724274 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 61.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
+Finished in 26s at (2026-12-21 03:40:23)

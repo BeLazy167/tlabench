@@ -1,0 +1,22 @@
+id = "tlaplusplus"
+name = "TLA++"
+repo = "https://github.com/zoratu/tlaplusplus"
+pinned = "v1.2.34 (ff7ce8f)"
+language = "Rust"
+engine = "interpreter"
+workers = true
+# --auto-tune false: by default it lowers the active worker count when system CPU time is high, so
+# "4 workers" would not mean 4. --bloom-auto-switch false: by default it swaps its exact fingerprint
+# store for a Bloom filter (0.1% false positives, so states can be skipped) when memory use passes 85%
+# or the run passes 1 billion states. Partial-order reduction (--por) is off by default.
+run = ["{tools}/bin/tlaplusplus", "run-tla", "--module", "{module}", "--config", "{config}",
+       "--workers", "{workers}", "--work-dir", "{tmp}/tlapp",
+       "--auto-tune", "false", "--bloom-auto-switch", "false"]
+
+# Its own lines (src/cli/run_tla.rs, src/runtime/worker.rs, src/runtime/liveness.rs). The count line is
+# TLC's. A violation prints "  message: <text>" after "violation=true".
+[parse]
+ok        = '(?:^|\n)Model checking completed successfully!(?=\n|$)'
+invariant = "message: invariant '[^']+' violated"
+deadlock  = 'message: Deadlock reached'
+liveness  = 'message: (?:Temporal property violated|Fairness violation)'

@@ -1,0 +1,5 @@
+Module: Queue
+Status: No errors found (all invariants and properties satisfied)
+Stats:  distinct_states=44044, states_generated=87361, diameter=15, transitions=87360
+Invariants: TypeOK
+

@@ -1,0 +1,11 @@
+id = "taehoon-tla-rs"
+name = "tlc-rs (taehoon1lee/tla-rs)"
+repo = "https://github.com/taehoon1lee/tla-rs"
+pinned = "v0.0.2 (5c63f22), release binary"
+language = "Rust"
+engine = "interpreter"
+workers = true
+# The binary is tlc-rs; `tlc` is its model-checking subcommand.
+# Parallel search does not cover liveness checking (falls back to one thread).
+run = ["{tools}/bin/tlc-rs", "--lib", "{tools}/tla-library", "tlc", "-workers", "{workers}",
+       "-metadir", "{tmp}/states", "-config", "{config}", "{module}"]

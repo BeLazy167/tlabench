@@ -1,0 +1,19 @@
+id = "moon-tla"
+name = "moon-tla"
+repo = "https://github.com/Sam-Hui-dot/moon-tla"
+pinned = "main@dfc8abd (0.8.0), MoonBit 1.0.0-rc2+ca74ebe6d"
+language = "MoonBit"
+engine = "interpreter"
+workers = false   # single-threaded; the CLI has no worker option
+# The CLI stops at 200,000 states unless --max-states is given, so it is set to the Int32 maximum.
+# --max-graph-nodes 0 turns off the state-graph preview, as the project's own benchmark does.
+run = ["{tools}/bin/moon-tla", "check", "{module}", "--cfg", "{config}",
+       "--max-states", "2147483647", "--max-graph-nodes", "0"]
+
+[parse]
+distinct  = 'distinct_states=(\d+)'
+generated = 'states_generated=(\d+)'
+ok        = 'Status: No errors found'
+invariant = 'Status: Invariant \S+ is violated'
+deadlock  = 'Status: Deadlock reached'
+liveness  = 'Status: Temporal property \S+ is violated'

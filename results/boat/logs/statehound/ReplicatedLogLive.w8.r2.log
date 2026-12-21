@@ -1,0 +1,94 @@
+TLC2 Version 2.19 of 08 August 2024 (everystate 0.4.1)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory (everystate 0.4.1, Rust, HashFPSet, MemStateQueue).
+Parsing file /bench/results/z06/work/statehound/ReplicatedLogLive/w8/spec/MCDistributedReplicatedLog.tla
+Parsing file /bench/results/z06/work/statehound/ReplicatedLogLive/w8/spec/DistributedReplicatedLog.tla
+Semantic processing of module Folds
+Semantic processing of module Functions
+Semantic processing of module FiniteSetsExt
+Semantic processing of module SequencesExt
+Semantic processing of module DistributedReplicatedLog
+Semantic processing of module MCDistributedReplicatedLog
+Starting... (2026-12-21 05:15:55)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 05:15:55.
+Progress(4) at 2026-12-21 05:15:55: 271 states generated, 37 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-21 05:15:55)
+Error: Temporal properties were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+cLogs = (n1 :> <<>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 2: <Extend(n1) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 3: <Copy(n3) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+
+State 4: <Extend(n3) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 5: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 6: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+
+State 7: <Extend(n3) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 8: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 9: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+
+State 10: <Extend(n3) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 11: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 12: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+
+State 13: <Extend(n3) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 14: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v>>)
+
+State 15: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+
+State 16: <Extend(n3) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 17: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 18: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+
+State 19: <Extend(n3) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 20: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 21: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 22: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+
+State 23: <Extend(n1) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v>>)
+
+Back to state 2: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+
+Finished checking temporal properties in 00s at 2026-12-21 05:15:55
+271 states generated, 37 distinct states found, 0 states left on queue.
+Finished in 00s at (2026-12-21 05:15:55)

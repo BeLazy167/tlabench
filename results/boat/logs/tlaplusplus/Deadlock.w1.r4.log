@@ -1,0 +1,27 @@
+Info: Transparent Huge Pages (THP) is set to 'madvise'.
+For best performance with large fingerprint stores, consider:
+  echo always > /sys/kernel/mm/transparent_hugepage/enabled
+Starting... (2026-12-21 06:55:50)
+Computing initial states...
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+=== NUMA Topology Diagnostics ===
+NUMA nodes detected: 1
+Worker distribution across NUMA nodes:
+  Node 0: 1 workers (IDs: [0])
+Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
+=================================
+Finished computing initial states: 1 distinct state generated at 2026-12-21 06:55:50.
+Exit checkpoint written and validated [keeping last 5]
+Trace minimization: 3 -> 3 steps in 46.447µs (0 iters)
+7 states generated, 6 distinct states found, 0 states left on queue.
+Finished in 01s at (2026-12-21 06:55:51)
+violation=true (1 violations found)
+
+--- Violation 1 ---
+  message: Deadlock reached: state has no successor states
+  state: {"owner": Function(HashedArc { inner: {Int(1): Int(1), Int(2): Int(2)}, hash: 2604497052102082400 }), "pc": Function(HashedArc { inner: {Int(1): String("one"), Int(2): String("one")}, hash: 6478813127484929930 })}
+  trace (3 steps):
+    step 0: {"owner": Function(HashedArc { inner: {Int(1): Int(0), Int(2): Int(0)}, hash: 17361861175006943170 }), "pc": Function(HashedArc { inner: {Int(1): String("start"), Int(2): String("start")}, hash: 6752614387221599281 })}
+    step 1: {"owner": Function(HashedArc { inner: {Int(1): Int(1), Int(2): Int(0)}, hash: 16241349875496344034 }), "pc": Function(HashedArc { inner: {Int(1): String("one"), Int(2): String("start")}, hash: 8650439189625151834 })}
+    step 2: {"owner": Function(HashedArc { inner: {Int(1): Int(1), Int(2): Int(2)}, hash: 2604497052102082400 }), "pc": Function(HashedArc { inner: {Int(1): String("one"), Int(2): String("one")}, hash: 6478813127484929930 })}

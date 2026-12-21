@@ -1,0 +1,117 @@
+import { join } from "node:path";
+import { loadModels, read, type Checker, type Model, type Run, type Sources } from "./classify";
+import { fixed } from "./numbers";
+
+export const reference = "tlc";
+export const scenarios = ["startup", "safety", "liveness", "symmetry", "violation", "large"] as const;
+export const seconds = (s: number | null) => s === null ? "-" : fixed(s, s < 100 ? 2 : 0);
+export const multiple = (n: number | null) => n === null ? "-" : fixed(n, n < 100 ? 1 : 0) + "x";
+export const workerLabel = (w: number) => `${w} worker${w > 1 ? "s" : ""}`;
+export const geomean = (values: number[]) => values.length
+  ? Math.exp(values.reduce((sum, n) => sum + Math.log(n), 0) / values.length) : null;
+
+export function median(values: number[]) {
+  const sorted = values.toSorted((a, b) => a - b);
+  const mid = Math.floor(values.length / 2);
+  return values.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+type Machine = {
+  cpu: string; physical_cores: string; logical_cpus: number; memory_gb: number;
+  os: string; kernel: string; in_container: boolean;
+};
+interface Environment {
+  machine: Machine;
+  checkers: Record<string, Pick<Checker, "name" | "repo" | "language" | "engine" | "pinned"> & { version: string }>;
+  started: string;
+  hyperfine: string;
+  rounds: number;
+  sources: Sources;
+  shards?: {
+    machine?: Machine; calibration_s?: number; cpu_steal_pct?: number;
+    shard: string; models: string[]; rows?: number;
+  }[];
+}
+
+function stats(values: number[]) {
+  return { median: median(values), min: Math.min(...values), max: Math.max(...values), n: values.length };
+}
+
+/** Keep the first example of the worst outcome and time only cells with all runs correct. */
+function summarize(rows: Run[]) {
+  const { checker, model, workers } = rows[0];
+  const bad = rows.find(r => r.outcome === "wrong") ?? rows.find(r => r.outcome === "timeout")
+    ?? rows.find(r => r.outcome === "error");
+  const builds = rows.flatMap(r => r.prepare_s ?? []);
+  const stat = (field: "wall_s" | "cpu_s" | "rss_mb") => bad ? null : stats(rows.map(r => r[field]!));
+  const summary = { checker, model, workers, outcome: bad?.outcome ?? "pass", runs: rows.length,
+    wall_s: stat("wall_s"), cpu_s: stat("cpu_s"), rss_mb: stat("rss_mb") };
+  return { summary, rows, bad, prep: builds.length ? median(builds) : null };
+}
+
+export type Cell = ReturnType<typeof summarize>;
+const key = (c: string, m: string, w: number) => `${c}/${m}/${w}`;
+
+export class Results {
+  readonly env: Environment;
+  readonly models: Model[];
+  readonly checkers: string[];
+  readonly workers: number[];
+  readonly runs: Run[];
+  readonly cells: Cell[];
+  private readonly index = new Map<string, Cell>();
+
+  constructor(readonly out: string) {
+    this.env = JSON.parse(read(join(out, "env.json")));
+    this.runs = read(join(out, "runs.jsonl")).trimEnd().split("\n").map(line => JSON.parse(line));
+    const rows = Map.groupBy(this.runs, r => key(r.checker, r.model, r.workers));
+    for (const [id, runs] of rows) this.index.set(id, summarize(runs));
+    this.cells = [...this.index.values()];
+    const ids = new Set(this.runs.map(r => r.checker));
+    const models = new Set(this.runs.map(r => r.model));
+    this.checkers = Object.keys(this.env.checkers).filter(c => ids.has(c));
+    this.models = loadModels().model.filter(m => models.has(m.id));
+    this.workers = [...new Set(this.runs.map(r => r.workers))].sort((a,b) => a-b);
+  }
+
+  get one() { return this.workers.includes(1) ? 1 : this.workers[0]; }
+  get many() { return this.workers.at(-1)!; }
+  get loads() { return this.runs.map(r => r.load_before); }
+  get busy() { return this.runs.flatMap(r => r.busy_before ?? []); }
+  get calibrations() { return (this.env.shards ?? []).flatMap(s => s.calibration_s ?? []); }
+  get steals() { return (this.env.shards ?? []).flatMap(s => s.cpu_steal_pct ?? []); }
+  name(c: string) { return this.env.checkers[c].name || c; }
+  cell(c: string, m: string, w: number) { return this.index.get(key(c,m,w)); }
+  outcome(c: string, m: string, w: number) { return this.cell(c,m,w)?.summary.outcome ?? "absent"; }
+  wall(c: string, m: string, w: number) { return this.cell(c,m,w)?.summary.wall_s?.median ?? null; }
+  passed(c: string, w: number) { return this.models.filter(m => this.outcome(c,m.id,w) === "pass").length; }
+  wrong(c: string) { return this.cells.filter(({summary: s}) => s.checker === c && s.outcome === "wrong").length; }
+
+  speedup(c: string, w: number, models = this.models, includeBuild = false) {
+    const ratios: number[] = [];
+    for (const { id } of models) {
+      const ref = this.wall(reference,id,w);
+      const own = this.wall(c,id,w);
+      const build = includeBuild ? this.cell(c,id,w)?.prep ?? 0 : 0;
+      if (ref && own) ratios.push(ref / (own + build));
+    }
+    return { ratio: geomean(ratios), n: ratios.length };
+  }
+
+  ranked(w: number) {
+    return this.checkers.map(c => ({ c, passed: this.passed(c,w), speed: this.speedup(c,w).ratio ?? 0 }))
+      .sort((a,b) => b.passed - a.passed || b.speed - a.speed).map(r => r.c);
+  }
+
+  scaling(c: string) {
+    return this.models.flatMap(m => {
+      const a = this.wall(c,m.id,this.one), b = this.wall(c,m.id,this.many);
+      return (m.distinct ?? 0) >= 250_000 && a && b ? [a/b] : [];
+    });
+  }
+
+  spreads(c: string) {
+    return this.cells.flatMap(({ summary: { checker, wall_s: t } }) =>
+      checker === c && t && t.n >= 3 ? [(t.max - t.min) / t.median] : []);
+  }
+}

@@ -1,0 +1,24 @@
+TLC2 Version 0.3.0 (rev: tla-rs)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 15682] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/z06/work/bbcvc-tla-rs/MCBakery/w4/spec/MCBakery.tla
+Parsing file /bench/results/z06/work/bbcvc-tla-rs/MCBakery/w4/spec/Bakery.tla
+Parsing file /tmp/tlc-898914288142932177/Naturals.tla
+Parsing file /bench/.tools/bbcvc-tla-rs/tla-library/TLAPS.tla
+Semantic processing of module Naturals
+Semantic processing of module TLAPS
+Semantic processing of module Bakery
+Semantic processing of module MCBakery
+Linting of module TLAPS
+Linting of module Bakery
+Linting of module MCBakery
+Starting... (2026-12-21 04:49:36)
+Computing initial states...
+Finished computing initial states: 655200 distinct states generated at 2026-12-21 04:49:42.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 9.8E-8
+3403584 states generated, 655200 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
+Finished in 07s at (2026-12-21 04:49:43)

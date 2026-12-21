@@ -1,0 +1,29 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 15 and seed 1940965975123996968 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 8725] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/z03/work/tlc-rs/NanoMedium/w1/spec/MCNano.tla
+Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
+Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/FiniteSets.tla
+Parsing file /bench/results/z03/work/tlc-rs/NanoMedium/w1/spec/Nano.tla
+Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Bags.tla
+Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/TLC.tla
+Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Bags
+Semantic processing of module Nano
+Semantic processing of module MCNano
+Starting... (2026-12-21 05:07:21)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 05:07:21.
+Progress(8) at 2026-12-21 05:07:24: 168.467 states generated (3.343.685 s/min), 113.728 distinct states found (2.257.234 ds/min), 72.257 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.7E-8
+  based on the actual fingerprints:  val = 8.1E-9
+1120079 states generated, 530587 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 11.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
+Finished in 17s at (2026-12-21 05:07:38)

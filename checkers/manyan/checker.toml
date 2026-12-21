@@ -1,0 +1,11 @@
+id = "manyan"
+name = "Manyan"
+repo = "https://github.com/soasme/manyan"
+pinned = "v0.31.1 (f12c2ae), release binary linux-x86_64"
+language = "C"
+engine = "interpreter"
+workers = true
+# The community arena's command line. -allow-io lets IOUtils read the environment, which TLC allows
+# by default. The opt-in -jit (compile to C with cc mid-run) is left off, as in the arena.
+# -DTLA-Library names the folder of CommunityModules and tlapm library modules.
+run = ["{tools}/bin/manyan", "-allow-io", "-DTLA-Library={tools}/tla-library", "-workers", "{workers}", "-config", "{config}", "{module}"]

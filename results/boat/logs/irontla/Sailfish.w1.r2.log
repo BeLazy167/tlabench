@@ -1,0 +1,10 @@
+IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+Parsing file TLCSailfish1.tla
+Parsing file Sailfish.tla
+Parsing file BlockDag.tla
+Parsing file Utils.tla
+Parsing file Digraph.tla
+Computing initial states...
+Finished computing initial states: 1 distinct state generated.
+Error: CHOOSE failed to find value (line 5)
+Error: Failed to evaluate next states.

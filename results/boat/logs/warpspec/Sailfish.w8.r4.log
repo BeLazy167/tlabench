@@ -1,0 +1,6 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec 0.4.0: checking TLCSailfish1.tla with TLCSailfish1.cfg on the CPU (1 thread) with the interpreter
+Model checking completed. No error has been found.
+314144 states generated, 109604 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.
+Search took 16.2 s (19.3K states/s, 6.7K distinct states/s).

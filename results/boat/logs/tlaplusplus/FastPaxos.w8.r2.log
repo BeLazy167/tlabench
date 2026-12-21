@@ -1,0 +1,31 @@
+Info: Transparent Huge Pages (THP) is set to 'madvise'.
+For best performance with large fingerprint stores, consider:
+  echo always > /sys/kernel/mm/transparent_hugepage/enabled
+Extracted 2 fairness constraints from specification
+  SF_<<messages, decision, maxBallot, maxVBallot, maxValue, cValue>>(FastDecide) - Strong fairness
+  SF_<<messages, decision, maxBallot, maxVBallot, maxValue, cValue>>(ClassicDecide) - Strong fairness
+Symmetry 'PaxosSymmetry' initialized from module definition: 2 groups, 7 total values
+  Group 0: 3 values (["v3", "v1", "v2"])
+  Group 1: 4 values (["r2", "r3", "r1", "r4"])
+Warning: Could not evaluate ASSUME 'PaxosAssume /\ FastAssume': expected BOOLEAN, got ModelValue("PaxosAssume")
+Starting... (2026-12-21 06:09:00)
+Computing initial states...
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+=== NUMA Topology Diagnostics ===
+NUMA nodes detected: 1
+Worker distribution across NUMA nodes:
+  Node 0: 8 workers (IDs: [0, 1, 2, 3, 4, 5, 6, 7])
+Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
+=================================
+Finished computing initial states: 1 distinct state generated at 2026-12-21 06:09:00.
+Progress(1) at 2026-12-21 06:09:10: 82,528 states generated (495,011 s/min), 10,104 distinct states found (60,604 ds/min), 3,110 states left on queue.
+Progress(2) at 2026-12-21 06:09:20: 150,674 states generated (408,782 s/min), 15,516 distinct states found (32,464 ds/min), 2,089 states left on queue. ETA: 20s
+Progress(3) at 2026-12-21 06:09:30: 226,599 states generated (455,448 s/min), 20,488 distinct states found (29,825 ds/min), 1,334 states left on queue. ETA: 18s
+Progress(4) at 2026-12-21 06:09:40: 284,964 states generated (350,093 s/min), 23,978 distinct states found (20,934 ds/min), 830 states left on queue. ETA: 16s
+Exit checkpoint written and validated [keeping last 5]
+320,053 states generated, 25,617 distinct states found, 0 states left on queue.
+Finished in 46s at (2026-12-21 06:09:46)
+violation=false
+
+Model checking completed successfully!

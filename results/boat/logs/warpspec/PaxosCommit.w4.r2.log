@@ -1,0 +1,18 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec: interpreter promoted: the compiled model was ready first
+warpspec 0.4.0: checking PaxosCommit.tla with PaxosCommit.cfg on the CPU (4 threads) with the Cranelift JIT
+fingerprint table grown to 2^13 slots (64 KiB) at depth 7 with 3152 states
+fingerprint table grown to 2^14 slots (128 KiB) at depth 8 with 7016 states
+fingerprint table grown to 2^15 slots (256 KiB) at depth 8 with 14476 states
+fingerprint table grown to 2^16 slots (512 KiB) at depth 9 with 23068 states
+fingerprint table grown to 2^17 slots (1 MiB) at depth 10 with 39908 states
+fingerprint table grown to 2^18 slots (2 MiB) at depth 11 with 71467 states
+fingerprint table grown to 2^19 slots (4 MiB) at depth 12 with 137547 states
+fingerprint table grown to 2^20 slots (8 MiB) at depth 14 with 270971 states
+fingerprint table grown to 2^21 slots (16 MiB) at depth 16 with 532965 states
+fingerprint table grown to 2^22 slots (32 MiB) at depth 19 with 1054376 states
+Model checking completed. No error has been found.
+16959159 states generated, 1321761 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+Search took 0.39 s (43.0M states/s, 3.4M distinct states/s).
+Times: generate 0.22 s, compile 0.03 s, run 0.40 s, total 0.70 s.

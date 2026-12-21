@@ -1,0 +1,5 @@
+dive check MCbtree.tla: profile dive, store fingerprint (fp 0), seed -2067710163855443709, 4 worker(s) requested, 4 used
+Model checking completed. No error has been found.
+2820091 states generated, 374727 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 38.
+Exit codes: tlc (process status 0)

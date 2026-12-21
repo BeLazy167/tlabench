@@ -1,0 +1,14 @@
+id = "ttla"
+name = "tiger-tla"
+repo = "https://github.com/voiys/tiger-tla"
+pinned = "v0.14.0 (1245c0a), release binary x86_64-linux-musl"
+language = "Zig"
+# The Linux CLI is built with its native x86-64 JIT on (build.zig: enable_jit for every non-freestanding
+# target); it compiles actions and predicates it can, and evaluates the rest.
+engine = "jit"
+workers = true
+# Its AOT mode (--aot), verification cache (--cache), partial-order reduction (--por) and automatic
+# symmetry (--auto-symmetry) are all opt-in and off here. -metadir is accepted and ignored.
+run = ["{tools}/bin/ttla", "-DTLA-Library={tools}/tla-library",
+       "-workers", "{workers}", "-metadir", "{tmp}/states",
+       "-config", "{config}", "{module}"]

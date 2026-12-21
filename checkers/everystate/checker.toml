@@ -1,0 +1,12 @@
+id = "everystate"
+name = "everystate"
+repo = "https://github.com/mattzcarey/everystate"
+pinned = "npm everystate@0.4.13"
+language = "Rust"
+engine = "interpreter"
+workers = true
+# The npm launcher is a Node script that starts this binary. The benchmark starts the binary
+# itself, so Node's start-up is not counted against everystate.
+run = ["{tools}/node_modules/everystate/native/linux-x64/everystate",
+       "-DTLA-Library={tools}/tla-library",
+       "-workers", "{workers}", "-config", "{config}", "{module}"]

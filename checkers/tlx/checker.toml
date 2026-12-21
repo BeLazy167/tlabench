@@ -1,0 +1,15 @@
+id = "tlx"
+name = "tlx"
+repo = "https://github.com/tlaplus-x/tlx"
+pinned = "v0.3.2 (e290dd5), release binary x86_64-unknown-linux-gnu"
+language = "Rust"
+engine = "jit"
+workers = true
+# -tlc turns off tlx's default reductions (automatic symmetry, state projections), so the counts are TLC's.
+# tlx keeps the native code it compiles in ~/.cache/tlx and reuses it on the next run of the same model.
+# TLX_CACHE points that cache at this run's empty {tmp}, so every run compiles from cold. env execs
+# tlx in place; it starts no process of its own.
+run = ["/usr/bin/env", "TLX_CACHE={tmp}/tlx-cache",
+       "{tools}/bin/tlx", "check", "-tlc", "-I", "{tools}/tla-library",
+       "-workers", "{workers}", "-metadir", "{tmp}/states",
+       "-config", "{config}", "{module}"]

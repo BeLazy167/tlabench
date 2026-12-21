@@ -1,0 +1,27 @@
+Info: Transparent Huge Pages (THP) is set to 'madvise'.
+For best performance with large fingerprint stores, consider:
+  echo always > /sys/kernel/mm/transparent_hugepage/enabled
+Starting... (2026-12-21 07:33:03)
+Computing initial states...
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+Detected NUMA topology: 1 nodes, 8 CPU mappings
+=== NUMA Topology Diagnostics ===
+NUMA nodes detected: 1
+Worker distribution across NUMA nodes:
+  Node 0: 1 workers (IDs: [0])
+Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
+=================================
+Finished computing initial states: 1 distinct state generated at 2026-12-21 07:33:03.
+Progress(1) at 2026-12-21 07:33:13: 44,297 states generated (265,723 s/min), 13,309 distinct states found (79,836 ds/min), 531 states left on queue.
+Progress(2) at 2026-12-21 07:33:23: 80,371 states generated (216,390 s/min), 23,696 distinct states found (62,306 ds/min), 30 states left on queue. ETA: 1s
+Progress(3) at 2026-12-21 07:33:33: 80,371 states generated (0 s/min), 23,696 distinct states found (0 ds/min), 30 states left on queue. ETA: stabilizing
+Exit checkpoint written and validated [keeping last 5]
+81,819 states generated, 24,084 distinct states found, 0 states left on queue.
+Finished in 35s at (2026-12-21 07:33:38)
+violation=true (1 violations found)
+
+--- Violation 1 ---
+  message: invariant 'KlotskiGoal' violated
+  state: {"board": Set(HashedArc { inner: {Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), Int(1)], hash: 572366829988028386 }), Seq(HashedArc { inner: [Int(2), Int(0)], hash: 14905968041940354285 })}, hash: 469193249710944686 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), Int(4)], hash: 5281412536270493804 }), Seq(HashedArc { inner: [Int(2), Int(3)], hash: 5871838823319939106 }), Seq(HashedArc { inner: [Int(1), Int(4)], hash: 7959701991442241929 }), Seq(HashedArc { inner: [Int(1), Int(3)], hash: 17190091422439788539 })}, hash: 5133089945983027270 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(3)], hash: 17683416232881053932 })}, hash: 9798770572588920277 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }), Seq(HashedArc { inner: [Int(0), Int(1)], hash: 18138473843926040477 })}, hash: 10456446171251196690 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(3), Int(2)], hash: 8694542379438959387 })}, hash: 10721216357783861742 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(2)], hash: 3294910170812480717 }), Seq(HashedArc { inner: [Int(1), Int(2)], hash: 8598900158278491763 })}, hash: 15638290041551329201 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(4)], hash: 14517915699233728181 })}, hash: 16076346943334738836 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), Int(2)], hash: 9699256551693480816 })}, hash: 17146601813593582677 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(1), Int(1)], hash: 1812971779956816372 }), Seq(HashedArc { inner: [Int(1), Int(0)], hash: 4303674171945691230 })}, hash: 17856175125363081025 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(3), Int(0)], hash: 2507048744487439167 }), Seq(HashedArc { inner: [Int(3), Int(1)], hash: 2540056050273089158 })}, hash: 18234338787754851410 })}, hash: 9501052435514759454 })}
+  trace (1 steps):
+    step 0: {"board": Set(HashedArc { inner: {Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), Int(1)], hash: 572366829988028386 }), Seq(HashedArc { inner: [Int(2), Int(0)], hash: 14905968041940354285 })}, hash: 469193249710944686 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), Int(4)], hash: 5281412536270493804 }), Seq(HashedArc { inner: [Int(2), Int(3)], hash: 5871838823319939106 }), Seq(HashedArc { inner: [Int(1), Int(4)], hash: 7959701991442241929 }), Seq(HashedArc { inner: [Int(1), Int(3)], hash: 17190091422439788539 })}, hash: 5133089945983027270 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(3)], hash: 17683416232881053932 })}, hash: 9798770572588920277 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(0)], hash: 4125032677375473581 }), Seq(HashedArc { inner: [Int(0), Int(1)], hash: 18138473843926040477 })}, hash: 10456446171251196690 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(3), Int(2)], hash: 8694542379438959387 })}, hash: 10721216357783861742 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(2)], hash: 3294910170812480717 }), Seq(HashedArc { inner: [Int(1), Int(2)], hash: 8598900158278491763 })}, hash: 15638290041551329201 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(0), Int(4)], hash: 14517915699233728181 })}, hash: 16076346943334738836 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(2), Int(2)], hash: 9699256551693480816 })}, hash: 17146601813593582677 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(1), Int(1)], hash: 1812971779956816372 }), Seq(HashedArc { inner: [Int(1), Int(0)], hash: 4303674171945691230 })}, hash: 17856175125363081025 }), Set(HashedArc { inner: {Seq(HashedArc { inner: [Int(3), Int(0)], hash: 2507048744487439167 }), Seq(HashedArc { inner: [Int(3), Int(1)], hash: 2540056050273089158 })}, hash: 18234338787754851410 })}, hash: 9501052435514759454 })}

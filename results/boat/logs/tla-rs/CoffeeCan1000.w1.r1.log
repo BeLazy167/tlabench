@@ -1,0 +1,11 @@
+Checking spec: CoffeeCan.tla
+  Extends: Naturals
+  Variables: can
+  Constants: MaxBeanCount
+  Invariants: 1
+
+error: ASSUME constraint evaluated to FALSE
+   |
+   = note: ASSUME constraint 0 is not satisfied by current constant values
+   = help: check that --constant values satisfy all ASSUME constraints
+

@@ -1,0 +1,15 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec: interpreter promoted: the compiled model was ready first
+warpspec: note: participant: type inferred from Init and widened from Next ([3 keys -> [decision: enum of 4, vote: enum of 2, alive: BOOLEAN, faulty: BOOLEAN, voteSent: BOOLEAN]])
+warpspec: note: coordinator: type inferred from Init and widened from Next ([decision: enum of 3, vote: [3 keys -> enum of 3], alive: BOOLEAN, faulty: BOOLEAN, request: [3 keys -> BOOLEAN], broadcast: [3 keys -> enum of 4]])
+warpspec 0.4.0: checking ACP_SB_TLC.tla with ACP_SB_TLC.cfg on the CPU (4 threads) with the Cranelift JIT
+fingerprint table grown to 2^13 slots (64 KiB) at depth 6 with 3656 states
+fingerprint table grown to 2^14 slots (128 KiB) at depth 7 with 5742 states
+fingerprint table grown to 2^15 slots (256 KiB) at depth 8 with 8360 states
+fingerprint table grown to 2^16 slots (512 KiB) at depth 10 with 17517 states
+fingerprint table grown to 2^17 slots (1 MiB) at depth 12 with 33103 states
+Model checking completed. No error has been found.
+218352 states generated, 54944 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 21.
+Search took 0.01 s (25.8M states/s, 6.5M distinct states/s).
+Times: generate 0.06 s, compile 0.00 s, run 0.01 s, total 0.13 s.

@@ -1,0 +1,14 @@
+warpspec 0.4.0: checking Deadlock.tla with Deadlock.cfg on the CPU (1 thread) with the interpreter
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ owner = <<0, 0>>
+/\ pc = <<"start", "start">>
+
+State 2: <TakeFirst>
+/\ owner = <<1, 0>>
+/\ pc = <<"one", "start">>
+
+State 3: <TakeFirst>
+/\ owner = <<1, 2>>
+/\ pc = <<"one", "one">>

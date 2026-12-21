@@ -1,0 +1,7 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec: note: PROPERTY Termination: temporal formula checked over the state graph
+warpspec 0.4.0: checking MCBinarySearch.tla with MCBinarySearch.cfg on the CPU (1 thread) with the interpreter
+Model checking completed. No error has been found.
+34383 states generated, 27953 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 6.
+Search took 1.79 s (19.2K states/s, 15.6K distinct states/s).

@@ -1,0 +1,5 @@
+Module: Philosophers
+Status: No errors found (all invariants and properties satisfied)
+Stats:  distinct_states=128889, states_generated=524551, diameter=51, transitions=524550
+Invariants: TypeOK, NoSharedFork
+

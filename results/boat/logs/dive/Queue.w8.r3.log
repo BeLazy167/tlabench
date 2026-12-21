@@ -1,0 +1,5 @@
+dive check Queue.tla: profile dive, store fingerprint (fp 0), seed 1376234770632721037, 8 worker(s) requested, 8 used
+Model checking completed. No error has been found.
+87361 states generated, 44044 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 15.
+Exit codes: tlc (process status 0)

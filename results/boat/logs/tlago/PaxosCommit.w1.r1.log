@@ -1,0 +1,30 @@
+TLC2 Version 2026.10.27.132150 (rev: 9120295)
+Running breadth-first search Model-Checking with fp 111 and seed 2218419775696661850 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 7012] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z02/work/tlago/PaxosCommit/w1/spec/PaxosCommit.tla
+Parsing file /tmp/tlc-1623792478/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-1623792478/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-1623792478/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /bench/results/z02/work/tlago/PaxosCommit/w1/spec/TCommit.tla
+Parsing file /tmp/tlc-1623792478/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-1623792478/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-1623792478/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-1623792478/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module TCommit
+Semantic processing of module PaxosCommit
+Linting of module TCommit
+Linting of module PaxosCommit
+Starting... (2026-12-21 04:49:25)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 04:49:25.
+Progress(9) at 2026-12-21 04:49:28: 41,343 states generated (41,343 s/min), 8,992 distinct states found (8,992 ds/min), 4,922 states left on queue.
+Progress(13) at 2026-12-21 04:50:28: 767,328 states generated (725,985 s/min), 118,679 distinct states found (109,687 ds/min), 49,272 states left on queue.
+Progress(14) at 2026-12-21 04:51:28: 1,362,121 states generated (594,793 s/min), 195,397 distinct states found (76,718 ds/min), 74,416 states left on queue.
+Progress(15) at 2026-12-21 04:52:28: 2,013,519 states generated (651,398 s/min), 272,738 distinct states found (77,341 ds/min), 96,615 states left on queue.
+Progress(15) at 2026-12-21 04:53:28: 2,649,493 states generated (635,974 s/min), 341,547 distinct states found (68,809 ds/min), 112,770 states left on queue.

@@ -1,0 +1,13 @@
+  Warning: failed to parse operator 'Pos': expected {e : x \in S, ...} in set comprehension
+    --> GameOfLife.tla:17:1
+Checking spec: GameOfLife.tla
+  Extends: Integers
+  Variables: grid
+  Constants: N
+  Invariants: 1
+
+  Computing initial states...
+error: `Pos` is defined, but its definition did not parse: line 17, column 1: expected {e : x \in S, ...} in set comprehension
+   |
+   = note: error occurred while evaluating Init
+

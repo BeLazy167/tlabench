@@ -1,0 +1,5 @@
+manyan version 0.31.1
+Finished computing initial states: 1 distinct state generated.
+Model checking completed. No error has been found.
+1621541 states generated, 274678 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 43.

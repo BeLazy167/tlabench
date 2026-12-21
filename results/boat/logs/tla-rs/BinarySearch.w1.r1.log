@@ -1,0 +1,10 @@
+Checking spec: MCBinarySearch.tla
+  Extends: BinarySearch
+  Variables: seq, val, low, high, result, pc
+  Constants: Values, MaxSeqLen
+  Invariants: 3
+
+error: module TLAPS not found (no file TLAPS.tla in spec directory)
+   |
+   = note: error occurred while evaluating instance
+

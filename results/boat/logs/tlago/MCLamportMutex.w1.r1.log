@@ -1,0 +1,38 @@
+TLC2 Version 2026.10.27.132150 (rev: 9120295)
+Running breadth-first search Model-Checking with fp 88 and seed 4862454380484705127 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 427] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z07/work/tlago/MCLamportMutex/w1/spec/MCLamportMutex.tla
+Parsing file /bench/results/z07/work/tlago/MCLamportMutex/w1/spec/LamportMutex.tla
+Parsing file /tmp/tlc-2325251483/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2325251483/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2325251483/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2325251483/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-2325251483/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-2325251483/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2325251483/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module LamportMutex
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MCLamportMutex
+Linting of module LamportMutex
+Linting of module MCLamportMutex
+Starting... (2026-12-21 03:45:56)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 03:45:56.
+Progress(16) at 2026-12-21 03:45:59: 47,119 states generated (47,119 s/min), 17,587 distinct states found (17,587 ds/min), 4,790 states left on queue.
+Progress(30) at 2026-12-21 03:46:59: 943,244 states generated (896,125 s/min), 293,975 distinct states found (276,388 ds/min), 32,030 states left on queue.
+Progress(36) at 2026-12-21 03:47:59: 1,824,588 states generated (881,344 s/min), 525,171 distinct states found (231,196 ds/min), 31,518 states left on queue.
+Progress(49) at 2026-12-21 03:48:59: 2,693,661 states generated (869,073 s/min), 719,406 distinct states found (194,235 ds/min), 3,617 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 7.9E-8
+  based on the actual fingerprints:  val = 1.0E-7
+2729079 states generated, 724274 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 61.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
+Finished in 03min 05s at (2026-12-21 03:49:02)

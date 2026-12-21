@@ -1,0 +1,69 @@
+  Warning: ALIAS 'Alias' is not yet supported, ignoring
+Checking spec: TokenRing.tla
+  Extends: Naturals, FiniteSets
+  Variables: c
+  Constants: N, M
+  Invariants: 1
+
+  Computing initial states...
+  Found 46656 initial states
+  Starting exploration (limit: 1000000000000 states)...
+  Exploring states...
+  Progress: 10 states explored, queue: 46646
+  Progress: 100 states explored, queue: 46556
+  1000 states explored | 53834/s | depth: 1 | queue: 45656
+  2000 states explored | 69380/s | depth: 1 | queue: 44656
+  3000 states explored | 75545/s | depth: 1 | queue: 43656
+  4000 states explored | 79595/s | depth: 1 | queue: 42656
+  5000 states explored | 82230/s | depth: 1 | queue: 41656
+  6000 states explored | 84102/s | depth: 1 | queue: 40656
+  7000 states explored | 85734/s | depth: 1 | queue: 39656
+  8000 states explored | 86651/s | depth: 1 | queue: 38656
+  9000 states explored | 87331/s | depth: 1 | queue: 37656
+  10000 states explored | 88493/s | depth: 1 | queue: 36656
+  11000 states explored | 89235/s | depth: 1 | queue: 35656
+  12000 states explored | 89445/s | depth: 1 | queue: 34656
+  13000 states explored | 88952/s | depth: 1 | queue: 33656
+  14000 states explored | 89227/s | depth: 1 | queue: 32656
+  15000 states explored | 89386/s | depth: 1 | queue: 31656
+  16000 states explored | 89594/s | depth: 1 | queue: 30656
+  17000 states explored | 89399/s | depth: 1 | queue: 29656
+  18000 states explored | 89440/s | depth: 1 | queue: 28656
+  19000 states explored | 89634/s | depth: 1 | queue: 27656
+  20000 states explored | 89928/s | depth: 1 | queue: 26656
+  21000 states explored | 90083/s | depth: 1 | queue: 25656
+  22000 states explored | 89983/s | depth: 1 | queue: 24656
+  23000 states explored | 89977/s | depth: 1 | queue: 23656
+  24000 states explored | 90053/s | depth: 1 | queue: 22656
+  25000 states explored | 90145/s | depth: 1 | queue: 21656
+  26000 states explored | 90206/s | depth: 1 | queue: 20656
+  27000 states explored | 90280/s | depth: 1 | queue: 19656
+  28000 states explored | 90528/s | depth: 1 | queue: 18656
+  29000 states explored | 90659/s | depth: 1 | queue: 17656
+  30000 states explored | 90608/s | depth: 1 | queue: 16656
+  31000 states explored | 90407/s | depth: 1 | queue: 15656
+  32000 states explored | 90516/s | depth: 1 | queue: 14656
+  33000 states explored | 90569/s | depth: 1 | queue: 13656
+  34000 states explored | 90564/s | depth: 1 | queue: 12656
+  35000 states explored | 90578/s | depth: 1 | queue: 11656
+  36000 states explored | 90584/s | depth: 1 | queue: 10656
+  37000 states explored | 90723/s | depth: 1 | queue: 9656
+  38000 states explored | 90830/s | depth: 1 | queue: 8656
+  39000 states explored | 90871/s | depth: 1 | queue: 7656
+  40000 states explored | 90809/s | depth: 1 | queue: 6656
+  41000 states explored | 90778/s | depth: 1 | queue: 5656
+  42000 states explored | 90729/s | depth: 1 | queue: 4656
+  43000 states explored | 90652/s | depth: 1 | queue: 3656
+  44000 states explored | 90592/s | depth: 1 | queue: 2656
+  45000 states explored | 90477/s | depth: 1 | queue: 1656
+  46000 states explored | 90538/s | depth: 1 | queue: 656
+  Running liveness checking...
+  Reusing 46656 collected forward edge lists...
+Model checking complete. No errors found.
+
+  Properties checked: Stab
+
+  Reachable states: 46656
+  Transitions: 202176
+  Max depth: 1
+  Time: 0.515s

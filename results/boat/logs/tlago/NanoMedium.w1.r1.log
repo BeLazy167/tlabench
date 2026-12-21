@@ -1,0 +1,47 @@
+TLC2 Version 2026.10.27.132150 (rev: 9120295)
+Running breadth-first search Model-Checking with fp 3 and seed 9042348927497560927 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 2042] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z03/work/tlago/NanoMedium/w1/spec/MCNano.tla
+Parsing file /tmp/tlc-549212558/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-549212558/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-549212558/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /bench/results/z03/work/tlago/NanoMedium/w1/spec/Nano.tla
+Parsing file /tmp/tlc-549212558/Bags.tla (embedded:/tla2sany/StandardModules/Bags.tla)
+Parsing file /tmp/tlc-549212558/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-549212558/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-549212558/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-549212558/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Bags
+Semantic processing of module Nano
+Semantic processing of module MCNano
+Linting of module Nano
+Linting of module MCNano
+Starting... (2026-12-21 04:21:41)
+Computing initial states...
+Error: TLC attempted to evaluate an unbounded CHOOSE.
+Make sure that the expression is of form CHOOSE x \in S: P(x).
+line 101, col 12 to line 101, col 42 of module Nano
+Error: TLC was unable to fingerprint.
+
+Fingerprint Stack Trace:
+0. Line 101, column 3 to line 102, column 11 in MCNano
+1. Line 101, column 6 to line 101, column 49 in MCNano
+2. Line 101, column 21 to line 101, column 49 in MCNano
+3. Line 101, column 40 to line 101, column 48 in MCNano
+4. Line 78, column 1 to line 78, column 18 in MCNano
+5. Line 101, column 12 to line 101, column 42 in Nano
+
+
+Reason:
+TLC attempted to evaluate an unbounded CHOOSE.
+Make sure that the expression is of form CHOOSE x \in S: P(x).
+line 101, col 12 to line 101, col 42 of module Nano
+0 states generated, 0 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 0.
+Finished in 00s at (2026-12-21 04:21:41)

@@ -1,0 +1,41 @@
+TLC2 Version 2026.11.19.180144 (rev: bc1b506)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 5461MB heap and 64MB offheap memory [pid: 13345] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Starting SANY...
+Parsing file /bench/results/z03/work/taehoon-tla-rs/Sailfish/w1/spec/TLCSailfish1.tla
+Parsing file <standard-modules>/Integers.tla
+Parsing file <standard-modules>/FiniteSets.tla
+Parsing file <standard-modules>/Naturals.tla
+Parsing file /bench/results/z03/work/taehoon-tla-rs/Sailfish/w1/spec/Sailfish.tla
+Parsing file <standard-modules>/Sequences.tla
+Parsing file /bench/results/z03/work/taehoon-tla-rs/Sailfish/w1/spec/BlockDag.tla
+Parsing file /bench/results/z03/work/taehoon-tla-rs/Sailfish/w1/spec/Utils.tla
+Parsing file /bench/results/z03/work/taehoon-tla-rs/Sailfish/w1/spec/Digraph.tla
+Parsing file <standard-modules>/TLC.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Utils
+Semantic processing of module Digraph
+Semantic processing of module TLC
+Semantic processing of module BlockDag
+Semantic processing of module Sailfish
+Semantic processing of module TLCSailfish1
+Linting of module Utils
+Linting of module Digraph
+Linting of module BlockDag
+Linting of module Sailfish
+Linting of module TLCSailfish1
+SANY finished.
+Starting... (2026-12-21 05:20:30)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 05:20:30.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 0.0
+Progress(16) at 2026-12-21 05:20:43: 314144 states generated, 109604 distinct states found, 0 states left on queue.
+314144 states generated, 109604 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 5).
+Finished in 13329ms at (2026-12-21 05:20:43)

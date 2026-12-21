@@ -1,0 +1,35 @@
+tlx version 0.3.2
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 7993MB fingerprint memory [pid: 26164] (linux x86_64, tlx 0.3.2).
+Symmetry: Permutations(Vals) is provable for safety checking and not declared; to use it, run without -tlc, or define Perms == Permutations(Vals) and add "SYMMETRY Perms" to the cfg.
+Starting... (2026-12-21 06:00:35)
+Computing initial states...
+compile: pre-run: 0.02s, 2058 states (layout settled)
+compile: lowering and code generation: 0.08s
+compile: materialized definitions: Leaves
+compile: layout: 19 words; 36/36 actions lowered, 30 fully typed; IR nodes 9368 (1160 boxed, 433 interpreter)
+compile: IR invariants: 6 lowered; IR nodes 665 (6 boxed, 0 interpreter)
+compile: IR action properties: 0 lowered; IR nodes 0 (0 boxed, 0 interpreter)
+compile: native code: 36/36 actions, 6/6 invariants, Init; mixed: 7 functions, 584 regions
+Finished computing initial states: 1 distinct state generated at 2026-12-21 06:00:35.
+compile: native code (JIT) ready after 0.055s (compile 0.055s)
+compile: layout miss on toSplit (value <<1>>); widening and restarting
+compile: lowering and code generation: 0.12s
+compile: resuming the search at depth 8: 2613 states re-encoded in 0.00s
+compile: native code (JIT) ready after 0.095s (compile 0.094s)
+compile: layout miss on childOf (value (<<1, 1>> :> nil @@ <<1, 2>> :> nil @@ <<1, 3>> :> nil @@ <<1, 4>> :> nil @@ <<2, 1>> :> nil @@ <<2, 2>> :> nil @@ <<2, 3>> :> nil @@ <<2, 4>> :> nil @@ <<3, 1>> :> nil @@ <<3, 2>> :> 1 @@ <<3, 3>> :> nil @@ <<3, 4>> :> nil @@ <<4, 1>> :> nil @@ <<4, 2>> :> nil @@ <<4, 3>> :> nil @@ <<4, 4>> :> nil @@ <<5, 1>> :> nil @@ <<5, 2>> :> nil @@ <<5, 3>> :> nil @@ <<5, 4>> :> nil @@ <<6, 1>> :> nil @@ <<6, 2>> :> nil @@ <<6, 3>> :> nil @@ <<6, 4>> :> nil @@ <<7, 1>> :> nil @@ <<7, 2>> :> nil @@ <<7, 3>> :> nil @@ <<7, 4>> :> nil @@ <<8, 1>> :> nil @@ <<8, 2>> :> nil @@ <<8, 3>> :> nil @@ <<8, 4>> :> nil)); widening and restarting
+compile: lowering and code generation: 0.10s
+compile: resuming the search at depth 10: 5421 states re-encoded in 0.01s
+compile: native code (JIT) ready after 0.072s (compile 0.071s)
+compile: layout miss on lastOf (value <<nil, nil, 2, nil, nil, nil, nil, nil>>); widening and restarting
+compile: lowering and code generation: 0.10s
+compile: resuming the search at depth 10: 5421 states re-encoded in 0.00s
+compile: native code (JIT) ready after 0.077s (compile 0.076s)
+compile: native build still running at the end of the search
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.0E-8
+2820091 states generated, 374727 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 38.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 28 and the 95th percentile is 1).
+Finished in 03s at (2026-12-21 06:00:38)

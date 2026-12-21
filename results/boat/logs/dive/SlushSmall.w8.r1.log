@@ -1,0 +1,5 @@
+dive check Slush.tla: profile dive, store fingerprint (fp 0), seed 2375328089175800828, 8 worker(s) requested, 8 used
+Model checking completed. No error has been found.
+1621541 states generated, 274678 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 43.
+Exit codes: tlc (process status 0)

@@ -1,0 +1,24 @@
+TLC2 Version 0.3.0 (rev: tla-rs)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 7156] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/z02/work/bbcvc-tla-rs/PaxosCommit/w4/spec/PaxosCommit.tla
+Parsing file /tmp/tlc-898914767481045810/Integers.tla
+Parsing file /tmp/tlc-898914767481045810/Naturals.tla
+Parsing file /bench/results/z02/work/bbcvc-tla-rs/PaxosCommit/w4/spec/TCommit.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module TCommit
+Semantic processing of module PaxosCommit
+Linting of module TCommit
+Linting of module PaxosCommit
+Starting... (2026-12-21 05:05:34)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 05:05:34.
+Progress(22) at 2026-12-21 05:06:40: 15694225 states generated, 1292519 distinct states found, 50183 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.1E-6
+16959159 states generated, 1321761 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 3).
+Finished in 01min 11s at (2026-12-21 05:06:46)

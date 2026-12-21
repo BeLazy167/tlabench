@@ -1,0 +1,12 @@
+Checking spec: TLCSailfish1.tla
+  Extends: Integers, FiniteSets
+  Variables: vs, es, round, log
+  Constants: n1, n2, n3
+  Invariants: 3
+
+Warning: these definitions look like boolean predicates that may have been intended as invariants but are not being checked: Falsy1, Falsy2, Falsy3. List one under INVARIANT in the cfg to check it.
+  Resolved 1 instance(s)
+error: undefined variable `NodesAreFinite`
+   |
+   = note: error occurred while evaluating ASSUME 0
+

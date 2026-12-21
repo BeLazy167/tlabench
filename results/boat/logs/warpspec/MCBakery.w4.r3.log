@@ -1,0 +1,6 @@
+warpspec: interpreter promoted: longer than 25 ms
+warpspec 0.4.0: checking MCBakery.tla with MCBakery.cfg on the CPU (1 thread) with the interpreter
+Model checking completed. No error has been found.
+3403584 states generated, 655200 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+Search took 14.8 s (229.9K states/s, 44.3K distinct states/s).

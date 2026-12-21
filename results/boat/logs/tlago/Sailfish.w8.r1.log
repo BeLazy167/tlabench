@@ -1,0 +1,39 @@
+TLC2 Version 2026.10.27.132150 (rev: 9120295)
+Running breadth-first search Model-Checking with fp 89 and seed 6273067940549108856 with 8 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 1581] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z03/work/tlago/Sailfish/w8/spec/TLCSailfish1.tla
+Parsing file /tmp/tlc-3992303928/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-3992303928/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-3992303928/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-3992303928/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /bench/results/z03/work/tlago/Sailfish/w8/spec/Sailfish.tla
+Parsing file /tmp/tlc-3992303928/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-3992303928/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-3992303928/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /bench/results/z03/work/tlago/Sailfish/w8/spec/BlockDag.tla
+Parsing file /bench/results/z03/work/tlago/Sailfish/w8/spec/Utils.tla
+Parsing file /bench/results/z03/work/tlago/Sailfish/w8/spec/Digraph.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Utils
+Semantic processing of module Digraph
+Semantic processing of module BlockDag
+Semantic processing of module Sailfish
+Semantic processing of module TLCSailfish1
+Linting of module Utils
+Linting of module Digraph
+Linting of module BlockDag
+Linting of module Sailfish
+Linting of module TLCSailfish1
+Starting... (2026-12-21 04:14:09)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 04:14:09.
+Progress(10) at 2026-12-21 04:14:12: 1,023 states generated (1,023 s/min), 546 distinct states found (546 ds/min), 335 states left on queue.
+Progress(13) at 2026-12-21 04:15:12: 15,413 states generated (14,390 s/min), 7,404 distinct states found (6,858 ds/min), 4,192 states left on queue.
+Progress(14) at 2026-12-21 04:16:12: 26,416 states generated (11,003 s/min), 12,443 distinct states found (5,039 ds/min), 6,678 states left on queue.
+Progress(14) at 2026-12-21 04:17:12: 37,431 states generated (11,015 s/min), 17,922 distinct states found (5,479 ds/min), 9,324 states left on queue.
+Progress(14) at 2026-12-21 04:18:12: 46,347 states generated (8,916 s/min), 22,619 distinct states found (4,697 ds/min), 12,008 states left on queue.

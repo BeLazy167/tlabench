@@ -1,0 +1,4 @@
+tla-mc: Philosophers (3 variables, 0 symmetry permutations), 8 workers, generated engine; loaded in 0.000s
+tla-mc: the seen set holds 180584448 fingerprints in memory (1837 MB of tables), then its shards spill to the metadir
+Model checking completed. No error has been found.
+81295747 states generated, 14267241 distinct states found. Depth 71. Checked in 5.135s (2778606 distinct/s).

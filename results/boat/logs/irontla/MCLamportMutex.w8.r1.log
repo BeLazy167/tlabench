@@ -1,0 +1,156 @@
+IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+Parsing file MCLamportMutex.tla
+Parsing file LamportMutex.tla
+Computing initial states...
+Finished computing initial states: 1 distinct state generated.
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ clock = <<1, 1, 1>>
+/\ req = <<<<0, 0, 0>>, <<0, 0, 0>>, <<0, 0, 0>>>>
+/\ ack = <<{}, {}, {}>>
+/\ network = <<<<<<>>, <<>>, <<>>>>, <<<<>>, <<>>, <<>>>>, <<<<>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 2: <Request line 90, col 1 to line 95, col 30 of module MCLamportMutex>
+/\ clock = <<1, 1, 1>>
+/\ req = <<<<1, 0, 0>>, <<0, 0, 0>>, <<0, 0, 0>>>>
+/\ ack = <<{1}, {}, {}>>
+/\ network = <<<<<<>>, <<[clock |-> 1, type |-> "req"]>>, <<[clock |-> 1, type |-> "req"]>>>>, <<<<>>, <<>>, <<>>>>, <<<<>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 3: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<1, 1, 2>>
+/\ req = <<<<1, 0, 0>>, <<0, 0, 0>>, <<1, 0, 0>>>>
+/\ ack = <<{1}, {}, {}>>
+/\ network = <<<<<<>>, <<[clock |-> 1, type |-> "req"]>>, <<>>>>, <<<<>>, <<>>, <<>>>>, <<<<[clock |-> 0, type |-> "ack"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 4: <Request line 90, col 1 to line 95, col 30 of module MCLamportMutex>
+/\ clock = <<1, 1, 2>>
+/\ req = <<<<1, 0, 0>>, <<0, 0, 0>>, <<1, 0, 2>>>>
+/\ ack = <<{1}, {}, {3}>>
+/\ network = <<<<<<>>, <<[clock |-> 1, type |-> "req"]>>, <<>>>>, <<<<>>, <<>>, <<>>>>, <<<<[clock |-> 0, type |-> "ack"], [clock |-> 2, type |-> "req"]>>, <<[clock |-> 2, type |-> "req"]>>, <<>>>>>>
+/\ crit = {}
+
+State 5: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<1, 1, 2>>
+/\ req = <<<<1, 0, 0>>, <<0, 0, 0>>, <<1, 0, 2>>>>
+/\ ack = <<{1, 3}, {}, {3}>>
+/\ network = <<<<<<>>, <<[clock |-> 1, type |-> "req"]>>, <<>>>>, <<<<>>, <<>>, <<>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<[clock |-> 2, type |-> "req"]>>, <<>>>>>>
+/\ crit = {}
+
+State 6: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<1, 3, 2>>
+/\ req = <<<<1, 0, 0>>, <<0, 0, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{1, 3}, {}, {3}>>
+/\ network = <<<<<<>>, <<[clock |-> 1, type |-> "req"]>>, <<>>>>, <<<<>>, <<>>, <<[clock |-> 0, type |-> "ack"]>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 7: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<1, 4, 2>>
+/\ req = <<<<1, 0, 0>>, <<1, 0, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{1, 3}, {}, {3}>>
+/\ network = <<<<<<>>, <<>>, <<>>>>, <<<<[clock |-> 0, type |-> "ack"]>>, <<>>, <<[clock |-> 0, type |-> "ack"]>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 8: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<1, 4, 2>>
+/\ req = <<<<1, 0, 0>>, <<1, 0, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{1, 2, 3}, {}, {3}>>
+/\ network = <<<<<<>>, <<>>, <<>>>>, <<<<>>, <<>>, <<[clock |-> 0, type |-> "ack"]>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 9: <Enter line 125, col 1 to line 129, col 43 of module MCLamportMutex>
+/\ clock = <<1, 4, 2>>
+/\ req = <<<<1, 0, 0>>, <<1, 0, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{1, 2, 3}, {}, {3}>>
+/\ network = <<<<<<>>, <<>>, <<>>>>, <<<<>>, <<>>, <<[clock |-> 0, type |-> "ack"]>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {1}
+
+State 10: <Exit line 134, col 1 to line 140, col 20 of module MCLamportMutex>
+/\ clock = <<1, 4, 2>>
+/\ req = <<<<0, 0, 0>>, <<1, 0, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{}, {}, {3}>>
+/\ network = <<<<<<>>, <<[clock |-> 0, type |-> "rel"]>>, <<[clock |-> 0, type |-> "rel"]>>>>, <<<<>>, <<>>, <<[clock |-> 0, type |-> "ack"]>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 11: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<1, 4, 2>>
+/\ req = <<<<0, 0, 0>>, <<0, 0, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{}, {}, {3}>>
+/\ network = <<<<<<>>, <<>>, <<[clock |-> 0, type |-> "rel"]>>>>, <<<<>>, <<>>, <<[clock |-> 0, type |-> "ack"]>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 12: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<1, 4, 2>>
+/\ req = <<<<0, 0, 0>>, <<0, 0, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{}, {}, {2, 3}>>
+/\ network = <<<<<<>>, <<>>, <<[clock |-> 0, type |-> "rel"]>>>>, <<<<>>, <<>>, <<>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 13: <Request line 90, col 1 to line 95, col 30 of module MCLamportMutex>
+/\ clock = <<1, 4, 2>>
+/\ req = <<<<1, 0, 0>>, <<0, 0, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{1}, {}, {2, 3}>>
+/\ network = <<<<<<>>, <<[clock |-> 1, type |-> "req"]>>, <<[clock |-> 0, type |-> "rel"], [clock |-> 1, type |-> "req"]>>>>, <<<<>>, <<>>, <<>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 14: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<1, 5, 2>>
+/\ req = <<<<1, 0, 0>>, <<1, 0, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{1}, {}, {2, 3}>>
+/\ network = <<<<<<>>, <<>>, <<[clock |-> 0, type |-> "rel"], [clock |-> 1, type |-> "req"]>>>>, <<<<[clock |-> 0, type |-> "ack"]>>, <<>>, <<>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 15: <Request line 90, col 1 to line 95, col 30 of module MCLamportMutex>
+/\ clock = <<1, 5, 2>>
+/\ req = <<<<1, 0, 0>>, <<1, 5, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{1}, {2}, {2, 3}>>
+/\ network = <<<<<<>>, <<>>, <<[clock |-> 0, type |-> "rel"], [clock |-> 1, type |-> "req"]>>>>, <<<<[clock |-> 0, type |-> "ack"], [clock |-> 5, type |-> "req"]>>, <<>>, <<[clock |-> 5, type |-> "req"]>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 16: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<1, 5, 2>>
+/\ req = <<<<1, 0, 0>>, <<1, 5, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{1, 2}, {2}, {2, 3}>>
+/\ network = <<<<<<>>, <<>>, <<[clock |-> 0, type |-> "rel"], [clock |-> 1, type |-> "req"]>>>>, <<<<[clock |-> 5, type |-> "req"]>>, <<>>, <<[clock |-> 5, type |-> "req"]>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 17: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<6, 5, 2>>
+/\ req = <<<<1, 5, 0>>, <<1, 5, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{1, 2}, {2}, {2, 3}>>
+/\ network = <<<<<<>>, <<[clock |-> 0, type |-> "ack"]>>, <<[clock |-> 0, type |-> "rel"], [clock |-> 1, type |-> "req"]>>>>, <<<<>>, <<>>, <<[clock |-> 5, type |-> "req"]>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 18: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<6, 5, 2>>
+/\ req = <<<<1, 5, 0>>, <<1, 5, 2>>, <<1, 0, 2>>>>
+/\ ack = <<{1, 2}, {1, 2}, {2, 3}>>
+/\ network = <<<<<<>>, <<>>, <<[clock |-> 0, type |-> "rel"], [clock |-> 1, type |-> "req"]>>>>, <<<<>>, <<>>, <<[clock |-> 5, type |-> "req"]>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 19: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<6, 5, 2>>
+/\ req = <<<<1, 5, 0>>, <<1, 5, 2>>, <<0, 0, 2>>>>
+/\ ack = <<{1, 2}, {1, 2}, {2, 3}>>
+/\ network = <<<<<<>>, <<>>, <<[clock |-> 1, type |-> "req"]>>>>, <<<<>>, <<>>, <<[clock |-> 5, type |-> "req"]>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+State 20: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<6, 5, 6>>
+/\ req = <<<<1, 5, 0>>, <<1, 5, 2>>, <<0, 5, 2>>>>
+/\ ack = <<{1, 2}, {1, 2}, {2, 3}>>
+/\ network = <<<<<<>>, <<>>, <<[clock |-> 1, type |-> "req"]>>>>, <<<<>>, <<>>, <<>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<[clock |-> 0, type |-> "ack"]>>, <<>>>>>>
+/\ crit = {}
+
+State 21: <Next line 157, col 1 to line 160, col 69 of module MCLamportMutex>
+/\ clock = <<6, 5, 6>>
+/\ req = <<<<1, 5, 0>>, <<1, 5, 2>>, <<0, 5, 2>>>>
+/\ ack = <<{1, 2}, {1, 2, 3}, {2, 3}>>
+/\ network = <<<<<<>>, <<>>, <<[clock |-> 1, type |-> "req"]>>>>, <<<<>>, <<>>, <<>>>>, <<<<[clock |-> 2, type |-> "req"]>>, <<>>, <<>>>>>>
+/\ crit = {}
+
+213511 states generated, 75749 distinct states found, 6928 states left on queue.
+The depth of the complete state graph search is 23.

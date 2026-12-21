@@ -1,0 +1,3 @@
+dive check MCDistributedReplicatedLog.tla: profile dive, store fingerprint (fp 0), seed -8940261970000764572, 4 worker(s) requested, 0 used
+unsupported: temporal properties: graph capture with VIEW requires quotient edge and closing-state evidence (core); no verdict produced
+Exit codes: tlc (process status 3)

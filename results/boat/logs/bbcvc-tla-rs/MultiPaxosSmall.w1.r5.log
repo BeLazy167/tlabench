@@ -1,0 +1,29 @@
+TLC2 Version 0.3.0 (rev: tla-rs)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 52395] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/z05/work/bbcvc-tla-rs/MultiPaxosSmall/w1/spec/MultiPaxos_MC.tla
+Parsing file /bench/results/z05/work/bbcvc-tla-rs/MultiPaxosSmall/w1/spec/MultiPaxos.tla
+Parsing file /tmp/tlc-898918804964013174/FiniteSets.tla
+Parsing file /tmp/tlc-898918804964013174/Sequences.tla
+Parsing file /tmp/tlc-898918804964013174/Integers.tla
+Parsing file /tmp/tlc-898918804964013174/TLC.tla
+Parsing file /tmp/tlc-898918804964013174/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Integers
+Semantic processing of module TLC
+Semantic processing of module MultiPaxos
+Semantic processing of module MultiPaxos_MC
+Linting of module MultiPaxos
+Linting of module MultiPaxos_MC
+Starting... (2026-12-21 07:20:09)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 07:20:09.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 7.3E-9
+736012 states generated, 343796 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
+Finished in 21s at (2026-12-21 07:20:31)

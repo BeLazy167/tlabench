@@ -1,0 +1,12 @@
+TLC2 Version 2.19 of 08 August 2024 (tiger-tla 0.14.0)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory (tiger-tla 0.14.0, Zig).
+Starting... (2026-12-21 04:17:52)
+ttla --aot: extended domain inference could not bound every variable; using the default engine.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.3E-8
+2808396 states generated, 321370 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 47.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).
+Finished in 01s at (2026-12-21 04:17:53)

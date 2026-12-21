@@ -1,0 +1,42 @@
+TLC2 Version 0.0.22 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 50 and seed 2278835638790755549 with 8 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 28289] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/z05/work/tla-ts/MCbtree/w8/spec/MCbtree.tla
+Parsing file /bench/results/z05/work/tla-ts/MCbtree/w8/spec/btree.tla
+Parsing file /tmp/tlc-9590934816466017614/_TLCTrace.tla
+Parsing file /tmp/tlc-9590934816466017614/Naturals.tla
+Parsing file /tmp/tlc-9590934816466017614/FiniteSets.tla
+Parsing file /tmp/tlc-9590934816466017614/Sequences.tla
+Parsing file /bench/.tools/tla-ts/tla-library/Relation.tla
+Parsing file /bench/results/z05/work/tla-ts/MCbtree/w8/spec/kvstore.tla
+Parsing file /tmp/tlc-9590934816466017614/TLC.tla
+Parsing file /tmp/tlc-9590934816466017614/TLCExt.tla
+Parsing file /tmp/tlc-9590934816466017614/Integers.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Relation
+Semantic processing of module kvstore
+Semantic processing of module btree
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MCbtree
+Linting of module Relation
+Linting of module kvstore
+Linting of module btree
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MCbtree
+Starting... (2026-12-21 06:05:22)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 06:05:22.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.0E-8
+  based on the actual fingerprints:  val = 1.8E-9
+2820091 states generated, 374727 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 38.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 28 and the 95th percentile is 1).
+Finished in 01s at (2026-12-21 06:05:23)

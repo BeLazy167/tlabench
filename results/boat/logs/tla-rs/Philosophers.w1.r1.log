@@ -1,0 +1,146 @@
+Checking spec: Philosophers.tla
+  Extends: Naturals
+  Variables: phase, owner, meals
+  Constants: Count
+  Invariants: 2
+
+  Computing initial states...
+  Found 1 initial states
+  Starting exploration (limit: 1000000000000 states)...
+  Exploring states...
+  Progress: 10 states explored, queue: 34
+  Progress: 100 states explored, queue: 168
+  1000 states explored | 21170/s | depth: 8 | queue: 593
+  2000 states explored | 21220/s | depth: 9 | queue: 940
+  3000 states explored | 21314/s | depth: 11 | queue: 1346
+  4000 states explored | 21249/s | depth: 11 | queue: 1816
+  5000 states explored | 21142/s | depth: 12 | queue: 2217
+  6000 states explored | 21084/s | depth: 12 | queue: 2359
+  7000 states explored | 21080/s | depth: 13 | queue: 2652
+  8000 states explored | 21047/s | depth: 13 | queue: 2764
+  9000 states explored | 21092/s | depth: 14 | queue: 2919
+  10000 states explored | 21093/s | depth: 14 | queue: 2999
+  11000 states explored | 21093/s | depth: 14 | queue: 3113
+  12000 states explored | 21076/s | depth: 15 | queue: 3208
+  13000 states explored | 21014/s | depth: 15 | queue: 3447
+  14000 states explored | 20984/s | depth: 15 | queue: 3628
+  15000 states explored | 20990/s | depth: 16 | queue: 3835
+  16000 states explored | 20927/s | depth: 16 | queue: 4106
+  17000 states explored | 20875/s | depth: 16 | queue: 4322
+  18000 states explored | 20799/s | depth: 17 | queue: 4435
+  19000 states explored | 20823/s | depth: 17 | queue: 4916
+  20000 states explored | 20821/s | depth: 17 | queue: 5102
+  21000 states explored | 20799/s | depth: 17 | queue: 5196
+  22000 states explored | 20756/s | depth: 17 | queue: 5271
+  23000 states explored | 20728/s | depth: 18 | queue: 5470
+  24000 states explored | 20668/s | depth: 18 | queue: 5757
+  25000 states explored | 20625/s | depth: 18 | queue: 5786
+  26000 states explored | 20633/s | depth: 18 | queue: 5781
+  27000 states explored | 20589/s | depth: 18 | queue: 5769
+  28000 states explored | 20578/s | depth: 19 | queue: 5803
+  29000 states explored | 20579/s | depth: 19 | queue: 5919
+  30000 states explored | 20596/s | depth: 19 | queue: 5955
+  31000 states explored | 20533/s | depth: 19 | queue: 5927
+  32000 states explored | 20494/s | depth: 19 | queue: 5933
+  33000 states explored | 20449/s | depth: 19 | queue: 5900
+  34000 states explored | 20425/s | depth: 20 | queue: 6009
+  35000 states explored | 20448/s | depth: 20 | queue: 5979
+  36000 states explored | 20420/s | depth: 20 | queue: 5983
+  37000 states explored | 20417/s | depth: 20 | queue: 6032
+  38000 states explored | 20411/s | depth: 20 | queue: 6062
+  39000 states explored | 20417/s | depth: 20 | queue: 6052
+  40000 states explored | 20416/s | depth: 21 | queue: 6245
+  41000 states explored | 20425/s | depth: 21 | queue: 6334
+  42000 states explored | 20437/s | depth: 21 | queue: 6417
+  43000 states explored | 20437/s | depth: 21 | queue: 6488
+  44000 states explored | 20414/s | depth: 21 | queue: 6543
+  45000 states explored | 20416/s | depth: 21 | queue: 6562
+  46000 states explored | 20426/s | depth: 22 | queue: 6809
+  47000 states explored | 20455/s | depth: 22 | queue: 6979
+  48000 states explored | 20470/s | depth: 22 | queue: 7187
+  49000 states explored | 20478/s | depth: 22 | queue: 7221
+  50000 states explored | 20488/s | depth: 22 | queue: 7170
+  51000 states explored | 20480/s | depth: 22 | queue: 7137
+  52000 states explored | 20494/s | depth: 23 | queue: 7174
+  53000 states explored | 20495/s | depth: 23 | queue: 7343
+  54000 states explored | 20501/s | depth: 23 | queue: 7436
+  55000 states explored | 20504/s | depth: 23 | queue: 7562
+  56000 states explored | 20474/s | depth: 23 | queue: 7509
+  57000 states explored | 20467/s | depth: 23 | queue: 7410
+  58000 states explored | 20451/s | depth: 23 | queue: 7289
+  59000 states explored | 20430/s | depth: 24 | queue: 7251
+  60000 states explored | 20435/s | depth: 24 | queue: 7308
+  61000 states explored | 20446/s | depth: 24 | queue: 7292
+  62000 states explored | 20445/s | depth: 24 | queue: 7283
+  63000 states explored | 20440/s | depth: 24 | queue: 7198
+  64000 states explored | 20430/s | depth: 24 | queue: 7076
+  65000 states explored | 20424/s | depth: 24 | queue: 6990
+  66000 states explored | 20427/s | depth: 24 | queue: 6854
+  67000 states explored | 20434/s | depth: 25 | queue: 6980
+  68000 states explored | 20438/s | depth: 25 | queue: 6931
+  69000 states explored | 20450/s | depth: 25 | queue: 6825
+  70000 states explored | 20464/s | depth: 25 | queue: 6686
+  71000 states explored | 20464/s | depth: 25 | queue: 6590
+  72000 states explored | 20457/s | depth: 25 | queue: 6511
+  73000 states explored | 20453/s | depth: 26 | queue: 6429
+  74000 states explored | 20459/s | depth: 26 | queue: 6602
+  75000 states explored | 20474/s | depth: 26 | queue: 6613
+  76000 states explored | 20487/s | depth: 26 | queue: 6590
+  77000 states explored | 20507/s | depth: 26 | queue: 6485
+  78000 states explored | 20525/s | depth: 26 | queue: 6425
+  79000 states explored | 20541/s | depth: 26 | queue: 6355
+  80000 states explored | 20553/s | depth: 27 | queue: 6494
+  81000 states explored | 20567/s | depth: 27 | queue: 6587
+  82000 states explored | 20585/s | depth: 27 | queue: 6593
+  83000 states explored | 20595/s | depth: 27 | queue: 6621
+  84000 states explored | 20605/s | depth: 27 | queue: 6484
+  85000 states explored | 20620/s | depth: 27 | queue: 6324
+  86000 states explored | 20629/s | depth: 28 | queue: 6333
+  87000 states explored | 20642/s | depth: 28 | queue: 6419
+  88000 states explored | 20654/s | depth: 28 | queue: 6397
+  89000 states explored | 20670/s | depth: 28 | queue: 6360
+  90000 states explored | 20687/s | depth: 28 | queue: 6217
+  91000 states explored | 20701/s | depth: 28 | queue: 6053
+  92000 states explored | 20715/s | depth: 29 | queue: 5928
+  93000 states explored | 20726/s | depth: 29 | queue: 5940
+  94000 states explored | 20740/s | depth: 29 | queue: 5852
+  95000 states explored | 20750/s | depth: 29 | queue: 5684
+  96000 states explored | 20763/s | depth: 29 | queue: 5513
+  97000 states explored | 20778/s | depth: 29 | queue: 5321
+  98000 states explored | 20776/s | depth: 30 | queue: 5246
+  99000 states explored | 20791/s | depth: 30 | queue: 5202
+  100000 states explored | 20797/s | depth: 30 | queue: 5071
+  101000 states explored | 20805/s | depth: 30 | queue: 4899
+  102000 states explored | 20800/s | depth: 30 | queue: 4628
+  103000 states explored | 20813/s | depth: 31 | queue: 4448
+  104000 states explored | 20820/s | depth: 31 | queue: 4529
+  105000 states explored | 20827/s | depth: 31 | queue: 4436
+  106000 states explored | 20836/s | depth: 31 | queue: 4292
+  107000 states explored | 20837/s | depth: 31 | queue: 4084
+  108000 states explored | 20833/s | depth: 32 | queue: 4137
+  109000 states explored | 20835/s | depth: 32 | queue: 4064
+  110000 states explored | 20836/s | depth: 32 | queue: 3941
+  111000 states explored | 20805/s | depth: 32 | queue: 3698
+  112000 states explored | 20795/s | depth: 33 | queue: 3662
+  113000 states explored | 20796/s | depth: 33 | queue: 3555
+  114000 states explored | 20779/s | depth: 33 | queue: 3393
+  115000 states explored | 20770/s | depth: 34 | queue: 3149
+  116000 states explored | 20763/s | depth: 34 | queue: 3082
+  117000 states explored | 20760/s | depth: 34 | queue: 2835
+  118000 states explored | 20753/s | depth: 34 | queue: 2541
+  119000 states explored | 20743/s | depth: 35 | queue: 2473
+  120000 states explored | 20738/s | depth: 35 | queue: 2183
+  121000 states explored | 20746/s | depth: 36 | queue: 1992
+  122000 states explored | 20744/s | depth: 36 | queue: 1815
+  123000 states explored | 20745/s | depth: 37 | queue: 1642
+  124000 states explored | 20749/s | depth: 37 | queue: 1396
+  125000 states explored | 20753/s | depth: 38 | queue: 1200
+  126000 states explored | 20750/s | depth: 39 | queue: 952
+  127000 states explored | 20753/s | depth: 40 | queue: 649
+  128000 states explored | 20752/s | depth: 42 | queue: 348
+Model checking complete. No errors found.
+
+  Reachable states: 128889
+  Transitions: 524550
+  Max depth: 51
+  Time: 6.208s
