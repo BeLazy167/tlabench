@@ -14,7 +14,7 @@ import {
   workersLabel,
   wr,
 } from "../lib/data";
-import { MoreToggle, Pill, SectionHead, Swatch } from "./ui";
+import { MoreToggle, Pill, SectionHead, StarIcon, Swatch } from "./ui";
 
 interface Metric {
   id: string;
@@ -198,8 +198,8 @@ function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker
                     <span className={`bar-fill${full ? "" : " is-pale"}`} style={{ width: `${score(c) * 100}%`, background: c.color }} />
                   </span>
                   {c.id === starId && (
-                    <span className="gold-star" title={`Best checker that passes ${total}/${total}`} aria-label="best full checker">
-                      ☆
+                    <span className="gold-star" role="img" title={`Best checker that passes ${total}/${total}`} aria-label="best full checker">
+                      <StarIcon />
                     </span>
                   )}
                 </span>
@@ -291,8 +291,8 @@ function ModelCard({ d, w, rows, m }: { d: BenchData; w: Workers; rows: Checker[
                 <span className="whisker" style={{ left: `${(lo / max) * 100}%`, width: `${((hi - lo) / max) * 100}%` }} />
               </span>
               {c.id === starId && (
-                <span className="gold-star" aria-label="fastest full checker">
-                  ☆
+                <span className="gold-star" role="img" aria-label="fastest full checker">
+                  <StarIcon />
                 </span>
               )}
             </span>

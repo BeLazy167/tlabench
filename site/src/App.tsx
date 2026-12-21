@@ -38,10 +38,20 @@ export function App() {
   const [failed, setFailed] = useState<string | null>(null);
 
   useEffect(() => {
+    // Strict Mode runs this effect twice in development. Only the request of the live effect may
+    // set state, so an older request that fails late cannot replace a loaded page with an error.
+    let live = true;
     fetch("./data.json")
       .then((r) => r.json())
-      .then((d: BenchData) => setData(d))
-      .catch((e: unknown) => setFailed(String(e)));
+      .then((d: BenchData) => {
+        if (live) setData(d);
+      })
+      .catch((e: unknown) => {
+        if (live) setFailed(String(e));
+      });
+    return () => {
+      live = false;
+    };
   }, []);
 
   if (failed) return <p className="load-state">Could not load data.json: {failed}</p>;
@@ -54,7 +64,8 @@ function Page({ d }: { d: BenchData }) {
     const top = d.headlines["1"][0]?.checker_id;
     return top && top !== d.meta.reference ? [d.meta.reference, top] : [d.meta.reference, d.checkers[0]?.id ?? ""];
   }, [d]);
-  const [url, setUrl] = useUrlState(defaultCompare);
+  const checkerIds = useMemo(() => d.checkers.map((c) => c.id), [d]);
+  const [url, setUrl] = useUrlState(defaultCompare, checkerIds);
   const [theme, nextTheme] = useTheme();
   const [drawer, setDrawer] = useState<CellRef | null>(null);
   const closeDrawer = useCallback(() => setDrawer(null), []);
@@ -77,7 +88,10 @@ function Page({ d }: { d: BenchData }) {
 
   return (
     <>
-      <div className="page">
+      <div className="page" inert={drawer !== null}>
+      <a className="skip-link" href="#main">
+        Skip to the benchmarks
+      </a>
       <Hero d={d} w={w} theme={theme} onTheme={nextTheme} />
       <div className="sticky">
         <nav className="section-nav" aria-label="Sections">
@@ -109,7 +123,7 @@ function Page({ d }: { d: BenchData }) {
           </div>
         </div>
       </div>
-      <main className="wrap">
+      <main className="wrap" id="main">
         <BenchmarksTable d={d} w={w} rows={visible} onOpen={setDrawer} />
         <SpeedMemoryChart d={d} w={w} rows={visible} onOpen={setDrawer} />
         <Leaderboards d={d} w={w} rows={visible} />

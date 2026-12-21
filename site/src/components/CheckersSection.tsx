@@ -51,7 +51,7 @@ function ExcludedItem({ e }: { e: Excluded }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="excluded-item">
-      <h4>{e.id}</h4>
+      <h3>{e.id}</h3>
       <p>{inline(e.summary)}</p>
       <MoreToggle open={open} onToggle={() => setOpen((s) => !s)} label="Read the full notes" />
       {open && <Markdown md={e.details_md} />}
@@ -78,7 +78,7 @@ export function CheckersSection({ d }: { d: BenchData }) {
       <SectionHead id="checkers" title="Checkers" lede="Every entry is pinned to a release or commit. data.json holds the exact command for each one." />
       <p className="mono-note">{d.checkers.length} checkers · pinned to a release or commit</p>
       <div className="checkers-table">
-        <table>
+        <table aria-label="Checkers, versions and how each one runs">
           <thead>
             <tr>
               <th scope="col">Checker</th>

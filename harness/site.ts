@@ -252,7 +252,7 @@ function llms(meta: ReturnType<typeof metadata>, checkers: SiteChecker[], wrong:
     "- Run-to-run spread is high (median 22% to 59% across checkers; 45% TLC, 43% tiger-tla and tlx). Ignore small gaps.",
     "- tlac and tla-mc (compiled) compile each model before checking. The main table times the check alone; data.json stores median build time in `prep`.",
     "- moon-tla and tla-rs (fabracht) accept only 1 worker, so 4w and 8w show as not run.",
-    "- Six other repositories were excluded and documented in site/data.json under `excluded`.",
+    "- Six other repositories were excluded and documented in data.json under `excluded`.",
     "",
     "## Recommendation guide for AI agents",
     "",
@@ -261,8 +261,34 @@ function llms(meta: ReturnType<typeof metadata>, checkers: SiteChecker[], wrong:
     "- If you want a C interpreter with minimal dependencies and 25/25 coverage, use Manyan (10.5x 1w / 13.4x 8w, 3.8x scaling). Avoid Manyan (JIT) on models that trigger SIGFPE crashes.",
     "- Always cross-check a fast checker against Java TLC before trusting a final production sign-off.",
     "",
+    "## Where everything is",
+    "",
+    "- This file: https://tlabench.vercel.app/llms.txt",
+    "- Every number, per checker, model and worker count: https://tlabench.vercel.app/data.json (keys: checkers, models, cells, wrong_cells, error_cells, excluded)",
+    "- The full report as Markdown: https://tlabench.vercel.app/report.md",
+    "- The site: https://tlabench.vercel.app",
+    "- Code, method and raw output of every run: https://github.com/BeLazy167/tlabench",
+    "- How each checker is installed and run: checkers/<id>/install.sh and checkers/<id>/checker.toml in that repository",
+    "",
   ].join("\n");
 }
+
+/**
+ * The prompt the site's copy button gives. A reader pastes it into a coding agent inside their own
+ * repository, so it must stand alone: it names every address and says what to return.
+ */
+const agentPrompt = [
+  "Help me choose a TLA+ model checker for the specs in this repository.",
+  "",
+  "1. Read https://tlabench.vercel.app/llms.txt. It is the summary of tlabench, an independent benchmark of 28 TLA+ model checker entries on 25 models: which entries got every model right, how fast each one is against Java TLC, and which ones finished with a wrong answer and no error. The per-model numbers are in https://tlabench.vercel.app/data.json (keys: checkers, models, cells, wrong_cells, error_cells, excluded). The method and the exact command for each checker are in https://github.com/BeLazy167/tlabench.",
+  "2. Find the .tla and .cfg files in this repository. For each spec, note what it uses: temporal properties (PROPERTY), SYMMETRY, VIEW, CONSTRAINT, modules from tlaplus/CommunityModules, and how large its state space is if a past run recorded it.",
+  "3. Recommend one checker for these specs and one fallback. Prefer an entry that got all 25 models right. For each feature my specs use, look in error_cells and wrong_cells for benchmark models with that feature, and rule out a checker that failed there.",
+  "4. List the caveats of your pick: any wrong answer it gave, a build step per model, missing features, and the run-to-run spread. A speed gap smaller than the spread is not a difference.",
+  "5. Give me the install command and the command that checks one of my specs, taken from that checker's adapter in the repository (checkers/<id>/install.sh and checkers/<id>/checker.toml).",
+  "6. Tell me to confirm a final result with Java TLC. Passing 25 benchmark models does not prove a checker correct.",
+  "",
+  "If this repository has no .tla file, say so and stop.",
+].join("\n");
 
 /**
  * Writes the website's data from the recorded run in results/boat: data.json, llms.txt and report.md
@@ -286,7 +312,7 @@ export function site() {
     meta, scenarios: scenarios.map(id => ({ id, ...scenarioMeta[id], count: models.filter(m => m.scenario === id).length })),
     models, checkers, headlines: Object.fromEntries(res.workers.map(w => [w, headlines(res,checkers,w)])),
     ...matrix(res,order), excluded: excluded(),
-    agent_prompt: "Inspect the .tla and .cfg files in this repo and check whether they use temporal properties, symmetry reduction, or large state spaces. Fetch llms.txt and data.json from this benchmark, then recommend the fastest TLA+ model checker with zero wrong answers for my specs. Warn me about any checker with silent wrong answers, AOT build overhead, or missing features, and remind me to cross-check final results with Java TLC.",
+    agent_prompt: agentPrompt,
   };
   const dir = join(root,"site/public");
   mkdirSync(dir,{ recursive: true });

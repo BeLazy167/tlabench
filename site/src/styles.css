@@ -26,7 +26,7 @@
   --legend-s: 72%;
   --legend-l: 79%;
   --best-line: #1f4d2c;
-  --gold: #d69e14;
+  --gold: #946a00;
   --shadow: 0 10px 40px rgb(10 14 22 / 18%);
 
   --font-display: "Funnel Display", "Inter", system-ui, sans-serif;
@@ -201,6 +201,7 @@ pre {
 }
 
 .caption {
+  max-width: 78ch;
   margin: 14px 0 0;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -242,7 +243,7 @@ pre {
 
 .brand-v {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0;
   color: var(--muted);
 }
@@ -255,6 +256,9 @@ pre {
 }
 
 .toplinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--fg);
   font-size: 14px;
 }
@@ -352,6 +356,7 @@ pre {
 .kpi-checker {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
   color: var(--fg);
   font-size: 14px;
 }
@@ -540,6 +545,7 @@ pre {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  min-height: 24px;
   margin-top: 8px;
   padding: 0;
   border: 0;
@@ -550,8 +556,12 @@ pre {
 }
 
 .caret {
-  font-size: 10px;
+  display: inline-flex;
   transition: transform 120ms ease-out;
+}
+.caret svg {
+  width: 10px;
+  height: 10px;
 }
 
 .caret.is-open {
@@ -724,14 +734,14 @@ table {
 }
 
 .th-sub {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--muted);
   white-space: nowrap;
 }
 
 .th-sort {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -758,12 +768,12 @@ table {
 
 .star {
   margin-left: 3px;
-  color: var(--muted);
+  color: color-mix(in oklab, var(--fg) 78%, transparent);
 }
 
 .ref-tag {
   margin-left: 8px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -781,12 +791,15 @@ table {
   background: var(--wrong-bg);
   color: var(--wrong-fg);
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 18px;
 }
 
 .badge-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   padding: 0;
   border: 0;
   background: none;
@@ -836,14 +849,13 @@ table {
 
 .frac {
   margin-right: auto;
-  color: var(--muted);
-  font-size: 11px;
+  color: color-mix(in oklab, var(--fg) 78%, transparent);
+  font-size: 12px;
 }
 
 .cell-wrong .frac,
 .cell-problem .frac {
   color: inherit;
-  opacity: 0.8;
 }
 
 .has-heat td.heat {
@@ -867,7 +879,7 @@ td.cell-wrong {
 
 .wrong-mark {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -913,7 +925,7 @@ td.cell-empty {
 .tick {
   fill: var(--muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .axis-label {
@@ -981,7 +993,7 @@ td.cell-empty {
 
 .tooltip-hint {
   margin-top: 2px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ---------- leaderboards ---------- */
@@ -1018,7 +1030,7 @@ td.cell-empty {
 }
 
 .board-head small {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .board-row > span {
@@ -1089,12 +1101,14 @@ td.cell-empty {
 }
 
 .gold-star {
+  display: inline-flex;
   flex: none;
   width: 16px;
   color: var(--gold);
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1;
+}
+.gold-star svg {
+  width: 14px;
+  height: 14px;
 }
 
 .multiples-grid {
@@ -1233,7 +1247,7 @@ td.cell-empty {
 .compare td small {
   display: block;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--muted);
 }
@@ -1331,7 +1345,7 @@ td.cell-empty {
 
 .build-head .mono-note {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .build-name {
@@ -1403,9 +1417,13 @@ td.cell-empty {
 }
 
 .repo-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -1434,7 +1452,7 @@ td.cell-empty {
   display: block;
   margin-top: 4px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   overflow-wrap: anywhere;
 }
@@ -1463,7 +1481,7 @@ td.cell-empty {
   min-width: 0;
 }
 
-.excluded-item h4 {
+.excluded-item h3 {
   margin: 0 0 4px;
   font-family: var(--font-mono);
   font-size: 13px;
@@ -1499,7 +1517,7 @@ td.cell-empty {
   padding: 10px;
   overflow-x: auto;
   background: var(--tint-strong);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   white-space: pre;
 }
@@ -1952,7 +1970,7 @@ td.cell-empty {
     content: attr(data-label);
     display: block;
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
   }
 
@@ -2100,5 +2118,68 @@ td.cell-empty {
 
   .checkers-table tbody {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- access ---------- */
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+.footer-brand .brand-v {
+  color: var(--footer-muted);
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+::selection {
+  background: color-mix(in oklab, var(--link) 28%, transparent);
+}
+
+/* A finger needs a larger target than a mouse pointer. */
+@media (pointer: coarse) {
+  .toplinks a,
+  .footer-links a,
+  .more,
+  .badge-btn,
+  .repo-link,
+  .kpi-checker {
+    min-height: 44px;
+  }
+  .pill,
+  .theme-btn {
+    min-height: 40px;
+  }
+}
+
+/* Below 340px the chart keeps its 320px drawing and scrolls inside its own box. */
+@media (max-width: 340px) {
+  .chart {
+    overflow-x: auto;
   }
 }

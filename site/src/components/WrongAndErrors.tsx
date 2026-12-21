@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { BenchData, CellRef, ProblemCell, Workers } from "../types";
 import { joinList, workersLabel } from "../lib/data";
-import { MoreToggle } from "./ui";
+import { CaretIcon, MoreToggle } from "./ui";
 
 const TOP_ERRORS = 8;
 
@@ -112,7 +112,7 @@ function ErrorCard({ d, onOpen }: { d: BenchData; onOpen: (c: CellRef) => void }
                   {r.timeouts} timeout{r.timeouts === 1 ? "" : "s"}
                 </span>
                 <span className={`caret${isOpen ? " is-open" : ""}`} aria-hidden="true">
-                  ▾
+                  <CaretIcon />
                 </span>
               </button>
               {isOpen && (

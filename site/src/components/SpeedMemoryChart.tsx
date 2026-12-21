@@ -186,7 +186,7 @@ export function SpeedMemoryChart({ d, w, rows, onOpen }: { d: BenchData; w: Work
                       }
                     }}
                   >
-                    <circle cx={p.x} cy={p.y} r={10} className="hit" />
+                    <circle cx={p.x} cy={p.y} r={12} className="hit" />
                     <circle
                       cx={p.x}
                       cy={p.y}
