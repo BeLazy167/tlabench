@@ -2220,3 +2220,263 @@ dd {
 .static-main td:nth-child(n + 4) {
   text-align: right;
 }
+
+/* ---------- hero: the page checks a TLA+ model ---------- */
+
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+}
+.mc {
+  min-width: 0;
+  max-width: 480px;
+}
+.mc-spec {
+  margin: 0 0 6px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.tla-def {
+  color: var(--fg);
+  font-weight: 500;
+}
+.mc-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.mc-edge {
+  stroke: var(--line);
+  stroke-width: 1.25;
+  opacity: 0;
+  transition:
+    opacity 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    stroke 220ms,
+    stroke-width 220ms;
+}
+.mc-edge.is-on {
+  opacity: 1;
+}
+.mc-edge.is-trace {
+  stroke: var(--wrong-fg);
+  stroke-width: 2.25;
+}
+.mc-node {
+  opacity: 0;
+  transition: opacity 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mc-node.is-on {
+  opacity: 1;
+}
+.mc-node circle {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 1.25;
+  transition:
+    fill 220ms,
+    stroke 220ms,
+    stroke-width 220ms;
+}
+.mc-node text {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  transition: fill 220ms;
+}
+/* The state the search reached last: the frontier. */
+.mc-node.is-new circle {
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.mc-node.is-new text {
+  fill: var(--fg);
+}
+.mc-node.is-trace circle {
+  stroke: var(--wrong-fg);
+  stroke-width: 2.25;
+}
+.mc-node.is-trace text {
+  fill: var(--wrong-fg);
+}
+.mc-node.is-bad.is-trace circle {
+  fill: var(--wrong-bg);
+}
+.mc-status,
+.mc-trace,
+.mc-foot {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.mc-status,
+.mc-trace {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.mc-status {
+  min-height: 3.2em;
+}
+@media (min-width: 1040px) {
+  .hero .kpi-head {
+    margin-top: 28px;
+  }
+}
+.mc-error {
+  color: var(--wrong-fg);
+  font-weight: 500;
+}
+.mc-trace {
+  min-height: 3.2em;
+}
+.mc-trace > span {
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.mc-trace > span.is-on {
+  opacity: 1;
+  color: var(--wrong-fg);
+}
+.mc-foot {
+  color: var(--muted);
+}
+.mc-foot a {
+  color: var(--link);
+}
+.mc-replay {
+  min-height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 12px;
+  cursor: pointer;
+}
+.mc-replay:disabled {
+  display: none;
+}
+@media (min-width: 1040px) {
+  .hero-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+    gap: 56px;
+    align-items: start;
+  }
+  .mc {
+    margin-top: 40px;
+  }
+  .hero-words .prompt-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-edge,
+  .mc-node,
+  .mc-node circle,
+  .mc-node text,
+  .mc-trace > span {
+    transition: none;
+  }
+}
+@media (pointer: coarse) {
+  .mc-replay {
+    min-height: 44px;
+  }
+}
+
+/* ---------- the benchmark's rules, written in TLA+ ---------- */
+
+.tla-rule {
+  /* Positioned, so the hidden plain-words text stays inside this box and cannot widen the page. */
+  position: relative;
+  margin: 0 0 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tla-rule code {
+  font: inherit;
+}
+
+/* ---------- the largest model as a race ---------- */
+
+.race {
+  margin-top: 24px;
+}
+.race-clock {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+.race-rows {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.race-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr) 6.5rem 4.5rem;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+}
+.race-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.race-track {
+  height: 10px;
+  overflow: hidden;
+  background: var(--tint-strong);
+}
+.race-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+}
+.race-count,
+.race-time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.race-count {
+  color: var(--fg);
+}
+.race-time {
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .race-row {
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    row-gap: 3px;
+  }
+  .race-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .race-time {
+    display: none;
+  }
+}

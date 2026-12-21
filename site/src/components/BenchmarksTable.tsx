@@ -19,7 +19,7 @@ import {
   sum,
   wr,
 } from "../lib/data";
-import { Check, SectionHead, Swatch, WrongBadge } from "./ui";
+import { Check, SectionHead, Swatch, TlaRule, WrongBadge } from "./ui";
 
 type Mode = "speed" | "time" | "memory";
 
@@ -292,6 +292,11 @@ export function BenchmarksTable({
   return (
     <section id="benchmarks" className="section" aria-labelledby="benchmarks-title">
       <SectionHead id="benchmarks" title="Benchmarks" />
+      <TlaRule
+        name="Timed(c, m)"
+        body={"\\A r \\in Runs(c, m) : Answer(r) = Expected(m)"}
+        words="A checker is timed on a model only when every one of its runs gives the expected answer."
+      />
       <p className="mono-note">
         {runsPhrase(d)} · whole process wall clock · {d.meta.machine.logical_cpus} cores
       </p>

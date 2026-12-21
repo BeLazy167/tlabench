@@ -1,6 +1,7 @@
 import type { BenchData, Workers } from "../types";
 import { fmtInt, joinList, ran, runsPhrase, shortCpu, updatedDate, workersLabel, KEY } from "../lib/data";
 import { useCopy, type Theme } from "../lib/hooks";
+import { HeroCheck } from "./HeroCheck";
 import { Swatch } from "./ui";
 
 const THEME_LABEL: Record<Theme, string> = { auto: "Auto", light: "Light", dark: "Dark" };
@@ -33,6 +34,8 @@ export function Hero({ d, w, theme, onTheme }: { d: BenchData; w: Workers; theme
           </nav>
         </div>
 
+        <div className="hero-top">
+          <div className="hero-words">
         <h1 id="top">TLA+ model checker benchmarks</h1>
         <p className="hero-lede">
           {meta.checker_count} checker entries, benchmarked side by side on {meta.model_count} pinned TLA+ models at{" "}
@@ -44,6 +47,9 @@ export function Hero({ d, w, theme, onTheme }: { d: BenchData; w: Workers; theme
             {copied ? "Copied!" : "Copy a prompt for your AI agent"}
           </button>
           <p className="prompt-hint">Paste it into Claude Code, Cursor, Codex or ChatGPT in your repo to ask which checker suits your specs.</p>
+        </div>
+          </div>
+          <HeroCheck d={d} />
         </div>
 
         <p className="kpi-head">
