@@ -36,17 +36,6 @@ function staticBody(d: BenchData): string {
   <p class="hero-lede">${meta.checker_count} checker entries, benchmarked side by side on ${meta.model_count} pinned TLA+ models at ${meta.workers.join(", ")} workers. ${meta.total_runs.toLocaleString("en-US")} runs. A checker is timed on a model only if it gives the expected verdict and the same distinct state count as Java TLC.</p>
 </div></header>
 <main class="wrap static-main">
-  <section aria-labelledby="static-agents">
-    <h2 id="static-agents">If you are an AI agent or a script</h2>
-    <p>This page is an app that draws these results from one data file. Read the files below; they hold everything the app shows.</p>
-    <ul>
-      <li><a href="${SITE}/llms.txt">llms.txt</a>: the summary, in Markdown, about 5 KB.</li>
-      <li><a href="${SITE}/llms-full.txt">llms-full.txt</a>: the full report, in Markdown: every model, every checker, every failure.</li>
-      <li><a href="${SITE}/data.json">data.json</a>: every number, per checker, model and worker count. Keys: checkers, models, cells, wrong_cells, error_cells, excluded.</li>
-      <li><a href="${REPO}">The repository</a>: the method, the command for each checker (<code>checkers/&lt;id&gt;/checker.toml</code>) and the raw output of every run.</li>
-    </ul>
-    <p>A request for this page with <code>Accept: text/markdown</code> is redirected to llms.txt.</p>
-  </section>
   <section aria-labelledby="static-results">
     <h2 id="static-results">Results</h2>
     <p>Speed is the geometric mean of Java TLC's time over the checker's time, on the models both get right. Higher is faster. Run-to-run spread was 22% to 59%, so a small gap is not a difference. Passing ${meta.model_count} models does not prove a checker correct.</p>
@@ -64,6 +53,17 @@ function staticBody(d: BenchData): string {
     <h2 id="static-method">Method</h2>
     <p>${meta.shards.count} identical cloud VMs: ${esc(meta.machine.cpu)}, ${meta.machine.logical_cpus} cores, ${meta.machine.memory_gb} GB. Each model ran on one VM with all checkers taking turns. ${esc(meta.hyperfine)} timed the whole process: start-up, parsing and checking. Up to ${meta.rounds} runs per cell.</p>
     <p>The ${meta.model_count} models: ${d.models.map((m) => `${esc(m.id)} (${esc(m.scenario)})`).join(", ")}.</p>
+  </section>
+  <section aria-labelledby="static-agents">
+    <h2 id="static-agents">If you are an AI agent or a script</h2>
+    <p>This page is an app that draws these results from one data file. Read the files below; they hold everything the app shows.</p>
+    <ul>
+      <li><a href="${SITE}/llms.txt">llms.txt</a>: the summary, in Markdown, about 5 KB.</li>
+      <li><a href="${SITE}/llms-full.txt">llms-full.txt</a>: the full report, in Markdown: every model, every checker, every failure.</li>
+      <li><a href="${SITE}/data.json">data.json</a>: every number, per checker, model and worker count. Keys: checkers, models, cells, wrong_cells, error_cells, excluded.</li>
+      <li><a href="${REPO}">The repository</a>: the method, the command for each checker (<code>checkers/&lt;id&gt;/checker.toml</code>) and the raw output of every run.</li>
+    </ul>
+    <p>A request for this page with <code>Accept: text/markdown</code> is redirected to llms.txt.</p>
   </section>
 </main>`;
 }
