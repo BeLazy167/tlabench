@@ -309,7 +309,7 @@ export function BenchmarksTable({
       </div>
 
       <div className={`scroll bench-scroll${allModels ? " is-wide" : ""}`}>
-        <table className={`bench${heat ? " has-heat" : ""}`}>
+        <table className={`bench${heat ? " has-heat" : ""}`} aria-label="Benchmark results, one row per checker">
           <thead>
             <tr className="group-row">
               <th rowSpan={2} className="th-checker sticky-col" scope="col">

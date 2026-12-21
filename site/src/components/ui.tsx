@@ -52,13 +52,31 @@ export function Pill({
   );
 }
 
-/** "Show all N ▾" link-style toggle. */
+/** Downward chevron for disclosure toggles. It rotates when its toggle is open. */
+export function CaretIcon() {
+  return (
+    <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 3.5 5 6.5 8 3.5" />
+    </svg>
+  );
+}
+
+/** Five-point star outline that marks the fastest checker with every model right. */
+export function StarIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M8 1.8 9.9 5.9l4.4.5-3.3 3 .9 4.4L8 11.6l-3.9 2.2.9-4.4-3.3-3 4.4-.5z" />
+    </svg>
+  );
+}
+
+/** "Show all N" link-style toggle with a chevron. */
 export function MoreToggle({ open, onToggle, label }: { open: boolean; onToggle: () => void; label: string }) {
   return (
     <button type="button" className="more" aria-expanded={open} onClick={onToggle}>
       {open ? "Show fewer" : label}
       <span className={`caret${open ? " is-open" : ""}`} aria-hidden="true">
-        ▾
+        <CaretIcon />
       </span>
     </button>
   );

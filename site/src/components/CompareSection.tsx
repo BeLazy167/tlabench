@@ -173,7 +173,7 @@ export function CompareSection({ d, w, ids, onChange }: { d: BenchData; w: Worke
         Each multiple compares with {first.name} · bold is the better of the {chosen.length === 2 ? "two" : "three"}
       </p>
       <div className="scroll">
-        <table className="compare">
+        <table className="compare" aria-label="Side by side comparison of the selected checkers">
           <thead>
             <tr>
               <th scope="col">Metric</th>

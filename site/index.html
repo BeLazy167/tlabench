@@ -8,9 +8,22 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="alternate" type="application/json" href="./data.json" />
     <link rel="alternate" type="text/markdown" href="./llms.txt" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" />
+    <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/funnel-display-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#181e29" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://tlabench.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="tlabench" />
+    <meta property="og:url" content="https://tlabench.vercel.app/" />
+    <meta property="og:title" content="tlabench: TLA+ model checker benchmarks" />
+    <meta property="og:description" content="28 TLA+ model checker entries on the same 25 models. Correctness first, then speed. 10 got every model right." />
+    <meta property="og:image" content="https://tlabench.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="tlabench: 28 TLA+ model checker entries benchmarked on 25 models" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://tlabench.vercel.app/og.png" />
     <script>
       (function () {
         var t = localStorage.getItem("tlabench-theme");

@@ -77,7 +77,10 @@ function Page({ d }: { d: BenchData }) {
 
   return (
     <>
-      <div className="page">
+      <div className="page" inert={drawer !== null}>
+      <a className="skip-link" href="#main">
+        Skip to the benchmarks
+      </a>
       <Hero d={d} w={w} theme={theme} onTheme={nextTheme} />
       <div className="sticky">
         <nav className="section-nav" aria-label="Sections">
@@ -109,7 +112,7 @@ function Page({ d }: { d: BenchData }) {
           </div>
         </div>
       </div>
-      <main className="wrap">
+      <main className="wrap" id="main">
         <BenchmarksTable d={d} w={w} rows={visible} onOpen={setDrawer} />
         <SpeedMemoryChart d={d} w={w} rows={visible} onOpen={setDrawer} />
         <Leaderboards d={d} w={w} rows={visible} />
