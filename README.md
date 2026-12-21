@@ -2,7 +2,7 @@
 
 This repository compares 28 TLA+ model checker entries across 25 models in six scenarios, with Java TLC v1.8.0 as the reference. Every checker runs at a pinned version on the same machine, and `hyperfine` times the whole process.
 
-- Results as a website: https://tlabench.vercel.app
+- Results as a website: https://tlabench.vercel.app/gh
 - Results as a report: [results/boat/REPORT.md](results/boat/REPORT.md), with the raw output of every run in `results/boat/logs/`
 - Add your checker or dispute a result: [CONTRIBUTING.md](CONTRIBUTING.md)
 
