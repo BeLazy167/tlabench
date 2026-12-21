@@ -61,15 +61,6 @@ export function CaretIcon() {
   );
 }
 
-/** Five-point star outline that marks the fastest checker with every model right. */
-export function StarIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-      <path d="M8 1.8 9.9 5.9l4.4.5-3.3 3 .9 4.4L8 11.6l-3.9 2.2.9-4.4-3.3-3 4.4-.5z" />
-    </svg>
-  );
-}
-
 /** "Show all N" link-style toggle with a chevron. */
 export function MoreToggle({ open, onToggle, label }: { open: boolean; onToggle: () => void; label: string }) {
   return (

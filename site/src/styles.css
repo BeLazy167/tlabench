@@ -26,7 +26,9 @@
   --legend-s: 72%;
   --legend-l: 79%;
   --best-line: #1f4d2c;
-  --gold: #946a00;
+  --rank: #8d96a6;
+  --rank-pale: #cbd1da;
+  --rank-track: #e6e9ee;
   --shadow: 0 10px 40px rgb(10 14 22 / 18%);
 
   --font-display: "Funnel Display", "Inter", system-ui, sans-serif;
@@ -59,7 +61,9 @@
     --legend-s: 62%;
     --legend-l: 50%;
     --best-line: #86efac;
-    --gold: #f5c451;
+    --rank: #6b768a;
+    --rank-pale: #3b4454;
+    --rank-track: #20252f;
     --shadow: 0 10px 40px rgb(0 0 0 / 50%);
   }
 }
@@ -88,7 +92,9 @@
   --legend-s: 62%;
   --legend-l: 50%;
   --best-line: #86efac;
-  --gold: #f5c451;
+  --rank: #6b768a;
+  --rank-pale: #3b4454;
+  --rank-track: #20252f;
   --shadow: 0 10px 40px rgb(0 0 0 / 50%);
 }
 
@@ -1055,12 +1061,58 @@ td.cell-empty {
   text-overflow: ellipsis;
 }
 
-/* Every row keeps the star's space free, so all bars share one scale. */
-.board-bar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding-right: 24px;
+/* One colour for the winner, one for the rest, and a pale one for checkers that failed a model. */
+.rank-track {
+  display: block;
+  flex: 1;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--rank-track);
+}
+
+.rank-fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--rank);
+}
+
+/* Bars grow in the first time a card is on screen, and slide when the workers or the filter change. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .rank-fill {
+    transform-origin: left;
+    transition:
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 450ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms;
+  }
+
+  .card:not(.is-seen) .rank-fill {
+    transform: scaleX(0);
+  }
+
+  .run-range {
+    transition: opacity 120ms;
+  }
+}
+
+.is-winner .rank-fill {
+  background: var(--link);
+}
+
+.is-partial .rank-fill {
+  background: var(--rank-pale);
+}
+
+.is-winner .board-name,
+.is-winner .num {
+  font-weight: 600;
+}
+
+.is-partial .board-name,
+.is-partial .num {
+  color: var(--muted);
 }
 
 .bar-track {
@@ -1085,70 +1137,127 @@ td.cell-empty {
   opacity: 0.4;
 }
 
-.whisker {
-  position: absolute;
-  top: 50%;
-  height: 7px;
-  border-left: 1.5px solid var(--fg);
-  border-right: 1.5px solid var(--fg);
-  transform: translateY(-50%);
-}
-
-.whisker::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  border-top: 1.2px solid var(--fg);
-}
-
-.gold-star {
-  position: absolute;
-  right: 0;
-  display: inline-flex;
-  width: 16px;
-  color: var(--gold);
-}
-.gold-star svg {
-  width: 14px;
-  height: 14px;
-}
-
 .multiples-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
 }
 
-.multiple-head,
-.multiple-row {
-  display: grid;
-  grid-template-columns: minmax(7rem, 1.1fr) minmax(4rem, 1.6fr) 4.2rem 3.2rem;
-  column-gap: 12px;
-  align-items: center;
+.multiple {
+  padding-bottom: 16px;
 }
 
 .multiple-head {
-  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
 }
 
 .multiple-head h4 {
   margin: 0;
-  font-size: 16px;
-  font-weight: 500;
-  grid-column: 1 / 3;
+  font-size: 17px;
+  font-weight: 600;
 }
 
-.multiple-head span {
-  font-family: var(--font-body);
-  font-size: 12px;
+.multiple-head p {
+  margin: 0;
+  font-size: 13px;
   color: var(--muted);
 }
 
+.multiple-win {
+  text-align: right;
+}
+
+.multiple-win strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.multiple-win small {
+  margin-left: 4px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.multiple-win p {
+  margin-top: 5px;
+}
+
 .multiple-row {
-  min-height: 24px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.4rem minmax(3rem, 1fr) 4.6rem;
+  column-gap: 14px;
+  align-items: center;
+  min-height: 30px;
+}
+
+.multiple-row .board-name {
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.multiple-row .num {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* The mark hangs outside the column, so the numbers stay aligned. */
+.check-only {
+  position: absolute;
+  left: 100%;
+}
+
+.multiple-split {
+  margin: 12px 0 4px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
   font-size: 13px;
+  color: var(--muted);
+}
+
+.multiple-split.is-first {
+  margin-top: 0;
+}
+
+/* The fastest and slowest run: a label over the bar on hover or focus, a second line when the card is open. */
+.run-range {
+  position: absolute;
+  right: calc(4.6rem + 14px);
+  z-index: 1;
+  padding: 1px 8px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.multiple-row:hover .run-range,
+.multiple-row:focus .run-range {
+  opacity: 1;
+}
+
+.run-range.is-open {
+  position: static;
+  grid-column: 2 / 4;
+  margin-top: -4px;
+  padding: 0 0 4px;
+  background: none;
+  color: var(--muted);
+  text-align: right;
+  opacity: 1;
 }
 
 /* ---------- compare ---------- */
@@ -2091,10 +2200,9 @@ td.cell-empty {
     display: none;
   }
 
-  .multiple-head,
   .multiple-row {
-    grid-template-columns: minmax(6.5rem, 1.2fr) minmax(3rem, 1fr) 3.6rem 2.8rem;
-    column-gap: 8px;
+    grid-template-columns: 7rem minmax(3rem, 1fr) 4.6rem;
+    column-gap: 10px;
   }
 
   .wrong-row {
