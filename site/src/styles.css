@@ -1055,11 +1055,12 @@ td.cell-empty {
   text-overflow: ellipsis;
 }
 
+/* Every row keeps the star's space free, so all bars share one scale. */
 .board-bar {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  padding-right: 24px;
 }
 
 .bar-track {
@@ -1103,8 +1104,9 @@ td.cell-empty {
 }
 
 .gold-star {
+  position: absolute;
+  right: 0;
   display: inline-flex;
-  flex: none;
   width: 16px;
   color: var(--gold);
 }

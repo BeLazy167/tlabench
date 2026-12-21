@@ -247,7 +247,7 @@ function SmallMultiples({ d, w, rows }: { d: BenchData; w: Workers; rows: Checke
       </div>
       <p className="caption">
         Bars show the {runsPhrase(d)} at {workersLabel(w)}. The whisker spans the fastest and slowest run, and spread is that gap divided by the
-        median.
+        median. Pale bars are checkers that do not pass {d.meta.model_count}/{d.meta.model_count}. The star marks the fastest checker that does. * check time only.
       </p>
       <MoreToggle open={allModels} onToggle={() => setAllModels((s) => !s)} label={`Show all ${d.meta.model_count} models`} />
     </div>
