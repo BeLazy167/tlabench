@@ -2183,3 +2183,40 @@ dd {
     overflow-x: auto;
   }
 }
+
+/* ---------- static results in index.html, shown until the app draws ---------- */
+
+.static-main {
+  padding-block: 32px 64px;
+}
+.static-main h2 {
+  margin: 40px 0 10px;
+  font-size: 22px;
+}
+.static-main p,
+.static-main li {
+  max-width: 78ch;
+  line-height: 1.6;
+}
+.static-main table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.static-main caption {
+  padding-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+.static-main th,
+.static-main td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+}
+.static-main td:nth-child(n + 4) {
+  text-align: right;
+}

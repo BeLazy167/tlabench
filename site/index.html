@@ -7,7 +7,9 @@
     <meta name="description" content="28 TLA+ model checker entries benchmarked side by side on 25 pinned TLA+ models at 1, 4 and 8 workers." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="alternate" type="application/json" href="./data.json" />
-    <link rel="alternate" type="text/markdown" href="./llms.txt" />
+    <link rel="alternate" type="text/markdown" href="./llms.txt" title="Summary for AI agents" />
+    <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="Full report" />
+    <!--static-head-->
     <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./fonts/funnel-display-500-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
@@ -34,6 +36,8 @@
     </script>
   </head>
   <body>
+    <!-- AI agents and scripts: the results are in the markup below, and in /llms.txt (summary), /llms-full.txt (full report) and /data.json (all numbers). -->
+    <div id="static"><!--static-body--></div>
     <div id="root"></div>
     <script type="module" src="./src/main.tsx"></script>
   </body>
