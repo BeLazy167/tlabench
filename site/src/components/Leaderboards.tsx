@@ -1,4 +1,4 @@
-import { useState, type RefObject } from "react";
+import { useRef, useState, type RefObject } from "react";
 import type { BenchData, Checker, Model, PassCell, Workers } from "../types";
 import {
   biggestModel,
@@ -15,6 +15,8 @@ import {
   wr,
 } from "../lib/data";
 import { useInView } from "../lib/hooks";
+import { glide } from "../lib/priority";
+import { PriorityList } from "./PriorityList";
 import { RaceReplay } from "./RaceReplay";
 import { MoreToggle, Pill, SectionHead } from "./ui";
 
@@ -137,11 +139,20 @@ function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker
   const all = metrics(d, w);
   const [picked, setPicked] = useState<string[]>(["all1", "all8"]);
   const [showAll, setShowAll] = useState(false);
-  const active = all.filter((m) => picked.includes(m.id));
+  const active = picked.flatMap((id) => all.find((m) => m.id === id) ?? []);
+  // Of n metrics, the first counts n times as much as the last.
+  const weight = (i: number) => (active.length - i) / ((active.length * (active.length + 1)) / 2);
+  const grid = useRef<HTMLDivElement>(null);
   const total = d.meta.model_count;
 
-  const toggle = (id: string) =>
-    setPicked((p) => (p.includes(id) ? (p.length > 1 ? p.filter((x) => x !== id) : p) : [...p, id]));
+  // Rows have no box of their own (display: contents), so each cell slides.
+  const cells = () =>
+    [...(grid.current?.querySelectorAll<HTMLElement>("[data-cell]") ?? [])].map((el) => ({ key: el.dataset.cell ?? "", el }));
+  const rank = (next: string[]) => glide(cells, () => setPicked(next));
+  const toggle = (id: string) => {
+    if (!picked.includes(id)) rank([...picked, id]);
+    else if (picked.length > 1) rank(picked.filter((x) => x !== id));
+  };
 
   const ranked = rows.filter((c) => active.every((m) => m.get(c) !== null));
   const unranked = rows.filter((c) => !ranked.includes(c));
@@ -152,11 +163,11 @@ function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker
     }),
   );
   const score = (c: Checker) =>
-    active.reduce((acc, m) => {
+    active.reduce((acc, m, i) => {
       const v = m.get(c) ?? 0;
       const b = best.get(m.id) ?? 1;
-      return acc + (m.higher ? (b > 0 ? v / b : 0) : v > 0 ? b / v : 0);
-    }, 0) / active.length;
+      return acc + weight(i) * (m.higher ? (b > 0 ? v / b : 0) : v > 0 ? b / v : 0);
+    }, 0);
   const order = [...ranked].sort((a, b) => score(b) - score(a));
   const winnerId = order.find((c) => isFull(d, c, w))?.id;
   const visible = showAll ? order : order.slice(0, TOP);
@@ -166,8 +177,8 @@ function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker
     <div ref={ref} className={`card board${seen}`}>
       <h3 className="card-title">Leaderboard</h3>
       <p className="card-note">
-        Pick the metrics that matter to you. The bar is the average of how close each checker gets to the best on each picked metric, so a full bar
-        means best on all of them.
+        Pick the metrics that matter to you, then drag them into order. The first counts most. The bar is the weighted average of how close each
+        checker gets to the best on each picked metric, so a full bar means best on all of them.
       </p>
       <div className="metric-pills" role="group" aria-label="Metrics">
         {all.map((m) => (
@@ -177,8 +188,10 @@ function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker
         ))}
       </div>
 
+      <PriorityList items={active.map((m, i) => ({ id: m.id, label: m.label, weight: weight(i) }))} onChange={rank} />
+
       <div className="scroll">
-        <div className="board-grid" style={{ gridTemplateColumns: gridCols }} role="table" aria-label="Leaderboard">
+        <div ref={grid} className="board-grid" style={{ gridTemplateColumns: gridCols }} role="table" aria-label="Leaderboard">
           <div className="board-head" role="row">
             <span role="columnheader">Checker</span>
             <span role="columnheader">Score</span>
@@ -193,17 +206,17 @@ function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker
             const full = isFull(d, c, w);
             return (
               <div className={`board-row${barClass(full, c.id === winnerId)}`} role="row" key={c.id}>
-                <span role="cell" className="board-name">
+                <span role="cell" className="board-name" data-cell={`${c.id} name`}>
                   {c.name}
                 </span>
-                <span role="cell" className="board-bar">
+                <span role="cell" className="board-bar" data-cell={`${c.id} score`}>
                   <RankBar share={score(c)} />
                 </span>
                 {active.map((m) => {
                   const v = m.get(c);
                   const isBest = v !== null && v === best.get(m.id);
                   return (
-                    <span role="cell" className={`num${full ? "" : " is-muted"}${isBest ? " strong" : ""}`} key={m.id}>
+                    <span role="cell" className={`num${full ? "" : " is-muted"}${isBest ? " strong" : ""}`} key={m.id} data-cell={`${c.id} ${m.id}`}>
                       {v === null ? "" : m.fmt(v)}
                       {m.checkOnly && c.has_prepare_time && "*"}
                     </span>

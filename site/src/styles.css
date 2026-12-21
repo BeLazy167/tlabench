@@ -1013,6 +1013,58 @@ td.cell-empty {
   margin-bottom: 18px;
 }
 
+.priority {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.priority-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.priority-item:hover {
+  border-color: var(--muted);
+}
+
+.priority-item[data-moving] {
+  border-color: var(--link);
+  box-shadow: var(--shadow);
+}
+
+.priority-item[data-dragging] {
+  position: relative;
+  z-index: 2;
+  translate: var(--drag-x, 0) var(--drag-y, 0);
+  cursor: grabbing;
+}
+
+.priority-grip {
+  width: 10px;
+  height: 16px;
+  fill: var(--muted);
+}
+
+.priority-weight {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .board-grid {
   display: grid;
   min-width: 560px;
