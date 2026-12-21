@@ -20,6 +20,8 @@ export function Footer({ d }: { d: BenchData }) {
             </p>
           </div>
           <nav className="footer-links" aria-label="Downloads">
+            <a href="https://github.com/BeLazy167/tlabench">GitHub</a>
+            <a href="https://github.com/BeLazy167/tlabench/blob/main/CONTRIBUTING.md">Add a checker</a>
             <a href="./report.md">report.md</a>
             <a href="./data.json">data.json</a>
             <a href="./llms.txt">llms.txt</a>

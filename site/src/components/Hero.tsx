@@ -21,6 +21,8 @@ export function Hero({ d, w, theme, onTheme }: { d: BenchData; w: Workers; theme
           </a>
           <nav className="toplinks" aria-label="Resources">
             <a href="#questions">Questions</a>
+            <a href="https://github.com/BeLazy167/tlabench">GitHub</a>
+            <a href="https://github.com/BeLazy167/tlabench/blob/main/CONTRIBUTING.md">Add a checker</a>
             <a href="./report.md">report.md</a>
             <a href="./data.json">data.json</a>
             <a href="./llms.txt">llms.txt</a>
