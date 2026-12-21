@@ -54,8 +54,14 @@ export function App() {
     };
   }, []);
 
+  // index.html ships the results as static markup. It stays on screen while data.json loads,
+  // so nobody sees a blank page, and it leaves when the app is ready to draw.
+  useEffect(() => {
+    if (data) document.getElementById("static")?.remove();
+  }, [data]);
+
   if (failed) return <p className="load-state">Could not load data.json: {failed}</p>;
-  if (!data) return <p className="load-state">Loading benchmark data…</p>;
+  if (!data) return null;
   return <Page d={data} />;
 }
 

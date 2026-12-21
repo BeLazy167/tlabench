@@ -1,0 +1,8 @@
+# tlabench is public data. Every crawler and AI agent may read all of it.
+User-agent: *
+Allow: /
+
+# Start here: a Markdown summary written for AI agents.
+# https://tlabench.vercel.app/llms.txt
+
+Sitemap: https://tlabench.vercel.app/sitemap.xml

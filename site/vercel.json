@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/llms-full.txt",
+      "destination": "/report.md"
+    },
+    {
+      "source": "/index.md",
+      "destination": "/llms.txt"
+    },
+    {
+      "source": "/.well-known/llms.txt",
+      "destination": "/llms.txt"
+    },
+    {
       "source": "/x",
       "destination": "/index.html"
     },
@@ -39,6 +51,42 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/(data.json|llms.txt|llms-full.txt|report.md|index.md)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\", </data.json>; rel=\"alternate\"; type=\"application/json\""
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/llms.txt",
+      "permanent": false
     }
   ]
 }
