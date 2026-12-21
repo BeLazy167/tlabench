@@ -35,8 +35,8 @@ Each file in `specs/` is a short example of a bug from this work. Java TLC 1.8.0
 
 | Spec | Checker | TLC | Checker's answer |
 |---|---|---|---|
-| `Square.tla` | taehoon-tla-rs v0.0.2 | invariant violated | no error |
-| `Nested.tla` | tlc-rs v0.4.0 | no error | internal error, "RefCell already borrowed" |
+| `Square.tla` | taehoon-tla-rs v0.0.2 | invariant violated | no error, [taehoon1lee/tla-rs#7](https://github.com/taehoon1lee/tla-rs/issues/7) |
+| `Nested.tla` | tlc-rs v0.4.0 | no error | internal error, "RefCell already borrowed", [samuraisatoshi/tlc-rs#119](https://github.com/samuraisatoshi/tlc-rs/issues/119) |
 | `Recursive.tla` | tla-ts 0.0.22 | no error | parse error, [aidenybai/tla-ts#2501](https://github.com/aidenybai/tla-ts/issues/2501) |
 
 ## Run it again
