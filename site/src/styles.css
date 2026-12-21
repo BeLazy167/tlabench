@@ -755,10 +755,12 @@ table {
 }
 
 .bench tbody th.td-checker {
+  min-width: 150px;
+  max-width: 172px;
   padding: 6px 6px 6px 8px;
   font-weight: 400;
+  line-height: 1.35;
   text-align: left;
-  white-space: nowrap;
   background: var(--tint);
 }
 
@@ -778,14 +780,14 @@ table {
 }
 
 .bench td.td-correct {
-  padding: 6px 8px;
+  padding: 6px 6px;
   white-space: nowrap;
   font-size: 13px;
 }
 
 .wrong-badge {
   display: inline-block;
-  margin-right: 8px;
+  margin-right: 6px;
   padding: 0 5px;
   border-radius: 3px;
   background: var(--wrong-bg);
@@ -2694,4 +2696,17 @@ dd {
 .checkers-table .ck-cmd {
   width: 1%;
   white-space: nowrap;
+}
+
+/* Below 1200px the page column is narrower than the table, so cells give up side padding first. */
+@media (max-width: 1199px) {
+  .bench td.cell {
+    padding-inline: 3px;
+  }
+  .bench .th-btn {
+    padding-inline: 3px;
+  }
+  .bench td.td-correct {
+    padding-inline: 4px;
+  }
 }
