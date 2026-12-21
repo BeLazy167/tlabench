@@ -8,7 +8,7 @@ This repository compares 28 TLA+ model checker entries across 25 models in six s
 
 The published run is in `results/boat`: 8,861 runs on 7 identical cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider. Each model ran on one VM, with all checkers taking turns on it.
 
-Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. Run-to-run spread was 22% to 59%, so a small gap between two checkers is not a difference.
+Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. [fuzz/README.md](fuzz/README.md) compares 11 of the checkers with TLC on 2,000 random specs each. Run-to-run spread was 22% to 59%, so a small gap between two checkers is not a difference.
 
 ## Methodology
 
@@ -145,6 +145,7 @@ To check the port against the published Boat files, start with a clean checkout.
 - `harness/` contains the runner, log classifier, report and chart generators, site exporter and verification script.
 - `models.toml` and `models/`: model manifest and two local specs (`deadlock`, `philosophers7`).
 - `checkers/`: one folder per checker (`install.sh` and `checker.toml`, or `EXCLUDED.md`), `README.md`, and `_tla-lib.sh`.
+- `fuzz/`: the FuzzTLA results and three short specs that show bugs. `bun tlabench.ts fuzz` runs it again.
 - `results/boat/`: the published run: `runs.jsonl`, `env.json`, the report, the charts and one log per run.
 - `site/`: the website, a Vite app that reads `site/public/data.json`.
 - `.github/workflows/check.yml`: the pull request check.
