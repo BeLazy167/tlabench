@@ -2634,3 +2634,64 @@ dd {
     display: none;
   }
 }
+
+/* ---------- checkers table: metadata only, caveats as numbered notes ---------- */
+
+.ck-sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ck-licence {
+  white-space: nowrap;
+}
+.ck-licence a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--link);
+}
+/* In this table a repository name breaks only after its slash. */
+.checkers-table .repo-link {
+  display: block;
+  overflow-wrap: normal;
+}
+.ck-mark {
+  margin-left: 2px;
+  font-size: 12px;
+  line-height: 0;
+}
+.ck-mark a {
+  display: inline-block;
+  min-width: 24px;
+  padding: 0 2px;
+  color: var(--link);
+  text-align: center;
+  text-decoration: none;
+}
+.ck-notes {
+  max-width: 78ch;
+  margin: 10px 0 0;
+  padding-left: 20px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ck-notes li:target {
+  color: var(--fg);
+}
+.ck-notes-who {
+  color: var(--fg);
+  font-weight: 500;
+}
+.checkers-table .ck-pinned {
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.checkers-table .ck-cmd {
+  width: 1%;
+  white-space: nowrap;
+}

@@ -112,7 +112,7 @@ function setup() {
 
 // Stage the CLI and inputs separately so neither command can overwrite the reference outputs.
 mkdirSync(out, { recursive: true });
-for (const file of ["runs.jsonl", "env.json"]) copyFileSync(join(boat, file), join(out, file));
+for (const file of ["runs.jsonl", "env.json", "repos.json"]) if (existsSync(join(boat, file))) copyFileSync(join(boat, file), join(out, file));
 symlinkSync(join(boat, "logs"), join(out, "logs"));
 for (const file of ["models.toml", "checkers", "node_modules"]) symlinkSync(join(root, file), join(temp, file));
 gate("Report text", () => {

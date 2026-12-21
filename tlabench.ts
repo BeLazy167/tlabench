@@ -1,4 +1,5 @@
 import { site } from "./harness/site";
+import { fetchRepos } from "./harness/repos";
 import { report } from "./harness/report";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -9,7 +10,8 @@ bun tlabench.ts install [checker ...]
 bun tlabench.ts run --out DIR [--checkers a,b] [--models x,y] [--workers 1,4,12]
                     [--rounds 5] [--timeout 300] [--max-load 0]
 bun tlabench.ts report DIR
-bun tlabench.ts site`;
+bun tlabench.ts site
+bun tlabench.ts repos   (stars and licences from GitHub, before site)`;
 
 function number(value: string, integer = false) {
   const n = Number(value);
@@ -21,6 +23,7 @@ async function main([cmd, ...args]: string[]) {
   if ([cmd, ...args].some(arg => arg === "-h" || arg === "--help")) return console.log(usage);
   if (cmd === "report" && args.length === 1) return report(resolve(args[0]));
   if (cmd === "site" && !args.length) return site();
+  if (cmd === "repos" && !args.length) return fetchRepos();
   if (cmd === "fetch" && !args.length) return fetchSources();
   if (cmd === "install") return install(args);
   if (cmd === "run") {

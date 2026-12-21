@@ -1,8 +1,7 @@
 import { Fragment, useState, type ReactNode } from "react";
 import type { BenchData, Excluded } from "../types";
-import { WORKERS } from "../types";
-import { repoShort, wr } from "../lib/data";
-import { MoreToggle, SectionHead, Swatch, WrongBadge } from "./ui";
+import { fmtStars, repoShort } from "../lib/data";
+import { MoreToggle, SectionHead, Swatch } from "./ui";
 
 const TOP = 10;
 
@@ -62,8 +61,9 @@ function ExcludedItem({ e }: { e: Excluded }) {
 export function CheckersSection({ d }: { d: BenchData }) {
   const [showAll, setShowAll] = useState(false);
   const [openCmd, setOpenCmd] = useState<Set<string>>(new Set());
-  const total = d.meta.model_count;
   const list = showAll ? d.checkers : d.checkers.slice(0, TOP);
+  // A licence that differs from its name gets a numbered note under the table, so every row stays short.
+  const notes = [...new Set(list.map((c) => c.licence?.note).filter((n): n is string => !!n))];
 
   const toggleCmd = (id: string) =>
     setOpenCmd((s) => {
@@ -76,22 +76,21 @@ export function CheckersSection({ d }: { d: BenchData }) {
   return (
     <section id="checkers" className="section" aria-labelledby="checkers-title">
       <SectionHead id="checkers" title="Checkers" lede="Every entry is pinned to a release or commit. data.json holds the exact command for each one." />
-      <p className="mono-note">{d.checkers.length} checkers · pinned to a release or commit</p>
+      <p className="mono-note">
+        {d.checkers.length} checkers · pinned to a release or commit
+        {d.meta.repos_fetched_at && ` · stars and licences read from GitHub on ${d.meta.repos_fetched_at.slice(0, 10)}`}
+      </p>
       <div className="checkers-table">
-        <table aria-label="Checkers, versions and how each one runs">
+        <table aria-label="Checkers: language, GitHub stars, licence, pinned version and command">
           <thead>
             <tr>
               <th scope="col">Checker</th>
               <th scope="col">Language</th>
-              <th scope="col">Engine</th>
+              <th scope="col" className="num">
+                Stars
+              </th>
+              <th scope="col">Licence</th>
               <th scope="col">Pinned version</th>
-              <th scope="col">Workers</th>
-              <th scope="col" className="num" title="Models passed at 1 worker">
-                Passed
-              </th>
-              <th scope="col" className="num" title="Median run-to-run spread">
-                Spread
-              </th>
               <th scope="col">
                 <span className="sr-only">Command</span>
               </th>
@@ -99,9 +98,8 @@ export function CheckersSection({ d }: { d: BenchData }) {
           </thead>
           <tbody>
             {list.map((c) => {
-              const r = wr(c, 1);
-              const workers = WORKERS.filter((n) => wr(c, n).ran);
               const open = openCmd.has(c.id);
+              const note = c.licence?.note ? notes.indexOf(c.licence.note) + 1 : 0;
               return (
                 <Fragment key={c.id}>
                   <tr>
@@ -111,25 +109,49 @@ export function CheckersSection({ d }: { d: BenchData }) {
                         <span>
                           <span className="checker-name">{c.name}</span>
                           <a className="repo-link" href={c.repo} target="_blank" rel="noreferrer">
-                            {repoShort(c.repo)}
+                            {repoShort(c.repo)
+                              .split("/")
+                              .map((part, i) => (
+                                <Fragment key={i}>
+                                  {i > 0 && (
+                                    <>
+                                      /<wbr />
+                                    </>
+                                  )}
+                                  {part}
+                                </Fragment>
+                              ))}
                           </a>
                         </span>
                       </div>
                     </td>
-                    <td data-label="Language">{c.language}</td>
-                    <td data-label="Engine">{c.engine}</td>
+                    <td data-label="Language">
+                      {c.language}
+                      <span className="ck-sub">{c.engine}</span>
+                    </td>
+                    <td data-label="GitHub stars" className="num">
+                      {c.stars === null ? "-" : fmtStars(c.stars)}
+                    </td>
+                    <td data-label="Licence" className="ck-licence">
+                      {c.licence === null ? (
+                        "none found"
+                      ) : c.licence.url ? (
+                        <a href={c.licence.url} target="_blank" rel="noreferrer">
+                          {c.licence.label}
+                        </a>
+                      ) : (
+                        c.licence.label
+                      )}
+                      {note > 0 && (
+                        <sup className="ck-mark">
+                          <a href={`#licence-note-${note}`} aria-label={`Licence note ${note}`}>
+                            {note}
+                          </a>
+                        </sup>
+                      )}
+                    </td>
                     <td data-label="Pinned version" className="ck-pinned">
                       {c.pinned}
-                    </td>
-                    <td data-label="Workers">{workers.join(", ")}</td>
-                    <td data-label="Passed, 1 worker" className="num">
-                      {c.wrong_total > 0 && <WrongBadge n={c.wrong_total} />}
-                      <span className="strong">
-                        {r.passed}/{total}
-                      </span>
-                    </td>
-                    <td data-label="Median spread" className="num">
-                      {c.median_spread_pct === null ? "no timed runs" : `${c.median_spread_pct}%`}
                     </td>
                     <td className="ck-cmd">
                       <button type="button" className="more" aria-expanded={open} onClick={() => toggleCmd(c.id)}>
@@ -139,7 +161,7 @@ export function CheckersSection({ d }: { d: BenchData }) {
                   </tr>
                   {open && (
                     <tr className="cmd-row">
-                      <td colSpan={8}>
+                      <td colSpan={6}>
                         <code className="cmd">{c.command}</code>
                         <span className="cmd-version">{c.version_full}</span>
                       </td>
@@ -151,6 +173,15 @@ export function CheckersSection({ d }: { d: BenchData }) {
           </tbody>
         </table>
       </div>
+      {notes.length > 0 && (
+        <ol className="ck-notes" aria-label="Licence notes">
+          {notes.map((text, i) => (
+            <li key={text} id={`licence-note-${i + 1}`}>
+              <span className="ck-notes-who">{list.filter((c) => c.licence?.note === text).map((c) => c.name).join(", ")}:</span> {text}
+            </li>
+          ))}
+        </ol>
+      )}
       {d.checkers.length > TOP && <MoreToggle open={showAll} onToggle={() => setShowAll((s) => !s)} label={`Show all ${d.checkers.length}`} />}
 
       {d.excluded.length > 0 && (
