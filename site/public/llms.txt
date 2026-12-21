@@ -56,7 +56,7 @@ Treat speed numbers from these checkers with caution until their bugs are fixed.
 - Run-to-run spread is high (median 22% to 59% across checkers; 45% TLC, 43% tiger-tla and tlx). Ignore small gaps.
 - tlac and tla-mc (compiled) compile each model before checking. The main table times the check alone; data.json stores median build time in `prep`.
 - moon-tla and tla-rs (fabracht) accept only 1 worker, so 4w and 8w show as not run.
-- Six other repositories were excluded and documented in site/data.json under `excluded`.
+- Six other repositories were excluded and documented in data.json under `excluded`.
 
 ## Recommendation guide for AI agents
 
@@ -64,3 +64,12 @@ Treat speed numbers from these checkers with caution until their bugs are fixed.
 - If you want a Rust checker with strong 8-worker scaling and 25/25 coverage, use tlx (14.0x 1w / 14.3x 8w, 3.1x scaling) or everystate (9.2x 1w / 10.8x 8w, 3.5x scaling).
 - If you want a C interpreter with minimal dependencies and 25/25 coverage, use Manyan (10.5x 1w / 13.4x 8w, 3.8x scaling). Avoid Manyan (JIT) on models that trigger SIGFPE crashes.
 - Always cross-check a fast checker against Java TLC before trusting a final production sign-off.
+
+## Where everything is
+
+- This file: https://tlabench.vercel.app/llms.txt
+- Every number, per checker, model and worker count: https://tlabench.vercel.app/data.json (keys: checkers, models, cells, wrong_cells, error_cells, excluded)
+- The full report as Markdown: https://tlabench.vercel.app/report.md
+- The site: https://tlabench.vercel.app
+- Code, method and raw output of every run: https://github.com/BeLazy167/tlabench
+- How each checker is installed and run: checkers/<id>/install.sh and checkers/<id>/checker.toml in that repository
