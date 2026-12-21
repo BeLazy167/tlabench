@@ -1,17 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "destination": "/llms.txt"
-    },
-    {
       "source": "/llms-full.txt",
       "destination": "/report.md"
     },
@@ -84,6 +73,20 @@
           "value": "Accept"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/llms.txt",
+      "permanent": false
     }
   ]
 }

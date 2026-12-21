@@ -45,7 +45,7 @@ function staticBody(d: BenchData): string {
       <li><a href="${SITE}/data.json">data.json</a>: every number, per checker, model and worker count. Keys: checkers, models, cells, wrong_cells, error_cells, excluded.</li>
       <li><a href="${REPO}">The repository</a>: the method, the command for each checker (<code>checkers/&lt;id&gt;/checker.toml</code>) and the raw output of every run.</li>
     </ul>
-    <p>A request for this page with <code>Accept: text/markdown</code> returns llms.txt.</p>
+    <p>A request for this page with <code>Accept: text/markdown</code> is redirected to llms.txt.</p>
   </section>
   <section aria-labelledby="static-results">
     <h2 id="static-results">Results</h2>
