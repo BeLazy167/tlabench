@@ -4,8 +4,29 @@ import type { Filter, Workers } from "../types";
 export type Theme = "auto" | "light" | "dark";
 const THEME_KEY = "tlabench-theme";
 
+/**
+ * Reads and writes the saved theme. A browser can refuse storage (a privacy setting, a disabled
+ * store), and then `localStorage` is null or throws. The theme still works for the visit.
+ */
+function storedTheme(): string | null {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function storeTheme(theme: Theme): void {
+  try {
+    if (theme === "auto") localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // Nothing to do: the choice lasts until the page closes.
+  }
+}
+
 function readTheme(): Theme {
-  const t = localStorage.getItem(THEME_KEY);
+  const t = storedTheme();
   return t === "light" || t === "dark" ? t : "auto";
 }
 
@@ -13,13 +34,9 @@ export function useTheme(): [Theme, () => void] {
   const [theme, setTheme] = useState<Theme>(readTheme);
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === "auto") {
-      root.removeAttribute("data-theme");
-      localStorage.removeItem(THEME_KEY);
-    } else {
-      root.setAttribute("data-theme", theme);
-      localStorage.setItem(THEME_KEY, theme);
-    }
+    if (theme === "auto") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", theme);
+    storeTheme(theme);
   }, [theme]);
   const next = () => setTheme((t) => (t === "auto" ? "light" : t === "light" ? "dark" : "auto"));
   return [theme, next];
@@ -31,20 +48,28 @@ export interface UrlState {
   compare: string[];
 }
 
-function parseUrl(defaultCompare: string[]): UrlState {
+function parseUrl(defaultCompare: string[], checkerIds: string[]): UrlState {
   const q = new URLSearchParams(window.location.search);
   const wRaw = q.get("w");
   const w: Workers = wRaw === "4" ? 4 : wRaw === "8" ? 8 : 1;
   const fRaw = q.get("filter");
   const filter: Filter = fRaw === "clean" || fRaw === "full" ? fRaw : "all";
   const cRaw = q.get("compare");
-  const compare = cRaw ? cRaw.split(",").filter(Boolean).slice(0, 3) : defaultCompare;
+  // An old link can name a checker that no longer exists. Unknown ids are dropped here, so the
+  // address bar and the pickers always show the same checkers.
+  const compare = cRaw ? cRaw.split(",").filter((id) => checkerIds.includes(id)).slice(0, 3) : defaultCompare;
   return { w, filter, compare: compare.length >= 2 ? compare : defaultCompare };
 }
 
 /** Global controls kept in the query string, such as `?w=1&filter=all&compare=tlc,ttla`. */
-export function useUrlState(defaultCompare: string[]): [UrlState, (patch: Partial<UrlState>) => void] {
-  const [state, setState] = useState<UrlState>(() => parseUrl(defaultCompare));
+export function useUrlState(defaultCompare: string[], checkerIds: string[]): [UrlState, (patch: Partial<UrlState>) => void] {
+  const [state, setState] = useState<UrlState>(() => parseUrl(defaultCompare, checkerIds));
+  // Back and Forward change the address without a reload, so the controls follow the address.
+  useEffect(() => {
+    const onPop = () => setState(parseUrl(defaultCompare, checkerIds));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [defaultCompare, checkerIds]);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     q.delete("w");
@@ -119,20 +144,28 @@ function copyWithTextarea(text: string): boolean {
 export function useCopy(): [boolean, (text: string) => void] {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number>(0);
+  const mounted = useRef(true);
   const copy = (text: string) => {
-    void navigator.clipboard
-      .writeText(text)
-      .then(
-        () => true,
-        () => copyWithTextarea(text),
-      )
-      .then((ok) => {
-        if (!ok) return;
-        setCopied(true);
-        window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => setCopied(false), 2000);
-      });
+    // The Clipboard API is missing on an insecure page and in some older browsers.
+    const written: Promise<boolean> = navigator.clipboard?.writeText
+      ? navigator.clipboard.writeText(text).then(
+          () => true,
+          () => copyWithTextarea(text),
+        )
+      : Promise.resolve(copyWithTextarea(text));
+    void written.then((ok) => {
+      if (!ok || !mounted.current) return;
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 2000);
+    });
   };
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      window.clearTimeout(timer.current);
+    };
+  }, []);
   return [copied, copy];
 }

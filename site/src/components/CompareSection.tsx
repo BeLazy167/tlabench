@@ -165,8 +165,8 @@ export function CompareSection({ d, w, ids, onChange }: { d: BenchData; w: Worke
         )}
       </div>
 
-      {chosen.slice(1).map((c) => (
-        <Summary key={c.id} d={d} w={w} a={first} b={c} />
+      {chosen.slice(1).map((c, i) => (
+        <Summary key={`${i}:${c.id}`} d={d} w={w} a={first} b={c} />
       ))}
 
       <p className="mono-note">

@@ -26,7 +26,7 @@ export function CellDrawer({ d, cell, onClose }: { d: BenchData; cell: CellRef |
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.classList.remove("no-scroll");
-      if (previous instanceof HTMLElement) previous.focus();
+      if (previous instanceof HTMLElement || previous instanceof SVGElement) previous.focus();
     };
   }, [open, onClose]);
 

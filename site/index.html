@@ -26,8 +26,10 @@
     <meta name="twitter:image" content="https://tlabench.vercel.app/og.png" />
     <script>
       (function () {
-        var t = localStorage.getItem("tlabench-theme");
-        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        try {
+          var t = localStorage.getItem("tlabench-theme");
+          if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
       })();
     </script>
   </head>

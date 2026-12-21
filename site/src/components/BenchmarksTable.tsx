@@ -188,8 +188,8 @@ export function BenchmarksTable({
   const [build, setBuild] = useState(false);
   const [allModels, setAllModels] = useState(false);
   const [heat, setHeat] = useState(true);
-  const [sortKey, setSortKey] = useState("correct");
-  const [reversed, setReversed] = useState(false);
+  const [pickedSort, setSortKey] = useState("correct");
+  const [pickedReversed, setReversed] = useState(false);
 
   const mode: Mode = memory ? "memory" : compared ? "speed" : "time";
   const opts: Opts = { mode, build: build && !memory };
@@ -215,6 +215,11 @@ export function BenchmarksTable({
     ];
   }, [d, allModels]);
   const cols = groups.flatMap((g) => g.cols);
+  // A picked column can leave the table when the column set changes. The table then sorts by
+  // Correct again, so the rows and the header label never disagree.
+  const sortOnScreen = pickedSort === "correct" || cols.some((col) => col.key === pickedSort);
+  const sortKey = sortOnScreen ? pickedSort : "correct";
+  const reversed = sortOnScreen && pickedReversed;
 
   const views = new Map<string, View>();
   for (const c of rows) for (const col of cols) views.set(`${c.id}|${col.key}`, viewFor(d, w, c, col, opts));
@@ -345,7 +350,7 @@ export function BenchmarksTable({
                     key={col.key}
                     scope="col"
                     className={`th-num${col.kind === "model" && allModels ? " th-model" : ""}`}
-                    aria-sort={sortKey === col.key ? (reversed ? "ascending" : "descending") : "none"}
+                    aria-sort={sortKey === col.key ? (higherBetter !== reversed ? "descending" : "ascending") : "none"}
                   >
                     <button type="button" className="th-btn" onClick={() => onSort(col.key)} title={col.kind === "scenario" ? col.s.description : undefined}>
                       <span className="th-name">{name}</span>
