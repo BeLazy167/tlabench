@@ -8,7 +8,7 @@ const H = 186;
 const PAD_X = 22;
 const PAD_Y = 20;
 const STEP_MS = 95;
-const TRACE_MS = 170;
+const TRACE_MS = 600;
 
 /** Where each state sits: one column per search depth, in the order the search found them. */
 function layout(found: Found[], depths: number): Map<string, { x: number; y: number }> {
@@ -78,6 +78,9 @@ export function HeroCheck({ d }: { d: BenchData }) {
   const violated = found === total && search.trace.length > 0;
   const done = violated && traced === search.trace.length;
   const traceKeys = search.trace.slice(0, traced).map((s) => s.key);
+  // The jugs show the state the trace replay has reached. Before the replay they are empty, as in Init.
+  const step = traced > 0 ? search.trace[traced - 1] : undefined;
+  const [small, big] = (step?.key ?? "0,0").split(",").map(Number) as [number, number];
   const model = d.models.find((m) => m.id === "DieHard");
   const tlcAgrees = model?.trace === search.trace.length;
 
@@ -107,6 +110,7 @@ export function HeroCheck({ d }: { d: BenchData }) {
           return (
             <line
               key={s.key}
+              pathLength={1}
               x1={a.x}
               y1={a.y}
               x2={b.x}
@@ -119,18 +123,24 @@ export function HeroCheck({ d }: { d: BenchData }) {
           const p = at.get(s.key);
           if (!p) return null;
           const breaks = search.trace.at(-1)?.key === s.key;
-          const cls = `mc-node${i < found ? " is-on" : ""}${i === found - 1 && !done ? " is-new" : ""}${traceKeys.includes(s.key) ? " is-trace" : ""}${breaks ? " is-bad" : ""}`;
+          const cls = `mc-node${i < found ? " is-on" : ""}${i === found - 1 && !violated ? " is-new" : ""}${traceKeys.includes(s.key) ? " is-trace" : ""}${breaks && violated ? " is-bad" : ""}`;
           return (
             <g key={s.key} className={cls} transform={`translate(${p.x} ${p.y})`}>
-              <circle r={14} />
-              <text y={4} textAnchor="middle">
-                {s.key}
-              </text>
+              {breaks && violated && <circle key={run} className="mc-ring" r={14} />}
+              <g className="mc-pop">
+                <circle r={14} />
+                <text y={4} textAnchor="middle">
+                  {s.key}
+                </text>
+              </g>
             </g>
           );
         })}
       </svg>
 
+      <div className="mc-lower">
+        <Jugs small={small} big={big} action={step?.action ?? null} stepKey={`${run}:${traced}`} solved={done} />
+        <div className="mc-words">
       <p className="mc-status" role="status">
         {violated ? <span className="mc-error">Error: Invariant NotSolved is violated.</span> : <span>Checking DieHard, breadth-first…</span>}{" "}
         {found > 0 && (
@@ -147,6 +157,8 @@ export function HeroCheck({ d }: { d: BenchData }) {
           </span>
         ))}
       </p>
+        </div>
+      </div>
       <p className="mc-foot">
         Checked in your browser:{" "}
         {model?.source_url ? (
@@ -162,6 +174,46 @@ export function HeroCheck({ d }: { d: BenchData }) {
           Replay
         </button>
       </p>
+    </div>
+  );
+}
+
+const GALLON = 20;
+
+/**
+ * The two jugs of the puzzle, filled to the state the trace replay has reached.
+ *
+ * The counterexample TLC prints is a list of states. Drawn as water, the same list is the solution:
+ * fill the big jug, pour into the small one, empty it, and so on until the big jug holds 4.
+ *
+ * @param small Gallons in the 3 gallon jug.
+ * @param big Gallons in the 5 gallon jug.
+ * @param action The action that led to this state, which decides where the water moves.
+ * @param stepKey Changes on every step, so the pour line draws again.
+ * @param solved True when the replay has reached the state that breaks the invariant.
+ */
+function Jugs({ small, big, action, stepKey, solved }: { small: number; big: number; action: string | null; stepKey: string; solved: boolean }) {
+  const flow =
+    action === "BigToSmall" ? "M99 10 C78 -8 48 8 33 46"
+    : action === "SmallToBig" ? "M33 50 C48 6 78 -8 99 10"
+    : action === "FillBigJug" ? "M99 -6 V12"
+    : action === "FillSmallJug" ? "M33 34 V52"
+    : null;
+  return (
+    <div className="mc-jugs" role="img" aria-label={`Small jug: ${small} of 3 gallons. Big jug: ${big} of 5 gallons.`}>
+      <div className="mc-jug" style={{ height: 3 * GALLON }}>
+        <span className={`mc-water${small === 0 ? " is-empty" : ""}`} style={{ height: small * GALLON }} />
+      </div>
+      <div className={`mc-jug${solved ? " is-solved" : ""}`} style={{ height: 5 * GALLON }}>
+        <span className={`mc-water${big === 0 ? " is-empty" : ""}`} style={{ height: big * GALLON }} />
+      </div>
+      <span className="mc-jug-label">small = {small}</span>
+      <span className={`mc-jug-label${solved ? " is-solved" : ""}`}>big = {big}</span>
+      {flow && (
+        <svg className="mc-flow" viewBox="0 -10 132 120" aria-hidden="true">
+          <path key={stepKey} d={flow} pathLength={1} />
+        </svg>
+      )}
     </div>
   );
 }
