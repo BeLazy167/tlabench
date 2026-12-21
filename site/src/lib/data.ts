@@ -150,8 +150,14 @@ export function shortCpu(d: BenchData): string {
   return m ? `${m[1]} ${m[2]}` : d.meta.machine.cpu;
 }
 
+/** A repository address without its scheme, and without the host when it is GitHub: "owner/repo". */
 export function repoShort(url: string): string {
-  return url.replace(/^https?:\/\//, "");
+  return url.replace(/^https?:\/\//, "").replace(/^github\.com\//, "");
+}
+
+/** A star count as GitHub shows it: exact below 1,000, then one decimal and "k". */
+export function fmtStars(n: number): string {
+  return n < 1000 ? String(n) : `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
 }
 
 /** First version token of a pinned string, such as "v1.8.0" or "0.4.13". */
