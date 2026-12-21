@@ -1,0 +1,84 @@
+{
+  "fuzztla": "2fed24303f57b4ae069a871d61c35b71cd6497c2",
+  "entries": 2000,
+  "seed": 20261222,
+  "rows": [
+    {
+      "checker": "bbcvc-tla-rs",
+      "version": "tla-rs (bbcvc) v0.3.0 (eeb29b6e7cf195013e6b4ef19a3a083e58daac65), release binary x86_64-unknown-linux-gnu",
+      "agree": 1896,
+      "differ": 50,
+      "crash": 1
+    },
+    {
+      "checker": "diodor",
+      "version": "diodor v0.1.0 (a6c84cf5c8e61f26ed93a54fdc0cc56da981d01b), release binary x86_64-unknown-linux-gnu",
+      "agree": 1756,
+      "differ": 177,
+      "crash": 12
+    },
+    {
+      "checker": "dive",
+      "version": "dive v0.2.1 (7cf66ed850ed232f4a463154eb576db7186a2326), release archive dive-v0.2.1-x86_64-unknown-linux-gnu",
+      "agree": 1785,
+      "differ": 1,
+      "crash": 205
+    },
+    {
+      "checker": "everystate",
+      "version": "everystate 0.4.13 (npm)",
+      "agree": 1943,
+      "differ": 0,
+      "crash": 19
+    },
+    {
+      "checker": "fasttlc",
+      "version": "fasttlc v0.7.0 (cf4fed28ab6d737cb3133576352219f4a1b85a98), release binary fasttlc-x86_64-unknown-linux-gnu.tar.gz",
+      "agree": 1740,
+      "differ": 207,
+      "crash": 0
+    },
+    {
+      "checker": "manyan",
+      "version": "manyan v0.31.1 (f12c2ae3cd6092b3c874b1e9fc555e874093424c) release binary linux-x86_64",
+      "agree": 1946,
+      "differ": 0,
+      "crash": 51
+    },
+    {
+      "checker": "statehound",
+      "version": "statehound v0.4.1 (3d6aa0cd8d37649febd25a6eb39289d6c31c412f)",
+      "agree": 839,
+      "differ": 209,
+      "crash": 926
+    },
+    {
+      "checker": "taehoon-tla-rs",
+      "version": "tlc-rs (taehoon1lee/tla-rs) v0.0.2 (5c63f22276672d87decebd23770592e9306fad9f), release binary linux-x86_64",
+      "agree": 1843,
+      "differ": 57,
+      "crash": 90
+    },
+    {
+      "checker": "tla-ts",
+      "version": "tla-ts 0.0.22 (npm), node v26.14.0",
+      "agree": 1947,
+      "differ": 0,
+      "crash": 51
+    },
+    {
+      "checker": "tlc-rs",
+      "version": "tlc-rs v0.4.0 (4ecfbb8c5419057094b26c6a7d2a844a891c1ec0)",
+      "agree": 1375,
+      "differ": 24,
+      "crash": 586
+    },
+    {
+      "checker": "tlx",
+      "version": "tlx v0.3.2 (e290dd5d597ce384d099fb4fd672c4fcc625f460) release binary x86_64-unknown-linux-gnu",
+      "agree": 1902,
+      "differ": 0,
+      "crash": 71
+    }
+  ]
+}
