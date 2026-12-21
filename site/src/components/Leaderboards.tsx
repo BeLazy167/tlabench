@@ -1,5 +1,5 @@
-import { useState } from "react";
-import type { BenchData, Checker, Model, Workers } from "../types";
+import { useState, type RefObject } from "react";
+import type { BenchData, Checker, Model, PassCell, Workers } from "../types";
 import {
   biggestModel,
   fmtMB,
@@ -14,8 +14,9 @@ import {
   workersLabel,
   wr,
 } from "../lib/data";
+import { useInView } from "../lib/hooks";
 import { RaceReplay } from "./RaceReplay";
-import { MoreToggle, Pill, SectionHead, StarIcon, Swatch } from "./ui";
+import { MoreToggle, Pill, SectionHead } from "./ui";
 
 interface Metric {
   id: string;
@@ -132,6 +133,7 @@ export function Leaderboards({ d, w, rows }: { d: BenchData; w: Workers; rows: C
 }
 
 function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker[] }) {
+  const [ref, seen] = useSeen();
   const all = metrics(d, w);
   const [picked, setPicked] = useState<string[]>(["all1", "all8"]);
   const [showAll, setShowAll] = useState(false);
@@ -156,12 +158,12 @@ function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker
       return acc + (m.higher ? (b > 0 ? v / b : 0) : v > 0 ? b / v : 0);
     }, 0) / active.length;
   const order = [...ranked].sort((a, b) => score(b) - score(a));
-  const starId = order.find((c) => isFull(d, c, w))?.id;
+  const winnerId = order.find((c) => isFull(d, c, w))?.id;
   const visible = showAll ? order : order.slice(0, TOP);
   const gridCols = `minmax(9rem, 12rem) minmax(6rem, 1fr) repeat(${active.length}, minmax(4.6rem, auto))`;
 
   return (
-    <div className="card board">
+    <div ref={ref} className={`card board${seen}`}>
       <h3 className="card-title">Leaderboard</h3>
       <p className="card-note">
         Pick the metrics that matter to you. The bar is the average of how close each checker gets to the best on each picked metric, so a full bar
@@ -188,22 +190,14 @@ function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker
             ))}
           </div>
           {visible.map((c) => {
-            const full = wr(c, w).passed === total;
+            const full = isFull(d, c, w);
             return (
-              <div className="board-row" role="row" key={c.id}>
+              <div className={`board-row${barClass(full, c.id === winnerId)}`} role="row" key={c.id}>
                 <span role="cell" className="board-name">
-                  <Swatch color={c.color} />
                   {c.name}
                 </span>
                 <span role="cell" className="board-bar">
-                  <span className="bar-track">
-                    <span className={`bar-fill${full ? "" : " is-pale"}`} style={{ width: `${score(c) * 100}%`, background: c.color }} />
-                  </span>
-                  {c.id === starId && (
-                    <span className="gold-star" role="img" title={`Best checker that passes ${total}/${total}`} aria-label="best full checker">
-                      <StarIcon />
-                    </span>
-                  )}
+                  <RankBar share={score(c)} />
                 </span>
                 {active.map((m) => {
                   const v = m.get(c);
@@ -221,7 +215,7 @@ function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker
         </div>
       </div>
       <p className="card-foot">
-        Pale bars are checkers that do not pass {total}/{total}. The star marks the best checker that does. * check time only.
+        Blue is the best checker that passes all {total} models. Pale bars are checkers that failed at least one. * check time only.
         {unranked.length > 0 && (
           <>
             <br />
@@ -246,67 +240,108 @@ function SmallMultiples({ d, w, rows }: { d: BenchData; w: Workers; rows: Checke
         ))}
       </div>
       <p className="caption">
-        Bars show the {runsPhrase(d)} at {workersLabel(w)}. The whisker spans the fastest and slowest run, and spread is that gap divided by the
-        median.
+        Bars show the {runsPhrase(d)} at {workersLabel(w)}, and shorter is faster. Point at a row, or tap it, for its fastest and slowest run. * check
+        time only.
       </p>
       <MoreToggle open={allModels} onToggle={() => setAllModels((s) => !s)} label={`Show all ${d.meta.model_count} models`} />
     </div>
   );
 }
 
+/** Adds "is-seen" once the card has been on screen, which lets its bars grow in. */
+function useSeen(): [RefObject<HTMLDivElement | null>, string] {
+  const [ref, inView] = useInView<HTMLDivElement>();
+  const [seen, setSeen] = useState(false);
+  if (inView && !seen) setSeen(true);
+  return [ref, seen ? " is-seen" : ""];
+}
+
+/** Row classes for a ranked bar: the winner is blue, a checker that failed a model is pale. */
+function barClass(full: boolean, winner: boolean): string {
+  return winner ? " is-winner" : full ? "" : " is-partial";
+}
+
+function RankBar({ share }: { share: number }) {
+  return (
+    <span className="rank-track">
+      <span className="rank-fill" style={{ width: `${share * 100}%` }} />
+    </span>
+  );
+}
+
 function ModelCard({ d, w, rows, m }: { d: BenchData; w: Workers; rows: Checker[]; m: Model }) {
+  const [ref, seen] = useSeen();
   const [open, setOpen] = useState(false);
-  const total = d.meta.model_count;
   const items = rows
     .flatMap((c) => {
       const p = passCell(d, w, c.id, m.id);
       return p ? [{ c, p }] : [];
     })
     .sort((a, b) => a.p.wall[0] - b.p.wall[0]);
-  const shown = open ? items : items.slice(0, 5);
-  const max = Math.max(...shown.map((x) => x.p.wall[2]), 0.000001);
-  const starId = items.find((x) => isFull(d, x.c, w))?.c.id;
+  const allFull = items.filter((x) => isFull(d, x.c, w));
+  const allPartial = items.filter((x) => !isFull(d, x.c, w));
+  const winner = allFull[0];
+  const full = open ? allFull : allFull.slice(0, 5);
+  // A closed card names only the partial checkers that are faster than its slowest row.
+  const cutoff = full.at(-1)?.p.wall[0] ?? Infinity;
+  const partial = open ? allPartial : allPartial.filter((x) => x.p.wall[0] < cutoff).slice(0, winner ? 3 : 5);
+  const max = Math.max(...[...full, ...partial].map((x) => x.p.wall[0]), 0.000001);
   const states = m.distinct !== null ? `${fmtStates(m.distinct)} states` : `finds ${m.expect}`;
+  const row = ({ c, p }: { c: Checker; p: PassCell }) => (
+    <TimeRow key={c.id} c={c} p={p} max={max} open={open} className={barClass(isFull(d, c, w), c === winner?.c)} />
+  );
 
   return (
-    <div className="card multiple">
+    <div ref={ref} className={`card multiple${seen}`}>
       <div className="multiple-head">
-        <h4>
-          {m.id}, {states} (s) ↓
-        </h4>
-        <span className="num">median</span>
-        <span className="num">spread</span>
+        <div>
+          <h4>{m.id}</h4>
+          <p>
+            {states}, {workersLabel(w)}
+          </p>
+        </div>
+        {winner && (
+          <div className="multiple-win">
+            <strong>
+              {fmtS(winner.p.wall[0])}
+              <small>s</small>
+            </strong>
+            <p>
+              {winner.c.name}
+              {winner.c.id !== "tlc" && `, ${fmtX(winner.p.vs_tlc)} TLC`}
+            </p>
+          </div>
+        )}
       </div>
       {items.length === 0 && <p className="card-note">No checker in this view has a timed result.</p>}
-      {shown.map(({ c, p }) => {
-        const [med, lo, hi] = p.wall;
-        const full = wr(c, w).passed === total;
-        return (
-          <div className="multiple-row" key={c.id}>
-            <span className="board-name">
-              <Swatch color={c.color} />
-              {c.name}
-            </span>
-            <span className="board-bar">
-              <span className="bar-track">
-                <span className={`bar-fill${full ? "" : " is-pale"}`} style={{ width: `${(med / max) * 100}%`, background: c.color }} />
-                <span className="whisker" style={{ left: `${(lo / max) * 100}%`, width: `${((hi - lo) / max) * 100}%` }} />
-              </span>
-              {c.id === starId && (
-                <span className="gold-star" role="img" aria-label="fastest full checker">
-                  <StarIcon />
-                </span>
-              )}
-            </span>
-            <span className={`num${full ? "" : " is-muted"}${c.id === starId ? " strong" : ""}`}>
-              {fmtS(med)}
-              {c.has_prepare_time && "*"}
-            </span>
-            <span className="num is-muted">{p.spread}%</span>
-          </div>
-        );
-      })}
-      {items.length > 5 && <MoreToggle open={open} onToggle={() => setOpen((s) => !s)} label={`Show all ${items.length}`} />}
+      {full.map(row)}
+      {partial.length > 0 && (
+        <>
+          <p className={`multiple-split${winner ? "" : " is-first"}`}>{open || !winner ? "Failed other models" : "Fast here, but failed other models"}</p>
+          {partial.map(row)}
+        </>
+      )}
+      {(open || items.length > full.length + partial.length) && (
+        <MoreToggle open={open} onToggle={() => setOpen((s) => !s)} label={`Show all ${items.length}`} />
+      )}
+    </div>
+  );
+}
+
+function TimeRow({ c, p, max, open, className }: { c: Checker; p: PassCell; max: number; open: boolean; className: string }) {
+  const [med, lo, hi] = p.wall;
+  return (
+    <div className={`multiple-row${className}`} tabIndex={0}>
+      <span className="board-name" title={c.name}>
+        {c.name}
+      </span>
+      <RankBar share={med / max} />
+      <span className="num">
+        {fmtS(med)} s{c.has_prepare_time && <span className="check-only">*</span>}
+      </span>
+      <span className={`run-range${open ? " is-open" : ""}`}>
+        {fmtS(lo)} to {fmtS(hi)} s
+      </span>
     </div>
   );
 }
