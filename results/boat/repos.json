@@ -1,0 +1,221 @@
+{
+  "fetched_at": "2026-12-21T20:06:55Z",
+  "repos": {
+    "Sam-Hui-dot/moon-tla": {
+      "stars": 0,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "label": "Apache-2.0",
+        "note": null,
+        "url": "https://github.com/Sam-Hui-dot/moon-tla/blob/main/LICENSE"
+      }
+    },
+    "aidenybai/tla-ts": {
+      "stars": 1412,
+      "licence": {
+        "spdx": "NOASSERTION",
+        "label": "MIT, modified",
+        "note": "Two uses need the author's permission: training or evaluating an AI system on it, and selling it as a hosted service.",
+        "url": "https://github.com/aidenybai/tla-ts/blob/main/LICENSE"
+      }
+    },
+    "allthingssecurity/statehound": {
+      "stars": 0,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "label": "Apache-2.0",
+        "note": null,
+        "url": "https://github.com/allthingssecurity/statehound/blob/main/LICENSE"
+      }
+    },
+    "alok/tla-lean": {
+      "stars": 2,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "label": "Apache-2.0",
+        "note": null,
+        "url": "https://github.com/alok/tla-lean/blob/main/LICENSE"
+      }
+    },
+    "bbcvc/tla-rs": {
+      "stars": 3,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/bbcvc/tla-rs/blob/main/LICENSE"
+      }
+    },
+    "danialhasan/fasttlc": {
+      "stars": 8,
+      "licence": {
+        "spdx": "NOASSERTION",
+        "label": "MIT",
+        "note": "The file opens with an extra copyright line, so GitHub does not detect it.",
+        "url": "https://github.com/danialhasan/fasttlc/blob/main/LICENSE"
+      }
+    },
+    "ddalton/tla-mc": {
+      "stars": 11,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/ddalton/tla-mc/blob/main/LICENSE"
+      }
+    },
+    "enode/diodor": {
+      "stars": 0,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/enode/diodor/blob/main/LICENSE"
+      }
+    },
+    "fabracht/tla-rs": {
+      "stars": 91,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "label": "Apache-2.0",
+        "note": null,
+        "url": "https://github.com/fabracht/tla-rs/blob/main/LICENSE-APACHE"
+      }
+    },
+    "g-cqd/AemiFormal": {
+      "stars": 0,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/g-cqd/AemiFormal/blob/main/LICENSE"
+      }
+    },
+    "glycerine/tlago": {
+      "stars": 8,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/glycerine/tlago/blob/master/LICENSE"
+      }
+    },
+    "jeffreykentjr/dive": {
+      "stars": 1,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/jeffreykentjr/dive/blob/main/LICENSE"
+      }
+    },
+    "mattzcarey/everystate": {
+      "stars": 1299,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/mattzcarey/everystate/blob/main/LICENSE"
+      }
+    },
+    "miolini/irontla": {
+      "stars": 18,
+      "licence": {
+        "spdx": "BSD-2-Clause",
+        "label": "BSD-2-Clause",
+        "note": null,
+        "url": "https://github.com/miolini/irontla/blob/main/LICENSE"
+      }
+    },
+    "praveenperera/warpspec": {
+      "stars": 88,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "label": "Apache-2.0",
+        "note": null,
+        "url": "https://github.com/praveenperera/warpspec/blob/master/LICENSE"
+      }
+    },
+    "samuraisatoshi/tlc-rs": {
+      "stars": 2,
+      "licence": {
+        "spdx": "NOASSERTION",
+        "label": "MIT",
+        "note": "Derived from the TLA+ tools. The NOTICE file gives the attribution.",
+        "url": "https://github.com/samuraisatoshi/tlc-rs/blob/main/LICENSE"
+      }
+    },
+    "sedited/tlac": {
+      "stars": 4,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/sedited/tlac/blob/master/LICENSE"
+      }
+    },
+    "soasme/manyan": {
+      "stars": 30,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/soasme/manyan/blob/main/LICENSE"
+      }
+    },
+    "taehoon1lee/tla-rs": {
+      "stars": 0,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/taehoon1lee/tla-rs/blob/main/LICENSE"
+      }
+    },
+    "tlaplus-x/tlx": {
+      "stars": 27,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/tlaplus-x/tlx/blob/main/LICENSE"
+      }
+    },
+    "tlaplus/tlaplus": {
+      "stars": 3491,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/tlaplus/tlaplus/blob/master/LICENSE"
+      }
+    },
+    "voiys/tiger-tla": {
+      "stars": 4,
+      "licence": {
+        "spdx": "NOASSERTION",
+        "label": "MITNC-1.0",
+        "note": "MIT, except that it grants no rights to Anthropic or to its systems, Claude included.",
+        "url": "https://github.com/voiys/tiger-tla/blob/main/LICENSE"
+      }
+    },
+    "yashikota/tlc-static": {
+      "stars": 0,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/yashikota/tlc-static/blob/main/LICENSE"
+      }
+    },
+    "zoratu/tlaplusplus": {
+      "stars": 5,
+      "licence": {
+        "spdx": "GPL-3.0",
+        "label": "GPL-3.0",
+        "note": null,
+        "url": "https://github.com/zoratu/tlaplusplus/blob/main/LICENSE"
+      }
+    }
+  }
+}

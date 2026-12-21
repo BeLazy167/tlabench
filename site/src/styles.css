@@ -2634,3 +2634,23 @@ dd {
     display: none;
   }
 }
+
+/* ---------- checkers table: stars and licence ---------- */
+
+.ck-licence {
+  min-width: 9rem;
+  max-width: 16rem;
+}
+.ck-licence a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--link);
+}
+.ck-licence-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}

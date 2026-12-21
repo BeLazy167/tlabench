@@ -54,6 +54,8 @@ export interface Meta {
   reference: string;
   machine: Machine;
   shards: Shards;
+  /** When the stars and licences were read from GitHub, or null. */
+  repos_fetched_at: string | null;
   sources: Record<string, Source>;
 }
 
@@ -109,10 +111,22 @@ export interface Scaling {
   count: number;
 }
 
+/** The licence of a checker's repository, as GitHub detects it or as read by hand. */
+export interface Licence {
+  spdx: string;
+  label: string;
+  /** A sentence for a licence that differs from its name, or null. */
+  note: string | null;
+  url: string | null;
+}
+
 export interface Checker {
   id: string;
   name: string;
   repo: string;
+  /** GitHub stars when meta.repos_fetched_at was written. */
+  stars: number | null;
+  licence: Licence | null;
   language: string;
   engine: string;
   pinned: string;

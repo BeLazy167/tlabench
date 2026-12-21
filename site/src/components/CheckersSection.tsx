@@ -1,7 +1,7 @@
 import { Fragment, useState, type ReactNode } from "react";
 import type { BenchData, Excluded } from "../types";
 import { WORKERS } from "../types";
-import { repoShort, wr } from "../lib/data";
+import { fmtInt, repoShort, wr } from "../lib/data";
 import { MoreToggle, SectionHead, Swatch, WrongBadge } from "./ui";
 
 const TOP = 10;
@@ -76,7 +76,10 @@ export function CheckersSection({ d }: { d: BenchData }) {
   return (
     <section id="checkers" className="section" aria-labelledby="checkers-title">
       <SectionHead id="checkers" title="Checkers" lede="Every entry is pinned to a release or commit. data.json holds the exact command for each one." />
-      <p className="mono-note">{d.checkers.length} checkers · pinned to a release or commit</p>
+      <p className="mono-note">
+        {d.checkers.length} checkers · pinned to a release or commit
+        {d.meta.repos_fetched_at && ` · stars and licences read from GitHub on ${d.meta.repos_fetched_at.slice(0, 10)}`}
+      </p>
       <div className="checkers-table">
         <table aria-label="Checkers, versions and how each one runs">
           <thead>
@@ -84,6 +87,10 @@ export function CheckersSection({ d }: { d: BenchData }) {
               <th scope="col">Checker</th>
               <th scope="col">Language</th>
               <th scope="col">Engine</th>
+              <th scope="col" className="num">
+                Stars
+              </th>
+              <th scope="col">Licence</th>
               <th scope="col">Pinned version</th>
               <th scope="col">Workers</th>
               <th scope="col" className="num" title="Models passed at 1 worker">
@@ -118,6 +125,21 @@ export function CheckersSection({ d }: { d: BenchData }) {
                     </td>
                     <td data-label="Language">{c.language}</td>
                     <td data-label="Engine">{c.engine}</td>
+                    <td data-label="GitHub stars" className="num">
+                      {c.stars === null ? "-" : fmtInt(c.stars)}
+                    </td>
+                    <td data-label="Licence" className="ck-licence">
+                      {c.licence === null ? (
+                        "none found"
+                      ) : c.licence.url ? (
+                        <a href={c.licence.url} target="_blank" rel="noreferrer">
+                          {c.licence.label}
+                        </a>
+                      ) : (
+                        c.licence.label
+                      )}
+                      {c.licence?.note && <span className="ck-licence-note">{c.licence.note}</span>}
+                    </td>
                     <td data-label="Pinned version" className="ck-pinned">
                       {c.pinned}
                     </td>
@@ -139,7 +161,7 @@ export function CheckersSection({ d }: { d: BenchData }) {
                   </tr>
                   {open && (
                     <tr className="cmd-row">
-                      <td colSpan={8}>
+                      <td colSpan={10}>
                         <code className="cmd">{c.command}</code>
                         <span className="cmd-version">{c.version_full}</span>
                       </td>

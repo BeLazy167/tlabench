@@ -132,6 +132,7 @@ Run `bun tlabench.ts report results/NAME` to write these files in `results/NAME`
 `bun tlabench.ts site` reads the recorded run in `results/boat` and writes `data.json`, `llms.txt` and `report.md` in `site/public`. The site has its own dependencies.
 
 ```bash
+bun tlabench.ts repos   # optional: GitHub stars and licences; set GITHUB_TOKEN to avoid the rate limit
 bun tlabench.ts site
 cd site && bun install && bun run build
 ```

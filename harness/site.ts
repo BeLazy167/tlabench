@@ -2,6 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from "no
 import { basename, dirname, join } from "node:path";
 import { files, loadCheckers, loadModels, read, root, type Checker, type Model, type Run } from "./classify";
 import { fixed, grouped, round } from "./numbers";
+import { repoFacts, reposFetchedAt } from "./repos";
 import { geomean, median, multiple, reference, Results, scenarios, seconds, type Cell } from "./results";
 
 const scenarioMeta = {
@@ -102,6 +103,7 @@ function checkerData(res: Results, spec: Checker, index: number) {
   const ratios = res.scaling(id);
   return {
     id, name: res.name(id), repo: info.repo, language: info.language || "", engine: info.engine || "",
+    ...repoFacts(info.repo),
     pinned: info.pinned || "", version_full: info.version.split("\n")[0], supports_workers: spec.workers ?? true,
     command: spec.run.join(" "), color: palette[index % palette.length], wrong_total: res.wrong(id),
     median_spread_pct: spreads.length ? round(100*median(spreads)) : null,
@@ -197,6 +199,7 @@ function metadata(res: Results) {
   const shards = env.shards ?? [];
   return {
     version: "v1", started: env.started, generated_at: new Date().toISOString().split(".")[0] + "Z",
+    repos_fetched_at: reposFetchedAt(),
     total_runs: res.runs.length, checker_count: res.checkers.length, model_count: res.models.length,
     workers: res.workers, rounds: env.rounds, hyperfine: env.hyperfine, reference, machine: env.machine,
     shards: {
