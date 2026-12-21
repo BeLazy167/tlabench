@@ -14,6 +14,7 @@ import {
   workersLabel,
   wr,
 } from "../lib/data";
+import { RaceReplay } from "./RaceReplay";
 import { MoreToggle, Pill, SectionHead, StarIcon, Swatch } from "./ui";
 
 interface Metric {
@@ -124,6 +125,7 @@ export function Leaderboards({ d, w, rows }: { d: BenchData; w: Workers; rows: C
     <section id="leaderboards" className="section" aria-labelledby="leaderboards-title">
       <SectionHead id="leaderboards" title="Leaderboards" lede="Each metric ranked from best to worst, or combine the ones you care about." />
       <WeightedBoard d={d} w={w} rows={rows} />
+      <RaceReplay d={d} w={w} rows={rows} />
       <SmallMultiples d={d} w={w} rows={rows} />
     </section>
   );

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { BenchData, CellRef, ProblemCell, Workers } from "../types";
 import { joinList, workersLabel } from "../lib/data";
-import { CaretIcon, MoreToggle } from "./ui";
+import { CaretIcon, MoreToggle, TlaRule } from "./ui";
 
 const TOP_ERRORS = 8;
 
@@ -50,6 +50,11 @@ export function WrongAndErrors({ d, onOpen }: { d: BenchData; onOpen: (c: CellRe
             {wrongCheckers} checkers reported a result that differs from the expected one, with no error. {d.wrong_cells.length} cells are wrong
             across {workers} workers.
           </p>
+          <TlaRule
+            name="Wrong(c, m)"
+            body={"\\E r \\in Runs(c, m) : Finished(r) /\\ Answer(r) # Expected(m)"}
+            words="A cell is wrong when some run finished and gave an answer that differs from the expected one."
+          />
         </header>
         <div className="card wrong-card">
           <ul className="wrong-list">
