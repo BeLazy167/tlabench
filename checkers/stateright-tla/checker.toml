@@ -1,0 +1,11 @@
+id = "stateright-tla"
+name = "Stateright-TL"
+repo = "https://github.com/ANRGUSC/stateright-frontends"
+pinned = "stateright-tla 0.1.0 (5476ee6)"
+language = "Rust"
+engine = "interpreter"
+workers = true
+# The experimental TLA+ frontend of Stateright-TL. The tlx 0.3.0 crates parse the module and evaluate
+# its expressions; Stateright-TL explores the states and decides the properties.
+run = ["{tools}/bin/stateright-tla", "-I", "{tools}/tla-library",
+       "--workers", "{workers}", "--config", "{config}", "{module}"]

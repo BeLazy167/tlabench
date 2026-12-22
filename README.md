@@ -93,6 +93,12 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install all 28 entries inside the ima
 | `moon-tla` | moon-tla | MoonBit | interpreter | no | `main@dfc8abd` (0.8.0), MoonBit `1.0.0-rc2` |
 | `aemiformal` | AemiFormal | Swift | interpreter | yes | v1.1.9 (`2431c53`), Swift 6.4.0 |
 
+Added since the published run, so not in the results yet:
+
+| ID | Name | Language | Engine | Workers | Pinned version |
+|---|---|---|---|---|---|
+| `stateright-tla` | Stateright-TL | Rust | interpreter | yes | stateright-tla 0.1.0 (`5476ee6`) |
+
 ### Checker caveats
 
 - **statehound:** starts the exhaustive search plus guided hunter child processes (1 hunter at 1 worker, 2 at 2 or more). One worker can use two CPU cores. It bundles community modules and uses `STATEHOUND_CACHE=off`.
@@ -109,6 +115,7 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install all 28 entries inside the ima
 - **aemiformal:** has no `Package.resolved` (resolved dependencies are recorded in `.tools/aemiformal/VERSION`). Its parser rejects standard TLA+ syntax in our models, though it passes its own example model `Proofs/models/TLCCheckerBFS`.
 - **tlc-static:** runs GraalVM's default garbage collector rather than `-XX:+UseParallelGC`.
 - **fasttlc:** its bit-packed engine is on by default.
+- **stateright-tla:** the experimental TLA+ frontend of Stateright-TL. The `tlx` 0.3.0 crates parse the module and evaluate its expressions, so an error there affects both checkers. Stateright-TL does the state search and the temporal checking.
 
 ## Excluded checkers (6)
 
