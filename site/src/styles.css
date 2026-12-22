@@ -108,6 +108,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps the scrollbar's space while the details panel locks scrolling, so the page does not jump. */
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
 }
 
