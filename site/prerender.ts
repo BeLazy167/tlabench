@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { Plugin } from "vite";
+import { laterNote } from "./src/lib/data";
 import type { BenchData, Checker } from "./src/types";
 
 const SITE = "https://tlabench.vercel.app";
@@ -51,7 +52,7 @@ function staticBody(d: BenchData): string {
   </section>
   <section aria-labelledby="static-method">
     <h2 id="static-method">Method</h2>
-    <p>${meta.shards.count} identical cloud VMs: ${esc(meta.machine.cpu)}, ${meta.machine.logical_cpus} cores, ${meta.machine.memory_gb} GB. Each model ran on one VM with all checkers taking turns. ${esc(meta.hyperfine)} timed the whole process: start-up, parsing and checking. Up to ${meta.rounds} runs per cell.</p>
+    <p>${meta.shards.count} identical cloud VMs: ${esc(meta.machine.cpu)}, ${meta.machine.logical_cpus} cores, ${meta.machine.memory_gb} GB. Each model ran on one VM with all checkers taking turns. ${esc(meta.hyperfine)} timed the whole process: start-up, parsing and checking. Up to ${meta.rounds} runs per cell.${d.checkers.map((c) => laterNote(d, c)).filter((n) => n !== null).map((n) => ` ${esc(n)}`).join("")}</p>
     <p>The ${meta.model_count} models: ${d.models.map((m) => `${esc(m.id)} (${esc(m.scenario)})`).join(", ")}.</p>
   </section>
   <section aria-labelledby="static-agents">

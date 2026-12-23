@@ -7,6 +7,7 @@ const root = join(import.meta.dir, "..");
 const boat = join(root, "results/boat");
 const temp = mkdtempSync(join(tmpdir(), "tlabench-"));
 const out = join(temp, "results/boat");
+const later = "results/boat-2026-12-23";
 const lines: string[] = [];
 const read = (file: string) => readFileSync(file, "utf8");
 const runs = (dir: string): Run[] => read(join(dir, "runs.jsonl")).trimEnd().split("\n").map(line => JSON.parse(line));
@@ -54,17 +55,20 @@ function classification() {
   const specs = loadCheckers();
   const { model } = loadModels();
   let checked = 0, timeout = 0, missing = 0;
+  const added = runs(join(root, later));
   compare(8861, recorded.length, "Boat rows");
-  for (const row of recorded) {
+  compare(1089, added.length, "later rows");
+  const rows = [...recorded.map(row => ({ row, dir: boat })), ...added.map(row => ({ row, dir: join(root, later) }))];
+  for (const { row, dir } of rows) {
     const { checker, model: id, workers, round, outcome, why, verdict, distinct, generated } = row;
-    const path = join(boat, "logs", checker, `${id}.w${workers}.r${round}.log`);
+    const path = join(dir, "logs", checker, `${id}.w${workers}.r${round}.log`);
     if (outcome === "timeout") { timeout++; continue; }
     if (!existsSync(path)) { missing++; continue; }
     const actual = classify(read(path), row.exit_code ?? null, specs[checker].parse, model.find(m => m.id === id)!);
     compare({ outcome, why, verdict, distinct, generated }, actual, path);
     checked++;
   }
-  return `Checked ${checked} of ${recorded.length} rows. Skipped ${timeout} timeouts and ${missing} missing logs.`;
+  return `Checked ${checked} of ${rows.length} rows. Skipped ${timeout} timeouts and ${missing} missing logs.`;
 }
 
 const cli = [process.execPath, "tlabench.ts"];
@@ -114,6 +118,7 @@ function setup() {
 mkdirSync(out, { recursive: true });
 for (const file of ["runs.jsonl", "env.json", "repos.json"]) if (existsSync(join(boat, file))) copyFileSync(join(boat, file), join(out, file));
 symlinkSync(join(boat, "logs"), join(out, "logs"));
+symlinkSync(join(root, later), join(temp, later));
 for (const file of ["models.toml", "checkers", "node_modules"]) symlinkSync(join(root, file), join(temp, file));
 gate("Report text", () => {
   for (const file of ["tlabench.ts", "harness"]) cpSync(join(root, file), join(temp, file), { recursive: true });

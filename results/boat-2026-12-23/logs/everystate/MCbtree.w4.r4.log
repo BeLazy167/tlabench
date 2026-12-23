@@ -1,0 +1,21 @@
+TLC2 Version 2.19 of 08 August 2024 (everystate 0.4.13)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory (everystate 0.4.13, Rust, HashFPSet, MemStateQueue).
+Parsing file /bench/results/y05/work/everystate/MCbtree/w4/spec/MCbtree.tla
+Parsing file /bench/results/y05/work/everystate/MCbtree/w4/spec/btree.tla
+Parsing file /bench/.tools/everystate/tla-library/Relation.tla
+Parsing file /bench/results/y05/work/everystate/MCbtree/w4/spec/kvstore.tla
+Semantic processing of module Relation
+Semantic processing of module kvstore
+Semantic processing of module btree
+Semantic processing of module MCbtree
+Starting... (2026-12-23 03:14:29)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 03:14:29.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.0E-8
+2820091 states generated, 374727 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 38.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 28 and the 95th percentile is 1).
+Finished in 00s at (2026-12-23 03:14:29)

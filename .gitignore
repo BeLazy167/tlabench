@@ -7,3 +7,4 @@ site/.env*
 results/*/work/
 results/*
 !results/boat/
+!results/boat-2026-12-23/

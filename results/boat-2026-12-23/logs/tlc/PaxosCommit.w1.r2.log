@@ -1,0 +1,38 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 85 and seed 3275996555793386048 with 1 worker on 8 cores with 3554MB heap and 64MB offheap memory [pid: 1187] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/y02/work/tlc/PaxosCommit/w1/spec/PaxosCommit.tla
+Parsing file /tmp/tlc-11424820772219090414/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-11424820772219090414/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-11424820772219090414/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /bench/results/y02/work/tlc/PaxosCommit/w1/spec/TCommit.tla
+Parsing file /tmp/tlc-11424820772219090414/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-11424820772219090414/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-11424820772219090414/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-11424820772219090414/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module TCommit
+Semantic processing of module PaxosCommit
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module TCommit
+Linting of module PaxosCommit
+Starting... (2026-12-23 03:09:02)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 03:09:02.
+Progress(13) at 2026-12-23 03:09:05: 625,707 states generated (625,707 s/min), 99,981 distinct states found (99,981 ds/min), 43,188 states left on queue.
+Progress(21) at 2026-12-23 03:10:05: 12,955,202 states generated (12,329,495 s/min), 1,174,465 distinct states found (1,074,484 ds/min), 129,719 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.1E-6
+  based on the actual fingerprints:  val = 1.5E-7
+16959159 states generated, 1321761 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 3).
+Finished in 01min 24s at (2026-12-23 03:10:26)

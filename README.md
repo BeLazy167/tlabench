@@ -1,12 +1,14 @@
 # TLA+ model checker benchmark
 
-This repository compares 28 TLA+ model checker entries across 25 models in six scenarios, with Java TLC v1.8.0 as the reference. Every checker runs at a pinned version on the same machine, and `hyperfine` times the whole process.
+This repository compares 29 TLA+ model checker entries across 25 models in six scenarios, with Java TLC v1.8.0 as the reference. Every checker runs at a pinned version on the same machine, and `hyperfine` times the whole process.
 
 - Results as a website: https://tlabench.vercel.app/gh
 - Results as a report: [results/boat/REPORT.md](results/boat/REPORT.md), with the raw output of every run in `results/boat/logs/`
 - Add your checker or dispute a result: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 The published run is in `results/boat`: 8,861 runs on 7 identical cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider. Each model ran on one VM, with all checkers taking turns on it.
+
+Stateright-TLA was timed later, on 2026-12-23, on 6 other VMs with the same CPU model, with TLC and everystate taking turns beside it. Its speed against TLC uses those TLC runs. All 1,089 runs are in [results/boat-2026-12-23](results/boat-2026-12-23/REPORT.md), and `results/boat/env.json` names that folder under `later`.
 
 Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. [fuzz/README.md](fuzz/README.md) compares 11 of the checkers with TLC on 2,000 random specs each. Run-to-run spread was 22% to 59%, so a small gap between two checkers is not a difference.
 
@@ -56,11 +58,11 @@ docker run --rm -v "$PWD/results:/bench/results" tlabench bash -c \
    bun tlabench.ts report results/docker-smoke"
 ```
 
-Pass `--build-arg INSTALL_CHECKERS=all` to install all 28 entries inside the image; that build takes over an hour. The container runs as root, so the files it writes in `results/` belong to root.
+Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image; that build takes over an hour. The container runs as root, so the files it writes in `results/` belong to root.
 
-## Participating checkers (28 entries)
+## Participating checkers (29 entries)
 
-25 base checkers plus 3 opt-in fast modes (`tla-mc-compile`, `ttla-aot`, `manyan-jit`).
+26 base checkers plus 3 opt-in fast modes (`tla-mc-compile`, `ttla-aot`, `manyan-jit`).
 
 | ID | Name | Language | Engine | Workers | Pinned version |
 |---|---|---|---|---|---|
@@ -87,11 +89,14 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install all 28 entries inside the ima
 | `irontla` | IronTLA | LLVM IR | interpreter | yes | v1.0.8 (`2eb6c97`), LLVM 21.1.8, `--no-gpu` |
 | `tlaplusplus` | TLA++ | Rust | interpreter | yes | v1.2.34 (`ff7ce8f`) |
 | `tlc-rs` | tlc-rs | Rust | interpreter | yes | v0.4.0 (`4ecfbb8`) |
+| `stateright-tla` | Stateright-TLA | Rust | interpreter | yes | tla-v0.1.0 (`c0195f5`), parser and evaluator from tlx 0.3.0 |
 | `tla-rs` | tla-rs | Rust | interpreter | no | crate `tla-checker` 0.24.12 (`4bc7c52`) |
 | `tlago` | tlago | Go | interpreter | yes | v0.1.10 (`9120295`), Go 1.26.12 |
 | `tla-lean` | tla-lean | Lean 4 | interpreter | yes | v0.1.0 (`8500497`), Lean 4.36.0 |
 | `moon-tla` | moon-tla | MoonBit | interpreter | no | `main@dfc8abd` (0.8.0), MoonBit `1.0.0-rc2` |
 | `aemiformal` | AemiFormal | Swift | interpreter | yes | v1.1.9 (`2431c53`), Swift 6.4.0 |
+
+`blood-tla` has an adapter in `checkers/` but no published times yet.
 
 ### Checker caveats
 
@@ -103,6 +108,7 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install all 28 entries inside the ima
 - **tla-mc and tla-mc-compile:** upstream `.cargo/config.toml` sets `-C target-cpu=native`. `tla-mc-compile` compiles each model in `prepare` with a pre-warmed target dir inside `.tools/tla-mc-compile/compile-target` so `~/.cache/tla-mc` is never touched.
 - **ttla-aot:** has no `--build-only` flag, so cold `cc -O3` compilation time stays inside wall time. `--aot-cache-dir {tmp}/aot --no-aot-cache` avoids `~/.cache/ttla`. `-metadir` is omitted because passing it makes ttla v0.14.0 disable `--aot` and fall back to its default engine. Specs declined by AOT lowering (including temporal properties, `SYMMETRY`/`VIEW`, and high-action specs) fall back to the default engine.
 - **manyan-jit:** sets `TMPDIR={tmp}` so generated C stays isolated per run. In v0.31.1, `-jit` crashes with exit 136 (SIGFPE) after initial states on some models (for example `FastPaxos` w1 and `MCbtree` w4).
+- **stateright-tla:** the `tlx` 0.3.0 crates parse the module and evaluate its expressions, so an error there affects both checkers. Stateright-TL does the state search and the temporal checking.
 - **tla-ts and tla-ts-bun:** passing `-DTLA-Library=` puts `tla-ts` into JVM-argument mode, so both adapters place `tlc2.TLC` before TLC flags.
 - **dive:** uses its default `dive` profile (not `--compat=tlc`) and 64-bit fingerprints.
 - **tla-rs and tlc-rs:** neither exposes a library-folder flag, so models that import external modules fail on them.
@@ -147,5 +153,6 @@ To check the port against the published Boat files, start with a clean checkout.
 - `checkers/`: one folder per checker (`install.sh` and `checker.toml`, or `EXCLUDED.md`), `README.md`, and `_tla-lib.sh`.
 - `fuzz/`: the FuzzTLA results and three short specs that show bugs. `bun tlabench.ts fuzz` runs it again.
 - `results/boat/`: the published run: `runs.jsonl`, `env.json`, the report, the charts and one log per run.
+- `results/boat-2026-12-23/`: the later run that timed Stateright-TLA, in the same format.
 - `site/`: the website, a Vite app that reads `site/public/data.json`.
 - `.github/workflows/check.yml`: the pull request check.

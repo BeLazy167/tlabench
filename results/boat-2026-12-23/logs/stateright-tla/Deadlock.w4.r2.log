@@ -1,0 +1,11 @@
+Error: Deadlock reached.
+State 1: Initial state
+/\ owner = <<0, 0>>
+/\ pc = <<"start", "start">>
+State 2: TakeFirst
+/\ owner = <<1, 0>>
+/\ pc = <<"one", "start">>
+State 3: TakeFirst
+/\ owner = <<1, 2>>
+/\ pc = <<"one", "one">>
+

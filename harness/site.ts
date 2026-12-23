@@ -35,7 +35,7 @@ const palette = [
   "#1d4ed8", "#0f766e", "#6d28d9", "#0369a1", "#15803d", "#4338ca", "#0e7490",
   "#2563eb", "#475569", "#7c3aed", "#0d9488", "#1e40af", "#334155", "#047857",
   "#4f46e5", "#0284c7", "#5b21b6", "#166534", "#3730a3", "#0891b2", "#64748b",
-  "#3b82f6", "#14b8a6", "#6366f1", "#06b6d4", "#10b981", "#7e22ce", "#52525b",
+  "#3b82f6", "#14b8a6", "#6366f1", "#06b6d4", "#10b981", "#7e22ce", "#52525b", "#0c4a6e",
 ];
 const optional = (value: number | null, digits: number) => value === null ? null : round(value,digits);
 const wallTime = (value: number) => round(value, value < 1 ? 4 : 3);
@@ -94,6 +94,16 @@ function metrics(res: Results, c: string, w: number) {
   };
 }
 
+/** When and where a checker was timed, if it was not part of the main run. */
+function timedLater(res: Results, c: string) {
+  const run = res.later.get(c);
+  if (!run) return null;
+  return {
+    date: run.env.started.slice(0,10), vms: run.env.shards!.length,
+    tlc_slower_pct: Object.fromEntries(res.workers.map(w => [w, round(100 * (res.laterSlowdown(run,w) - 1))] as const)),
+  };
+}
+
 function checkerData(res: Results, spec: Checker, index: number) {
   const { id } = spec;
   const info = res.env.checkers[id];
@@ -106,6 +116,7 @@ function checkerData(res: Results, spec: Checker, index: number) {
     ...repoFacts(info.repo),
     pinned: info.pinned || "", version_full: info.version.split("\n")[0], supports_workers: spec.workers ?? true,
     command: spec.run.join(" "), color: palette[index % palette.length], wrong_total: res.wrong(id),
+    timed_later: timedLater(res,id),
     median_spread_pct: spreads.length ? round(100*median(spreads)) : null,
     has_prepare_time: !!spec.prepare || builds.length > 0, prepare_median_s: times.length ? round(median(times),3) : null,
     scaling_1_to_8: ratios.length ? {
@@ -152,7 +163,7 @@ function headlines(res: Results, checkers: SiteChecker[], w: number) {
 
 function passedCell(res: Results, { summary: s, rows, prep }: Cell) {
   const t = s.wall_s!;
-  const ref = res.wall(reference,s.model,s.workers);
+  const ref = res.referenceWall(s.checker,s.model,s.workers);
   return {
     o: "pass", wall: [t.median,t.min,t.max].map(wallTime), runs: rows.map(r => wallTime(r.wall_s!)),
     rss: round(s.rss_mb!.median,1), cpu: round(s.cpu_s!.median,3),
@@ -222,7 +233,10 @@ function llms(meta: ReturnType<typeof metadata>, checkers: SiteChecker[], wrong:
     `${meta.checker_count} checker entries, ${meta.model_count} pinned TLA+ models, ${grouped(meta.total_runs)} total runs across worker counts ${meta.workers.join(", ")}.`,
     `Hardware: ${m.cpu}, ${m.physical_cores} cores, ${m.memory_gb} GB RAM, ${m.os}, kernel ${m.kernel}.`,
     `Shards: ${s.count} identical Boat large VMs. Calibration loop ${fixed(s.cal_min_s!,3)}s to ${fixed(s.cal_max_s!,3)}s. CPU steal ${fixed(s.steal_min_pct!,2)}% to ${fixed(s.steal_max_pct!,2)}%. Median busy CPUs ${fixed(s.busy_median!,1)} (max ${fixed(s.busy_max!,1)}).`,
-    "All checkers for a given model ran interleaved on the same VM with hyperfine 2.0.0.",
+    "All checkers for a given model ran interleaved on the same VM with hyperfine 2.0.0, except the ones named next.",
+    ...checkers.flatMap(({ name, timed_later: t }) => t ? [
+      `${name} was timed later, on ${t.date}, on ${t.vms} other VMs with the same CPU model. Its speeds compare with the TLC runs beside it. TLC was ${meta.workers.map(w => `${t.tlc_slower_pct[w]}% slower at ${w}w`).join(", ")} there than in the main run, so its times in seconds are a little high.`,
+    ] : []),
     "Every time is whole process wall clock (startup, parsing, checking). Cells are timed only if every run gave the right answer.",
     "", "## Checkers passing all 25 models with zero wrong answers", "",
     "Speed is geometric mean of TLC time over checker time (higher is faster).", "",
@@ -280,10 +294,10 @@ function llms(meta: ReturnType<typeof metadata>, checkers: SiteChecker[], wrong:
  * The prompt the site's copy button gives. A reader pastes it into a coding agent inside their own
  * repository, so it must stand alone: it names every address and says what to return.
  */
-const agentPrompt = [
+const agentPrompt = (entries: number) => [
   "Help me choose a TLA+ model checker for the specs in this repository.",
   "",
-  "1. Read https://tlabench.vercel.app/llms.txt. It is the summary of tlabench, an independent benchmark of 28 TLA+ model checker entries on 25 models: which entries got every model right, how fast each one is against Java TLC, and which ones finished with a wrong answer and no error. The per-model numbers are in https://tlabench.vercel.app/data.json (keys: checkers, models, cells, wrong_cells, error_cells, excluded). The method and the exact command for each checker are in https://github.com/BeLazy167/tlabench.",
+  `1. Read https://tlabench.vercel.app/llms.txt. It is the summary of tlabench, an independent benchmark of ${entries} TLA+ model checker entries on 25 models: which entries got every model right, how fast each one is against Java TLC, and which ones finished with a wrong answer and no error. The per-model numbers are in https://tlabench.vercel.app/data.json (keys: checkers, models, cells, wrong_cells, error_cells, excluded). The method and the exact command for each checker are in https://github.com/BeLazy167/tlabench.`,
   "2. Find the .tla and .cfg files in this repository. For each spec, note what it uses: temporal properties (PROPERTY), SYMMETRY, VIEW, CONSTRAINT, modules from tlaplus/CommunityModules, and how large its state space is if a past run recorded it.",
   "3. Recommend one checker for these specs and one fallback. Prefer an entry that got all 25 models right. For each feature my specs use, look in error_cells and wrong_cells for benchmark models with that feature, and rule out a checker that failed there.",
   "4. List the caveats of your pick: any wrong answer it gave, a build step per model, missing features, and the run-to-run spread. A speed gap smaller than the spread is not a difference.",
@@ -315,7 +329,7 @@ export function site() {
     meta, scenarios: scenarios.map(id => ({ id, ...scenarioMeta[id], count: models.filter(m => m.scenario === id).length })),
     models, checkers, headlines: Object.fromEntries(res.workers.map(w => [w, headlines(res,checkers,w)])),
     ...matrix(res,order), excluded: excluded(),
-    agent_prompt: agentPrompt,
+    agent_prompt: agentPrompt(meta.checker_count),
   };
   const dir = join(root,"site/public");
   mkdirSync(dir,{ recursive: true });

@@ -18,7 +18,7 @@ function shardNotes(res: Results) {
   const configs = new Set(shards.map(({ machine: m }) =>
     `${m?.cpu ?? "?"} (${m?.physical_cores ?? "?"}c/${m?.logical_cpus ?? "?"}t, ${m?.memory_gb ?? "?"} GB, kernel ${m?.kernel ?? "?"})`));
   const parts = [
-    `Models were sharded across ${shards.length} Boat \`large\` VMs; all ${res.checkers.length} checkers for each model ran interleaved on the same VM.`,
+    `Models were sharded across ${shards.length} Boat \`large\` VMs; all ${res.checkers.length - res.later.size} checkers for each model ran interleaved on the same VM.`,
     configs.size === 1 ? "All shards reported the same CPU model, core count, RAM, and kernel."
       : `Shards reported ${configs.size} distinct hardware configs: ${[...configs].sort().join("; ")}.`,
   ];
@@ -26,6 +26,13 @@ function shardNotes(res: Results) {
   if (calibrations.length) parts.push(`Calibration loop time ranged from ${fixed(Math.min(...calibrations),3)}s to ${fixed(Math.max(...calibrations),3)}s.`);
   if (steals.length) parts.push(`CPU steal (\`%st\`) ranged from ${fixed(Math.min(...steals),2)}% to ${fixed(Math.max(...steals),2)}%.`);
   return parts.join(" ") + "\n";
+}
+
+function laterNotes(res: Results) {
+  return [...res.later].map(([c, run]) => {
+    const slower = res.workers.map(w => `${fixed(100 * (res.laterSlowdown(run,w) - 1),0)}% at ${workerLabel(w)}`);
+    return `**${res.name(c)} was timed later**, on ${run.env.started.slice(0,10)}, on ${run.env.shards!.length} other VMs with the same CPU model. ${res.name(reference)} ran beside it, and every speed against ${res.name(reference)} for ${res.name(c)} uses those runs. ${res.name(reference)} was slower there than in the main run: ${slower.join(", ")}. The times in seconds for ${res.name(c)} are therefore a little high beside the other checkers. The runs are in [${basename(run.out)}](../${basename(run.out)}/REPORT.md).\n`;
+  });
 }
 
 function introduction(res: Results) {
@@ -36,7 +43,7 @@ function introduction(res: Results) {
     `${res.checkers.length} checkers, ${res.models.length} models, worker counts ${res.workers.join(", ")}, up to ${env.rounds} runs per cell. Started ${env.started}.\n`,
     `Machine: ${m.cpu}, ${m.physical_cores} cores (${m.logical_cpus} threads), ${m.memory_gb} GB, ${m.os}, kernel ${m.kernel}${m.in_container ? ", in a container" : ""}.\n`,
   ];
-  if (env.shards?.length) lines.push(shardNotes(res));
+  if (env.shards?.length) lines.push(shardNotes(res), ...laterNotes(res));
   const usage = (values: number[]) => `median ${fixed(median(values),1)}, highest ${fixed(Math.max(...values),1)}, on ${m.logical_cpus} threads.`;
   lines.push("Load average before each run: " + usage(loads));
   const hasBusy = busy.length === loads.length;

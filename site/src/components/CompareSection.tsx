@@ -1,6 +1,6 @@
 import { Fragment, useState } from "react";
 import type { BenchData, Checker, Model, Workers } from "../types";
-import { checkerById, fmtMB, fmtS, fmtX, getCell, joinList, largeModels, passCell, shortVersion, workersLabel, wr } from "../lib/data";
+import { checkerById, fmtMB, fmtS, fmtX, getCell, joinList, largeModels, laterNote, passCell, shortVersion, workersLabel, wr } from "../lib/data";
 import { MoreToggle, SectionHead, Swatch } from "./ui";
 
 interface RowDef {
@@ -9,6 +9,8 @@ interface RowDef {
   /** "time" and "memory" rows show a multiple against the first checker. */
   kind: "count" | "speed" | "time" | "memory";
   get: (c: Checker) => number | null;
+  /** The value to compare by, when it differs from the one shown. */
+  compare?: (c: Checker) => number | null;
   fmt: (v: number) => string;
   missing: (c: Checker) => string;
 }
@@ -20,12 +22,24 @@ function missingText(d: BenchData, w: Workers, c: Checker, m: Model): string {
   return cell.o === "wrong" ? "WRONG" : cell.o;
 }
 
+/**
+ * A checker's time on a model for comparing with another checker, in seconds of the main run.
+ * A checker timed later ran on slower machines, so its time is TLC's main-run time over its speed against TLC.
+ */
+function comparableTime(d: BenchData, w: Workers, c: Checker, m: Model): number | null {
+  const p = passCell(d, w, c.id, m.id);
+  if (!p) return null;
+  const tlc = passCell(d, w, d.meta.reference, m.id);
+  return c.timed_later && tlc ? tlc.wall[0] / p.vs_tlc : p.wall[0];
+}
+
 function timeRow(d: BenchData, w: Workers, m: Model): RowDef {
   return {
     label: `${m.id} (s)`,
     higher: false,
     kind: "time",
     get: (c) => passCell(d, w, c.id, m.id)?.wall[0] ?? null,
+    compare: (c) => comparableTime(d, w, c, m),
     fmt: fmtS,
     missing: (c) => missingText(d, w, c, m),
   };
@@ -61,9 +75,9 @@ function Summary({ d, w, a, b }: { d: BenchData; w: Workers; a: Checker; b: Chec
     );
   }
   const both = d.models.flatMap((m) => {
-    const pa = passCell(d, w, a.id, m.id);
-    const pb = passCell(d, w, b.id, m.id);
-    return pa && pb ? [{ m, a: pa.wall[0], b: pb.wall[0] }] : [];
+    const ta = comparableTime(d, w, a, m);
+    const tb = comparableTime(d, w, b, m);
+    return ta !== null && tb !== null ? [{ m, a: ta, b: tb }] : [];
   });
   const faster = both.filter((x) => x.b < x.a);
   const slower = both.filter((x) => x.b >= x.a);
@@ -169,6 +183,15 @@ export function CompareSection({ d, w, ids, onChange }: { d: BenchData; w: Worke
         <Summary key={`${i}:${c.id}`} d={d} w={w} a={first} b={c} />
       ))}
 
+      {chosen.map((c) => {
+        const note = laterNote(d, c);
+        return note && (
+          <p key={c.id} className="compare-summary">
+            {note} The comparison here corrects for that.
+          </p>
+        );
+      })}
+
       <p className="mono-note">
         Each multiple compares with {first.name} · bold is the better of the {chosen.length === 2 ? "two" : "three"}
       </p>
@@ -195,23 +218,25 @@ export function CompareSection({ d, w, ids, onChange }: { d: BenchData; w: Worke
                 </tr>
                 {g.rows.map((r) => {
                   const vals = chosen.map((c) => r.get(c));
-                  const present = vals.filter((v): v is number => v !== null);
+                  const scores = r.compare ? chosen.map(r.compare) : vals;
+                  const present = scores.filter((v): v is number => v !== null);
                   const best = present.length > 1 ? (r.higher ? Math.max(...present) : Math.min(...present)) : null;
-                  const base = vals[0];
+                  const base = scores[0];
                   return (
                     <tr key={r.label}>
                       <th scope="row">{r.label}</th>
                       {chosen.map((c, i) => {
                         const v = vals[i] ?? null;
-                        if (v === null)
+                        const score = scores[i] ?? null;
+                        if (v === null || score === null)
                           return (
                             <td key={i} className={`num is-missing${r.missing(c) === "WRONG" ? " is-wrong" : ""}`}>
                               {r.missing(c)}
                             </td>
                           );
-                        const mult = i > 0 && base !== null && base !== undefined ? multiple(r.kind, base, v) : null;
+                        const mult = i > 0 && base !== null && base !== undefined ? multiple(r.kind, base, score) : null;
                         return (
-                          <td key={i} className={`num${v === best ? " strong" : ""}`}>
+                          <td key={i} className={`num${score === best ? " strong" : ""}`}>
                             {r.fmt(v)}
                             {mult && <small>{mult}</small>}
                           </td>
