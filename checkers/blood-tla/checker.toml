@@ -1,0 +1,10 @@
+id = "blood-tla"
+name = "blood-tla"
+repo = "https://github.com/BeLazy167/blood-tla"
+pinned = "v0.1.0 (52f68b6)"
+language = "Blood"
+# It writes machine code for each spec inside its own process, without a separate build. That is its default.
+engine = "jit"
+# It searches with one worker and refuses more.
+workers = false
+run = ["{tools}/blood-tla", "-DTLA-Library={tools}/tla-library", "-config", "{config}", "{module}"]
