@@ -99,6 +99,18 @@ export function runsPhrase(d: BenchData): string {
   return large < d.meta.rounds ? `${base} (${large} on large models)` : base;
 }
 
+/** Says when and where a checker was timed if it was not part of the main run, or null. */
+export function laterNote(d: BenchData, c: Checker): string | null {
+  const t = c.timed_later;
+  if (!t) return null;
+  const slower = d.meta.workers.map((w) => t.tlc_slower_pct[KEY[w]]);
+  const date = fmtDate(t.date);
+  return (
+    `${c.name} was timed later, on ${date}, on ${t.vms} other machines with the same CPU model. Its speed against TLC uses the TLC runs beside it. ` +
+    `TLC was ${Math.min(...slower)}% to ${Math.max(...slower)}% slower on those machines, so the times in seconds for ${c.name} are a little high.`
+  );
+}
+
 /* ---------- formatting ---------- */
 
 const intFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
@@ -135,13 +147,17 @@ export function joinList(xs: string[]): string {
   return `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
 }
 
-export function updatedDate(d: BenchData): string {
+export function fmtDate(iso: string): string {
   return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
-  }).format(new Date(d.meta.generated_at));
+  }).format(new Date(iso));
+}
+
+export function updatedDate(d: BenchData): string {
+  return fmtDate(d.meta.generated_at);
 }
 
 /** "AMD EPYC (Zen 5, family 26 ...)" becomes "AMD EPYC Zen 5". */

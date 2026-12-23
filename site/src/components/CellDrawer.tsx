@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { BenchData, CellRef } from "../types";
-import { checkerById, fmtInt, fmtMB, fmtS, fmtX, getCell, modelById, workersLabel } from "../lib/data";
+import { checkerById, fmtInt, fmtMB, fmtS, fmtX, getCell, laterNote, modelById, workersLabel } from "../lib/data";
 import { Swatch } from "./ui";
 
 const LOG_LINES = 40;
@@ -36,6 +36,7 @@ export function CellDrawer({ d, cell, onClose }: { d: BenchData; cell: CellRef |
   const c = getCell(d, cell.workers, cell.checker, cell.model);
   if (!checker || !model) return null;
 
+  const later = laterNote(d, checker);
   const expected = model.distinct !== null ? `${fmtInt(model.distinct)} distinct states` : `a ${model.expect} violation`;
 
   return (
@@ -114,6 +115,7 @@ export function CellDrawer({ d, cell, onClose }: { d: BenchData; cell: CellRef |
               ))}
             </ol>
             <p className="drawer-note">Spread is the slowest run minus the fastest, divided by the median.</p>
+            {later && <p className="drawer-note">{later}</p>}
           </>
         )}
 

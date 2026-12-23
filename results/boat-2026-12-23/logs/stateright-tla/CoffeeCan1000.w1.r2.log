@@ -1,0 +1,4 @@
+Holds: EventuallyTerminates
+Holds: TerminationHypothesis
+Model checking completed. No error has been found.
+2000002 states generated, 501500 distinct states found, 0 states left on queue.

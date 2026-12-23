@@ -254,7 +254,7 @@ function SmallMultiples({ d, w, rows }: { d: BenchData; w: Workers; rows: Checke
       </div>
       <p className="caption">
         Bars show the {runsPhrase(d)} at {workersLabel(w)}, and shorter is faster. Point at a row, or tap it, for its fastest and slowest run. * check
-        time only.
+        time only.{d.checkers.some((c) => c.timed_later) && " † timed later, on other machines."}
       </p>
       <MoreToggle open={allModels} onToggle={() => setAllModels((s) => !s)} label={`Show all ${d.meta.model_count} models`} />
     </div>
@@ -351,6 +351,11 @@ function TimeRow({ c, p, max, open, className }: { c: Checker; p: PassCell; max:
       <RankBar share={med / max} />
       <span className="num">
         {fmtS(med)} s{c.has_prepare_time && <span className="check-only">*</span>}
+        {c.timed_later && (
+          <span className="check-only" title="Timed later, on other machines">
+            †
+          </span>
+        )}
       </span>
       <span className={`run-range${open ? " is-open" : ""}`}>
         {fmtS(lo)} to {fmtS(hi)} s

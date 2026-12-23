@@ -260,6 +260,14 @@
     "language": "Rust",
     "engine": "jit",
     "pinned": "v0.4.0 (67b6b00), release binary x86_64-unknown-linux-gnu"
+   },
+   "stateright-tla": {
+    "version": "stateright-tla tla-v0.1.0 (c0195f5ed41499d4941ef5d06add9ab88f2af316)\ncargo 1.100.1 (3acc79c0c 2026-11-05)\nCommunityModules 202612160103 (1208ecf), tlapm library (342a744)",
+    "name": "Stateright-TLA",
+    "repo": "https://github.com/ANRGUSC/stateright-frontends",
+    "language": "Rust",
+    "engine": "interpreter",
+    "pinned": "tla-v0.1.0 (c0195f5); parser and evaluator from tlx 0.3.0"
    }
   },
   "shards": [
@@ -455,6 +463,14 @@
     "started": "2026-12-21T03:39:56+0000",
     "rows": 1465,
     "exit_code": 0
+   }
+  ],
+  "later": [
+   {
+    "dir": "../boat-2026-12-23",
+    "checkers": [
+     "stateright-tla"
+    ]
    }
   ]
  },
@@ -17911,6 +17927,1881 @@
     "median": 49.410048,
     "min": 49.242112,
     "max": 49.565696,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "ACP_SB",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.409466561,
+    "min": 0.366268138,
+    "max": 0.5350139660000001,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.409514,
+    "min": 0.366293,
+    "max": 0.535064,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 23.883776,
+    "min": 23.646208,
+    "max": 23.977984,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "ACP_SB",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.167874828,
+    "min": 0.151994556,
+    "max": 0.20169694800000001,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.486693,
+    "min": 0.45181099999999996,
+    "max": 0.576267,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 23.605248,
+    "min": 23.302144,
+    "max": 23.986176,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "ACP_SB",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.143117938,
+    "min": 0.12397812700000001,
+    "max": 0.21574404000000003,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.61432,
+    "min": 0.527953,
+    "max": 0.900477,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 24.444928,
+    "min": 24.129536,
+    "max": 24.580096,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "BinarySearch",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.46831766900000005,
+    "min": 0.329754035,
+    "max": 0.641636885,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.468028,
+    "min": 0.329663,
+    "max": 0.6412800000000001,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 65.642496,
+    "min": 65.560576,
+    "max": 65.7408,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "BinarySearch",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.390232354,
+    "min": 0.306286979,
+    "max": 0.533348722,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.41923,
+    "min": 0.329379,
+    "max": 0.5748530000000001,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 69.054464,
+    "min": 68.841472,
+    "max": 70.545408,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "BinarySearch",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.409355524,
+    "min": 0.332260932,
+    "max": 0.563924261,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.463653,
+    "min": 0.36384799999999995,
+    "max": 0.633587,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 70.828032,
+    "min": 69.562368,
+    "max": 71.76192,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "CheckpointFailure",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 20.830235012,
+    "min": 19.917725484,
+    "max": 22.622363471,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 20.825044,
+    "min": 19.914924000000003,
+    "max": 22.617928,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 99.872768,
+    "min": 99.684352,
+    "max": 99.9424,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "CheckpointFailure",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 8.157698535,
+    "min": 7.436487095,
+    "max": 9.869237268,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 30.891956,
+    "min": 27.978124,
+    "max": 37.198189,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 117.071872,
+    "min": 116.391936,
+    "max": 119.504896,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "CheckpointFailure",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 5.135042739,
+    "min": 4.478547953,
+    "max": 6.331692574,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 36.489723,
+    "min": 31.488956,
+    "max": 44.3009,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 114.962432,
+    "min": 114.42176,
+    "max": 115.89632,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "CoffeeCan1000",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 13.45893298,
+    "min": 12.032943712,
+    "max": 27.430574706,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 13.454391,
+    "min": 12.030396999999999,
+    "max": 27.424122999999998,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 1545.490432,
+    "min": 1545.273344,
+    "max": 1545.617408,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "CoffeeCan1000",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 12.214912361,
+    "min": 11.488426593,
+    "max": 16.638864224,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 13.905548,
+    "min": 13.174839,
+    "max": 18.336163,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 1550.72512,
+    "min": 1550.671872,
+    "max": 1550.897152,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "CoffeeCan1000",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 10.898409704,
+    "min": 10.023461842,
+    "max": 18.101641036,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 12.810236,
+    "min": 11.971513999999999,
+    "max": 21.579915999999997,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 1550.90944,
+    "min": 1550.774272,
+    "max": 1551.31904,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Commit",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 4.080440513,
+    "min": 3.558434543,
+    "max": 4.586053112,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 4.078536,
+    "min": 3.5574679999999996,
+    "max": 4.584334,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 69.24288,
+    "min": 69.025792,
+    "max": 69.308416,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Commit",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 1.104693127,
+    "min": 1.030555622,
+    "max": 1.3991172010000001,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 4.157152,
+    "min": 3.829992,
+    "max": 5.20584,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 72.425472,
+    "min": 70.381568,
+    "max": 74.657792,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Commit",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.7261386780000001,
+    "min": 0.607265162,
+    "max": 0.768981333,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 4.961485,
+    "min": 4.2504800000000005,
+    "max": 5.242362,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 76.734464,
+    "min": 73.40032,
+    "max": 76.84096,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Deadlock",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.031119479000000002,
+    "min": 0.028087588,
+    "max": 0.053578975,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.031194999999999997,
+    "min": 0.028123999999999996,
+    "max": 0.053758999999999994,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 13.586432,
+    "min": 13.344768,
+    "max": 13.66016,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Deadlock",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.036948952,
+    "min": 0.028197909,
+    "max": 0.063209836,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.037453,
+    "min": 0.028600999999999998,
+    "max": 0.065923,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 13.68064,
+    "min": 13.303808,
+    "max": 13.811712,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Deadlock",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.032947074,
+    "min": 0.029383592000000004,
+    "max": 0.048615971,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.034194999999999996,
+    "min": 0.030484999999999998,
+    "max": 0.054922,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 13.819904,
+    "min": 13.524992,
+    "max": 13.848576,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "DieHard",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.043689944,
+    "min": 0.036371273,
+    "max": 0.061194535,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.043776999999999996,
+    "min": 0.036468,
+    "max": 0.061073999999999996,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 13.459456,
+    "min": 13.328384,
+    "max": 13.524992,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "DieHard",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.044378784000000004,
+    "min": 0.040622242,
+    "max": 0.062308113000000005,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.045188,
+    "min": 0.040922,
+    "max": 0.06362699999999999,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 13.45536,
+    "min": 13.336576,
+    "max": 13.688832,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "DieHard",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.046569940000000004,
+    "min": 0.03883604,
+    "max": 0.059480693,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.048156,
+    "min": 0.03998399999999999,
+    "max": 0.062597,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 13.729792,
+    "min": 13.668352,
+    "max": 13.819904,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "DiningPhilosophers",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.045693087,
+    "min": 0.033970251,
+    "max": 0.054790447000000006,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.045514,
+    "min": 0.033811999999999995,
+    "max": 0.054602,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 13.78304,
+    "min": 13.78304,
+    "max": 13.869056,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "DiningPhilosophers",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.039832727000000005,
+    "min": 0.035552821000000005,
+    "max": 0.059517454000000004,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.039737999999999996,
+    "min": 0.0354,
+    "max": 0.058628,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 13.795328,
+    "min": 13.733888,
+    "max": 13.893632,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "DiningPhilosophers",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.048495854000000005,
+    "min": 0.03486476,
+    "max": 0.06603658700000001,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.04836,
+    "min": 0.034732,
+    "max": 0.065565,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 13.88544,
+    "min": 13.799424,
+    "max": 13.959168,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "EWD998PCal",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 18.985132856,
+    "min": 18.409021482,
+    "max": 21.428990267,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 18.981831,
+    "min": 18.405229000000002,
+    "max": 21.423762,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 119.697408,
+    "min": 119.554048,
+    "max": 120.832,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "EWD998PCal",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 5.343316259,
+    "min": 4.88955636,
+    "max": 8.059576028,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 20.182725,
+    "min": 18.712463,
+    "max": 30.563953,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 233.73824,
+    "min": 232.005632,
+    "max": 235.39712,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "EWD998PCal",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 2.683869635,
+    "min": 2.5037180230000002,
+    "max": 4.318618037,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 19.939047,
+    "min": 18.386300000000002,
+    "max": 30.853275,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 261.20192,
+    "min": 260.595712,
+    "max": 261.808128,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "FastPaxos",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 12.768717059,
+    "min": 11.960938385,
+    "max": 18.961616203,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 12.765399,
+    "min": 11.957481,
+    "max": 18.955746,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 23.457792,
+    "min": 23.322624,
+    "max": 23.580672,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "FastPaxos",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 4.789984117,
+    "min": 3.484895726,
+    "max": 6.163673875,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 16.968774,
+    "min": 12.293082,
+    "max": 21.8077,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 24.338432,
+    "min": 24.027136,
+    "max": 24.850432,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "FastPaxos",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 2.859923338,
+    "min": 2.350682222,
+    "max": 3.931747762,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 18.157956,
+    "min": 14.123344,
+    "max": 23.600265999999998,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 27.017216,
+    "min": 26.656768,
+    "max": 27.295744,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "GameOfLife",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 9.616283731,
+    "min": 8.860058272,
+    "max": 12.33614595,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 9.612508,
+    "min": 8.858892,
+    "max": 12.332564999999999,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 94.04416,
+    "min": 93.884416,
+    "max": 94.16704,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "GameOfLife",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 3.327291164,
+    "min": 2.954488926,
+    "max": 3.935870306,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 11.955895,
+    "min": 10.547152,
+    "max": 13.8133,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 95.166464,
+    "min": 94.916608,
+    "max": 95.256576,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "GameOfLife",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 2.201575125,
+    "min": 1.601930456,
+    "max": 2.5866744390000003,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 13.567104,
+    "min": 10.124296,
+    "max": 15.989220000000001,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 96.116736,
+    "min": 95.96928,
+    "max": 96.403456,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MCBakery",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 8.984644929,
+    "min": 6.909685248,
+    "max": 10.333878564,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 8.979567,
+    "min": 6.9050709999999995,
+    "max": 10.327945,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 473.653248,
+    "min": 473.563136,
+    "max": 473.747456,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MCBakery",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 4.11344633,
+    "min": 3.6394846750000003,
+    "max": 5.904088802,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 8.279316000000001,
+    "min": 7.343558,
+    "max": 11.884082,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 479.903744,
+    "min": 479.817728,
+    "max": 480.768,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MCBakery",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 4.379169915,
+    "min": 3.087289166,
+    "max": 4.902168407,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 11.394184999999998,
+    "min": 7.697636,
+    "max": 12.728266,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 490.225664,
+    "min": 490.115072,
+    "max": 490.3936,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MCLamportMutex",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 12.303437172,
+    "min": 11.483045145,
+    "max": 15.870062526,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 12.299814000000001,
+    "min": 11.479587,
+    "max": 15.864296,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 103.088128,
+    "min": 102.83008,
+    "max": 103.313408,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MCLamportMutex",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 3.7802207130000003,
+    "min": 2.861148904,
+    "max": 4.209964428,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 14.767825,
+    "min": 11.182079,
+    "max": 16.411208000000002,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 103.235584,
+    "min": 102.912,
+    "max": 103.657472,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MCLamportMutex",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 2.138514083,
+    "min": 1.653895549,
+    "max": 2.575786072,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 16.065304,
+    "min": 12.570945,
+    "max": 19.378045,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 103.09632,
+    "min": 102.842368,
+    "max": 103.40352,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MCbtree",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 14.145088256,
+    "min": 12.917925986,
+    "max": 14.359231125,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 14.140281,
+    "min": 12.914867,
+    "max": 14.35536,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 77.996032,
+    "min": 77.914112,
+    "max": 78.041088,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MCbtree",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 3.696046032,
+    "min": 3.350337539,
+    "max": 4.798383623,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 14.402823,
+    "min": 13.081268,
+    "max": 18.663592,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 80.388096,
+    "min": 79.0528,
+    "max": 81.01888,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MCbtree",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 2.032700067,
+    "min": 1.847139784,
+    "max": 2.796296546,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 15.264495,
+    "min": 13.862719,
+    "max": 20.419292,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 81.461248,
+    "min": 79.847424,
+    "max": 83.222528,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MultiPaxosSmall",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 16.659922298,
+    "min": 14.351102975,
+    "max": 20.519616127,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 16.657376,
+    "min": 14.34456,
+    "max": 20.512835,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 118.960128,
+    "min": 118.697984,
+    "max": 119.05024,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MultiPaxosSmall",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 4.735032254,
+    "min": 3.74744802,
+    "max": 6.671979478,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 17.644805,
+    "min": 14.263867999999999,
+    "max": 24.761945,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 107.122688,
+    "min": 106.274816,
+    "max": 109.932544,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "MultiPaxosSmall",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 2.793575625,
+    "min": 2.514294988,
+    "max": 4.2938934060000005,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 20.428984,
+    "min": 17.906606999999997,
+    "max": 30.881073,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 114.282496,
+    "min": 110.116864,
+    "max": 116.350976,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "NanoMedium",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 14.268567213,
+    "min": 11.001840264,
+    "max": 15.496549207,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 14.265598,
+    "min": 10.997508,
+    "max": 15.490965,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 256.598016,
+    "min": 256.528384,
+    "max": 256.700416,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "NanoMedium",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 4.523216763,
+    "min": 3.9910474540000003,
+    "max": 5.287533581,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 17.075996,
+    "min": 15.244235,
+    "max": 19.937478,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 225.5872,
+    "min": 217.264128,
+    "max": 229.257216,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "NanoMedium",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 2.677020325,
+    "min": 2.27410683,
+    "max": 2.926921542,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 19.434579999999997,
+    "min": 16.503406,
+    "max": 20.796317,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 214.237184,
+    "min": 208.633856,
+    "max": 216.305664,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "PaxosCommit",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 3,
+   "wall_s": {
+    "median": 70.13093304,
+    "min": 69.818974098,
+    "max": 83.88519469,
+    "n": 3
+   },
+   "cpu_s": {
+    "median": 70.11977300000001,
+    "min": 69.80555199999999,
+    "max": 83.870469,
+    "n": 3
+   },
+   "rss_mb": {
+    "median": 431.22688,
+    "min": 431.12448,
+    "max": 431.562752,
+    "n": 3
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "PaxosCommit",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 3,
+   "wall_s": {
+    "median": 18.426527557,
+    "min": 18.388297514,
+    "max": 19.569420268000002,
+    "n": 3
+   },
+   "cpu_s": {
+    "median": 72.516464,
+    "min": 72.464354,
+    "max": 77.349374,
+    "n": 3
+   },
+   "rss_mb": {
+    "median": 433.782784,
+    "min": 432.20992,
+    "max": 433.78688,
+    "n": 3
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "PaxosCommit",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 3,
+   "wall_s": {
+    "median": 10.786512035,
+    "min": 9.579815807,
+    "max": 12.315382353,
+    "n": 3
+   },
+   "cpu_s": {
+    "median": 84.70658900000001,
+    "min": 75.08365400000001,
+    "max": 95.707994,
+    "n": 3
+   },
+   "rss_mb": {
+    "median": 452.468736,
+    "min": 449.032192,
+    "max": 453.066752,
+    "n": 3
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Philosophers",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.931397483,
+    "min": 0.8425319280000001,
+    "max": 1.287540058,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.931391,
+    "min": 0.842692,
+    "max": 1.288163,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 27.725824,
+    "min": 27.643904,
+    "max": 27.951104,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Philosophers",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.32838089200000004,
+    "min": 0.22204751700000003,
+    "max": 0.39728700100000003,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 1.1281970000000001,
+    "min": 0.7654119999999999,
+    "max": 1.349459,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 31.588352,
+    "min": 31.154176,
+    "max": 32.108544,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Philosophers",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.206234412,
+    "min": 0.15463632400000002,
+    "max": 0.223902799,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 1.224739,
+    "min": 0.9461569999999999,
+    "max": 1.322302,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 33.619968,
+    "min": 32.927744,
+    "max": 33.746944,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Philosophers7",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 3,
+   "wall_s": {
+    "median": 144.945476393,
+    "min": 140.947635637,
+    "max": 177.028988277,
+    "n": 3
+   },
+   "cpu_s": {
+    "median": 144.923103,
+    "min": 140.924377,
+    "max": 177.008169,
+    "n": 3
+   },
+   "rss_mb": {
+    "median": 1441.550336,
+    "min": 1441.357824,
+    "max": 1441.652736,
+    "n": 3
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Philosophers7",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 3,
+   "wall_s": {
+    "median": 46.932466861,
+    "min": 43.772066957,
+    "max": 54.512126636,
+    "n": 3
+   },
+   "cpu_s": {
+    "median": 186.303374,
+    "min": 173.79238600000002,
+    "max": 209.30247500000002,
+    "n": 3
+   },
+   "rss_mb": {
+    "median": 1655.361536,
+    "min": 1649.872896,
+    "max": 1696.03072,
+    "n": 3
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Philosophers7",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 3,
+   "wall_s": {
+    "median": 27.030501146,
+    "min": 22.489040727,
+    "max": 30.682731853,
+    "n": 3
+   },
+   "cpu_s": {
+    "median": 211.098484,
+    "min": 172.338015,
+    "max": 228.56793199999998,
+    "n": 3
+   },
+   "rss_mb": {
+    "median": 1701.408768,
+    "min": 1675.218944,
+    "max": 1742.303232,
+    "n": 3
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Queue",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.11462665000000001,
+    "min": 0.104148768,
+    "max": 0.17808831900000002,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.114692,
+    "min": 0.104165,
+    "max": 0.177781,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 25.911296,
+    "min": 25.796608,
+    "max": 26.103808,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Queue",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.065665651,
+    "min": 0.057913668,
+    "max": 0.090645237,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.146678,
+    "min": 0.12311299999999999,
+    "max": 0.176917,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 26.267648,
+    "min": 25.694208,
+    "max": 26.46016,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Queue",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.049275910000000006,
+    "min": 0.045570099,
+    "max": 0.075029496,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.13954399999999997,
+    "min": 0.125882,
+    "max": 0.224412,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 26.587136,
+    "min": 26.456064,
+    "max": 26.730496,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "ReplicatedLogLive",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.149114871,
+    "min": 0.11708641700000001,
+    "max": 0.192083412,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.148966,
+    "min": 0.11692399999999999,
+    "max": 0.19173099999999998,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 17.993728,
+    "min": 17.915904,
+    "max": 18.149376,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "ReplicatedLogLive",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.15533464,
+    "min": 0.12296689000000001,
+    "max": 0.1903187,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.155114,
+    "min": 0.122877,
+    "max": 0.190012,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 18.157568,
+    "min": 17.993728,
+    "max": 18.333696,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "ReplicatedLogLive",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.154189878,
+    "min": 0.11312643300000001,
+    "max": 0.203654205,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 0.154017,
+    "min": 0.11304,
+    "max": 0.203395,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 18.20672,
+    "min": 18.038784,
+    "max": 18.501632,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Sailfish",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 28.171218574,
+    "min": 24.835198959,
+    "max": 33.532921276,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 28.166442,
+    "min": 24.827885000000002,
+    "max": 33.528208,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 107.7248,
+    "min": 107.556864,
+    "max": 107.78624,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Sailfish",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 10.062988597,
+    "min": 7.170413925,
+    "max": 10.640699782,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 38.27029,
+    "min": 27.260557000000002,
+    "max": 39.813934,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 108.498944,
+    "min": 108.48256,
+    "max": 108.843008,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "Sailfish",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 6.792549935,
+    "min": 6.217618335,
+    "max": 7.298303692,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 50.528792,
+    "min": 43.996786,
+    "max": 53.982383000000006,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 109.563904,
+    "min": 109.461504,
+    "max": 110.1824,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "SlidingPuzzles",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 1.386456918,
+    "min": 1.328683747,
+    "max": 1.676904356,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 1.3862780000000001,
+    "min": 1.32843,
+    "max": 1.676174,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 15.536128,
+    "min": 15.433728,
+    "max": 15.925248,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "SlidingPuzzles",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.478189246,
+    "min": 0.455056057,
+    "max": 0.5805875340000001,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 1.389385,
+    "min": 1.379758,
+    "max": 1.7726709999999999,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 16.797696,
+    "min": 16.56832,
+    "max": 16.928768,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "SlidingPuzzles",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.318223275,
+    "min": 0.29458020900000004,
+    "max": 0.5187318870000001,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 1.447913,
+    "min": 1.307762,
+    "max": 1.9998879999999999,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 18.362368,
+    "min": 18.087936,
+    "max": 18.817024,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "SlushSmall",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 5.303544962,
+    "min": 4.230923065,
+    "max": 5.454032445,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 5.301159,
+    "min": 4.228228,
+    "max": 5.449788,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 48.582656,
+    "min": 48.41472,
+    "max": 48.611328,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "SlushSmall",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 1.374581353,
+    "min": 1.217074919,
+    "max": 1.676541493,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 5.299461000000001,
+    "min": 4.360022000000001,
+    "max": 6.414618,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 53.858304,
+    "min": 52.379648,
+    "max": 55.525376,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "SlushSmall",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 0.874312352,
+    "min": 0.604506128,
+    "max": 1.5480521409999999,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 5.553966,
+    "min": 4.399053,
+    "max": 8.867712,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 54.849536,
+    "min": 54.398976,
+    "max": 56.09472,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "TokenRing",
+   "workers": 1,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 2.261932054,
+    "min": 1.844154481,
+    "max": 3.347188209,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 2.260539,
+    "min": 1.8428299999999997,
+    "max": 3.344074,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 265.437184,
+    "min": 265.302016,
+    "max": 265.506816,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "TokenRing",
+   "workers": 4,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 2.000365649,
+    "min": 1.763854934,
+    "max": 2.80042431,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 2.161866,
+    "min": 1.924292,
+    "max": 3.1111400000000002,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 272.50688,
+    "min": 272.457728,
+    "max": 272.613376,
+    "n": 5
+   }
+  },
+  {
+   "checker": "stateright-tla",
+   "model": "TokenRing",
+   "workers": 8,
+   "outcome": "pass",
+   "runs": 5,
+   "wall_s": {
+    "median": 1.987637016,
+    "min": 1.8923736660000001,
+    "max": 2.501767676,
+    "n": 5
+   },
+   "cpu_s": {
+    "median": 2.281427,
+    "min": 2.112609,
+    "max": 2.923677,
+    "n": 5
+   },
+   "rss_mb": {
+    "median": 272.715776,
+    "min": 272.482304,
+    "max": 272.826368,
     "n": 5
    }
   },

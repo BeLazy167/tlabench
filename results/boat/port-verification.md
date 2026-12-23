@@ -1,6 +1,6 @@
-- PASS Report text. All 78531 bytes match.
-- PASS Summary data. The environment and all 2000 cells match exactly.
+- PASS Report text. All 80291 bytes match.
+- PASS Summary data. The environment and all 2075 cells match exactly.
 - PASS Site data. Both text files match byte for byte. All data matches except the generation timestamp.
-- PASS Classification. Checked 8776 of 8861 rows. Skipped 49 timeouts and 36 missing logs.
+- PASS Classification. Checked 9865 of 9950 rows. Skipped 49 timeouts and 36 missing logs.
 - PASS Live run. All 48 outcomes and row keys match.
 - PASS Fetch and install. Fetched 2 pinned sources and installed everystate 0.4.13 (npm). A second run left both trees unchanged.

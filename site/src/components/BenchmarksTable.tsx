@@ -11,6 +11,7 @@ import {
   isFull,
   joinList,
   largeModels,
+  laterNote,
   median,
   modelsIn,
   passCell,
@@ -90,7 +91,7 @@ function aggregate(d: BenchData, w: Workers, c: Checker, models: Model[], o: Opt
   const t = (p: { wall: number[]; prep: number | null }) => (p.wall[0] ?? 0) + (o.build ? (p.prep ?? 0) : 0);
   const mineSum = sum(mineAll.map(t));
   const pairMine = sum(pairs.map((p) => t(p.mine)));
-  const pairTlc = sum(pairs.map((p) => t(p.tlc)));
+  const pairTlc = sum(pairs.map((p) => p.mine.vs_tlc * p.mine.wall[0]));
   return { mine: mineSum, tlc: pairMine > 0 ? (pairTlc / pairMine) * mineSum : null };
 }
 
@@ -151,14 +152,14 @@ function modelView(d: BenchData, w: Workers, c: Checker, m: Model, o: Opts): Vie
   const tlc = passCell(d, w, reference(d).id, m.id);
   const star = c.has_prepare_time && !o.build && o.mode !== "memory";
   const time = (cell.wall[0] ?? 0) + (o.build ? (cell.prep ?? 0) : 0);
+  const speed = (cell.vs_tlc * cell.wall[0]) / time;
   if (o.mode === "speed") {
-    const v = o.build ? (tlc ? (tlc.wall[0] ?? 0) / time : null) : cell.vs_tlc;
-    return v === null ? EMPTY : { value: v, text: fmtX(v), ratio: v, state: "value", star, open };
+    return { value: speed, text: fmtX(speed), ratio: speed, state: "value", star, open };
   }
   if (o.mode === "memory") {
     return { value: cell.rss, text: fmtMB(cell.rss), ratio: tlc ? tlc.rss / cell.rss : null, state: "value", open };
   }
-  return { value: time, text: fmtS(time), ratio: tlc ? (tlc.wall[0] ?? 0) / time : null, state: "value", star, open };
+  return { value: time, text: fmtS(time), ratio: speed, state: "value", star, open };
 }
 
 function viewFor(d: BenchData, w: Workers, c: Checker, col: Col, o: Opts): View {
@@ -379,6 +380,7 @@ export function BenchmarksTable({
                     <Swatch color={c.color} />
                     <span className="checker-name">{c.name}</span>
                     {c.has_prepare_time && <span className="star" title="Compiles each model before checking">*</span>}
+                    {c.timed_later && <span className="star" title="Timed later, on other machines">†</span>}
                     {isRef && <span className="ref-tag">reference</span>}
                   </th>
                   <td className="num td-correct">
@@ -425,6 +427,10 @@ export function BenchmarksTable({
             {joinList(compiled.map((c) => `${c.prepare_median_s === null ? "unknown" : `${c.prepare_median_s.toFixed(2)}s`} for ${c.name}`))}.
           </p>
         )}
+        {d.checkers.map((c) => {
+          const note = laterNote(d, c);
+          return note && <p key={c.id}>† {note}</p>;
+        })}
         <p>
           A box and bold text mark the best value among the {fullCount} checkers that pass {total}/{total}. A fraction such as 4/5 counts the models
           passed in that scenario.

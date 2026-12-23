@@ -1,0 +1,4 @@
+Holds: NoLivelock
+Holds: NoStarvation
+Model checking completed. No error has been found.
+174 states generated, 58 distinct states found, 0 states left on queue.

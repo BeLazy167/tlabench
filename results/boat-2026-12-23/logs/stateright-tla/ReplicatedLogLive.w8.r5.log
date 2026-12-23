@@ -1,0 +1,18 @@
+Warning: temporal properties are checked on states merged by VIEW. As in TLC, the verdict is only right if merged states behave alike.
+Holds: AllExtending
+Error: Temporal property InSync was violated.
+State 1: Initial state
+cLogs = (n1 :> <<>> @@ n2 :> <<>> @@ n3 :> <<>>)
+State 2: Extend
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+State 3: Extend
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+State 4: Extend
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+State 5: Extend
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+State 6: Copy
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<v>> @@ n3 :> <<>>)
+Back to state 3: Copy
+271 states generated, 37 distinct states found, 0 states left on queue.
+Model checking finished with the problems above.

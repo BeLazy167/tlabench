@@ -1,10 +1,12 @@
 # TLA+ model checker benchmark
 
-28 checkers, 25 models, worker counts 1, 4, 8, up to 5 runs per cell. Started 2026-12-21T03:39:56+0000.
+29 checkers, 25 models, worker counts 1, 4, 8, up to 5 runs per cell. Started 2026-12-21T03:39:56+0000.
 
 Machine: AMD EPYC (Zen 5, family 26 model 68, 4292 MHz), 8 cores (8 threads), 16.8 GB, Ubuntu 26.04.1 LTS, kernel 7.0.0-44-generic, in a container.
 
 Models were sharded across 7 Boat `large` VMs; all 28 checkers for each model ran interleaved on the same VM. All shards reported the same CPU model, core count, RAM, and kernel. Calibration loop time ranged from 0.139s to 0.168s. CPU steal (`%st`) ranged from 0.10% to 1.20%.
+
+**Stateright-TLA was timed later**, on 2026-12-23, on 6 other VMs with the same CPU model. TLC ran beside it, and every speed against TLC for Stateright-TLA uses those runs. TLC was slower there than in the main run: 14% at 1 worker, 21% at 4 workers, 25% at 8 workers. The times in seconds for Stateright-TLA are therefore a little high beside the other checkers. The runs are in [boat-2026-12-23](../boat-2026-12-23/REPORT.md).
 
 Load average before each run: median 2.1, highest 12.1, on 8 threads.
 Busy CPUs before each run (sampled from `/proc/stat`): median 0.0, highest 1.3, on 8 threads.
@@ -24,6 +26,7 @@ Checkers are ordered by models answered correctly with 1 worker, then by speed. 
 | [everystate](https://github.com/mattzcarey/everystate) | Rust | interpreter | 25/25 | 0 | 9.2x (25) | 9.7x (25) | 10.8x (25) |
 | [tlc-rs (taehoon1lee/tla-rs)](https://github.com/taehoon1lee/tla-rs) | Rust | interpreter | 25/25 | 0 | 4.4x (25) | 4.1x (25) | 4.2x (25) |
 | [Statehound](https://github.com/allthingssecurity/statehound) | Rust | interpreter | 25/25 | 0 | 2.9x (25) | 3.2x (25) | 3.2x (25) |
+| [Stateright-TLA](https://github.com/ANRGUSC/stateright-frontends) | Rust | interpreter | 25/25 | 0 | 1.8x (25) | 2.3x (25) | 2.8x (25) |
 | [tla-rs (bbcvc)](https://github.com/bbcvc/tla-rs) | Rust | interpreter | 25/25 | 0 | 1.4x (25) | 1.3x (25) | 1.5x (25) |
 | [TLC](https://github.com/tlaplus/tlaplus) | Java | interpreter | 25/25 | 0 | 1.0x (reference) | 1.0x (reference) | 1.0x (reference) |
 | [tlc-static](https://github.com/yashikota/tlc-static) | Java (GraalVM native-image) | interpreter | 25/25 | 0 | 0.5x (25) | 0.6x (25) | 0.7x (25) |
@@ -61,6 +64,7 @@ Same measure as above, 1 worker, split by what the model exercises.
 | everystate | 95.3x (1/1) | 6.6x (10/10) | 5.3x (5/5) | 5.9x (2/2) | 24.6x (5/5) | 7.2x (2/2) |
 | tlc-rs (taehoon1lee/tla-rs) | 78.2x (1/1) | 2.6x (10/10) | 2.8x (5/5) | 2.9x (2/2) | 17.7x (5/5) | 2.1x (2/2) |
 | Statehound | 18.7x (1/1) | 1.8x (10/10) | 2.9x (5/5) | 1.8x (2/2) | 7.8x (5/5) | 2.0x (2/2) |
+| Stateright-TLA | 10.2x (1/1) | 1.3x (10/10) | 1.8x (5/5) | 1.2x (2/2) | 3.1x (5/5) | 1.1x (2/2) |
 | tla-rs (bbcvc) | 34.5x (1/1) | 0.7x (10/10) | 1.4x (5/5) | 0.6x (2/2) | 5.7x (5/5) | 0.5x (2/2) |
 | tlc-static | 3.3x (1/1) | 0.4x (10/10) | 0.3x (5/5) | 0.5x (2/2) | 1.6x (5/5) | 0.4x (2/2) |
 | fasttlc | 53.1x (1/1) | 10.3x (10/10) | 7.7x (4/5) | 2.0x (2/2) | 15.8x (5/5) | 10.8x (2/2) |
@@ -86,159 +90,159 @@ Same measure as above, 1 worker, split by what the model exercises.
 
 Blank means the right answer. 1 worker unless a cell says otherwise.
 
-| Model | Scenario | Expected | tiger-tla | tlx | tiger-tla (AOT) | Manyan | everystate | tlc-rs (taehoon1lee/tla-rs) | Statehound | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | tla-ts (Bun) | tla-ts (Node) | WarpSpec | dive | tla-mc (compiled) | tla-mc | tlac | Manyan (JIT) | IronTLA | diodor | tlc-rs | tla-lean | tlago | moon-tla | TLA++ | tla-rs | AemiFormal |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DiningPhilosophers | startup | 58 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
-| Queue | safety | 44,044 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
-| GameOfLife | safety | 65,536 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error |
-| Sailfish | safety | 109,604 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error |  | error | error |  |  | timeout | timeout | error | WRONG | error | error |
-| Philosophers | safety | 128,889 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
-| SlushSmall | safety | 274,678 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | timeout at 4w, timeout at 8w |  | error |  | error |
-| Commit | safety | 282,251 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
-| MCbtree | safety | 374,727 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  | timeout | error | WRONG | error | error |
-| NanoMedium | safety | 530,587 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error |  |  |  |  |  | error | error | error | WRONG | error | error |
-| MCBakery | safety | 655,200 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error |  |  |  |  | error | error |
-| MCLamportMutex | safety | 724,274 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | WRONG |  |  |  | timeout at 4w, timeout at 8w |  | error |  | error |
-| BinarySearch | liveness | 27,953 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error | timeout |  | error |  | error | error |
-| TokenRing | liveness | 46,656 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  |  |  | error |  |  |  | WRONG |  | error |
-| ACP_SB | liveness | 54,944 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
-| EWD998PCal | liveness | 321,370 states |  |  |  |  |  |  |  |  |  |  | error |  |  |  |  |  |  | error | error |  | error | error | error | timeout | error |  | error | error |
-| CoffeeCan1000 | liveness | 501,500 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  |  | error | timeout | error |  | error | error |
-| FastPaxos | symmetry | 25,617 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | timeout at 4w, timeout at 8w | timeout | timeout | timeout | error | error |
-| MultiPaxosSmall | symmetry | 343,796 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | WRONG | error |  |  | timeout at 4w, timeout at 8w | error | timeout, WRONG at 8w | timeout | error |
-| DieHard | violation | invariant violation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
-| SlidingPuzzles | violation | invariant violation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  |  |  |  |  |  |  |  |  | error |
-| CheckpointFailure | violation | invariant violation |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  |  |  |  |  |  |  |  |  | timeout at 4w, timeout at 8w | error | error | error | error |
-| Deadlock | violation | deadlock violation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
-| ReplicatedLogLive | violation | liveness violation |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error | error | error |  |  | error | error | error |  |  | timeout | error | error |
-| PaxosCommit | large | 1,321,761 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  |  |  | timeout at 8w | timeout |  | timeout | timeout | error |
-| Philosophers7 | large | 14,267,241 states |  |  |  |  |  |  |  |  |  |  |  | WRONG | WRONG |  |  |  |  |  | error |  |  |  |  | timeout |  | timeout | timeout | error |
+| Model | Scenario | Expected | tiger-tla | tlx | tiger-tla (AOT) | Manyan | everystate | tlc-rs (taehoon1lee/tla-rs) | Statehound | Stateright-TLA | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | tla-ts (Bun) | tla-ts (Node) | WarpSpec | dive | tla-mc (compiled) | tla-mc | tlac | Manyan (JIT) | IronTLA | diodor | tlc-rs | tla-lean | tlago | moon-tla | TLA++ | tla-rs | AemiFormal |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DiningPhilosophers | startup | 58 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
+| Queue | safety | 44,044 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
+| GameOfLife | safety | 65,536 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error |
+| Sailfish | safety | 109,604 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error |  | error | error |  |  | timeout | timeout | error | WRONG | error | error |
+| Philosophers | safety | 128,889 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
+| SlushSmall | safety | 274,678 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | timeout at 4w, timeout at 8w |  | error |  | error |
+| Commit | safety | 282,251 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
+| MCbtree | safety | 374,727 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  | timeout | error | WRONG | error | error |
+| NanoMedium | safety | 530,587 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error |  |  |  |  |  | error | error | error | WRONG | error | error |
+| MCBakery | safety | 655,200 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error |  |  |  |  | error | error |
+| MCLamportMutex | safety | 724,274 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | WRONG |  |  |  | timeout at 4w, timeout at 8w |  | error |  | error |
+| BinarySearch | liveness | 27,953 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error | timeout |  | error |  | error | error |
+| TokenRing | liveness | 46,656 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  |  |  | error |  |  |  | WRONG |  | error |
+| ACP_SB | liveness | 54,944 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
+| EWD998PCal | liveness | 321,370 states |  |  |  |  |  |  |  |  |  |  |  | error |  |  |  |  |  |  | error | error |  | error | error | error | timeout | error |  | error | error |
+| CoffeeCan1000 | liveness | 501,500 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  |  | error | timeout | error |  | error | error |
+| FastPaxos | symmetry | 25,617 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | timeout at 4w, timeout at 8w | timeout | timeout | timeout | error | error |
+| MultiPaxosSmall | symmetry | 343,796 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | WRONG | error |  |  | timeout at 4w, timeout at 8w | error | timeout, WRONG at 8w | timeout | error |
+| DieHard | violation | invariant violation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
+| SlidingPuzzles | violation | invariant violation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  |  |  |  |  |  |  |  |  | error |
+| CheckpointFailure | violation | invariant violation |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  |  |  |  |  |  |  |  |  | timeout at 4w, timeout at 8w | error | error | error | error |
+| Deadlock | violation | deadlock violation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |
+| ReplicatedLogLive | violation | liveness violation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error | error | error | error |  |  | error | error | error |  |  | timeout | error | error |
+| PaxosCommit | large | 1,321,761 states |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | error |  |  |  | timeout at 8w | timeout |  | timeout | timeout | error |
+| Philosophers7 | large | 14,267,241 states |  |  |  |  |  |  |  |  |  |  |  |  | WRONG | WRONG |  |  |  |  |  | error |  |  |  |  | timeout |  | timeout | timeout | error |
 
 ## Wall time in seconds, 1 worker
 
 Median. The fastest correct checker of each row is in bold.
 
-| Model | Distinct states | tiger-tla | tlx | tiger-tla (AOT) | Manyan | everystate | tlc-rs (taehoon1lee/tla-rs) | Statehound | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | tla-ts (Bun) | tla-ts (Node) | WarpSpec | dive | tla-mc (compiled) | tla-mc | tlac | Manyan (JIT) | IronTLA | diodor | tlc-rs | tla-lean | tlago | moon-tla | TLA++ | tla-rs | AemiFormal |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| DiningPhilosophers | 58 | **0.00** | 0.03 | 0.01 | 0.01 | 0.00 | 0.01 | 0.03 | 0.01 | 0.48 | 0.15 | 0.01 | 0.15 | 0.15 | 0.02 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.01 | 0.01 | 0.21 | 0.00 | 1.39 | 0.01 | error |
-| Queue | 44,044 | **0.01** | 0.05 | 0.14 | 0.03 | 0.02 | 0.05 | 0.08 | 0.13 | 0.45 | 0.74 | 0.01 | 0.11 | 0.11 | 0.13 | 0.05 | 0.05 | 0.07 | 0.01 | 0.03 | 0.03 | 0.03 | 0.08 | 0.02 | 1.30 | 0.15 | 1.39 | 0.25 | error |
-| GameOfLife | 65,536 | **0.00** | 0.23 | 0.12 | 1.67 | 0.74 | 4.19 | 6.07 | 20.89 | 7.25 | 39.48 | 0.01 | 1.06 | 0.61 | 1.03 | 4.88 | 13.09 | 26.77 | 0.54 | 1.49 | 15.51 | 2.29 | 15.12 | 140 | 160 | 28.72 | 55.95 | error | error |
-| Sailfish | 109,604 | 1.54 | **0.57** | 3.32 | 7.33 | 16.38 | 13.34 | 20.55 | 39.50 | 23.22 | 85.92 | 20.55 | 5.66 | 6.38 | 56.18 | 17.17 | error | error | 4.29 | error | error | 1.47 | 35.01 | timeout | timeout | error | WRONG | error | error |
-| Philosophers | 128,889 | **0.01** | 0.12 | 0.18 | 0.13 | 0.10 | 0.49 | 0.51 | 1.81 | 1.39 | 2.55 | 0.02 | 0.16 | 0.20 | 0.14 | 0.24 | 0.28 | 0.62 | 0.04 | 0.13 | 0.80 | 0.05 | 0.64 | 0.14 | 16.32 | 0.90 | 10.85 | 6.38 | error |
-| SlushSmall | 274,678 | **0.20** | 0.33 | 1.56 | 0.70 | 1.10 | 2.21 | 2.48 | 6.37 | 4.70 | 9.15 | 2.16 | 0.89 | 0.84 | 0.31 | 2.06 | 1.04 | 2.57 | 0.40 | 0.70 | 2.09 | 2.93 | 4.00 | 40.88 | 76.18 | 6.03 | error | 44.71 | error |
-| Commit | 282,251 | **0.03** | 0.26 | 0.16 | 0.83 | 0.39 | 2.58 | 3.06 | 7.35 | 4.41 | 7.67 | 0.05 | 0.30 | 0.32 | 0.26 | 1.11 | 0.93 | 2.70 | 0.08 | 0.80 | 2.09 | 0.15 | 3.03 | 0.42 | 98.23 | 5.03 | 39.88 | 15.91 | error |
-| MCbtree | 374,727 | **0.39** | 3.03 | 0.47 | 1.64 | 0.65 | 3.65 | 7.59 | 27.07 | 20.66 | 46.42 | 3.26 | 2.28 | 1.99 | 3.41 | 2.93 | 1.66 | 3.44 | 0.45 | 1.75 | 7.43 | 3.41 | error | 69.17 | timeout | error | WRONG | error | error |
-| NanoMedium | 530,587 | 1.29 | **0.71** | 1.32 | 2.10 | 7.22 | 5.28 | 9.20 | 17.01 | 12.06 | 27.13 | 8.64 | 2.15 | 2.16 | 19.87 | 4.58 | error | error | 2.05 | 2.30 | 5.59 | 22.72 | 16.64 | error | error | error | WRONG | error | error |
-| MCBakery | 655,200 | 6.64 | 0.52 | 6.54 | 1.36 | 1.18 | 2.73 | 5.65 | 11.72 | 6.35 | 15.41 | 4.08 | 1.26 | 1.98 | 15.95 | 3.24 | 2.92 | 6.94 | **0.16** | 1.48 | 5.54 | error | error | 44.30 | 145 | 10.13 | 69.99 | error | error |
-| MCLamportMutex | 724,274 | 1.18 | 1.05 | 1.95 | 3.59 | 3.27 | 5.29 | 6.72 | 20.56 | 10.04 | 48.86 | 7.87 | 2.35 | 2.51 | 0.78 | 8.27 | 4.47 | 8.59 | **0.33** | 3.84 | WRONG | 0.80 | 11.31 | 63.67 | 180 | 18.86 | error | 131 | error |
-| BinarySearch | 27,953 | 0.05 | 0.12 | **0.05** | 0.24 | 0.54 | 0.70 | 0.73 | 1.48 | 1.51 | 12.02 | 0.61 | 0.29 | 0.37 | 1.96 | 0.47 | 1.16 | 0.62 | 0.13 | 0.27 | 0.84 | error | error | timeout | 20.95 | error | 5.38 | error | error |
-| TokenRing | 46,656 | 0.05 | 0.10 | 0.05 | 0.14 | 0.14 | 0.42 | 0.31 | 0.62 | 1.27 | 4.09 | **0.04** | 0.18 | 0.18 | 0.25 | 0.56 | 0.26 | 0.41 | error | 0.14 | 0.26 | 0.65 | error | 3.24 | 12.92 | 0.22 | WRONG | 0.87 | error |
-| ACP_SB | 54,944 | 0.04 | 0.07 | 0.06 | 0.10 | 0.10 | 0.24 | 0.29 | 0.89 | 0.87 | 0.96 | 0.21 | 0.20 | 0.20 | 0.14 | 0.22 | 0.11 | 0.23 | 0.03 | 0.10 | 0.21 | **0.03** | 0.38 | 2.38 | 8.27 | 0.37 | 7.56 | 4.30 | error |
-| EWD998PCal | 321,370 | 2.91 | **1.14** | 2.88 | 3.57 | 13.69 | 8.01 | 18.84 | 32.35 | 21.05 | 73.36 | error | 3.22 | 3.01 | 91.10 | 7.03 | 8.61 | 26.92 | error | error | 13.40 | error | error | error | timeout | error | 39.50 | error | error |
-| CoffeeCan1000 | 501,500 | 1.13 | **1.02** | 1.13 | 1.59 | 2.13 | 8.68 | 3.63 | 6.84 | 24.81 | 117 | 2.53 | 4.77 | 4.54 | 2.82 | 6.34 | 3.68 | 5.10 | 1.66 | 1.52 | error | 5.90 | 5.76 | error | timeout | error | 11.46 | error | error |
-| FastPaxos | 25,617 | 1.30 | 1.24 | 1.34 | 0.96 | 1.33 | 4.35 | 8.40 | 27.67 | 19.00 | 28.64 | 8.98 | 0.81 | 0.81 | 2.79 | 7.56 | 44.52 | 49.91 | **0.59** | 0.96 | 0.95 | 1.27 | 19.88 | 184 | timeout | timeout | timeout | error | error |
-| MultiPaxosSmall | 343,796 | 0.99 | 1.62 | 0.94 | 2.52 | 5.09 | 6.70 | 8.60 | 24.07 | 12.47 | 40.13 | 6.36 | 3.09 | 3.30 | 20.26 | 4.63 | 6.76 | 9.11 | **0.42** | 2.48 | WRONG | error | 10.97 | 117 | 192 | error | timeout | timeout | error |
-| DieHard | invariant | 0.00 | 0.03 | 0.13 | 0.00 | 0.01 | 0.00 | 0.03 | 0.01 | 0.45 | 0.11 | 0.01 | 0.14 | 0.20 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.00 | 0.01 | 0.01 | 0.11 | **0.00** | 1.61 | 0.00 | error |
-| SlidingPuzzles | invariant | 0.52 | 0.31 | 0.53 | 0.35 | 0.58 | 0.78 | 0.77 | 1.85 | 1.38 | 2.40 | 0.71 | 0.38 | 0.46 | 10.33 | 0.82 | 0.42 | 0.75 | error | 0.36 | 0.62 | **0.21** | 1.92 | 5.24 | 11.10 | 2.69 | 37.45 | 2.66 | error |
-| CheckpointFailure | invariant | 0.38 | 0.52 | 0.44 | 0.89 | 2.50 | 5.05 | 3.75 | 21.67 | 10.85 | 21.19 | 4.38 | 0.90 | 0.99 | error | 2.33 | 2.93 | 3.67 | **0.29** | 0.93 | 3.28 | 4.11 | 10.00 | 50.33 | 183 | error | error | error | error |
-| Deadlock | deadlock | 0.01 | 0.02 | 0.12 | 0.00 | 0.00 | 0.01 | 0.03 | 0.01 | 0.41 | 0.11 | 0.01 | 0.14 | 0.16 | 0.02 | 0.01 | 0.01 | 0.01 | **0.00** | 0.01 | 0.00 | 0.01 | 0.01 | 0.01 | 0.10 | 0.01 | 1.38 | 0.00 | error |
-| ReplicatedLogLive | liveness | 0.01 | 0.08 | 0.01 | 0.02 | 0.01 | 0.01 | 0.03 | 0.07 | 0.58 | 0.24 | 0.01 | 0.22 | 0.25 | 0.86 | error | error | error | error | 0.02 | **0.01** | error | error | error | 0.36 | 0.01 | timeout | error | error |
-| PaxosCommit | 1,321,761 | 1.55 | 2.63 | 1.61 | 9.67 | 12.04 | 27.08 | 28.63 | 147 | 83.39 | 138 | 29.22 | 98.63 | 76.54 | **0.79** | 39.33 | 19.07 | 43.67 | 4.03 | error | 25.00 | 25.11 | 65.40 | 244 | timeout | 138 | timeout | timeout | error |
-| Philosophers7 | 14,267,241 | 3.42 | 11.11 | 2.98 | 21.40 | 15.27 | 80.02 | 79.72 | 306 | 115 | 416 | **2.82** | WRONG | WRONG | 6.17 | 46.34 | 39.03 | 94.35 | 5.89 | error | 99.51 | 16.82 | 107 | 22.77 | timeout | 154 | timeout | timeout | error |
+| Model | Distinct states | tiger-tla | tlx | tiger-tla (AOT) | Manyan | everystate | tlc-rs (taehoon1lee/tla-rs) | Statehound | Stateright-TLA | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | tla-ts (Bun) | tla-ts (Node) | WarpSpec | dive | tla-mc (compiled) | tla-mc | tlac | Manyan (JIT) | IronTLA | diodor | tlc-rs | tla-lean | tlago | moon-tla | TLA++ | tla-rs | AemiFormal |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DiningPhilosophers | 58 | **0.00** | 0.03 | 0.01 | 0.01 | 0.00 | 0.01 | 0.03 | 0.05 | 0.01 | 0.48 | 0.15 | 0.01 | 0.15 | 0.15 | 0.02 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.01 | 0.01 | 0.21 | 0.00 | 1.39 | 0.01 | error |
+| Queue | 44,044 | **0.01** | 0.05 | 0.14 | 0.03 | 0.02 | 0.05 | 0.08 | 0.11 | 0.13 | 0.45 | 0.74 | 0.01 | 0.11 | 0.11 | 0.13 | 0.05 | 0.05 | 0.07 | 0.01 | 0.03 | 0.03 | 0.03 | 0.08 | 0.02 | 1.30 | 0.15 | 1.39 | 0.25 | error |
+| GameOfLife | 65,536 | **0.00** | 0.23 | 0.12 | 1.67 | 0.74 | 4.19 | 6.07 | 9.62 | 20.89 | 7.25 | 39.48 | 0.01 | 1.06 | 0.61 | 1.03 | 4.88 | 13.09 | 26.77 | 0.54 | 1.49 | 15.51 | 2.29 | 15.12 | 140 | 160 | 28.72 | 55.95 | error | error |
+| Sailfish | 109,604 | 1.54 | **0.57** | 3.32 | 7.33 | 16.38 | 13.34 | 20.55 | 28.17 | 39.50 | 23.22 | 85.92 | 20.55 | 5.66 | 6.38 | 56.18 | 17.17 | error | error | 4.29 | error | error | 1.47 | 35.01 | timeout | timeout | error | WRONG | error | error |
+| Philosophers | 128,889 | **0.01** | 0.12 | 0.18 | 0.13 | 0.10 | 0.49 | 0.51 | 0.93 | 1.81 | 1.39 | 2.55 | 0.02 | 0.16 | 0.20 | 0.14 | 0.24 | 0.28 | 0.62 | 0.04 | 0.13 | 0.80 | 0.05 | 0.64 | 0.14 | 16.32 | 0.90 | 10.85 | 6.38 | error |
+| SlushSmall | 274,678 | **0.20** | 0.33 | 1.56 | 0.70 | 1.10 | 2.21 | 2.48 | 5.30 | 6.37 | 4.70 | 9.15 | 2.16 | 0.89 | 0.84 | 0.31 | 2.06 | 1.04 | 2.57 | 0.40 | 0.70 | 2.09 | 2.93 | 4.00 | 40.88 | 76.18 | 6.03 | error | 44.71 | error |
+| Commit | 282,251 | **0.03** | 0.26 | 0.16 | 0.83 | 0.39 | 2.58 | 3.06 | 4.08 | 7.35 | 4.41 | 7.67 | 0.05 | 0.30 | 0.32 | 0.26 | 1.11 | 0.93 | 2.70 | 0.08 | 0.80 | 2.09 | 0.15 | 3.03 | 0.42 | 98.23 | 5.03 | 39.88 | 15.91 | error |
+| MCbtree | 374,727 | **0.39** | 3.03 | 0.47 | 1.64 | 0.65 | 3.65 | 7.59 | 14.15 | 27.07 | 20.66 | 46.42 | 3.26 | 2.28 | 1.99 | 3.41 | 2.93 | 1.66 | 3.44 | 0.45 | 1.75 | 7.43 | 3.41 | error | 69.17 | timeout | error | WRONG | error | error |
+| NanoMedium | 530,587 | 1.29 | **0.71** | 1.32 | 2.10 | 7.22 | 5.28 | 9.20 | 14.27 | 17.01 | 12.06 | 27.13 | 8.64 | 2.15 | 2.16 | 19.87 | 4.58 | error | error | 2.05 | 2.30 | 5.59 | 22.72 | 16.64 | error | error | error | WRONG | error | error |
+| MCBakery | 655,200 | 6.64 | 0.52 | 6.54 | 1.36 | 1.18 | 2.73 | 5.65 | 8.98 | 11.72 | 6.35 | 15.41 | 4.08 | 1.26 | 1.98 | 15.95 | 3.24 | 2.92 | 6.94 | **0.16** | 1.48 | 5.54 | error | error | 44.30 | 145 | 10.13 | 69.99 | error | error |
+| MCLamportMutex | 724,274 | 1.18 | 1.05 | 1.95 | 3.59 | 3.27 | 5.29 | 6.72 | 12.30 | 20.56 | 10.04 | 48.86 | 7.87 | 2.35 | 2.51 | 0.78 | 8.27 | 4.47 | 8.59 | **0.33** | 3.84 | WRONG | 0.80 | 11.31 | 63.67 | 180 | 18.86 | error | 131 | error |
+| BinarySearch | 27,953 | 0.05 | 0.12 | **0.05** | 0.24 | 0.54 | 0.70 | 0.73 | 0.47 | 1.48 | 1.51 | 12.02 | 0.61 | 0.29 | 0.37 | 1.96 | 0.47 | 1.16 | 0.62 | 0.13 | 0.27 | 0.84 | error | error | timeout | 20.95 | error | 5.38 | error | error |
+| TokenRing | 46,656 | 0.05 | 0.10 | 0.05 | 0.14 | 0.14 | 0.42 | 0.31 | 2.26 | 0.62 | 1.27 | 4.09 | **0.04** | 0.18 | 0.18 | 0.25 | 0.56 | 0.26 | 0.41 | error | 0.14 | 0.26 | 0.65 | error | 3.24 | 12.92 | 0.22 | WRONG | 0.87 | error |
+| ACP_SB | 54,944 | 0.04 | 0.07 | 0.06 | 0.10 | 0.10 | 0.24 | 0.29 | 0.41 | 0.89 | 0.87 | 0.96 | 0.21 | 0.20 | 0.20 | 0.14 | 0.22 | 0.11 | 0.23 | 0.03 | 0.10 | 0.21 | **0.03** | 0.38 | 2.38 | 8.27 | 0.37 | 7.56 | 4.30 | error |
+| EWD998PCal | 321,370 | 2.91 | **1.14** | 2.88 | 3.57 | 13.69 | 8.01 | 18.84 | 18.99 | 32.35 | 21.05 | 73.36 | error | 3.22 | 3.01 | 91.10 | 7.03 | 8.61 | 26.92 | error | error | 13.40 | error | error | error | timeout | error | 39.50 | error | error |
+| CoffeeCan1000 | 501,500 | 1.13 | **1.02** | 1.13 | 1.59 | 2.13 | 8.68 | 3.63 | 13.46 | 6.84 | 24.81 | 117 | 2.53 | 4.77 | 4.54 | 2.82 | 6.34 | 3.68 | 5.10 | 1.66 | 1.52 | error | 5.90 | 5.76 | error | timeout | error | 11.46 | error | error |
+| FastPaxos | 25,617 | 1.30 | 1.24 | 1.34 | 0.96 | 1.33 | 4.35 | 8.40 | 12.77 | 27.67 | 19.00 | 28.64 | 8.98 | 0.81 | 0.81 | 2.79 | 7.56 | 44.52 | 49.91 | **0.59** | 0.96 | 0.95 | 1.27 | 19.88 | 184 | timeout | timeout | timeout | error | error |
+| MultiPaxosSmall | 343,796 | 0.99 | 1.62 | 0.94 | 2.52 | 5.09 | 6.70 | 8.60 | 16.66 | 24.07 | 12.47 | 40.13 | 6.36 | 3.09 | 3.30 | 20.26 | 4.63 | 6.76 | 9.11 | **0.42** | 2.48 | WRONG | error | 10.97 | 117 | 192 | error | timeout | timeout | error |
+| DieHard | invariant | 0.00 | 0.03 | 0.13 | 0.00 | 0.01 | 0.00 | 0.03 | 0.04 | 0.01 | 0.45 | 0.11 | 0.01 | 0.14 | 0.20 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.00 | 0.01 | 0.01 | 0.11 | **0.00** | 1.61 | 0.00 | error |
+| SlidingPuzzles | invariant | 0.52 | 0.31 | 0.53 | 0.35 | 0.58 | 0.78 | 0.77 | 1.39 | 1.85 | 1.38 | 2.40 | 0.71 | 0.38 | 0.46 | 10.33 | 0.82 | 0.42 | 0.75 | error | 0.36 | 0.62 | **0.21** | 1.92 | 5.24 | 11.10 | 2.69 | 37.45 | 2.66 | error |
+| CheckpointFailure | invariant | 0.38 | 0.52 | 0.44 | 0.89 | 2.50 | 5.05 | 3.75 | 20.83 | 21.67 | 10.85 | 21.19 | 4.38 | 0.90 | 0.99 | error | 2.33 | 2.93 | 3.67 | **0.29** | 0.93 | 3.28 | 4.11 | 10.00 | 50.33 | 183 | error | error | error | error |
+| Deadlock | deadlock | 0.01 | 0.02 | 0.12 | 0.00 | 0.00 | 0.01 | 0.03 | 0.03 | 0.01 | 0.41 | 0.11 | 0.01 | 0.14 | 0.16 | 0.02 | 0.01 | 0.01 | 0.01 | **0.00** | 0.01 | 0.00 | 0.01 | 0.01 | 0.01 | 0.10 | 0.01 | 1.38 | 0.00 | error |
+| ReplicatedLogLive | liveness | 0.01 | 0.08 | 0.01 | 0.02 | 0.01 | 0.01 | 0.03 | 0.15 | 0.07 | 0.58 | 0.24 | 0.01 | 0.22 | 0.25 | 0.86 | error | error | error | error | 0.02 | **0.01** | error | error | error | 0.36 | 0.01 | timeout | error | error |
+| PaxosCommit | 1,321,761 | 1.55 | 2.63 | 1.61 | 9.67 | 12.04 | 27.08 | 28.63 | 70.13 | 147 | 83.39 | 138 | 29.22 | 98.63 | 76.54 | **0.79** | 39.33 | 19.07 | 43.67 | 4.03 | error | 25.00 | 25.11 | 65.40 | 244 | timeout | 138 | timeout | timeout | error |
+| Philosophers7 | 14,267,241 | 3.42 | 11.11 | 2.98 | 21.40 | 15.27 | 80.02 | 79.72 | 145 | 306 | 115 | 416 | **2.82** | WRONG | WRONG | 6.17 | 46.34 | 39.03 | 94.35 | 5.89 | error | 99.51 | 16.82 | 107 | 22.77 | timeout | 154 | timeout | timeout | error |
 
 ## Wall time in seconds, 4 workers
 
 Median. The fastest correct checker of each row is in bold.
 
-| Model | Distinct states | tiger-tla | tlx | tiger-tla (AOT) | Manyan | everystate | tlc-rs (taehoon1lee/tla-rs) | Statehound | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | tla-ts (Bun) | tla-ts (Node) | WarpSpec | dive | tla-mc (compiled) | tla-mc | tlac | Manyan (JIT) | IronTLA | diodor | tlc-rs | tla-lean | tlago | moon-tla | TLA++ | tla-rs | AemiFormal |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| DiningPhilosophers | 58 | 0.01 | 0.03 | 0.01 | 0.01 | 0.01 | 0.00 | 0.02 | 0.01 | 0.50 | 0.15 | 0.01 | 0.13 | 0.12 | 0.02 | 0.01 | 0.01 | 0.01 | **0.00** | 0.01 | 0.00 | 0.01 | 0.03 | 0.01 | 0.21 | not run | 1.43 | not run | error |
-| Queue | 44,044 | **0.00** | 0.04 | 0.15 | 0.02 | 0.02 | 0.05 | 0.07 | 0.07 | 0.52 | 0.38 | 0.01 | 0.12 | 0.11 | 0.12 | 0.04 | 0.02 | 0.03 | 0.01 | 0.02 | 0.02 | 0.02 | 0.04 | 0.02 | 1.77 | not run | 1.43 | not run | error |
-| GameOfLife | 65,536 | **0.00** | 0.17 | 0.11 | 0.54 | 0.30 | 4.12 | 1.89 | 6.22 | 2.93 | 11.04 | 0.01 | 0.44 | 0.30 | 1.05 | 1.56 | 3.58 | 6.81 | 0.15 | 0.53 | 4.27 | 0.80 | 4.46 | 138 | 238 | not run | 18.16 | not run | error |
-| Sailfish | 109,604 | 1.11 | **0.23** | 2.75 | 2.24 | 4.57 | 3.94 | 6.09 | 12.95 | 7.03 | 24.10 | 5.89 | 2.03 | 2.22 | 23.37 | 5.26 | error | error | 1.17 | error | error | 0.65 | 8.97 | timeout | timeout | not run | WRONG | not run | error |
-| Philosophers | 128,889 | **0.01** | 0.05 | 0.19 | 0.06 | 0.06 | 0.29 | 0.27 | 0.55 | 0.78 | 0.98 | 0.01 | 0.24 | 0.20 | 0.14 | 0.16 | 0.10 | 0.19 | 0.01 | 0.06 | 0.25 | 0.03 | 0.18 | 0.15 | 20.44 | not run | 3.54 | not run | error |
-| SlushSmall | 274,678 | 0.18 | **0.12** | 1.29 | 0.30 | 0.37 | 0.85 | 0.81 | 2.46 | 2.15 | 3.65 | 0.72 | 0.86 | 0.59 | 0.23 | 0.85 | 0.33 | 0.98 | 0.13 | 0.29 | 0.61 | 1.21 | 1.01 | 40.53 | timeout | not run | error | not run | error |
-| Commit | 282,251 | **0.02** | 0.10 | 0.14 | 0.30 | 0.14 | 0.89 | 1.11 | 2.03 | 1.86 | 3.08 | 0.02 | 0.31 | 0.28 | 0.18 | 0.56 | 0.28 | 0.66 | 0.03 | 0.27 | 0.47 | 0.07 | 0.86 | 0.33 | 114 | not run | 12.52 | not run | error |
-| MCbtree | 374,727 | 0.23 | 1.01 | 0.32 | 0.89 | 0.30 | 1.35 | 2.68 | 8.35 | 6.36 | 13.08 | 1.06 | 1.62 | 1.18 | 3.36 | 1.11 | 0.44 | 1.06 | **0.14** | 0.85 | 2.14 | 1.18 | error | 68.65 | timeout | not run | WRONG | not run | error |
-| NanoMedium | 530,587 | 0.45 | **0.32** | 0.49 | 0.96 | 2.10 | 2.43 | 2.94 | 5.92 | 4.12 | 11.74 | 2.67 | 1.33 | 0.94 | 10.42 | 1.93 | error | error | 0.52 | 0.96 | 1.57 | 8.04 | 4.31 | error | error | not run | WRONG | not run | error |
-| MCBakery | 655,200 | 7.64 | 0.54 | 7.40 | 0.53 | 0.76 | 2.16 | 2.79 | 8.71 | 6.67 | 13.35 | 2.62 | 1.46 | 1.42 | 13.97 | 1.45 | 1.96 | 5.48 | **0.11** | 0.54 | 3.85 | error | error | 42.02 | 159 | not run | 29.31 | not run | error |
-| MCLamportMutex | 724,274 | 0.58 | 0.30 | 1.65 | 1.11 | 1.22 | 1.82 | 2.14 | 8.78 | 4.49 | 21.23 | 1.95 | 1.18 | 0.99 | 0.57 | 3.28 | 1.30 | 3.02 | **0.12** | 1.07 | WRONG | 0.32 | 3.18 | 69.12 | timeout | not run | error | not run | error |
-| BinarySearch | 27,953 | **0.04** | 0.11 | 0.04 | 0.26 | 1.06 | 0.57 | 0.71 | 1.50 | 1.56 | 10.04 | 0.65 | 0.30 | 0.38 | 1.86 | 0.49 | 1.30 | 0.56 | 0.14 | 0.26 | 0.73 | error | error | timeout | 24.79 | not run | 4.58 | not run | error |
-| TokenRing | 46,656 | 0.05 | 0.08 | 0.05 | 0.08 | 0.06 | 0.41 | 0.31 | 0.61 | 0.98 | 1.47 | **0.04** | 0.17 | 0.19 | 0.25 | 0.64 | 0.11 | 0.17 | error | 0.08 | 0.26 | 0.26 | error | 3.34 | 15.87 | not run | WRONG | not run | error |
-| ACP_SB | 54,944 | 0.04 | 0.04 | 0.05 | 0.04 | 0.05 | 0.21 | 0.15 | 0.33 | 0.79 | 0.43 | 0.08 | 0.22 | 0.21 | 0.13 | 0.11 | 0.04 | 0.06 | **0.01** | 0.04 | 0.07 | 0.02 | 0.11 | 2.14 | 10.61 | not run | 2.59 | not run | error |
-| EWD998PCal | 321,370 | 1.23 | **0.51** | 1.25 | 1.06 | 3.75 | 2.53 | 5.19 | 19.44 | 6.81 | 21.03 | error | 1.60 | 1.11 | 17.66 | 2.59 | 2.10 | 8.11 | error | error | 3.93 | error | error | error | timeout | not run | 11.39 | not run | error |
-| CoffeeCan1000 | 501,500 | 0.97 | **0.76** | 0.92 | 0.90 | 1.73 | 7.91 | 2.83 | 7.67 | 13.48 | 44.28 | 1.89 | 4.40 | 4.49 | 3.30 | 6.07 | 2.68 | 3.20 | 1.57 | 0.80 | error | 3.54 | 2.37 | error | timeout | not run | 6.89 | not run | error |
-| FastPaxos | 25,617 | 0.26 | 0.59 | 0.25 | 0.33 | 0.56 | 1.38 | 2.70 | 11.73 | 5.29 | 7.26 | 3.15 | 0.83 | 0.91 | 1.78 | 2.67 | 11.73 | 12.44 | **0.20** | 0.38 | 0.53 | 0.39 | 4.20 | timeout | 98.22 | not run | 71.40 | not run | error |
-| MultiPaxosSmall | 343,796 | 0.43 | 0.76 | 0.40 | 0.94 | 1.87 | 2.67 | 3.90 | 8.71 | 4.80 | 14.23 | 2.33 | 2.39 | 1.78 | 20.75 | 1.82 | 1.92 | 2.43 | **0.13** | 0.91 | WRONG | error | 3.08 | 125 | timeout | not run | timeout | not run | error |
-| DieHard | invariant | 0.00 | 0.02 | 0.12 | 0.00 | 0.00 | **0.00** | 0.03 | 0.01 | 0.42 | 0.10 | 0.01 | 0.11 | 0.11 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.00 | 0.02 | 0.00 | 0.09 | not run | 1.63 | not run | error |
-| SlidingPuzzles | invariant | 0.50 | 0.12 | 0.51 | 0.20 | 0.23 | 0.91 | 0.35 | 2.39 | 0.77 | 0.94 | 0.29 | 0.39 | 0.48 | 0.77 | 0.27 | 0.13 | 0.24 | error | 0.21 | 0.22 | **0.11** | 0.51 | 5.18 | 39.87 | not run | 22.62 | not run | error |
-| CheckpointFailure | invariant | 0.12 | 0.26 | 0.18 | 0.36 | 1.01 | 6.23 | 2.14 | 28.18 | 3.80 | 8.42 | 1.39 | 0.93 | 0.92 | error | 0.81 | 0.86 | 1.07 | **0.08** | 0.34 | 0.88 | 1.05 | 1.96 | 51.20 | timeout | not run | error | not run | error |
-| Deadlock | deadlock | **0.00** | 0.03 | 0.14 | 0.00 | 0.00 | 0.00 | 0.03 | 0.01 | 0.45 | 0.13 | 0.01 | 0.12 | 0.14 | 0.01 | 0.01 | 0.02 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.02 | 0.01 | 0.11 | not run | 1.34 | not run | error |
-| ReplicatedLogLive | liveness | 0.01 | 0.06 | 0.01 | 0.02 | 0.01 | 0.01 | 0.03 | 0.07 | 0.50 | 0.15 | 0.01 | 0.18 | 0.16 | 0.64 | error | error | error | error | 0.02 | **0.00** | error | error | error | 0.33 | not run | timeout | not run | error |
-| PaxosCommit | 1,321,761 | 0.94 | 1.07 | 1.83 | 4.90 | 4.36 | 10.05 | 9.39 | 67.33 | 28.90 | 70.50 | 9.52 | 36.03 | 24.14 | **0.68** | 10.13 | 7.45 | 14.73 | 1.20 | error | 8.73 | 7.36 | 20.99 | 289 | timeout | not run | 204 | not run | error |
-| Philosophers7 | 14,267,241 | 1.31 | 2.98 | **1.00** | 8.97 | 6.47 | 24.89 | 26.93 | 89.35 | 40.36 | 186 | 1.07 | WRONG | WRONG | 1.97 | 29.90 | 10.21 | 30.40 | 1.79 | error | 28.50 | 5.73 | 25.21 | 24.61 | timeout | not run | 409 | not run | error |
+| Model | Distinct states | tiger-tla | tlx | tiger-tla (AOT) | Manyan | everystate | tlc-rs (taehoon1lee/tla-rs) | Statehound | Stateright-TLA | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | tla-ts (Bun) | tla-ts (Node) | WarpSpec | dive | tla-mc (compiled) | tla-mc | tlac | Manyan (JIT) | IronTLA | diodor | tlc-rs | tla-lean | tlago | moon-tla | TLA++ | tla-rs | AemiFormal |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DiningPhilosophers | 58 | 0.01 | 0.03 | 0.01 | 0.01 | 0.01 | 0.00 | 0.02 | 0.04 | 0.01 | 0.50 | 0.15 | 0.01 | 0.13 | 0.12 | 0.02 | 0.01 | 0.01 | 0.01 | **0.00** | 0.01 | 0.00 | 0.01 | 0.03 | 0.01 | 0.21 | not run | 1.43 | not run | error |
+| Queue | 44,044 | **0.00** | 0.04 | 0.15 | 0.02 | 0.02 | 0.05 | 0.07 | 0.07 | 0.07 | 0.52 | 0.38 | 0.01 | 0.12 | 0.11 | 0.12 | 0.04 | 0.02 | 0.03 | 0.01 | 0.02 | 0.02 | 0.02 | 0.04 | 0.02 | 1.77 | not run | 1.43 | not run | error |
+| GameOfLife | 65,536 | **0.00** | 0.17 | 0.11 | 0.54 | 0.30 | 4.12 | 1.89 | 3.33 | 6.22 | 2.93 | 11.04 | 0.01 | 0.44 | 0.30 | 1.05 | 1.56 | 3.58 | 6.81 | 0.15 | 0.53 | 4.27 | 0.80 | 4.46 | 138 | 238 | not run | 18.16 | not run | error |
+| Sailfish | 109,604 | 1.11 | **0.23** | 2.75 | 2.24 | 4.57 | 3.94 | 6.09 | 10.06 | 12.95 | 7.03 | 24.10 | 5.89 | 2.03 | 2.22 | 23.37 | 5.26 | error | error | 1.17 | error | error | 0.65 | 8.97 | timeout | timeout | not run | WRONG | not run | error |
+| Philosophers | 128,889 | **0.01** | 0.05 | 0.19 | 0.06 | 0.06 | 0.29 | 0.27 | 0.33 | 0.55 | 0.78 | 0.98 | 0.01 | 0.24 | 0.20 | 0.14 | 0.16 | 0.10 | 0.19 | 0.01 | 0.06 | 0.25 | 0.03 | 0.18 | 0.15 | 20.44 | not run | 3.54 | not run | error |
+| SlushSmall | 274,678 | 0.18 | **0.12** | 1.29 | 0.30 | 0.37 | 0.85 | 0.81 | 1.37 | 2.46 | 2.15 | 3.65 | 0.72 | 0.86 | 0.59 | 0.23 | 0.85 | 0.33 | 0.98 | 0.13 | 0.29 | 0.61 | 1.21 | 1.01 | 40.53 | timeout | not run | error | not run | error |
+| Commit | 282,251 | **0.02** | 0.10 | 0.14 | 0.30 | 0.14 | 0.89 | 1.11 | 1.10 | 2.03 | 1.86 | 3.08 | 0.02 | 0.31 | 0.28 | 0.18 | 0.56 | 0.28 | 0.66 | 0.03 | 0.27 | 0.47 | 0.07 | 0.86 | 0.33 | 114 | not run | 12.52 | not run | error |
+| MCbtree | 374,727 | 0.23 | 1.01 | 0.32 | 0.89 | 0.30 | 1.35 | 2.68 | 3.70 | 8.35 | 6.36 | 13.08 | 1.06 | 1.62 | 1.18 | 3.36 | 1.11 | 0.44 | 1.06 | **0.14** | 0.85 | 2.14 | 1.18 | error | 68.65 | timeout | not run | WRONG | not run | error |
+| NanoMedium | 530,587 | 0.45 | **0.32** | 0.49 | 0.96 | 2.10 | 2.43 | 2.94 | 4.52 | 5.92 | 4.12 | 11.74 | 2.67 | 1.33 | 0.94 | 10.42 | 1.93 | error | error | 0.52 | 0.96 | 1.57 | 8.04 | 4.31 | error | error | not run | WRONG | not run | error |
+| MCBakery | 655,200 | 7.64 | 0.54 | 7.40 | 0.53 | 0.76 | 2.16 | 2.79 | 4.11 | 8.71 | 6.67 | 13.35 | 2.62 | 1.46 | 1.42 | 13.97 | 1.45 | 1.96 | 5.48 | **0.11** | 0.54 | 3.85 | error | error | 42.02 | 159 | not run | 29.31 | not run | error |
+| MCLamportMutex | 724,274 | 0.58 | 0.30 | 1.65 | 1.11 | 1.22 | 1.82 | 2.14 | 3.78 | 8.78 | 4.49 | 21.23 | 1.95 | 1.18 | 0.99 | 0.57 | 3.28 | 1.30 | 3.02 | **0.12** | 1.07 | WRONG | 0.32 | 3.18 | 69.12 | timeout | not run | error | not run | error |
+| BinarySearch | 27,953 | **0.04** | 0.11 | 0.04 | 0.26 | 1.06 | 0.57 | 0.71 | 0.39 | 1.50 | 1.56 | 10.04 | 0.65 | 0.30 | 0.38 | 1.86 | 0.49 | 1.30 | 0.56 | 0.14 | 0.26 | 0.73 | error | error | timeout | 24.79 | not run | 4.58 | not run | error |
+| TokenRing | 46,656 | 0.05 | 0.08 | 0.05 | 0.08 | 0.06 | 0.41 | 0.31 | 2.00 | 0.61 | 0.98 | 1.47 | **0.04** | 0.17 | 0.19 | 0.25 | 0.64 | 0.11 | 0.17 | error | 0.08 | 0.26 | 0.26 | error | 3.34 | 15.87 | not run | WRONG | not run | error |
+| ACP_SB | 54,944 | 0.04 | 0.04 | 0.05 | 0.04 | 0.05 | 0.21 | 0.15 | 0.17 | 0.33 | 0.79 | 0.43 | 0.08 | 0.22 | 0.21 | 0.13 | 0.11 | 0.04 | 0.06 | **0.01** | 0.04 | 0.07 | 0.02 | 0.11 | 2.14 | 10.61 | not run | 2.59 | not run | error |
+| EWD998PCal | 321,370 | 1.23 | **0.51** | 1.25 | 1.06 | 3.75 | 2.53 | 5.19 | 5.34 | 19.44 | 6.81 | 21.03 | error | 1.60 | 1.11 | 17.66 | 2.59 | 2.10 | 8.11 | error | error | 3.93 | error | error | error | timeout | not run | 11.39 | not run | error |
+| CoffeeCan1000 | 501,500 | 0.97 | **0.76** | 0.92 | 0.90 | 1.73 | 7.91 | 2.83 | 12.21 | 7.67 | 13.48 | 44.28 | 1.89 | 4.40 | 4.49 | 3.30 | 6.07 | 2.68 | 3.20 | 1.57 | 0.80 | error | 3.54 | 2.37 | error | timeout | not run | 6.89 | not run | error |
+| FastPaxos | 25,617 | 0.26 | 0.59 | 0.25 | 0.33 | 0.56 | 1.38 | 2.70 | 4.79 | 11.73 | 5.29 | 7.26 | 3.15 | 0.83 | 0.91 | 1.78 | 2.67 | 11.73 | 12.44 | **0.20** | 0.38 | 0.53 | 0.39 | 4.20 | timeout | 98.22 | not run | 71.40 | not run | error |
+| MultiPaxosSmall | 343,796 | 0.43 | 0.76 | 0.40 | 0.94 | 1.87 | 2.67 | 3.90 | 4.74 | 8.71 | 4.80 | 14.23 | 2.33 | 2.39 | 1.78 | 20.75 | 1.82 | 1.92 | 2.43 | **0.13** | 0.91 | WRONG | error | 3.08 | 125 | timeout | not run | timeout | not run | error |
+| DieHard | invariant | 0.00 | 0.02 | 0.12 | 0.00 | 0.00 | **0.00** | 0.03 | 0.04 | 0.01 | 0.42 | 0.10 | 0.01 | 0.11 | 0.11 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.00 | 0.02 | 0.00 | 0.09 | not run | 1.63 | not run | error |
+| SlidingPuzzles | invariant | 0.50 | 0.12 | 0.51 | 0.20 | 0.23 | 0.91 | 0.35 | 0.48 | 2.39 | 0.77 | 0.94 | 0.29 | 0.39 | 0.48 | 0.77 | 0.27 | 0.13 | 0.24 | error | 0.21 | 0.22 | **0.11** | 0.51 | 5.18 | 39.87 | not run | 22.62 | not run | error |
+| CheckpointFailure | invariant | 0.12 | 0.26 | 0.18 | 0.36 | 1.01 | 6.23 | 2.14 | 8.16 | 28.18 | 3.80 | 8.42 | 1.39 | 0.93 | 0.92 | error | 0.81 | 0.86 | 1.07 | **0.08** | 0.34 | 0.88 | 1.05 | 1.96 | 51.20 | timeout | not run | error | not run | error |
+| Deadlock | deadlock | **0.00** | 0.03 | 0.14 | 0.00 | 0.00 | 0.00 | 0.03 | 0.04 | 0.01 | 0.45 | 0.13 | 0.01 | 0.12 | 0.14 | 0.01 | 0.01 | 0.02 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.02 | 0.01 | 0.11 | not run | 1.34 | not run | error |
+| ReplicatedLogLive | liveness | 0.01 | 0.06 | 0.01 | 0.02 | 0.01 | 0.01 | 0.03 | 0.16 | 0.07 | 0.50 | 0.15 | 0.01 | 0.18 | 0.16 | 0.64 | error | error | error | error | 0.02 | **0.00** | error | error | error | 0.33 | not run | timeout | not run | error |
+| PaxosCommit | 1,321,761 | 0.94 | 1.07 | 1.83 | 4.90 | 4.36 | 10.05 | 9.39 | 18.43 | 67.33 | 28.90 | 70.50 | 9.52 | 36.03 | 24.14 | **0.68** | 10.13 | 7.45 | 14.73 | 1.20 | error | 8.73 | 7.36 | 20.99 | 289 | timeout | not run | 204 | not run | error |
+| Philosophers7 | 14,267,241 | 1.31 | 2.98 | **1.00** | 8.97 | 6.47 | 24.89 | 26.93 | 46.93 | 89.35 | 40.36 | 186 | 1.07 | WRONG | WRONG | 1.97 | 29.90 | 10.21 | 30.40 | 1.79 | error | 28.50 | 5.73 | 25.21 | 24.61 | timeout | not run | 409 | not run | error |
 
 ## Wall time in seconds, 8 workers
 
 Median. The fastest correct checker of each row is in bold.
 
-| Model | Distinct states | tiger-tla | tlx | tiger-tla (AOT) | Manyan | everystate | tlc-rs (taehoon1lee/tla-rs) | Statehound | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | tla-ts (Bun) | tla-ts (Node) | WarpSpec | dive | tla-mc (compiled) | tla-mc | tlac | Manyan (JIT) | IronTLA | diodor | tlc-rs | tla-lean | tlago | moon-tla | TLA++ | tla-rs | AemiFormal |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| DiningPhilosophers | 58 | **0.00** | 0.03 | 0.00 | 0.01 | 0.01 | 0.01 | 0.03 | 0.02 | 0.39 | 0.11 | 0.01 | 0.10 | 0.09 | 0.02 | 0.02 | 0.01 | 0.02 | 0.00 | 0.01 | 0.01 | 0.01 | 0.02 | 0.01 | 0.18 | not run | 1.43 | not run | error |
-| Queue | 44,044 | **0.00** | 0.03 | 0.18 | 0.03 | 0.02 | 0.08 | 0.11 | 0.07 | 0.58 | 0.32 | 0.01 | 0.12 | 0.13 | 0.14 | 0.05 | 0.03 | 0.04 | 0.01 | 0.03 | 0.02 | 0.02 | 0.04 | 0.03 | 1.69 | not run | 1.41 | not run | error |
-| GameOfLife | 65,536 | **0.00** | 0.18 | 0.11 | 0.32 | 0.18 | 4.16 | 5.39 | 3.58 | 2.66 | 7.24 | 0.01 | 0.60 | 0.35 | 1.09 | 1.04 | 1.97 | 3.85 | 0.09 | 0.32 | 2.28 | 0.52 | 2.53 | 139 | 219 | not run | 11.14 | not run | error |
-| Sailfish | 109,604 | 1.14 | **0.20** | 2.93 | 1.20 | 2.48 | 2.20 | 3.51 | 9.32 | 4.79 | 15.68 | 3.17 | 2.49 | 2.38 | 16.31 | 2.81 | error | error | 0.63 | error | error | 0.44 | 4.74 | timeout | timeout | not run | WRONG | not run | error |
-| Philosophers | 128,889 | **0.01** | 0.07 | 0.22 | 0.04 | 0.05 | 0.27 | 0.21 | 0.35 | 0.79 | 0.93 | 0.01 | 0.22 | 0.19 | 0.15 | 0.12 | 0.06 | 0.13 | 0.01 | 0.04 | 0.17 | 0.03 | 0.11 | 0.11 | 23.15 | not run | 2.57 | not run | error |
-| SlushSmall | 274,678 | 0.20 | 0.13 | 1.34 | 0.16 | 0.24 | 0.57 | 0.57 | 1.47 | 2.49 | 3.16 | 0.43 | 0.91 | 0.78 | 0.23 | 0.55 | 0.21 | 0.71 | **0.08** | 0.17 | 0.33 | 0.88 | 0.63 | 39.35 | timeout | not run | error | not run | error |
-| Commit | 282,251 | **0.01** | 0.08 | 0.13 | 0.17 | 0.10 | 0.65 | 0.78 | 1.50 | 1.77 | 2.33 | 0.01 | 0.34 | 0.26 | 0.18 | 0.46 | 0.15 | 0.42 | 0.02 | 0.16 | 0.25 | 0.06 | 0.46 | 0.23 | 131 | not run | 7.35 | not run | error |
-| MCbtree | 374,727 | 0.22 | 0.83 | 0.31 | 0.51 | 0.21 | 1.04 | 2.09 | 4.71 | 5.14 | 8.91 | 0.67 | 1.87 | 1.48 | 3.57 | 0.81 | 0.26 | 0.62 | **0.10** | 0.54 | 1.22 | 0.86 | error | 72.02 | timeout | not run | WRONG | not run | error |
-| NanoMedium | 530,587 | 0.42 | **0.24** | 0.44 | 0.61 | 1.20 | 1.94 | 1.98 | 4.42 | 3.83 | 8.96 | 1.45 | 1.99 | 1.33 | 8.36 | 1.12 | error | error | 0.34 | 0.60 | 0.85 | 5.68 | 2.20 | error | error | not run | WRONG | not run | error |
-| MCBakery | 655,200 | 6.82 | 0.31 | 7.10 | 0.38 | 0.66 | 2.58 | 2.81 | 7.68 | 5.15 | 11.48 | 2.51 | 1.72 | 1.68 | 9.45 | 1.35 | 1.99 | 5.40 | **0.13** | 0.37 | 4.27 | error | error | 46.24 | 185 | not run | 20.71 | not run | error |
-| MCLamportMutex | 724,274 | 0.53 | 0.23 | 1.70 | 0.59 | 0.74 | 1.07 | 1.30 | 5.17 | 5.47 | 18.90 | 1.09 | 1.58 | 1.04 | 0.58 | 2.21 | 0.70 | 1.70 | **0.07** | 0.63 | WRONG | 0.22 | 2.01 | 63.11 | timeout | not run | error | not run | error |
-| BinarySearch | 27,953 | **0.04** | 0.10 | 0.04 | 0.28 | 1.13 | 0.60 | 0.73 | 1.47 | 1.63 | 9.50 | 0.67 | 0.29 | 0.33 | 1.91 | 0.51 | 1.76 | 0.57 | 0.15 | 0.28 | 0.70 | error | error | timeout | 26.12 | not run | 4.13 | not run | error |
-| TokenRing | 46,656 | 0.06 | 0.07 | 0.05 | 0.08 | 0.05 | 0.40 | 0.31 | 0.62 | 0.99 | 1.24 | **0.04** | 0.20 | 0.19 | 0.26 | 0.70 | 0.09 | 0.13 | error | 0.08 | 0.25 | 0.21 | error | 3.34 | 18.51 | not run | WRONG | not run | error |
-| ACP_SB | 54,944 | 0.04 | 0.04 | 0.05 | 0.03 | 0.03 | 0.21 | 0.15 | 0.23 | 0.83 | 0.39 | 0.06 | 0.28 | 0.24 | 0.14 | 0.10 | 0.04 | 0.05 | **0.01** | 0.03 | 0.04 | 0.03 | 0.08 | 2.08 | 11.48 | not run | 1.68 | not run | error |
-| EWD998PCal | 321,370 | 1.18 | **0.42** | 1.17 | 0.63 | 2.12 | 1.52 | 3.18 | 26.87 | 5.29 | 13.07 | error | 1.80 | 1.46 | 10.58 | 1.64 | 1.13 | 4.88 | error | 0.64 | 2.15 | error | error | error | timeout | not run | 6.45 | not run | error |
-| CoffeeCan1000 | 501,500 | 0.85 | **0.60** | 0.87 | 1.02 | 1.71 | 9.28 | 3.47 | 7.11 | 7.83 | 33.77 | 1.76 | 4.83 | 5.22 | 3.16 | 5.48 | 2.90 | 3.14 | 1.53 | 0.98 | error | 2.60 | 1.86 | error | timeout | not run | 6.48 | not run | error |
-| FastPaxos | 25,617 | 0.29 | 0.69 | 0.25 | 0.22 | 0.27 | 0.96 | 1.70 | 10.47 | 3.35 | 7.41 | 1.38 | 1.17 | 0.95 | 2.78 | 1.36 | 7.12 | 9.37 | **0.13** | 0.23 | 0.35 | 0.30 | 2.45 | timeout | 115 | not run | 46.43 | not run | error |
-| MultiPaxosSmall | 343,796 | 0.23 | 0.55 | 0.24 | 0.58 | 1.32 | 1.93 | 2.35 | 6.08 | 3.33 | 8.66 | 1.50 | 2.11 | 2.20 | 20.64 | 1.23 | 1.13 | 1.40 | **0.08** | 0.60 | WRONG | error | 1.50 | 120 | timeout | not run | WRONG | not run | error |
-| DieHard | invariant | **0.00** | 0.02 | 0.12 | 0.00 | 0.00 | 0.00 | 0.03 | 0.01 | 0.41 | 0.10 | 0.01 | 0.11 | 0.10 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.00 | 0.00 | 0.02 | 0.01 | 0.10 | not run | 1.61 | not run | error |
-| SlidingPuzzles | invariant | 0.48 | 0.10 | 0.53 | 0.17 | 0.17 | 0.81 | 0.29 | 2.24 | 0.89 | 0.68 | 0.21 | 0.31 | 0.40 | 0.63 | 0.18 | 0.09 | 0.14 | error | 0.18 | 0.14 | **0.09** | 0.29 | 4.82 | 41.80 | not run | 21.76 | not run | error |
-| CheckpointFailure | invariant | 0.09 | 0.20 | 0.16 | 0.20 | 0.65 | 6.30 | 1.35 | 26.76 | 3.10 | 5.84 | 0.93 | 1.07 | 1.12 | error | 0.53 | 0.41 | 0.54 | **0.06** | 0.20 | 0.49 | 0.84 | 1.52 | 54.96 | timeout | not run | error | not run | error |
-| Deadlock | deadlock | 0.00 | 0.03 | 0.14 | 0.00 | 0.01 | 0.00 | 0.03 | 0.01 | 0.44 | 0.12 | 0.01 | 0.14 | 0.13 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | **0.00** | 0.02 | 0.01 | 0.11 | not run | 1.40 | not run | error |
-| ReplicatedLogLive | liveness | 0.01 | 0.07 | 0.01 | 0.01 | 0.01 | 0.01 | 0.03 | 0.06 | 0.48 | 0.17 | 0.01 | 0.21 | 0.15 | 0.79 | error | error | error | error | 0.02 | **0.00** | error | error | error | 0.45 | not run | timeout | not run | error |
-| PaxosCommit | 1,321,761 | 0.64 | 0.64 | 2.51 | 3.07 | 3.63 | 7.29 | 6.88 | 28.68 | 19.96 | 42.98 | 7.56 | 33.85 | 21.45 | **0.61** | 10.55 | 4.20 | 8.22 | 0.89 | error | 5.76 | 10.01 | 11.95 | timeout | timeout | not run | 111 | not run | error |
-| Philosophers7 | 14,267,241 | 0.87 | 1.84 | **0.65** | 5.10 | 4.06 | 13.70 | 17.82 | 53.12 | 37.38 | 143 | 0.72 | WRONG | WRONG | 1.79 | 19.32 | 5.15 | 17.68 | 0.98 | error | 15.60 | 3.68 | 12.64 | 15.37 | timeout | not run | 206 | not run | error |
+| Model | Distinct states | tiger-tla | tlx | tiger-tla (AOT) | Manyan | everystate | tlc-rs (taehoon1lee/tla-rs) | Statehound | Stateright-TLA | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | tla-ts (Bun) | tla-ts (Node) | WarpSpec | dive | tla-mc (compiled) | tla-mc | tlac | Manyan (JIT) | IronTLA | diodor | tlc-rs | tla-lean | tlago | moon-tla | TLA++ | tla-rs | AemiFormal |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DiningPhilosophers | 58 | **0.00** | 0.03 | 0.00 | 0.01 | 0.01 | 0.01 | 0.03 | 0.05 | 0.02 | 0.39 | 0.11 | 0.01 | 0.10 | 0.09 | 0.02 | 0.02 | 0.01 | 0.02 | 0.00 | 0.01 | 0.01 | 0.01 | 0.02 | 0.01 | 0.18 | not run | 1.43 | not run | error |
+| Queue | 44,044 | **0.00** | 0.03 | 0.18 | 0.03 | 0.02 | 0.08 | 0.11 | 0.05 | 0.07 | 0.58 | 0.32 | 0.01 | 0.12 | 0.13 | 0.14 | 0.05 | 0.03 | 0.04 | 0.01 | 0.03 | 0.02 | 0.02 | 0.04 | 0.03 | 1.69 | not run | 1.41 | not run | error |
+| GameOfLife | 65,536 | **0.00** | 0.18 | 0.11 | 0.32 | 0.18 | 4.16 | 5.39 | 2.20 | 3.58 | 2.66 | 7.24 | 0.01 | 0.60 | 0.35 | 1.09 | 1.04 | 1.97 | 3.85 | 0.09 | 0.32 | 2.28 | 0.52 | 2.53 | 139 | 219 | not run | 11.14 | not run | error |
+| Sailfish | 109,604 | 1.14 | **0.20** | 2.93 | 1.20 | 2.48 | 2.20 | 3.51 | 6.79 | 9.32 | 4.79 | 15.68 | 3.17 | 2.49 | 2.38 | 16.31 | 2.81 | error | error | 0.63 | error | error | 0.44 | 4.74 | timeout | timeout | not run | WRONG | not run | error |
+| Philosophers | 128,889 | **0.01** | 0.07 | 0.22 | 0.04 | 0.05 | 0.27 | 0.21 | 0.21 | 0.35 | 0.79 | 0.93 | 0.01 | 0.22 | 0.19 | 0.15 | 0.12 | 0.06 | 0.13 | 0.01 | 0.04 | 0.17 | 0.03 | 0.11 | 0.11 | 23.15 | not run | 2.57 | not run | error |
+| SlushSmall | 274,678 | 0.20 | 0.13 | 1.34 | 0.16 | 0.24 | 0.57 | 0.57 | 0.87 | 1.47 | 2.49 | 3.16 | 0.43 | 0.91 | 0.78 | 0.23 | 0.55 | 0.21 | 0.71 | **0.08** | 0.17 | 0.33 | 0.88 | 0.63 | 39.35 | timeout | not run | error | not run | error |
+| Commit | 282,251 | **0.01** | 0.08 | 0.13 | 0.17 | 0.10 | 0.65 | 0.78 | 0.73 | 1.50 | 1.77 | 2.33 | 0.01 | 0.34 | 0.26 | 0.18 | 0.46 | 0.15 | 0.42 | 0.02 | 0.16 | 0.25 | 0.06 | 0.46 | 0.23 | 131 | not run | 7.35 | not run | error |
+| MCbtree | 374,727 | 0.22 | 0.83 | 0.31 | 0.51 | 0.21 | 1.04 | 2.09 | 2.03 | 4.71 | 5.14 | 8.91 | 0.67 | 1.87 | 1.48 | 3.57 | 0.81 | 0.26 | 0.62 | **0.10** | 0.54 | 1.22 | 0.86 | error | 72.02 | timeout | not run | WRONG | not run | error |
+| NanoMedium | 530,587 | 0.42 | **0.24** | 0.44 | 0.61 | 1.20 | 1.94 | 1.98 | 2.68 | 4.42 | 3.83 | 8.96 | 1.45 | 1.99 | 1.33 | 8.36 | 1.12 | error | error | 0.34 | 0.60 | 0.85 | 5.68 | 2.20 | error | error | not run | WRONG | not run | error |
+| MCBakery | 655,200 | 6.82 | 0.31 | 7.10 | 0.38 | 0.66 | 2.58 | 2.81 | 4.38 | 7.68 | 5.15 | 11.48 | 2.51 | 1.72 | 1.68 | 9.45 | 1.35 | 1.99 | 5.40 | **0.13** | 0.37 | 4.27 | error | error | 46.24 | 185 | not run | 20.71 | not run | error |
+| MCLamportMutex | 724,274 | 0.53 | 0.23 | 1.70 | 0.59 | 0.74 | 1.07 | 1.30 | 2.14 | 5.17 | 5.47 | 18.90 | 1.09 | 1.58 | 1.04 | 0.58 | 2.21 | 0.70 | 1.70 | **0.07** | 0.63 | WRONG | 0.22 | 2.01 | 63.11 | timeout | not run | error | not run | error |
+| BinarySearch | 27,953 | **0.04** | 0.10 | 0.04 | 0.28 | 1.13 | 0.60 | 0.73 | 0.41 | 1.47 | 1.63 | 9.50 | 0.67 | 0.29 | 0.33 | 1.91 | 0.51 | 1.76 | 0.57 | 0.15 | 0.28 | 0.70 | error | error | timeout | 26.12 | not run | 4.13 | not run | error |
+| TokenRing | 46,656 | 0.06 | 0.07 | 0.05 | 0.08 | 0.05 | 0.40 | 0.31 | 1.99 | 0.62 | 0.99 | 1.24 | **0.04** | 0.20 | 0.19 | 0.26 | 0.70 | 0.09 | 0.13 | error | 0.08 | 0.25 | 0.21 | error | 3.34 | 18.51 | not run | WRONG | not run | error |
+| ACP_SB | 54,944 | 0.04 | 0.04 | 0.05 | 0.03 | 0.03 | 0.21 | 0.15 | 0.14 | 0.23 | 0.83 | 0.39 | 0.06 | 0.28 | 0.24 | 0.14 | 0.10 | 0.04 | 0.05 | **0.01** | 0.03 | 0.04 | 0.03 | 0.08 | 2.08 | 11.48 | not run | 1.68 | not run | error |
+| EWD998PCal | 321,370 | 1.18 | **0.42** | 1.17 | 0.63 | 2.12 | 1.52 | 3.18 | 2.68 | 26.87 | 5.29 | 13.07 | error | 1.80 | 1.46 | 10.58 | 1.64 | 1.13 | 4.88 | error | 0.64 | 2.15 | error | error | error | timeout | not run | 6.45 | not run | error |
+| CoffeeCan1000 | 501,500 | 0.85 | **0.60** | 0.87 | 1.02 | 1.71 | 9.28 | 3.47 | 10.90 | 7.11 | 7.83 | 33.77 | 1.76 | 4.83 | 5.22 | 3.16 | 5.48 | 2.90 | 3.14 | 1.53 | 0.98 | error | 2.60 | 1.86 | error | timeout | not run | 6.48 | not run | error |
+| FastPaxos | 25,617 | 0.29 | 0.69 | 0.25 | 0.22 | 0.27 | 0.96 | 1.70 | 2.86 | 10.47 | 3.35 | 7.41 | 1.38 | 1.17 | 0.95 | 2.78 | 1.36 | 7.12 | 9.37 | **0.13** | 0.23 | 0.35 | 0.30 | 2.45 | timeout | 115 | not run | 46.43 | not run | error |
+| MultiPaxosSmall | 343,796 | 0.23 | 0.55 | 0.24 | 0.58 | 1.32 | 1.93 | 2.35 | 2.79 | 6.08 | 3.33 | 8.66 | 1.50 | 2.11 | 2.20 | 20.64 | 1.23 | 1.13 | 1.40 | **0.08** | 0.60 | WRONG | error | 1.50 | 120 | timeout | not run | WRONG | not run | error |
+| DieHard | invariant | **0.00** | 0.02 | 0.12 | 0.00 | 0.00 | 0.00 | 0.03 | 0.05 | 0.01 | 0.41 | 0.10 | 0.01 | 0.11 | 0.10 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.00 | 0.00 | 0.02 | 0.01 | 0.10 | not run | 1.61 | not run | error |
+| SlidingPuzzles | invariant | 0.48 | 0.10 | 0.53 | 0.17 | 0.17 | 0.81 | 0.29 | 0.32 | 2.24 | 0.89 | 0.68 | 0.21 | 0.31 | 0.40 | 0.63 | 0.18 | 0.09 | 0.14 | error | 0.18 | 0.14 | **0.09** | 0.29 | 4.82 | 41.80 | not run | 21.76 | not run | error |
+| CheckpointFailure | invariant | 0.09 | 0.20 | 0.16 | 0.20 | 0.65 | 6.30 | 1.35 | 5.14 | 26.76 | 3.10 | 5.84 | 0.93 | 1.07 | 1.12 | error | 0.53 | 0.41 | 0.54 | **0.06** | 0.20 | 0.49 | 0.84 | 1.52 | 54.96 | timeout | not run | error | not run | error |
+| Deadlock | deadlock | 0.00 | 0.03 | 0.14 | 0.00 | 0.01 | 0.00 | 0.03 | 0.03 | 0.01 | 0.44 | 0.12 | 0.01 | 0.14 | 0.13 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.00 | **0.00** | 0.02 | 0.01 | 0.11 | not run | 1.40 | not run | error |
+| ReplicatedLogLive | liveness | 0.01 | 0.07 | 0.01 | 0.01 | 0.01 | 0.01 | 0.03 | 0.15 | 0.06 | 0.48 | 0.17 | 0.01 | 0.21 | 0.15 | 0.79 | error | error | error | error | 0.02 | **0.00** | error | error | error | 0.45 | not run | timeout | not run | error |
+| PaxosCommit | 1,321,761 | 0.64 | 0.64 | 2.51 | 3.07 | 3.63 | 7.29 | 6.88 | 10.79 | 28.68 | 19.96 | 42.98 | 7.56 | 33.85 | 21.45 | **0.61** | 10.55 | 4.20 | 8.22 | 0.89 | error | 5.76 | 10.01 | 11.95 | timeout | timeout | not run | 111 | not run | error |
+| Philosophers7 | 14,267,241 | 0.87 | 1.84 | **0.65** | 5.10 | 4.06 | 13.70 | 17.82 | 27.03 | 53.12 | 37.38 | 143 | 0.72 | WRONG | WRONG | 1.79 | 19.32 | 5.15 | 17.68 | 0.98 | error | 15.60 | 3.68 | 12.64 | 15.37 | timeout | not run | 206 | not run | error |
 
 ## Peak memory in MB, 1 worker
 
-| Model | tiger-tla | tlx | tiger-tla (AOT) | Manyan | everystate | tlc-rs (taehoon1lee/tla-rs) | Statehound | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | tla-ts (Bun) | tla-ts (Node) | WarpSpec | dive | tla-mc (compiled) | tla-mc | tlac | Manyan (JIT) | IronTLA | diodor | tlc-rs | tla-lean | tlago | moon-tla | TLA++ | tla-rs | AemiFormal |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| DiningPhilosophers | 10 | 83 | 10 | 5 | 12 | 6 | 14 | 11 | 145 | 201 | 23 | 104 | 92 | 22 | 25 | 37 | 36 | 11 | 8 | 8 | 12 | 16 | 16 | 90 | 4 | 1,726 | 5 | - |
-| Queue | 9 | 67 | 43 | 7 | 16 | 13 | 24 | 17 | 178 | 290 | 14 | 114 | 109 | 125 | 20 | 44 | 44 | 8 | 8 | 9 | 15 | 17 | 22 | 291 | 12 | 1,739 | 40 | - |
-| GameOfLife | 9 | 123 | 40 | 47 | 43 | 56 | 54 | 4,333 | 1,500 | 315 | 12 | 122 | 107 | 186 | 47 | 94 | 94 | 8 | 47 | 52 | 58 | 30 | 76 | 416 | 59 | 1,958 | - | - |
-| Sailfish | 52 | 105 | 248 | 196 | 82 | 139 | 171 | 95 | 1,582 | 447 | 98 | 226 | 187 | 152 | 69 | - | - | 25 | - | - | 111 | 41 | - | - | - | - | - | - |
-| Philosophers | 11 | 86 | 47 | 9 | 18 | 17 | 54 | 19 | 440 | 346 | 16 | 128 | 103 | 120 | 24 | 56 | 56 | 8 | 9 | 77 | 20 | 25 | 31 | 417 | 20 | 1,744 | 134 | - |
-| SlushSmall | 28 | 124 | 159 | 24 | 32 | 41 | 173 | 37 | 1,346 | 374 | 72 | 182 | 153 | 123 | 31 | 73 | 65 | 16 | 24 | 92 | 39 | 31 | 143 | 1,136 | 43 | - | 422 | - |
-| Commit | 17 | 79 | 42 | 20 | 33 | 47 | 133 | 47 | 1,258 | 347 | 21 | 127 | 129 | 121 | 29 | 75 | 64 | 10 | 20 | 75 | 37 | 30 | 28 | 770 | 46 | 1,791 | 237 | - |
-| MCbtree | 38 | 241 | 46 | 36 | 37 | 67 | 204 | 52 | 1,640 | 588 | 71 | 254 | 196 | 455 | 33 | 107 | 105 | 25 | 36 | 109 | 54 | - | 174 | - | - | - | - | - |
-| NanoMedium | 62 | 198 | 63 | 174 | 190 | 242 | 648 | 256 | 1,620 | 523 | 264 | 304 | 228 | 715 | 159 | - | - | 66 | 167 | 209 | 2,160 | 47 | - | - | - | - | - | - |
-| MCBakery | 944 | 142 | 944 | 260 | 62 | 303 | 306 | 213 | 1,597 | 599 | 124 | 227 | 187 | 1,956 | 39 | 253 | 253 | 21 | 261 | 1,634 | - | - | 436 | 1,108 | 195 | 3,816 | - | - |
-| MCLamportMutex | 50 | 128 | 129 | 319 | 72 | 109 | 560 | 85 | 1,631 | 747 | 168 | 263 | 188 | 121 | 89 | 79 | 73 | 47 | 319 | - | 78 | 40 | 493 | 3,752 | 98 | - | 1,179 | - |
-| BinarySearch | 16 | 117 | 17 | 156 | 126 | 129 | 129 | 152 | 687 | 384 | 143 | 392 | 357 | 428 | 131 | 1,033 | 195 | 71 | 157 | 233 | - | - | - | 569 | - | 2,294 | - | - |
-| TokenRing | 17 | 87 | 17 | 33 | 29 | 75 | 49 | 35 | 455 | 365 | 33 | 141 | 123 | 140 | 44 | 67 | 67 | - | 33 | 28 | 99 | - | 95 | 317 | 32 | - | 101 | - |
-| ACP_SB | 15 | 95 | 16 | 9 | 16 | 13 | 35 | 17 | 292 | 298 | 27 | 152 | 113 | 125 | 31 | 46 | 48 | 9 | 9 | 16 | 17 | 28 | 32 | 336 | 14 | 1,731 | 58 | - |
-| EWD998PCal | 32 | 138 | 33 | 161 | 57 | 48 | 209 | 53 | 1,832 | 568 | - | 204 | 180 | 640 | 33 | 50 | 49 | - | - | 119 | - | - | - | - | - | 1,875 | - | - |
-| CoffeeCan1000 | 69 | 132 | 70 | 207 | 198 | 1,143 | 391 | 306 | 1,872 | 848 | 377 | 919 | 641 | 344 | 239 | 222 | 224 | 86 | 207 | - | 741 | 136 | - | - | - | 4,500 | - | - |
-| FastPaxos | 14 | 115 | 14 | 45 | 23 | 31 | 246 | 19 | 1,223 | 355 | 249 | 178 | 129 | 356 | 29 | 58 | 51 | 30 | 45 | 72 | 64 | 21 | 72 | - | - | - | - | - |
-| MultiPaxosSmall | 48 | 191 | 49 | 169 | 100 | 102 | 403 | 107 | 1,610 | 715 | 325 | 247 | 227 | 458 | 69 | 186 | 168 | 23 | 169 | - | - | 43 | 1,051 | 2,135 | - | - | - | - |
-| DieHard | 10 | 64 | 40 | 4 | 12 | 6 | 12 | 11 | 124 | 184 | 21 | 85 | 91 | 22 | 18 | 25 | 25 | 8 | 8 | 8 | 11 | 14 | 15 | 48 | 4 | 1,726 | 5 | - |
-| SlidingPuzzles | 16 | 72 | 20 | 60 | 15 | 8 | 31 | 12 | 428 | 356 | 31 | 149 | 126 | 2,357 | 25 | 48 | 42 | - | 60 | 10 | 28 | 17 | 30 | 263 | 7 | 1,741 | 30 | - |
-| CheckpointFailure | 25 | 160 | 36 | 13 | 45 | 42 | 55 | 56 | 1,564 | 449 | 52 | 190 | 170 | - | 27 | 51 | 52 | 11 | 13 | 45 | 98 | 32 | 229 | 552 | - | - | - | - |
-| Deadlock | 10 | 60 | 39 | 4 | 12 | 6 | 12 | 11 | 126 | 185 | 21 | 86 | 92 | 22 | 20 | 38 | 38 | 8 | 8 | 8 | 11 | 14 | 18 | 48 | 4 | 1,726 | 5 | - |
-| ReplicatedLogLive | 9 | 98 | 10 | 10 | 14 | 7 | 16 | 15 | 192 | 240 | 23 | 124 | 116 | 49 | - | - | - | - | 10 | 8 | - | - | - | 104 | 5 | - | - | - |
-| PaxosCommit | 103 | 198 | 160 | 238 | 305 | 489 | 1,235 | 378 | 1,883 | 995 | 651 | 1,751 | 1,288 | 123 | 262 | 273 | 273 | 120 | - | 592 | 536 | 69 | 1,008 | - | 386 | - | - | - |
-| Philosophers7 | 304 | 854 | 289 | 552 | 463 | 1,302 | 5,349 | 951 | 2,034 | 3,102 | 444 | - | - | 439 | 323 | 679 | 676 | 359 | - | 3,732 | 701 | 527 | 689 | - | 1,743 | - | - | - |
+| Model | tiger-tla | tlx | tiger-tla (AOT) | Manyan | everystate | tlc-rs (taehoon1lee/tla-rs) | Statehound | Stateright-TLA | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | tla-ts (Bun) | tla-ts (Node) | WarpSpec | dive | tla-mc (compiled) | tla-mc | tlac | Manyan (JIT) | IronTLA | diodor | tlc-rs | tla-lean | tlago | moon-tla | TLA++ | tla-rs | AemiFormal |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DiningPhilosophers | 10 | 83 | 10 | 5 | 12 | 6 | 14 | 14 | 11 | 145 | 201 | 23 | 104 | 92 | 22 | 25 | 37 | 36 | 11 | 8 | 8 | 12 | 16 | 16 | 90 | 4 | 1,726 | 5 | - |
+| Queue | 9 | 67 | 43 | 7 | 16 | 13 | 24 | 26 | 17 | 178 | 290 | 14 | 114 | 109 | 125 | 20 | 44 | 44 | 8 | 8 | 9 | 15 | 17 | 22 | 291 | 12 | 1,739 | 40 | - |
+| GameOfLife | 9 | 123 | 40 | 47 | 43 | 56 | 54 | 94 | 4,333 | 1,500 | 315 | 12 | 122 | 107 | 186 | 47 | 94 | 94 | 8 | 47 | 52 | 58 | 30 | 76 | 416 | 59 | 1,958 | - | - |
+| Sailfish | 52 | 105 | 248 | 196 | 82 | 139 | 171 | 108 | 95 | 1,582 | 447 | 98 | 226 | 187 | 152 | 69 | - | - | 25 | - | - | 111 | 41 | - | - | - | - | - | - |
+| Philosophers | 11 | 86 | 47 | 9 | 18 | 17 | 54 | 28 | 19 | 440 | 346 | 16 | 128 | 103 | 120 | 24 | 56 | 56 | 8 | 9 | 77 | 20 | 25 | 31 | 417 | 20 | 1,744 | 134 | - |
+| SlushSmall | 28 | 124 | 159 | 24 | 32 | 41 | 173 | 49 | 37 | 1,346 | 374 | 72 | 182 | 153 | 123 | 31 | 73 | 65 | 16 | 24 | 92 | 39 | 31 | 143 | 1,136 | 43 | - | 422 | - |
+| Commit | 17 | 79 | 42 | 20 | 33 | 47 | 133 | 69 | 47 | 1,258 | 347 | 21 | 127 | 129 | 121 | 29 | 75 | 64 | 10 | 20 | 75 | 37 | 30 | 28 | 770 | 46 | 1,791 | 237 | - |
+| MCbtree | 38 | 241 | 46 | 36 | 37 | 67 | 204 | 78 | 52 | 1,640 | 588 | 71 | 254 | 196 | 455 | 33 | 107 | 105 | 25 | 36 | 109 | 54 | - | 174 | - | - | - | - | - |
+| NanoMedium | 62 | 198 | 63 | 174 | 190 | 242 | 648 | 257 | 256 | 1,620 | 523 | 264 | 304 | 228 | 715 | 159 | - | - | 66 | 167 | 209 | 2,160 | 47 | - | - | - | - | - | - |
+| MCBakery | 944 | 142 | 944 | 260 | 62 | 303 | 306 | 474 | 213 | 1,597 | 599 | 124 | 227 | 187 | 1,956 | 39 | 253 | 253 | 21 | 261 | 1,634 | - | - | 436 | 1,108 | 195 | 3,816 | - | - |
+| MCLamportMutex | 50 | 128 | 129 | 319 | 72 | 109 | 560 | 103 | 85 | 1,631 | 747 | 168 | 263 | 188 | 121 | 89 | 79 | 73 | 47 | 319 | - | 78 | 40 | 493 | 3,752 | 98 | - | 1,179 | - |
+| BinarySearch | 16 | 117 | 17 | 156 | 126 | 129 | 129 | 66 | 152 | 687 | 384 | 143 | 392 | 357 | 428 | 131 | 1,033 | 195 | 71 | 157 | 233 | - | - | - | 569 | - | 2,294 | - | - |
+| TokenRing | 17 | 87 | 17 | 33 | 29 | 75 | 49 | 265 | 35 | 455 | 365 | 33 | 141 | 123 | 140 | 44 | 67 | 67 | - | 33 | 28 | 99 | - | 95 | 317 | 32 | - | 101 | - |
+| ACP_SB | 15 | 95 | 16 | 9 | 16 | 13 | 35 | 24 | 17 | 292 | 298 | 27 | 152 | 113 | 125 | 31 | 46 | 48 | 9 | 9 | 16 | 17 | 28 | 32 | 336 | 14 | 1,731 | 58 | - |
+| EWD998PCal | 32 | 138 | 33 | 161 | 57 | 48 | 209 | 120 | 53 | 1,832 | 568 | - | 204 | 180 | 640 | 33 | 50 | 49 | - | - | 119 | - | - | - | - | - | 1,875 | - | - |
+| CoffeeCan1000 | 69 | 132 | 70 | 207 | 198 | 1,143 | 391 | 1,545 | 306 | 1,872 | 848 | 377 | 919 | 641 | 344 | 239 | 222 | 224 | 86 | 207 | - | 741 | 136 | - | - | - | 4,500 | - | - |
+| FastPaxos | 14 | 115 | 14 | 45 | 23 | 31 | 246 | 23 | 19 | 1,223 | 355 | 249 | 178 | 129 | 356 | 29 | 58 | 51 | 30 | 45 | 72 | 64 | 21 | 72 | - | - | - | - | - |
+| MultiPaxosSmall | 48 | 191 | 49 | 169 | 100 | 102 | 403 | 119 | 107 | 1,610 | 715 | 325 | 247 | 227 | 458 | 69 | 186 | 168 | 23 | 169 | - | - | 43 | 1,051 | 2,135 | - | - | - | - |
+| DieHard | 10 | 64 | 40 | 4 | 12 | 6 | 12 | 13 | 11 | 124 | 184 | 21 | 85 | 91 | 22 | 18 | 25 | 25 | 8 | 8 | 8 | 11 | 14 | 15 | 48 | 4 | 1,726 | 5 | - |
+| SlidingPuzzles | 16 | 72 | 20 | 60 | 15 | 8 | 31 | 16 | 12 | 428 | 356 | 31 | 149 | 126 | 2,357 | 25 | 48 | 42 | - | 60 | 10 | 28 | 17 | 30 | 263 | 7 | 1,741 | 30 | - |
+| CheckpointFailure | 25 | 160 | 36 | 13 | 45 | 42 | 55 | 100 | 56 | 1,564 | 449 | 52 | 190 | 170 | - | 27 | 51 | 52 | 11 | 13 | 45 | 98 | 32 | 229 | 552 | - | - | - | - |
+| Deadlock | 10 | 60 | 39 | 4 | 12 | 6 | 12 | 14 | 11 | 126 | 185 | 21 | 86 | 92 | 22 | 20 | 38 | 38 | 8 | 8 | 8 | 11 | 14 | 18 | 48 | 4 | 1,726 | 5 | - |
+| ReplicatedLogLive | 9 | 98 | 10 | 10 | 14 | 7 | 16 | 18 | 15 | 192 | 240 | 23 | 124 | 116 | 49 | - | - | - | - | 10 | 8 | - | - | - | 104 | 5 | - | - | - |
+| PaxosCommit | 103 | 198 | 160 | 238 | 305 | 489 | 1,235 | 431 | 378 | 1,883 | 995 | 651 | 1,751 | 1,288 | 123 | 262 | 273 | 273 | 120 | - | 592 | 536 | 69 | 1,008 | - | 386 | - | - | - |
+| Philosophers7 | 304 | 854 | 289 | 552 | 463 | 1,302 | 5,349 | 1,442 | 951 | 2,034 | 3,102 | 444 | - | - | 439 | 323 | 679 | 676 | 359 | - | 3,732 | 701 | 527 | 689 | - | 1,743 | - | - | - |
 
 ## Scaling from 1 to 8 workers
 
@@ -253,6 +257,7 @@ Time with 1 worker over time with 8 workers, on models of at least 250,000 disti
 | everystate | 3.5x | 1.2x | 6.5x | 11 |
 | tlc-rs (taehoon1lee/tla-rs) | 3.1x | 0.9x | 5.8x | 11 |
 | Statehound | 3.6x | 1.0x | 5.9x | 11 |
+| Stateright-TLA | 4.7x | 1.2x | 7.1x | 11 |
 | tla-rs (bbcvc) | 3.2x | 1.0x | 5.8x | 11 |
 | TLC | 2.8x | 1.2x | 4.2x | 11 |
 | tlc-static | 3.3x | 1.3x | 5.6x | 11 |
@@ -627,6 +632,7 @@ For each checker, the median over its timed cells of (slowest run minus fastest 
 | everystate | 36% | 75 |
 | tlc-rs (taehoon1lee/tla-rs) | 28% | 75 |
 | Statehound | 27% | 75 |
+| Stateright-TLA | 43% | 75 |
 | tla-rs (bbcvc) | 29% | 75 |
 | TLC | 45% | 75 |
 | tlc-static | 43% | 75 |
@@ -659,6 +665,7 @@ For each checker, the median over its timed cells of (slowest run minus fastest 
 | everystate | npm everystate@0.4.13 | everystate 0.4.13 (npm) |
 | tlc-rs (taehoon1lee/tla-rs) | v0.0.2 (5c63f22), release binary | tlc-rs (taehoon1lee/tla-rs) v0.0.2 (5c63f22276672d87decebd23770592e9306fad9f), release binary linux-x86_64 |
 | Statehound | v0.4.1 (3d6aa0c), source build; engine everystate 28fd7c5 (0.4.1) + statehound patches | statehound v0.4.1 (3d6aa0cd8d37649febd25a6eb39289d6c31c412f) |
+| Stateright-TLA | tla-v0.1.0 (c0195f5); parser and evaluator from tlx 0.3.0 | stateright-tla tla-v0.1.0 (c0195f5ed41499d4941ef5d06add9ab88f2af316) |
 | tla-rs (bbcvc) | v0.3.0 (eeb29b6), release binary | tla-rs (bbcvc) v0.3.0 (eeb29b6e7cf195013e6b4ef19a3a083e58daac65), release binary x86_64-unknown-linux-gnu |
 | TLC | v1.8.0 (tla2tools.jar), Temurin JDK 25.0.5.1+2 | TLC 1.8.0 |
 | tlc-static | v2026.12.16.021107 (04c1701), upstream tlaplus 7c00e6c | tlc-static v2026.12.16.021107 (04c170100cbf66eddf434068a3d6ab37fdc2611b) |

@@ -1,0 +1,41 @@
+TLC2 Version 2.19 of 08 August 2024 (everystate 0.4.13)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 1 cores with 0MB heap and 0MB offheap memory (everystate 0.4.13, Rust, HashFPSet, MemStateQueue).
+Parsing file /bench/results/y06/work/everystate/ReplicatedLogLive/w1/spec/MCDistributedReplicatedLog.tla
+Parsing file /bench/results/y06/work/everystate/ReplicatedLogLive/w1/spec/DistributedReplicatedLog.tla
+Parsing file /bench/.tools/everystate/tla-library/FiniteSetsExt.tla
+Parsing file /bench/.tools/everystate/tla-library/SequencesExt.tla
+Parsing file /bench/.tools/everystate/tla-library/Folds.tla
+Parsing file /bench/.tools/everystate/tla-library/Functions.tla
+Semantic processing of module Folds
+Semantic processing of module Functions
+Semantic processing of module FiniteSetsExt
+Semantic processing of module SequencesExt
+Semantic processing of module DistributedReplicatedLog
+Semantic processing of module MCDistributedReplicatedLog
+Starting... (2026-12-23 03:07:04)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 03:07:04.
+Progress(4) at 2026-12-23 03:07:04: 271 states generated, 37 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-23 03:07:04)
+Error: Temporal properties AllExtending and InSync were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+cLogs = (n1 :> <<>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 2: <Extend(n1) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 3: <Extend(n1) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 4: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<v>> @@ n3 :> <<>>)
+
+Back to state 2: <Copy(n3) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+
+Finished checking temporal properties in 00s at 2026-12-23 03:07:04
+271 states generated, 37 distinct states found, 0 states left on queue.
+Finished in 00s at (2026-12-23 03:07:04)

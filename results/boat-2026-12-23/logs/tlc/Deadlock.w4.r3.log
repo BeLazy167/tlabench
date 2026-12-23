@@ -1,0 +1,42 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 3 and seed 4252831409182084476 with 4 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 1773] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/y02/work/tlc/Deadlock/w4/spec/Deadlock.tla
+Parsing file /tmp/tlc-745054778716022249/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-745054778716022249/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-745054778716022249/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-745054778716022249/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-745054778716022249/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-745054778716022249/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-745054778716022249/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Deadlock
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Deadlock
+Starting... (2026-12-23 03:13:27)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 03:13:27.
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ owner = <<0, 0>>
+/\ pc = <<"start", "start">>
+
+State 2: <TakeFirst(2) line 15, col 17 to line 18, col 49 of module Deadlock>
+/\ owner = <<0, 2>>
+/\ pc = <<"start", "one">>
+
+State 3: <TakeFirst(1) line 15, col 17 to line 18, col 49 of module Deadlock>
+/\ owner = <<1, 2>>
+/\ pc = <<"one", "one">>
+
+9 states generated, 6 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-23 03:13:27)
+Trace exploration spec path: ./Deadlock_TTrace_1797995607.tla

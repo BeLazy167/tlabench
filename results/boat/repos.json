@@ -1,6 +1,24 @@
 {
-  "fetched_at": "2026-12-21T20:06:55Z",
+  "fetched_at": "2026-12-23T19:43:46Z",
   "repos": {
+    "ANRGUSC/stateright-frontends": {
+      "stars": 2,
+      "licence": {
+        "spdx": "BSD-3-Clause",
+        "label": "BSD-3-Clause",
+        "note": null,
+        "url": "https://github.com/ANRGUSC/stateright-frontends/blob/main/LICENSE"
+      }
+    },
+    "BeLazy167/blood-tla": {
+      "stars": 0,
+      "licence": {
+        "spdx": "MIT",
+        "label": "MIT",
+        "note": null,
+        "url": "https://github.com/BeLazy167/blood-tla/blob/main/LICENSE"
+      }
+    },
     "Sam-Hui-dot/moon-tla": {
       "stars": 0,
       "licence": {
@@ -11,7 +29,7 @@
       }
     },
     "aidenybai/tla-ts": {
-      "stars": 1412,
+      "stars": 1531,
       "licence": {
         "spdx": "NOASSERTION",
         "label": "MIT, modified",
@@ -92,7 +110,7 @@
       }
     },
     "glycerine/tlago": {
-      "stars": 8,
+      "stars": 9,
       "licence": {
         "spdx": "MIT",
         "label": "MIT",
@@ -110,7 +128,7 @@
       }
     },
     "mattzcarey/everystate": {
-      "stars": 1299,
+      "stars": 1309,
       "licence": {
         "spdx": "MIT",
         "label": "MIT",
@@ -128,7 +146,7 @@
       }
     },
     "praveenperera/warpspec": {
-      "stars": 88,
+      "stars": 90,
       "licence": {
         "spdx": "Apache-2.0",
         "label": "Apache-2.0",
@@ -155,7 +173,7 @@
       }
     },
     "soasme/manyan": {
-      "stars": 30,
+      "stars": 33,
       "licence": {
         "spdx": "MIT",
         "label": "MIT",
@@ -173,7 +191,7 @@
       }
     },
     "tlaplus-x/tlx": {
-      "stars": 27,
+      "stars": 30,
       "licence": {
         "spdx": "MIT",
         "label": "MIT",
@@ -182,7 +200,7 @@
       }
     },
     "tlaplus/tlaplus": {
-      "stars": 3491,
+      "stars": 3511,
       "licence": {
         "spdx": "MIT",
         "label": "MIT",
@@ -191,7 +209,7 @@
       }
     },
     "voiys/tiger-tla": {
-      "stars": 4,
+      "stars": 5,
       "licence": {
         "spdx": "NOASSERTION",
         "label": "MITNC-1.0",
