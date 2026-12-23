@@ -1,0 +1,28 @@
+Parsing module MCDistributedReplicatedLog
+Parsing module DistributedReplicatedLog
+Parsing module FiniteSetsExt
+Parsing module SequencesExt
+Parsing module Folds
+Parsing module Functions
+Computing initial states...
+Finished computing initial states: 1 distinct state generated.
+Error: Temporal properties AllExtending and InSync were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+cLogs = (n1 :> <<>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 2: <Extend(n1) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 3: <Extend(n1) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 4: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v>> @@ n2 :> <<v>> @@ n3 :> <<>>)
+
+Back to state 2: <Copy(n3) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+
+271 states generated, 37 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 4.

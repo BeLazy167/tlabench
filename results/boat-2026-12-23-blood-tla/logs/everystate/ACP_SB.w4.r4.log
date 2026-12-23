@@ -1,0 +1,17 @@
+TLC2 Version 2.19 of 08 August 2024 (everystate 0.4.13)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory (everystate 0.4.13, Rust, HashFPSet, MemStateQueue).
+Parsing file /bench/results/c02/work/everystate/ACP_SB/w4/spec/ACP_SB_TLC.tla
+Parsing file /bench/results/c02/work/everystate/ACP_SB/w4/spec/ACP_SB.tla
+Semantic processing of module ACP_SB
+Semantic processing of module ACP_SB_TLC
+Starting... (2026-12-23 20:27:13)
+Computing initial states...
+Finished computing initial states: 8 distinct states generated at 2026-12-23 20:27:13.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.9E-10
+218352 states generated, 54944 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 21.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 4).
+Finished in 00s at (2026-12-23 20:27:13)

@@ -431,6 +431,7 @@ export function BenchmarksTable({
           const note = laterNote(d, c);
           return note && <p key={c.id}>† {note}</p>;
         })}
+        <p>The owner of this benchmark also owns blood-tla, and it was built and tuned on these {total} models.</p>
         <p>
           A box and bold text mark the best value among the {fullCount} checkers that pass {total}/{total}. A fraction such as 4/5 counts the models
           passed in that scenario.
