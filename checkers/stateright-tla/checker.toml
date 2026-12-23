@@ -1,7 +1,7 @@
 id = "stateright-tla"
 name = "Stateright-TLA"
 repo = "https://github.com/ANRGUSC/stateright-frontends"
-pinned = "tla-v0.1.0 (c0195f5); parser and evaluator from tlx 0.3.0"
+pinned = "tla-v0.1.1 (3bac52c); parser and evaluator from tlx 0.3.0"
 language = "Rust"
 engine = "interpreter"
 workers = true
