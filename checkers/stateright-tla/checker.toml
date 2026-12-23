@@ -1,0 +1,11 @@
+id = "stateright-tla"
+name = "Stateright-TLA"
+repo = "https://github.com/ANRGUSC/stateright-frontends"
+pinned = "tla-v0.1.0 (c0195f5); parser and evaluator from tlx 0.3.0"
+language = "Rust"
+engine = "interpreter"
+workers = true
+# The tlx crates parse the module and evaluate its expressions. Stateright-TL explores the states and
+# decides every property. It applies no reduction unless the config has SYMMETRY or VIEW.
+run = ["{tools}/bin/stateright-tla", "-I", "{tools}/tla-library",
+       "-workers", "{workers}", "-config", "{config}", "{module}"]
