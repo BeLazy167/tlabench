@@ -1,9 +1,10 @@
 # tlabench: TLA+ model checker benchmark
 
-29 checker entries, 25 pinned TLA+ models, 9,224 total runs across worker counts 1, 4, 8.
+30 checker entries, 25 pinned TLA+ models, 9,345 total runs across worker counts 1, 4, 8.
 Hardware: AMD EPYC (Zen 5, family 26 model 68, 4292 MHz), 8 cores, 16.8 GB RAM, Ubuntu 26.04.1 LTS, kernel 7.0.0-44-generic.
 Shards: 7 identical Boat large VMs. Calibration loop 0.139s to 0.168s. CPU steal 0.10% to 1.20%. Median busy CPUs 0.0 (max 1.3).
 All checkers for a given model ran interleaved on the same VM with hyperfine 2.0.0, except the ones named next.
+blood-tla was timed later, on 2026-12-23, on 4 other VMs with the same CPU model. Its speeds compare with the TLC runs beside it. TLC was 14% slower at 1w, 17% slower at 4w, 21% slower at 8w there than in the main run, so its times in seconds are a little high.
 Stateright-TLA was timed later, on 2026-12-23, on 6 other VMs with the same CPU model. Its speeds compare with the TLC runs beside it. TLC was 14% slower at 1w, 21% slower at 4w, 25% slower at 8w there than in the main run, so its times in seconds are a little high.
 Every time is whole process wall clock (startup, parsing, checking). Cells are timed only if every run gave the right answer.
 
@@ -13,6 +14,7 @@ Speed is geometric mean of TLC time over checker time (higher is faster).
 
 | Checker | Language | Engine | 1w vs TLC | 4w vs TLC | 8w vs TLC | P7 1w | P7 8w | 1w->8w scaling | Median spread |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| blood-tla | Blood | jit | 162x | - | - | 1.07s | - | - | 41% |
 | tiger-tla | Zig | jit | 30.1x | 26.1x | 25.3x | 3.42s | 0.87s | 2.1x | 43% |
 | tlx | Rust | jit | 14.0x | 13.7x | 14.3x | 11.11s | 1.84s | 3.1x | 43% |
 | tiger-tla (AOT) | Zig | aot | 12.7x | 9.5x | 8.8x | 2.98s | 0.65s | 1.7x | 38% |

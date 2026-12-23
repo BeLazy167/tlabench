@@ -35,7 +35,7 @@ const palette = [
   "#1d4ed8", "#0f766e", "#6d28d9", "#0369a1", "#15803d", "#4338ca", "#0e7490",
   "#2563eb", "#475569", "#7c3aed", "#0d9488", "#1e40af", "#334155", "#047857",
   "#4f46e5", "#0284c7", "#5b21b6", "#166534", "#3730a3", "#0891b2", "#64748b",
-  "#3b82f6", "#14b8a6", "#6366f1", "#06b6d4", "#10b981", "#7e22ce", "#52525b", "#0c4a6e",
+  "#3b82f6", "#14b8a6", "#6366f1", "#06b6d4", "#10b981", "#7e22ce", "#52525b", "#0c4a6e", "#9f1239",
 ];
 const optional = (value: number | null, digits: number) => value === null ? null : round(value,digits);
 const wallTime = (value: number) => round(value, value < 1 ? 4 : 3);

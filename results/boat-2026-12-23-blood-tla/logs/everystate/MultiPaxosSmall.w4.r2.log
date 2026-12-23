@@ -1,0 +1,17 @@
+TLC2 Version 2.19 of 08 August 2024 (everystate 0.4.13)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory (everystate 0.4.13, Rust, HashFPSet, MemStateQueue).
+Parsing file /bench/results/c04/work/everystate/MultiPaxosSmall/w4/spec/MultiPaxos_MC.tla
+Parsing file /bench/results/c04/work/everystate/MultiPaxosSmall/w4/spec/MultiPaxos.tla
+Semantic processing of module MultiPaxos
+Semantic processing of module MultiPaxos_MC
+Starting... (2026-12-23 20:22:47)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 20:22:47.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 7.3E-9
+736012 states generated, 343796 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
+Finished in 02s at (2026-12-23 20:22:50)

@@ -1,6 +1,6 @@
 # TLA+ model checker benchmark
 
-This repository compares 29 TLA+ model checker entries across 25 models in six scenarios, with Java TLC v1.8.0 as the reference. Every checker runs at a pinned version on the same machine, and `hyperfine` times the whole process.
+This repository compares 30 TLA+ model checker entries across 25 models in six scenarios, with Java TLC v1.8.0 as the reference. Every checker runs at a pinned version on the same machine, and `hyperfine` times the whole process.
 
 - Results as a website: https://tlabench.vercel.app/gh
 - Results as a report: [results/boat/REPORT.md](results/boat/REPORT.md), with the raw output of every run in `results/boat/logs/`
@@ -9,6 +9,8 @@ This repository compares 29 TLA+ model checker entries across 25 models in six s
 The published run is in `results/boat`: 8,861 runs on 7 identical cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider. Each model ran on one VM, with all checkers taking turns on it.
 
 Stateright-TLA was timed later, on 2026-12-23, on 6 other VMs with the same CPU model, with TLC and everystate taking turns beside it. Its speed against TLC uses those TLC runs. All 1,089 runs are in [results/boat-2026-12-23](results/boat-2026-12-23/REPORT.md), and `results/boat/env.json` names that folder under `later`.
+
+blood-tla was timed the same way later that day, on 4 other VMs with the same CPU model. All 847 runs are in [results/boat-2026-12-23-blood-tla](results/boat-2026-12-23-blood-tla/REPORT.md).
 
 Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. [fuzz/README.md](fuzz/README.md) compares 11 of the checkers with TLC on 2,000 random specs each. Run-to-run spread was 22% to 59%, so a small gap between two checkers is not a difference.
 
@@ -60,9 +62,9 @@ docker run --rm -v "$PWD/results:/bench/results" tlabench bash -c \
 
 Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image; that build takes over an hour. The container runs as root, so the files it writes in `results/` belong to root.
 
-## Participating checkers (29 entries)
+## Participating checkers (30 entries)
 
-26 base checkers plus 3 opt-in fast modes (`tla-mc-compile`, `ttla-aot`, `manyan-jit`).
+27 base checkers plus 3 opt-in fast modes (`tla-mc-compile`, `ttla-aot`, `manyan-jit`).
 
 | ID | Name | Language | Engine | Workers | Pinned version |
 |---|---|---|---|---|---|
@@ -90,16 +92,16 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 | `tlaplusplus` | TLA++ | Rust | interpreter | yes | v1.2.34 (`ff7ce8f`) |
 | `tlc-rs` | tlc-rs | Rust | interpreter | yes | v0.4.0 (`4ecfbb8`) |
 | `stateright-tla` | Stateright-TLA | Rust | interpreter | yes | tla-v0.1.0 (`c0195f5`), parser and evaluator from tlx 0.3.0 |
+| `blood-tla` | blood-tla | Blood | jit | no | v0.1.0 (`52f68b6`) |
 | `tla-rs` | tla-rs | Rust | interpreter | no | crate `tla-checker` 0.24.12 (`4bc7c52`) |
 | `tlago` | tlago | Go | interpreter | yes | v0.1.10 (`9120295`), Go 1.26.12 |
 | `tla-lean` | tla-lean | Lean 4 | interpreter | yes | v0.1.0 (`8500497`), Lean 4.36.0 |
 | `moon-tla` | moon-tla | MoonBit | interpreter | no | `main@dfc8abd` (0.8.0), MoonBit `1.0.0-rc2` |
 | `aemiformal` | AemiFormal | Swift | interpreter | yes | v1.1.9 (`2431c53`), Swift 6.4.0 |
 
-`blood-tla` has an adapter in `checkers/` but no published times yet.
-
 ### Checker caveats
 
+- **blood-tla:** the owner of this benchmark also owns this checker, and it was built and tuned on these 25 models. It has one search worker, so it has no times at 4 and 8 workers.
 - **statehound:** starts the exhaustive search plus guided hunter child processes (1 hunter at 1 worker, 2 at 2 or more). One worker can use two CPU cores. It bundles community modules and uses `STATEHOUND_CACHE=off`.
 - **taehoon-tla-rs:** parallel search does not cover liveness checking, so liveness models fall back to one thread.
 - **irontla:** its Linux x86-64 native-compile path fails at link time in v1.0.8 (`undefined symbol: memcpy` and `memset`, reproduced with the official release binary) and falls back to the interpreter. A fixed version caches compiled models in `/tmp/irontla_aot_<hash>.bin`.
@@ -154,5 +156,6 @@ To check the port against the published Boat files, start with a clean checkout.
 - `fuzz/`: the FuzzTLA results and three short specs that show bugs. `bun tlabench.ts fuzz` runs it again.
 - `results/boat/`: the published run: `runs.jsonl`, `env.json`, the report, the charts and one log per run.
 - `results/boat-2026-12-23/`: the later run that timed Stateright-TLA, in the same format.
+- `results/boat-2026-12-23-blood-tla/`: the later run that timed blood-tla, in the same format.
 - `site/`: the website, a Vite app that reads `site/public/data.json`.
 - `.github/workflows/check.yml`: the pull request check.
