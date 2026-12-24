@@ -1,7 +1,7 @@
 id = "manyan"
 name = "Manyan"
 repo = "https://github.com/soasme/manyan"
-pinned = "v0.35.0 (64f3b83), release binary linux-x86_64"
+pinned = "v0.35.2 (333a64d), release binary linux-x86_64"
 language = "C"
 engine = "interpreter"
 workers = true

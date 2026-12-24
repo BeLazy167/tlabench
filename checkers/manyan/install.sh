@@ -2,10 +2,10 @@
 # Manyan: the release binary for Linux x86_64, checked against the SHA-256 the release publishes.
 set -euo pipefail
 : "${TOOLS:?}" "${CACHE:?}"
-VER=0.35.0
-COMMIT=64f3b834288e3c04a8230fe976a78216c0642b0e
+VER=0.35.2
+COMMIT=333a64d45f3a2c372e86f14f5a98c895a7263df7
 URL="https://github.com/soasme/manyan/releases/download/v$VER/manyan-$VER-linux-x86_64.tar.gz"
-SHA=6dd316f42994cc483db908781161c6fe712418d1b5a598cacd6f574e6e2688ea
+SHA=2abe8913cb61ad536a181dffcf8b2e51c17cb4a1163431010732f17c4b2f0e1f
 cd "$TOOLS"
 if ! { [ -f manyan.tar.gz ] && echo "$SHA  manyan.tar.gz" | sha256sum -c --status -; }; then
   curl -fsSL --retry 3 -o manyan.tar.gz.part "$URL"
