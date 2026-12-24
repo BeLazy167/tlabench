@@ -13,3 +13,7 @@ workers = true
 # delete those files before each run.
 run = ["/usr/bin/env", "PATH={tools}/llvm/bin:/usr/bin:/bin", "{tools}/bin/irontla",
        "--no-gpu", "-workers", "{workers}", "-config", "{config}", "{module}"]
+
+[parse]
+# It names a violated action property on a line of its own. Without this the run would count as unfinished.
+liveness = '(?:Temporal propert(?:y|ies) .*(?:was|were)|Action property \S+ is) violated'
