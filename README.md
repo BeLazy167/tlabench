@@ -18,7 +18,7 @@ Passing all 25 models does not prove a checker correct. It means the checker gav
 
 1. **Correctness first.** A cell is timed only when every run in that cell gives the expected verdict. For a correct model, the distinct state count must also match `models.toml`. A wrong count, a missed violation, or a violation on a correct model is marked `wrong`.
 2. **Whole-process wall time.** `hyperfine` times each checker from start to exit, including start-up and parsing. Checkers take turns inside each round so drift or background activity hits them alike.
-3. **Cold runs and isolated caches.** Every run starts in a fresh copy of the model folder with an empty temp folder `{tmp}`. Checkers that cache compiled models or results (`tlx`, `warpspec`, `tla-mc-compile`, `ttla-aot`, `manyan-jit`, `tlac`, `statehound`) point their cache at `{tmp}` or disable caching.
+3. **Cold runs and isolated caches.** Every run starts in a fresh copy of the model folder with an empty temp folder `{tmp}`. Checkers that cache compiled models or results (`tlx`, `warpspec`, `tla-mc-compile`, `manyan-jit`, `tlac`, `statehound`, `tla-ts`, `tla-ts-bun`) point their cache at `{tmp}` or disable caching.
 4. **Exact reductions off.** Automatic symmetry and projection modes stay off unless the model's `.cfg` declares `SYMMETRY` (`tlx` passes `-tlc`, `tlaplusplus` passes `--auto-tune false --bloom-auto-switch false`).
 5. **Uniform libraries.** Java TLC gets `CommunityModules-deps.jar` (tag `202612160103`) and `tlapm/library` (commit `342a744`), matching `tlaplus/Examples` CI. Every other checker with a documented library-folder flag receives `tla-library` via `checkers/_tla-lib.sh`. Both exclude `Bags.tla`, `FiniteSets.tla`, and `RealTime.tla` from `tlapm/library` so built-in standard modules are not shadowed. Checkers with no library-folder flag run as they ship.
 6. **Build time separate from check time.** Ahead-of-time compilers with a separate build step (`tlac`, `tla-mc-compile`) run their build in `prepare`. The report shows check time alone and build plus check time in separate tables.
@@ -64,67 +64,69 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 
 ## Participating checkers (30 entries)
 
-27 base checkers plus 3 opt-in fast modes (`tla-mc-compile`, `ttla-aot`, `manyan-jit`).
+27 base checkers plus 3 opt-in fast modes (`tla-mc-compile`, `manyan-jit`, `tlc-rs-jit`).
 
 | ID | Name | Language | Engine | Workers | Pinned version |
 |---|---|---|---|---|---|
-| `tlc` | TLC | Java | interpreter | yes | v1.8.0 (`tla2tools.jar`), Temurin JDK 25.0.5.1+2 |
+| `tlc` | TLC | Java | interpreter | yes | v1.8.0, build 2026.12.24.010009 (`8650790`), Temurin JDK 25.0.5.1+2 |
 | `tlc-static` | tlc-static | Java (GraalVM native-image) | interpreter | yes | v2026.12.16.021107 (`04c1701`), upstream tlaplus `7c00e6c` |
-| `everystate` | everystate | Rust | interpreter | yes | npm `everystate@0.4.13` |
-| `tla-ts` | tla-ts (Node) | TypeScript | interpreter | yes | npm `tla-ts@0.0.22` |
-| `tla-ts-bun` | tla-ts (Bun) | TypeScript | interpreter | yes | npm `tla-ts@0.0.22` |
-| `manyan` | Manyan | C | interpreter | yes | v0.31.1 (`f12c2ae`) |
-| `manyan-jit` | Manyan (JIT) | C | jit | yes | v0.31.1 (`f12c2ae`), `-jit` |
-| `tlx` | tlx | Rust | jit | yes | v0.3.2 (`e290dd5`), `-tlc` |
+| `everystate` | everystate | Rust | interpreter | yes | npm `everystate@0.4.14` |
+| `tla-ts` | tla-ts (Node) | TypeScript | interpreter | yes | npm `tla-ts@0.0.24` |
+| `tla-ts-bun` | tla-ts (Bun) | TypeScript | interpreter | yes | npm `tla-ts@0.0.24` |
+| `manyan` | Manyan | C | interpreter | yes | v0.35.0 (`64f3b83`) |
+| `manyan-jit` | Manyan (JIT) | C | jit | yes | v0.35.0 (`64f3b83`), `-jit` |
+| `tlx` | tlx | Rust | jit | yes | v0.3.3 (`0e81b1f`), `-tlc` |
 | `warpspec` | WarpSpec | Rust | jit | yes | v0.4.0 (`67b6b00`), `--cpu` |
-| `ttla` | tiger-tla | Zig | jit | yes | v0.14.0 (`1245c0a`) |
-| `ttla-aot` | tiger-tla (AOT) | Zig | aot | yes | v0.14.0 (`1245c0a`), `--aot` |
+| `ttla` | tiger-tla | Zig | jit | yes | v0.17.0 (`ecd346b`) |
 | `tla-mc` | tla-mc | Rust | interpreter | yes | v0.4.3 (`9ae9caf`) |
 | `tla-mc-compile` | tla-mc (compiled) | Rust | aot | yes | v0.4.3 (`9ae9caf`), `-codegen` |
 | `fasttlc` | fasttlc | Rust | interpreter | yes | v0.7.0 (`cf4fed2`) |
-| `tlac` | tlac | Java + C | aot | yes | `4ebd052`, JDK 21.0.13.1+2, `tla2tools.jar` v1.7.4 |
+| `tlac` | tlac | Java + C | aot | yes | `7f6087f`, JDK 21.0.13.1+2, `tla2tools.jar` v1.7.4 |
 | `diodor` | diodor | Rust | interpreter | yes | v0.1.0 (`a6c84cf`) |
-| `statehound` | Statehound | Rust | interpreter | yes | v0.4.1 (`3d6aa0c`), patched everystate `28fd7c5` |
+| `statehound` | Statehound | Rust | interpreter | yes | v0.4.2 (`ace09df`), patched everystate `28fd7c5` |
 | `bbcvc-tla-rs` | tla-rs (bbcvc) | Rust | interpreter | yes | v0.3.0 (`eeb29b6`) |
 | `taehoon-tla-rs` | tlc-rs (taehoon1lee/tla-rs) | Rust | interpreter | yes | v0.0.2 (`5c63f22`) |
 | `dive` | dive | Rust | interpreter | yes | v0.2.1 (`7cf66ed`) |
-| `irontla` | IronTLA | LLVM IR | interpreter | yes | v1.0.8 (`2eb6c97`), LLVM 21.1.8, `--no-gpu` |
+| `irontla` | IronTLA | LLVM IR | interpreter | yes | v1.2.1 (`132b585`), LLVM 21.1.8, `--no-gpu` |
 | `tlaplusplus` | TLA++ | Rust | interpreter | yes | v1.2.34 (`ff7ce8f`) |
-| `tlc-rs` | tlc-rs | Rust | interpreter | yes | v0.4.0 (`4ecfbb8`) |
-| `stateright-tla` | Stateright-TLA | Rust | interpreter | yes | tla-v0.1.0 (`c0195f5`), parser and evaluator from tlx 0.3.0 |
+| `tlc-rs` | tlc-rs | Rust | interpreter | yes | v0.5.0 (`0b98811`) |
+| `tlc-rs-jit` | tlc-rs (JIT) | Rust | jit | yes | v0.5.0 (`0b98811`), `tlc-rs-jit` binary |
+| `stateright-tla` | Stateright-TLA | Rust | interpreter | yes | tla-v0.1.1 (`3bac52c`), parser and evaluator from tlx 0.3.0 |
 | `blood-tla` | blood-tla | Blood | jit | no | v0.1.0 (`52f68b6`) |
 | `tla-rs` | tla-rs | Rust | interpreter | no | crate `tla-checker` 0.24.12 (`4bc7c52`) |
-| `tlago` | tlago | Go | interpreter | yes | v0.1.10 (`9120295`), Go 1.26.12 |
+| `tlago` | tlago | Go | interpreter | yes | v0.2.2 (`f33ad32`), Go 1.26.12 |
 | `tla-lean` | tla-lean | Lean 4 | interpreter | yes | v0.1.0 (`8500497`), Lean 4.36.0 |
-| `moon-tla` | moon-tla | MoonBit | interpreter | no | `main@dfc8abd` (0.8.0), MoonBit `1.0.0-rc2` |
-| `aemiformal` | AemiFormal | Swift | interpreter | yes | v1.1.9 (`2431c53`), Swift 6.4.0 |
+| `moon-tla` | moon-tla | MoonBit | interpreter | no | `main@e248372` (0.9.0), MoonBit `1.0.0-rc2` |
+| `aemiformal` | AemiFormal | Swift | interpreter | yes | v1.1.20 (`305edcd`), Swift 6.4.0 |
 
 ### Checker caveats
 
 - **blood-tla:** the owner of this benchmark also owns this checker, and it was built and tuned on these 25 models. It has one search worker, so it has no times at 4 and 8 workers.
 - **statehound:** starts the exhaustive search plus guided hunter child processes (1 hunter at 1 worker, 2 at 2 or more). One worker can use two CPU cores. It bundles community modules and uses `STATEHOUND_CACHE=off`.
 - **taehoon-tla-rs:** parallel search does not cover liveness checking, so liveness models fall back to one thread.
-- **irontla:** its Linux x86-64 native-compile path fails at link time in v1.0.8 (`undefined symbol: memcpy` and `memset`, reproduced with the official release binary) and falls back to the interpreter. A fixed version caches compiled models in `/tmp/irontla_aot_<hash>.bin`.
+- **irontla:** its native compiler failed to link on Linux x86-64 in v1.0.8 and links in v1.2.1. But by default v1.2.1 compiles none of the 25 models, so it runs as an interpreter. With `--aot-cpu`, which forces compilation, it compiles only `DieHard`. It would keep a compiled model in `/tmp/irontla_aot9_<hash>.bin`. v1.2.1 reports a violation on the correct model `EWD998PCal`, also with the official release binary; v1.0.8 did not.
 - **tlaplusplus:** reserves about 1.7 GB of memory even on a 58-state model. The adapter passes `--auto-tune false --bloom-auto-switch false` so worker count and exact state storage stay fixed.
 - **tlac:** compiles generated C with `-march=x86-64-v3` by default. `TLAC_NO_CACHE=1` and `TLAC_NO_DAEMON=1` disable its binary cache and resident Java front end.
 - **tla-mc and tla-mc-compile:** upstream `.cargo/config.toml` sets `-C target-cpu=native`. `tla-mc-compile` compiles each model in `prepare` with a pre-warmed target dir inside `.tools/tla-mc-compile/compile-target` so `~/.cache/tla-mc` is never touched.
-- **ttla-aot:** has no `--build-only` flag, so cold `cc -O3` compilation time stays inside wall time. `--aot-cache-dir {tmp}/aot --no-aot-cache` avoids `~/.cache/ttla`. `-metadir` is omitted because passing it makes ttla v0.14.0 disable `--aot` and fall back to its default engine. Specs declined by AOT lowering (including temporal properties, `SYMMETRY`/`VIEW`, and high-action specs) fall back to the default engine.
 - **manyan-jit:** sets `TMPDIR={tmp}` so generated C stays isolated per run. In v0.31.1, `-jit` crashes with exit 136 (SIGFPE) after initial states on some models (for example `FastPaxos` w1 and `MCbtree` w4).
 - **stateright-tla:** the `tlx` 0.3.0 crates parse the module and evaluate its expressions, so an error there affects both checkers. Stateright-TL does the state search and the temporal checking.
-- **tla-ts and tla-ts-bun:** passing `-DTLA-Library=` puts `tla-ts` into JVM-argument mode, so both adapters place `tlc2.TLC` before TLC flags.
+- **tla-ts and tla-ts-bun:** passing `-DTLA-Library=` puts `tla-ts` into JVM-argument mode, so both adapters place `tlc2.TLC` before TLC flags. The package keeps its own compiled JavaScript in `$TMPDIR/node-compile-cache` between runs, so both adapters set `TMPDIR={tmp}`. Runs before 0.0.24 did not, so their later rounds could reuse that cache.
 - **dive:** uses its default `dive` profile (not `--compat=tlc`) and 64-bit fingerprints.
-- **tla-rs and tlc-rs:** neither exposes a library-folder flag, so models that import external modules fail on them.
+- **tlc-rs-jit:** the second binary of tlc-rs. It compiles the next-state relation when the model allows it and uses the interpreter of `tlc-rs` when it does not (`TLCRS_ENGINE=auto`, its default).
+- **tla-rs, tlc-rs and tlc-rs-jit:** none exposes a library-folder flag, so models that import external modules fail on them.
 - **aemiformal:** has no `Package.resolved` (resolved dependencies are recorded in `.tools/aemiformal/VERSION`). Its parser rejects standard TLA+ syntax in our models, though it passes its own example model `Proofs/models/TLCCheckerBFS`.
-- **tlc-static:** runs GraalVM's default garbage collector rather than `-XX:+UseParallelGC`.
+- **tlc:** the project replaces `tla2tools.jar` under the same name `v1.8.0`, so `checkers/tlc/install.sh` checks the build that the file prints as well as its checksum.
+- **tlc-static:** its TLC is `7c00e6c`, two commits older than the `tlc` entry. They change how a liveness counterexample is printed. It runs GraalVM's default garbage collector rather than `-XX:+UseParallelGC`.
 - **fasttlc:** its bit-packed engine is on by default.
 
-## Excluded checkers (6)
+## Excluded checkers (7)
 
 - **bboxy450-tlc:** Rust library with no `.tla` parser or CLI (`checkers/bboxy450-tlc/EXCLUDED.md`).
 - **formal-verification:** Earlier repository of `fasttlc` (`v0.5.0-bitpack`, differing from `fasttlc` v0.5.0 only in the binary name across 5 files) (`checkers/formal-verification/EXCLUDED.md`).
 - **jdanger-tla-mc:** Older fork of `tla-mc` whose head commit is an ancestor of `tla-mc` v0.4.3 (`checkers/jdanger-tla-mc/EXCLUDED.md`).
 - **spectacle:** Browser app with no `.cfg` reader, deadlock check, or temporal checking (`checkers/spectacle/EXCLUDED.md`).
 - **tla2:** Depends on three deleted GitHub repositories (`z4`, `tMIR`, `LLVM2`) (`checkers/tla2/EXCLUDED.md`).
+- **ttla-aot:** tiger-tla removed its `--aot` mode in v0.15.0 (`checkers/ttla-aot/EXCLUDED.md`). The published times of this entry are from v0.14.0.
 - **tlzig:** Source targets macOS only and fails to compile on Linux (`checkers/tlzig/EXCLUDED.md`).
 
 ## Output files
