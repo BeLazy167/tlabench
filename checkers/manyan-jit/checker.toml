@@ -1,7 +1,7 @@
 id = "manyan-jit"
 name = "Manyan (JIT)"
 repo = "https://github.com/soasme/manyan"
-pinned = "v0.31.1 (f12c2ae), -jit, release binary linux-x86_64"
+pinned = "v0.35.0 (64f3b83), -jit, release binary linux-x86_64"
 language = "C"
 engine = "jit"
 workers = true
