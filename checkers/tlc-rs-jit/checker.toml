@@ -1,0 +1,11 @@
+id = "tlc-rs-jit"
+name = "tlc-rs (JIT)"
+repo = "https://github.com/samuraisatoshi/tlc-rs"
+pinned = "v0.5.0 (0b98811), tlc-rs-jit binary"
+language = "Rust"
+engine = "jit"
+workers = true
+# The project's second binary. It compiles the next-state relation with Cranelift when the model allows it
+# and uses the interpreter of tlc-rs when it does not (its default, TLCRS_ENGINE=auto). A line on standard
+# error that starts with "tlc-rs engine:" says how many states each engine handled.
+run = ["{tools}/bin/tlc-rs-jit", "-workers", "{workers}", "-config", "{config}", "{module}"]
