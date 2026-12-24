@@ -1,7 +1,7 @@
 id = "tla-ts"
 name = "tla-ts (Node)"
 repo = "https://github.com/aidenybai/tla-ts"
-pinned = "npm tla-ts@0.0.22"
+pinned = "npm tla-ts@0.0.24"
 language = "TypeScript"
 engine = "interpreter"
 workers = true
