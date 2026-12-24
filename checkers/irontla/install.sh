@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# IronTLA (miolini/irontla): the v1.0.8 tag, built with the repository's Makefile for the Linux x86-64
+# IronTLA (miolini/irontla): the v1.2.1 tag, built with the repository's Makefile for the Linux x86-64
 # target, the way its Linux CI job builds it (`LLVM_BIN=... LD_LLD=... make TARGET=x86_64-linux`).
 # The build needs LLVM tools (llvm-link, opt, llc, llvm-objcopy, ld.lld), and IronTLA calls opt, llc
 # and ld.lld again at run time to compile large models to native code. This machine has no LLVM, so
@@ -10,8 +10,8 @@
 set -euo pipefail
 : "${TOOLS:?}" "${CACHE:?}"
 REPO=https://github.com/miolini/irontla
-TAG=v1.0.8
-COMMIT=2eb6c97de98e2e3abd57f1716247f24262ff0266
+TAG=v1.2.1
+COMMIT=132b5851ef5261ed23c5696c568c391759de3ff8
 LLVM_VER=21.1.8
 LLVM_TAR="LLVM-$LLVM_VER-Linux-X64.tar.xz"
 LLVM_URL="https://github.com/llvm/llvm-project/releases/download/llvmorg-$LLVM_VER/$LLVM_TAR"
