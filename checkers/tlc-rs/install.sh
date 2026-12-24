@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# tlc-rs (samuraisatoshi/tlc-rs): the v0.4.0 tag, built with `cargo build --release --locked` as the
+# tlc-rs (samuraisatoshi/tlc-rs): the v0.5.0 tag, built with `cargo build --release --locked` as the
 # README's "Build from Source" section says (it lists `cargo build --release`; --locked holds the
 # repository's Cargo.lock). No flag of our own: the workspace release profile applies.
 set -euo pipefail
 : "${TOOLS:?}" "${CACHE:?}"
 REPO=https://github.com/samuraisatoshi/tlc-rs
-TAG=v0.4.0
-COMMIT=4ecfbb8c5419057094b26c6a7d2a844a891c1ec0
+TAG=v0.5.0
+COMMIT=0b98811aafb78f6256644908ac6f681c4bfeb2b6
 export CARGO_HOME="$CACHE/cargo-home" CARGO_TARGET_DIR="$TOOLS/target"
 unset RUSTFLAGS CARGO_BUILD_RUSTFLAGS CARGO_ENCODED_RUSTFLAGS
 
