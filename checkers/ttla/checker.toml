@@ -1,7 +1,7 @@
 id = "ttla"
 name = "tiger-tla"
 repo = "https://github.com/voiys/tiger-tla"
-pinned = "v0.14.0 (1245c0a), release binary x86_64-linux-musl"
+pinned = "v0.17.0 (ecd346b), release binary x86_64-linux-musl"
 language = "Zig"
 # The Linux CLI is built with its native x86-64 JIT on (build.zig: enable_jit for every non-freestanding
 # target); it compiles actions and predicates it can, and evaluates the rest.

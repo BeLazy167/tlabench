@@ -1,7 +1,7 @@
 id = "ttla-aot"
 name = "tiger-tla (AOT)"
 repo = "https://github.com/voiys/tiger-tla"
-pinned = "v0.14.0 (1245c0a), --aot, release binary x86_64-linux-musl"
+pinned = "v0.17.0 (ecd346b), --aot, release binary x86_64-linux-musl"
 language = "Zig"
 engine = "aot"
 workers = true
