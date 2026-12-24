@@ -112,7 +112,7 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 - **stateright-tla:** the `tlx` 0.3.0 crates parse the module and evaluate its expressions, so an error there affects both checkers. Stateright-TL does the state search and the temporal checking.
 - **tla-ts and tla-ts-bun:** passing `-DTLA-Library=` puts `tla-ts` into JVM-argument mode, so both adapters place `tlc2.TLC` before TLC flags. The package keeps its own compiled JavaScript in `$TMPDIR/node-compile-cache` between runs, so both adapters set `TMPDIR={tmp}`. Runs before 0.0.24 did not, so their later rounds could reuse that cache.
 - **dive:** uses its default `dive` profile (not `--compat=tlc`) and 64-bit fingerprints.
-- **tlc-rs-jit:** the second binary of tlc-rs. It compiles the next-state relation when the model allows it and uses the interpreter of `tlc-rs` when it does not (`TLCRS_ENGINE=auto`, its default).
+- **tlc-rs-jit:** the second binary of tlc-rs. It compiles the next-state relation when the model allows it and uses the interpreter of `tlc-rs` when it does not (`TLCRS_ENGINE=auto`, its default). In v0.5.0 it compiles 9 of the 25 models; the log line that starts with `tlc-rs engine:` names the engine.
 - **tla-rs, tlc-rs and tlc-rs-jit:** none exposes a library-folder flag, so models that import external modules fail on them.
 - **aemiformal:** has no `Package.resolved` (resolved dependencies are recorded in `.tools/aemiformal/VERSION`). Its parser rejects standard TLA+ syntax in our models, though it passes its own example model `Proofs/models/TLCCheckerBFS`.
 - **tlc:** the project replaces `tla2tools.jar` under the same name `v1.8.0`, so `checkers/tlc/install.sh` checks the build that the file prints as well as its checksum.
