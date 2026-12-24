@@ -6,11 +6,11 @@ This repository compares 30 TLA+ model checker entries across 25 models in six s
 - Results as a report: [results/boat/REPORT.md](results/boat/REPORT.md), with the raw output of every run in `results/boat/logs/`
 - Add your checker or dispute a result: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-The published run is in `results/boat`: 8,861 runs on 7 identical cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider. Each model ran on one VM, with all checkers taking turns on it.
+The published run is in `results/boat`: 9,358 runs on 9 cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider, on 2026-12-24. Every checker ran at its newest version of 2026-12-24 02:20 UTC, except blood-tla, which ran at v0.1.0. Each model ran on one VM, with all checkers taking turns on it.
 
-Stateright-TLA was timed later, on 2026-12-23, on 6 other VMs with the same CPU model, with TLC and everystate taking turns beside it. Its speed against TLC uses those TLC runs. All 1,089 runs are in [results/boat-2026-12-23](results/boat-2026-12-23/REPORT.md), and `results/boat/env.json` names that folder under `later`.
+A model's part of the run counts only when it passed a rule that was written down before: other users of the VM's host took less than 2% of the CPU time, and the entries without a new version took on average between 0.8 and 1.25 times as long as in the run before. 14 parts did not pass and were run again. `results/boat/env.json` lists them under `rejected`.
 
-blood-tla was timed the same way later that day, on 4 other VMs with the same CPU model. All 847 runs are in [results/boat-2026-12-23-blood-tla](results/boat-2026-12-23-blood-tla/REPORT.md).
+The runs of 21 and 23 December are in the history of this repository, at commit `287a28d`.
 
 Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. [fuzz/README.md](fuzz/README.md) compares 11 of the checkers with TLC on 2,000 random specs each. Run-to-run spread was 22% to 59%, so a small gap between two checkers is not a difference.
 
@@ -101,10 +101,10 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 
 ### Checker caveats
 
-- **blood-tla:** the owner of this benchmark also owns this checker, and it was built and tuned on these 25 models. It has one search worker, so it has no times at 4 and 8 workers.
+- **blood-tla:** the owner of this benchmark also owns this checker, and it was built and tuned on these 25 models. It accepts `-workers N` but always searches with one worker, so it has no times at 4 and 8 workers.
 - **statehound:** starts the exhaustive search plus guided hunter child processes (1 hunter at 1 worker, 2 at 2 or more). One worker can use two CPU cores. It bundles community modules and uses `STATEHOUND_CACHE=off`.
 - **taehoon-tla-rs:** parallel search does not cover liveness checking, so liveness models fall back to one thread.
-- **irontla:** v1.2.1 has regressions that v1.0.8 did not have, also with the official release binaries. It reports a violation on the correct model `EWD998PCal`. With 2 or more workers it misses the violation in `ReplicatedLogLive`. `BinarySearch` does not finish within the time limit, and `NanoMedium` is much slower. Its native compiler, which failed to link on Linux x86-64 in v1.0.8, now links. By default it compiles none of the 25 models, so IronTLA runs as an interpreter; `--aot-cpu`, which forces compilation, compiles only `DieHard`. A compiled model would stay in `/tmp/irontla_aot9_<hash>.bin`.
+- **irontla:** v1.3.1 still has the regressions that came after v1.0.8, also with the official release binaries. It reports a violation on the correct model `EWD998PCal`. With 2 or more workers it misses the violation in `ReplicatedLogLive`. `BinarySearch` does not finish within the time limit, and `NanoMedium` is much slower. Its native compiler, which failed to link on Linux x86-64 in v1.0.8, now links. By default it compiles none of the 25 models, so IronTLA runs as an interpreter; `--aot-cpu`, which forces compilation, compiles only `DieHard`. A compiled model would stay in `/tmp/irontla_aot9_<hash>.bin`.
 - **tlaplusplus:** reserves about 1.7 GB of memory even on a 58-state model. The adapter passes `--auto-tune false --bloom-auto-switch false` so worker count and exact state storage stay fixed.
 - **tlac:** compiles generated C with `-march=x86-64-v3` by default. `TLAC_NO_CACHE=1` and `TLAC_NO_DAEMON=1` disable its binary cache and resident Java front end.
 - **tla-mc and tla-mc-compile:** upstream `.cargo/config.toml` sets `-C target-cpu=native`. `tla-mc-compile` compiles each model in `prepare` with a pre-warmed target dir inside `.tools/tla-mc-compile/compile-target` so `~/.cache/tla-mc` is never touched.
@@ -112,8 +112,8 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 - **stateright-tla:** the `tlx` 0.3.0 crates parse the module and evaluate its expressions, so an error there affects both checkers. Stateright-TL does the state search and the temporal checking.
 - **tla-ts and tla-ts-bun:** passing `-DTLA-Library=` puts `tla-ts` into JVM-argument mode, so both adapters place `tlc2.TLC` before TLC flags. The package keeps its own compiled JavaScript in `$TMPDIR/node-compile-cache` between runs, so both adapters set `TMPDIR={tmp}`. Runs before 0.0.24 did not, so their later rounds could reuse that cache.
 - **dive:** uses its default `dive` profile (not `--compat=tlc`) and 64-bit fingerprints.
-- **tlc-rs-jit:** the second binary of tlc-rs. It compiles the next-state relation when the model allows it and uses the interpreter of `tlc-rs` when it does not (`TLCRS_ENGINE=auto`, its default). In v0.5.0 it compiles 9 of the 25 models; the log line that starts with `tlc-rs engine:` names the engine.
-- **ttla:** since v0.16.0 its licence is "MIT + NO CLAUDE" (MITNC-1.0). Read its section 2 before you use it. v0.15.0 is the last release under the MIT licence.
+- **tlc-rs-jit:** the second binary of tlc-rs. It compiles the next-state relation when the model allows it and uses the interpreter of `tlc-rs` when it does not (`TLCRS_ENGINE=auto`, its default). In v0.6.0 it compiles 9 of the 25 models; the log line that starts with `tlc-rs engine:` names the engine.
+- **ttla:** several models take much longer than with v0.14.0, also with the official release binaries: `GameOfLife` took 4 ms and takes 1.8 s, and `Commit`, `Queue` and `Philosophers7` take 3 to 10 times as long. The change came with v0.15.0. Since v0.16.0 its licence is "MIT + NO CLAUDE" (MITNC-1.0). Read its section 2 before you use it. v0.15.0 is the last release under the MIT licence.
 - **tla-rs, tlc-rs and tlc-rs-jit:** none exposes a library-folder flag, so models that import external modules fail on them.
 - **aemiformal:** has no `Package.resolved` (resolved dependencies are recorded in `.tools/aemiformal/VERSION`). Its parser rejects standard TLA+ syntax in our models, though it passes its own example model `Proofs/models/TLCCheckerBFS`.
 - **tlc:** the project replaces `tla2tools.jar` under the same name `v1.8.0`, so `checkers/tlc/install.sh` checks the build that the file prints as well as its checksum.
@@ -158,7 +158,5 @@ To check the port against the published Boat files, start with a clean checkout.
 - `checkers/`: one folder per checker (`install.sh` and `checker.toml`, or `EXCLUDED.md`), `README.md`, and `_tla-lib.sh`.
 - `fuzz/`: the FuzzTLA results and three short specs that show bugs. `bun tlabench.ts fuzz` runs it again.
 - `results/boat/`: the published run: `runs.jsonl`, `env.json`, the report, the charts and one log per run.
-- `results/boat-2026-12-23/`: the later run that timed Stateright-TLA, in the same format.
-- `results/boat-2026-12-23-blood-tla/`: the later run that timed blood-tla, in the same format.
 - `site/`: the website, a Vite app that reads `site/public/data.json`.
 - `.github/workflows/check.yml`: the pull request check.

@@ -7,7 +7,7 @@ engine = "interpreter"
 workers = true
 # --no-gpu keeps the check on the CPU. IronTLA can compile a model to native code at run time by calling opt,
 # llc and ld.lld from PATH; env puts the LLVM that install.sh pinned first on PATH and then execs irontla, so
-# the timed process is irontla itself. By default v1.2.1 compiles none of the 25 models (--aot-cpu, which
+# the timed process is irontla itself. By default v1.3.1 compiles none of the 25 models (--aot-cpu, which
 # forces it, compiles only DieHard), so engine is interpreter. A compiled model would stay in
 # /tmp/irontla_aot9_<hash>.bin, a path that no option changes: if a later version compiles these models,
 # delete those files before each run.
