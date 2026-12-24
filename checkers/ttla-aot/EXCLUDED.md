@@ -15,6 +15,8 @@ default mode still takes part, as `ttla`.
 Error: unsupported option --aot
 ```
 
+- `bun tlabench.ts run --checkers ttla-aot --rounds 1 --workers 1,4,8` with that binary: all 75 runs on the
+  25 models stop this way, with exit status 1.
 - Commit `8c3eb8911b0fbdc5cb50864f8a9377e7550f02c5` of 2026-12-18 ("retire aot_c_emit.zig and legacy --aot
   C-compiler plumbing") removed the mode and its options. v0.15.0 is the first release with that commit.
 - `ttla --help` of v0.17.0 lists no other mode that builds a program per model.
