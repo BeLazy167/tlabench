@@ -1,7 +1,7 @@
 id = "irontla"
 name = "IronTLA"
 repo = "https://github.com/miolini/irontla"
-pinned = "v1.2.1 (132b585), LLVM 21.1.8"
+pinned = "v1.3.1 (53fe841), LLVM 21.1.8"
 language = "LLVM IR"
 engine = "interpreter"
 workers = true
