@@ -2,9 +2,9 @@
 # Downloads the static release binary. Its repository's build.sh builds it from source, but Blood's compiler needs 16 GB for that.
 set -euo pipefail
 : "${TOOLS:?}" "${CACHE:?}"
-VERSION=v0.1.0
-COMMIT=52f68b6
-SHA256=75fcf07743a5d1f885f09ee9bae1c59383dddaf4f6cc37a1006dfe24905d4124
+VERSION=v0.2.0
+COMMIT=266b2e2
+SHA256=b5640377015a709e6b9334c234b5e2b23206c30696a6a3198819d351dd45cee9
 cd "$TOOLS"
 lib_ver="$(bash "$(dirname "$0")/../_tla-lib.sh")"
 if ! echo "$SHA256  blood-tla.tar.gz" | sha256sum -c --status - 2>/dev/null; then
