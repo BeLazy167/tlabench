@@ -68,13 +68,13 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 
 | ID | Name | Language | Engine | Workers | Pinned version |
 |---|---|---|---|---|---|
-| `tlc` | TLC | Java | interpreter | yes | v1.8.0, build 2026.12.24.010009 (`8650790`), Temurin JDK 25.0.5.1+2 |
+| `tlc` | TLC | Java | interpreter | yes | v1.8.0, build 2026.12.24.191811 (`a121004`), Temurin JDK 25.0.5.1+2 |
 | `tlc-static` | tlc-static | Java (GraalVM native-image) | interpreter | yes | v2026.12.16.021107 (`04c1701`), upstream tlaplus `7c00e6c` |
 | `everystate` | everystate | Rust | interpreter | yes | npm `everystate@0.4.14` |
 | `tla-ts` | tla-ts (Node) | TypeScript | interpreter | yes | npm `tla-ts@0.0.24` |
 | `tla-ts-bun` | tla-ts (Bun) | TypeScript | interpreter | yes | npm `tla-ts@0.0.24` |
-| `manyan` | Manyan | C | interpreter | yes | v0.35.0 (`64f3b83`) |
-| `manyan-jit` | Manyan (JIT) | C | jit | yes | v0.35.0 (`64f3b83`), `-jit` |
+| `manyan` | Manyan | C | interpreter | yes | v0.35.2 (`333a64d`) |
+| `manyan-jit` | Manyan (JIT) | C | jit | yes | v0.35.2 (`333a64d`), `-jit` |
 | `tlx` | tlx | Rust | jit | yes | v0.3.3 (`0e81b1f`), `-tlc` |
 | `warpspec` | WarpSpec | Rust | jit | yes | v0.4.0 (`67b6b00`), `--cpu` |
 | `ttla` | tiger-tla | Zig | jit | yes | v0.17.0 (`ecd346b`) |
@@ -87,16 +87,16 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 | `bbcvc-tla-rs` | tla-rs (bbcvc) | Rust | interpreter | yes | v0.3.0 (`eeb29b6`) |
 | `taehoon-tla-rs` | tlc-rs (taehoon1lee/tla-rs) | Rust | interpreter | yes | v0.0.2 (`5c63f22`) |
 | `dive` | dive | Rust | interpreter | yes | v0.2.1 (`7cf66ed`) |
-| `irontla` | IronTLA | LLVM IR | interpreter | yes | v1.2.1 (`132b585`), LLVM 21.1.8, `--no-gpu` |
+| `irontla` | IronTLA | LLVM IR | interpreter | yes | v1.3.1 (`53fe841`), LLVM 21.1.8, `--no-gpu` |
 | `tlaplusplus` | TLA++ | Rust | interpreter | yes | v1.2.34 (`ff7ce8f`) |
-| `tlc-rs` | tlc-rs | Rust | interpreter | yes | v0.5.0 (`0b98811`) |
-| `tlc-rs-jit` | tlc-rs (JIT) | Rust | jit | yes | v0.5.0 (`0b98811`), `tlc-rs-jit` binary |
+| `tlc-rs` | tlc-rs | Rust | interpreter | yes | v0.6.0 (`425052a`) |
+| `tlc-rs-jit` | tlc-rs (JIT) | Rust | jit | yes | v0.6.0 (`425052a`), `tlc-rs-jit` binary |
 | `stateright-tla` | Stateright-TLA | Rust | interpreter | yes | tla-v0.1.1 (`3bac52c`), parser and evaluator from tlx 0.3.0 |
-| `blood-tla` | blood-tla | Blood | jit | no | v0.1.0 (`52f68b6`) |
+| `blood-tla` | blood-tla | Blood | jit | no | v0.2.0 (`266b2e2`) |
 | `tla-rs` | tla-rs | Rust | interpreter | no | crate `tla-checker` 0.24.12 (`4bc7c52`) |
 | `tlago` | tlago | Go | interpreter | yes | v0.2.2 (`f33ad32`), Go 1.26.12 |
 | `tla-lean` | tla-lean | Lean 4 | interpreter | yes | v0.1.0 (`8500497`), Lean 4.36.0 |
-| `moon-tla` | moon-tla | MoonBit | interpreter | no | `main@e248372` (0.9.0), MoonBit `1.0.0-rc2` |
+| `moon-tla` | moon-tla | MoonBit | interpreter | no | `main@cb965df` (0.9.0), MoonBit `1.0.0-rc2` |
 | `aemiformal` | AemiFormal | Swift | interpreter | yes | v1.1.20 (`305edcd`), Swift 6.4.0 |
 
 ### Checker caveats
@@ -117,7 +117,7 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 - **tla-rs, tlc-rs and tlc-rs-jit:** none exposes a library-folder flag, so models that import external modules fail on them.
 - **aemiformal:** has no `Package.resolved` (resolved dependencies are recorded in `.tools/aemiformal/VERSION`). Its parser rejects standard TLA+ syntax in our models, though it passes its own example model `Proofs/models/TLCCheckerBFS`.
 - **tlc:** the project replaces `tla2tools.jar` under the same name `v1.8.0`, so `checkers/tlc/install.sh` checks the build that the file prints as well as its checksum.
-- **tlc-static:** its TLC is `7c00e6c`, two commits older than the `tlc` entry. They change how a liveness counterexample is printed. It runs GraalVM's default garbage collector rather than `-XX:+UseParallelGC`.
+- **tlc-static:** its TLC is `7c00e6c`, four commits older than the `tlc` entry. They change how a liveness counterexample is printed and how `BagIn` of the module `Bags` is evaluated. It runs GraalVM's default garbage collector rather than `-XX:+UseParallelGC`.
 - **fasttlc:** its bit-packed engine is on by default.
 
 ## Excluded checkers (7)
