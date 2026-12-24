@@ -1,7 +1,7 @@
 id = "tlago"
 name = "tlago"
 repo = "https://github.com/glycerine/tlago"
-pinned = "v0.1.10 (9120295), Go 1.26.12"
+pinned = "v0.2.2 (f33ad32), Go 1.26.12"
 language = "Go"
 engine = "interpreter"
 workers = true
