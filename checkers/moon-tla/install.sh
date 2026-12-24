@@ -5,7 +5,7 @@
 # without that script's edits to the shell profile.
 set -euo pipefail
 : "${TOOLS:?}"
-COMMIT=e248372a498ed74a20e3d95edcd9be4c2b80431e
+COMMIT=cb965df024fda6908b821f7baa9d67d9070dfc7f
 MOON_VER='1.0.0-rc2+ca74ebe6d'
 MOON_SHA=bfc70b6806cc3f4bee8a15ef5ead4b74f152982801168cee663de4cc77d2d4ca   # published .sha256
 CORE_SHA=34512ac4ba2847b4c372424dd068baf82a862a7c103bedac259f5b977cff8b64   # none published; hashed on first download
