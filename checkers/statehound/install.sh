@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Statehound, built from source the way its scripts/install.sh does: the everystate engine at the commit
 # that script pins, with the repository's patches applied, then the statehound binary. No release has a
-# Linux binary (v0.4.1 ships macOS arm64 only).
+# Linux binary (v0.4.2 ships macOS arm64 only).
 set -euo pipefail
 : "${TOOLS:?}"
-TAG=v0.4.1
-COMMIT=3d6aa0cd8d37649febd25a6eb39289d6c31c412f
+TAG=v0.4.2
+COMMIT=ace09df51c9ea572ecae7872123df71475c44ef4
 cd "$TOOLS"
 STAMP="statehound $TAG ($COMMIT)"
 if [ -x bin/statehound ] && [ -x bin/everystate ] && [ "$(head -1 VERSION 2>/dev/null)" = "$STAMP" ]; then
