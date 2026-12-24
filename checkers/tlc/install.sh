@@ -6,10 +6,10 @@ set -euo pipefail
 JDK_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz'
 JDK_SHA=760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0
 TLC_URL='https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar'
-# The project replaces this file under the same name (last on 2026-12-24 at 01:04 UTC). When the checksum
+# The project replaces this file under the same name (last on 2026-12-24 at 19:22 UTC). When the checksum
 # below fails, pin the new file: its checksum, and TLC_BUILD, the version line that the new file prints.
-TLC_SHA=146093074e502bcb04763af8c32bb70d29f7ce7bc1a0f1107b139725385dcf89
-TLC_BUILD='Version 2026.12.24.010009 (rev: 8650790)'
+TLC_SHA=704bd66f31a55be2ae09fa9cda863360711b1bbbb8b24a843911d2e467205cd0
+TLC_BUILD='Version 2026.12.24.191811 (rev: a121004)'
 CM_URL='https://github.com/tlaplus/CommunityModules/releases/download/202612160103/CommunityModules-deps.jar'
 CM_SHA=60d010f11a2711cd9848d52add7cee0493e235e6b67f00b078c594626cf48eb8
 TLAPM_COMMIT=342a744003437958b7c80e11933a8eb55b8f83e3
