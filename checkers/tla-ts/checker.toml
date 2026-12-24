@@ -6,6 +6,8 @@ language = "TypeScript"
 engine = "interpreter"
 workers = true
 # Passing -DTLA-Library= puts tla-ts into JVM-argument mode, which requires `tlc2.TLC` before TLC flags.
-run = ["node", "{tools}/node_modules/tla-ts/dist/cli.js",
+# tla-ts keeps its own compiled JavaScript in $TMPDIR/node-compile-cache and reuses it in the next run. TMPDIR
+# points at this run's empty {tmp}, so every run starts cold.
+run = ["/usr/bin/env", "TMPDIR={tmp}", "node", "{tools}/node_modules/tla-ts/dist/cli.js",
        "-DTLA-Library={tools}/tla-library", "tlc2.TLC",
        "-workers", "{workers}", "-config", "{config}", "{module}"]

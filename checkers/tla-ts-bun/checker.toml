@@ -7,6 +7,8 @@ engine = "interpreter"
 workers = true
 # The same package as tla-ts, run by Bun instead of Node. everystate's own benchmark runs tla-ts this way.
 # Passing -DTLA-Library= puts tla-ts into JVM-argument mode, which requires `tlc2.TLC` before TLC flags.
-run = ["bun", "{tools}/node_modules/tla-ts/dist/cli.js",
+# tla-ts keeps its own compiled JavaScript in $TMPDIR/node-compile-cache and reuses it in the next run. TMPDIR
+# points at this run's empty {tmp}, so every run starts cold.
+run = ["/usr/bin/env", "TMPDIR={tmp}", "bun", "{tools}/node_modules/tla-ts/dist/cli.js",
        "-DTLA-Library={tools}/tla-library", "tlc2.TLC",
        "-workers", "{workers}", "-config", "{config}", "{module}"]
