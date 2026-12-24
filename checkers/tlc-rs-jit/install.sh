@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# tlc-rs-jit (samuraisatoshi/tlc-rs): the second binary of the v0.5.0 tag, with the Cranelift engine. It is
+# tlc-rs-jit (samuraisatoshi/tlc-rs): the second binary of the v0.6.0 tag, with the Cranelift engine. It is
 # built with the command of the project's release workflow: `cargo build --manifest-path jit/Cargo.toml
 # --release --locked -p tlc-rs-jit`. No flag of our own: the release profile of the jit workspace applies.
 set -euo pipefail
 : "${TOOLS:?}" "${CACHE:?}"
 REPO=https://github.com/samuraisatoshi/tlc-rs
-TAG=v0.5.0
-COMMIT=0b98811aafb78f6256644908ac6f681c4bfeb2b6
+TAG=v0.6.0
+COMMIT=425052af885a75bd047ad72bcf8d68bbe141e11b
 export CARGO_HOME="$CACHE/cargo-home" CARGO_TARGET_DIR="$TOOLS/target"
 unset RUSTFLAGS CARGO_BUILD_RUSTFLAGS CARGO_ENCODED_RUSTFLAGS
 
