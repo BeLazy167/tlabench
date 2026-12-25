@@ -118,7 +118,7 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 - **ttla:** several models take much longer than with v0.14.0, also with the official release binaries: `GameOfLife` took 4 ms and takes 1.7 s, and `Commit`, `Queue` and `Philosophers7` take 3 to 10 times as long. The change came with v0.15.0. Since v0.16.0 its licence is "MIT + NO CLAUDE" (MITNC-1.0). Read its section 2 before you use it. v0.15.0 is the last release under the MIT licence.
 - **tla-rs, tlc-rs and tlc-rs-jit:** none exposes a library-folder flag, so models that import external modules fail on them.
 - **aemiformal:** has no `Package.resolved` (resolved dependencies are recorded in `.tools/aemiformal/VERSION`). Its parser rejects standard TLA+ syntax in our models, though it passes its own example model `Proofs/models/TLCCheckerBFS`.
-- **tlc:** the project replaces `tla2tools.jar` under the same name `v1.8.0`, so `checkers/tlc/install.sh` checks the build that the file prints as well as its checksum.
+- **tlc:** the project replaces `tla2tools.jar` under the same name `v1.8.0`, so `checkers/tlc/install.sh` checks the build that the file prints as well as its checksum. A copy of the pinned file is a release asset of this repository, for when the project has replaced its own.
 - **tlc-static:** its TLC is `7c00e6c`, four commits older than the `tlc` entry. They change how a liveness counterexample is printed and how `BagIn` of the module `Bags` is evaluated. It runs GraalVM's default garbage collector rather than `-XX:+UseParallelGC`.
 - **fasttlc:** its bit-packed engine is on by default.
 
