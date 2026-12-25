@@ -4,4 +4,4 @@ warpspec 0.4.0: checking DiningPhilosophers.tla with DiningPhilosophers.cfg on t
 Model checking completed. No error has been found.
 174 states generated, 58 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 6.
-Search took 0.01 s (23.5K states/s, 7.8K distinct states/s).
+Search took 0.01 s (28.3K states/s, 9.4K distinct states/s).

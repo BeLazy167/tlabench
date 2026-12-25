@@ -1,7 +1,7 @@
 id = "tlx"
 name = "tlx"
 repo = "https://github.com/tlaplus-x/tlx"
-pinned = "v0.3.2 (e290dd5), release binary x86_64-unknown-linux-gnu"
+pinned = "v0.3.3 (0e81b1f), release binary x86_64-unknown-linux-gnu"
 language = "Rust"
 engine = "jit"
 workers = true

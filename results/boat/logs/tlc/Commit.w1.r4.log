@@ -1,13 +1,13 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 17 and seed 142864257225086320 with 1 worker on 8 cores with 3554MB heap and 64MB offheap memory [pid: 34397] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlc/Commit/w1/spec/Commit.tla
-Parsing file /tmp/tlc-11324868238878133380/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-11324868238878133380/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-11324868238878133380/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-11324868238878133380/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-11324868238878133380/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-11324868238878133380/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-11324868238878133380/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 85 and seed 478258440131299095 with 1 worker on 8 cores with 3554MB heap and 64MB offheap memory [pid: 9461] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/Commit/w1/spec/Commit.tla
+Parsing file /tmp/tlc-1584727818121454941/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-1584727818121454941/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-1584727818121454941/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-1584727818121454941/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-1584727818121454941/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-1584727818121454941/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-1584727818121454941/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -19,16 +19,16 @@ Semantic processing of module Commit
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module Commit
-Starting... (2026-12-21 06:25:32)
+Starting... (2026-12-25 08:13:53)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:25:32.
-Progress(16) at 2026-12-21 06:25:35: 1,931,610 states generated (1,931,610 s/min), 256,384 distinct states found (256,384 ds/min), 24,982 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:13:53.
+Progress(15) at 2026-12-25 08:13:56: 1,700,985 states generated (1,700,985 s/min), 235,415 distinct states found (235,415 ds/min), 34,391 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 3.1E-8
-  based on the actual fingerprints:  val = 1.8E-8
+  based on the actual fingerprints:  val = 6.2E-8
 2304538 states generated, 282251 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 23.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile is 4).
-Finished in 03s at (2026-12-21 06:25:35)
+Finished in 04s at (2026-12-25 08:13:57)

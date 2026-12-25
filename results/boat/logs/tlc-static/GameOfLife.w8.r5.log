@@ -1,15 +1,15 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 18 and seed 3358001135448295644 with 8 workers on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z04/work/tlc-static/GameOfLife/w8/spec/GameOfLife.tla
-Parsing file /tmp/tlc-8646252545332178527/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-8646252545332178527/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-8646252545332178527/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-8646252545332178527/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-8646252545332178527/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-8646252545332178527/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-8646252545332178527/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Running breadth-first search Model-Checking with fp 90 and seed 1803870594184434622 with 8 workers on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/GameOfLife/w8/spec/GameOfLife.tla
+Parsing file /tmp/tlc-421446136516057075/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-421446136516057075/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-421446136516057075/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-421446136516057075/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-421446136516057075/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-421446136516057075/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-421446136516057075/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -21,7 +21,7 @@ Semantic processing of module GameOfLife
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module GameOfLife
-Starting... (2026-12-21 06:42:52)
+Starting... (2026-12-25 04:08:32)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
@@ -38,14 +38,14 @@ Computed 4096 initial states...
 Computed 8192 initial states...
 Computed 16384 initial states...
 Computed 32768 initial states...
-Finished computing initial states: 65536 distinct states generated at 2026-12-21 06:42:52.
-Progress(1) at 2026-12-21 06:42:55: 95,264 states generated (95,264 s/min), 65,536 distinct states found (65,536 ds/min), 35,799 states left on queue.
+Finished computing initial states: 65536 distinct states generated at 2026-12-25 04:08:32.
+Progress(1) at 2026-12-25 04:08:35: 90,073 states generated (90,073 s/min), 65,536 distinct states found (65,536 ds/min), 40,989 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 2.3E-10
-  based on the actual fingerprints:  val = 6.8E-14
+  based on the actual fingerprints:  val = 7.8E-14
 131072 states generated, 65536 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
 The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
-Finished in 06s at (2026-12-21 06:42:59)
+Finished in 08s at (2026-12-25 04:08:40)

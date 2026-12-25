@@ -26,7 +26,7 @@ fails only if the checker does not install or the run does not finish. A checker
 models still takes part: the failures are results.
 
 A fast mode that changes how the checker runs (a compiler per model, a JIT that is off by default) is
-a second entry with its own id, as `ttla-aot` is beside `ttla`.
+a second entry with its own id, as `manyan-jit` is beside `manyan`.
 
 ## Change an existing adapter
 

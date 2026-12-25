@@ -1,19 +1,20 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 26880] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z02/work/bbcvc-tla-rs/PaxosCommit/w1/spec/PaxosCommit.tla
-Parsing file /tmp/tlc-898919212440681873/Integers.tla
-Parsing file /tmp/tlc-898919212440681873/Naturals.tla
-Parsing file /bench/results/z02/work/bbcvc-tla-rs/PaxosCommit/w1/spec/TCommit.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 9192] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/PaxosCommit/w1/spec/PaxosCommit.tla
+Parsing file /tmp/tlc-899081838224088303/Integers.tla
+Parsing file /tmp/tlc-899081838224088303/Naturals.tla
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/PaxosCommit/w1/spec/TCommit.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module TCommit
 Semantic processing of module PaxosCommit
 Linting of module TCommit
 Linting of module PaxosCommit
-Starting... (2026-12-21 07:33:44)
+Starting... (2026-12-25 01:54:36)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:33:44.
-Progress(19) at 2026-12-21 07:34:44: 9544468 states generated, 963515 distinct states found, 178378 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 01:54:36.
+Progress(18) at 2026-12-25 01:55:36: 7399317 states generated, 799334 distinct states found, 183195 states left on queue.
+Progress(22) at 2026-12-25 01:56:36: 14551853 states generated, 1249456 distinct states found, 87568 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -21,4 +22,4 @@ Model checking completed. No error has been found.
 16959159 states generated, 1321761 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 3).
-Finished in 01min 49s at (2026-12-21 07:35:34)
+Finished in 02min 21s at (2026-12-25 01:56:57)

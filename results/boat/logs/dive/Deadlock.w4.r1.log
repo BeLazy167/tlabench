@@ -1,4 +1,4 @@
-dive check Deadlock.tla: profile dive, store fingerprint (fp 0), seed -8248865885938314768, 4 worker(s) requested, 4 used
+dive check Deadlock.tla: profile dive, store fingerprint (fp 0), seed 5393525937900713912, 4 worker(s) requested, 4 used
 Error: Deadlock reached.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>

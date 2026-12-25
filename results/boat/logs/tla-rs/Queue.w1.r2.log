@@ -11,53 +11,53 @@ Warning: these definitions look like boolean predicates that may have been inten
   Exploring states...
   Progress: 10 states explored, queue: 22
   Progress: 100 states explored, queue: 113
-  1000 states explored | 98470/s | depth: 9 | queue: 1049
-  2000 states explored | 133329/s | depth: 9 | queue: 972
-  3000 states explored | 136555/s | depth: 11 | queue: 3157
-  4000 states explored | 151801/s | depth: 11 | queue: 3080
-  5000 states explored | 160655/s | depth: 11 | queue: 3003
-  6000 states explored | 168009/s | depth: 11 | queue: 2926
-  7000 states explored | 162461/s | depth: 12 | queue: 4644
-  8000 states explored | 156537/s | depth: 12 | queue: 6644
-  9000 states explored | 154149/s | depth: 12 | queue: 8644
-  10000 states explored | 157398/s | depth: 13 | queue: 8511
-  11000 states explored | 161236/s | depth: 13 | queue: 8261
-  12000 states explored | 163370/s | depth: 13 | queue: 8011
-  13000 states explored | 165973/s | depth: 13 | queue: 7761
-  14000 states explored | 164829/s | depth: 13 | queue: 7511
-  15000 states explored | 168006/s | depth: 13 | queue: 7261
-  16000 states explored | 170638/s | depth: 13 | queue: 7011
-  17000 states explored | 172824/s | depth: 13 | queue: 6761
-  18000 states explored | 173144/s | depth: 14 | queue: 6958
-  19000 states explored | 162880/s | depth: 14 | queue: 8958
-  20000 states explored | 156758/s | depth: 14 | queue: 10958
-  21000 states explored | 151681/s | depth: 14 | queue: 12958
-  22000 states explored | 150139/s | depth: 14 | queue: 14958
-  23000 states explored | 141006/s | depth: 14 | queue: 16958
-  24000 states explored | 140388/s | depth: 14 | queue: 18958
-  25000 states explored | 141760/s | depth: 15 | queue: 19044
-  26000 states explored | 143770/s | depth: 15 | queue: 18044
-  27000 states explored | 145572/s | depth: 15 | queue: 17044
-  28000 states explored | 147474/s | depth: 15 | queue: 16044
-  29000 states explored | 149355/s | depth: 15 | queue: 15044
-  30000 states explored | 140816/s | depth: 15 | queue: 14044
-  31000 states explored | 142578/s | depth: 15 | queue: 13044
-  32000 states explored | 144298/s | depth: 15 | queue: 12044
-  33000 states explored | 145812/s | depth: 15 | queue: 11044
-  34000 states explored | 147152/s | depth: 15 | queue: 10044
-  35000 states explored | 148406/s | depth: 15 | queue: 9044
-  36000 states explored | 149812/s | depth: 15 | queue: 8044
-  37000 states explored | 150840/s | depth: 15 | queue: 7044
-  38000 states explored | 152233/s | depth: 15 | queue: 6044
-  39000 states explored | 153614/s | depth: 15 | queue: 5044
-  40000 states explored | 154897/s | depth: 15 | queue: 4044
-  41000 states explored | 156019/s | depth: 15 | queue: 3044
-  42000 states explored | 157190/s | depth: 15 | queue: 2044
-  43000 states explored | 158246/s | depth: 15 | queue: 1044
-  44000 states explored | 146170/s | depth: 15 | queue: 44
+  1000 states explored | 197622/s | depth: 9 | queue: 1049
+  2000 states explored | 219337/s | depth: 9 | queue: 972
+  3000 states explored | 198625/s | depth: 11 | queue: 3157
+  4000 states explored | 207777/s | depth: 11 | queue: 3080
+  5000 states explored | 213108/s | depth: 11 | queue: 3003
+  6000 states explored | 216960/s | depth: 11 | queue: 2926
+  7000 states explored | 206818/s | depth: 12 | queue: 4644
+  8000 states explored | 196846/s | depth: 12 | queue: 6644
+  9000 states explored | 190643/s | depth: 12 | queue: 8644
+  10000 states explored | 192849/s | depth: 13 | queue: 8511
+  11000 states explored | 195363/s | depth: 13 | queue: 8261
+  12000 states explored | 197577/s | depth: 13 | queue: 8011
+  13000 states explored | 199186/s | depth: 13 | queue: 7761
+  14000 states explored | 199870/s | depth: 13 | queue: 7511
+  15000 states explored | 201326/s | depth: 13 | queue: 7261
+  16000 states explored | 202083/s | depth: 13 | queue: 7011
+  17000 states explored | 203077/s | depth: 13 | queue: 6761
+  18000 states explored | 202771/s | depth: 14 | queue: 6958
+  19000 states explored | 196383/s | depth: 14 | queue: 8958
+  20000 states explored | 191214/s | depth: 14 | queue: 10958
+  21000 states explored | 187250/s | depth: 14 | queue: 12958
+  22000 states explored | 183944/s | depth: 14 | queue: 14958
+  23000 states explored | 177537/s | depth: 14 | queue: 16958
+  24000 states explored | 175291/s | depth: 14 | queue: 18958
+  25000 states explored | 175581/s | depth: 15 | queue: 19044
+  26000 states explored | 177149/s | depth: 15 | queue: 18044
+  27000 states explored | 178641/s | depth: 15 | queue: 17044
+  28000 states explored | 180053/s | depth: 15 | queue: 16044
+  29000 states explored | 181302/s | depth: 15 | queue: 15044
+  30000 states explored | 176206/s | depth: 15 | queue: 14044
+  31000 states explored | 177474/s | depth: 15 | queue: 13044
+  32000 states explored | 178716/s | depth: 15 | queue: 12044
+  33000 states explored | 179853/s | depth: 15 | queue: 11044
+  34000 states explored | 180976/s | depth: 15 | queue: 10044
+  35000 states explored | 182025/s | depth: 15 | queue: 9044
+  36000 states explored | 182911/s | depth: 15 | queue: 8044
+  37000 states explored | 183813/s | depth: 15 | queue: 7044
+  38000 states explored | 184737/s | depth: 15 | queue: 6044
+  39000 states explored | 185624/s | depth: 15 | queue: 5044
+  40000 states explored | 186276/s | depth: 15 | queue: 4044
+  41000 states explored | 187086/s | depth: 15 | queue: 3044
+  42000 states explored | 187842/s | depth: 15 | queue: 2044
+  43000 states explored | 188570/s | depth: 15 | queue: 1044
+  44000 states explored | 177810/s | depth: 15 | queue: 44
 Model checking complete. No errors found.
 
   Reachable states: 44044
   Transitions: 87360
   Max depth: 15
-  Time: 0.301s
+  Time: 0.248s

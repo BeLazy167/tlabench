@@ -1,14 +1,14 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 98 and seed -9176673427728095835 with 8 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 35527] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z02/work/tlc/FastPaxos/w8/spec/FastPaxos.tla
-Parsing file /bench/results/z02/work/tlc/FastPaxos/w8/spec/Paxos.tla
-Parsing file /tmp/tlc-11379018582664554390/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-11379018582664554390/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-11379018582664554390/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-11379018582664554390/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-11379018582664554390/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-11379018582664554390/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-11379018582664554390/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 73 and seed -8433293372783428300 with 8 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 12929] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/FastPaxos/w8/spec/FastPaxos.tla
+Parsing file /bench/results/part/r/work/tlc/FastPaxos/w8/spec/Paxos.tla
+Parsing file /tmp/tlc-1105709341478192997/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-1105709341478192997/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-1105709341478192997/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-1105709341478192997/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-1105709341478192997/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-1105709341478192997/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-1105709341478192997/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -22,15 +22,16 @@ Linting of module Paxos
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module FastPaxos
-Starting... (2026-12-21 08:10:29)
+Starting... (2026-12-24 23:06:59)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 08:10:29.
+Finished computing initial states: 1 distinct state generated at 2026-12-24 23:06:59.
+Progress(18) at 2026-12-24 23:07:02: 241,997 states generated (241,997 s/min), 23,564 distinct states found (23,564 ds/min), 2,564 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.1E-10
-  based on the actual fingerprints:  val = 1.6E-11
+  based on the actual fingerprints:  val = 4.5E-10
 320053 states generated, 25617 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 22.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).
-Finished in 03s at (2026-12-21 08:10:32)
+Finished in 04s at (2026-12-24 23:07:03)

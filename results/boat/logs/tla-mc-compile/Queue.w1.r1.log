@@ -1,4 +1,4 @@
 tla-mc: Queue (2 variables, 0 symmetry permutations), 1 workers, generated engine; loaded in 0.000s
-tla-mc: the seen set holds 179896320 fingerprints in memory (1830 MB of tables), then its shards spill to the metadir
+tla-mc: the seen set holds 177438720 fingerprints in memory (1805 MB of tables), then its shards spill to the metadir
 Model checking completed. No error has been found.
-87361 states generated, 44044 distinct states found. Depth 15. Checked in 0.040s (1114716 distinct/s).
+87361 states generated, 44044 distinct states found. Depth 15. Checked in 0.056s (786366 distinct/s).

@@ -1,16 +1,16 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 121 and seed -8727555532649826360 with 8 workers on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tlc-static/CheckpointFailure/w8/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/tlc-static/CheckpointFailure/w8/spec/CheckpointCoordination.tla
-Parsing file /tmp/tlc-12236994230889696765/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-12236994230889696765/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-12236994230889696765/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-12236994230889696765/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-12236994230889696765/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-12236994230889696765/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-12236994230889696765/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Running breadth-first search Model-Checking with fp 121 and seed 1823029786679131467 with 8 workers on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/CheckpointFailure/w8/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/tlc-static/CheckpointFailure/w8/spec/CheckpointCoordination.tla
+Parsing file /tmp/tlc-7552639572109581955/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-7552639572109581955/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-7552639572109581955/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-7552639572109581955/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-7552639572109581955/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-7552639572109581955/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-7552639572109581955/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -24,10 +24,10 @@ Linting of module CheckpointCoordination
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCCheckpointCoordination
-Starting... (2026-12-21 06:26:30)
+Starting... (2026-12-25 06:51:33)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:26:30.
-Progress(13) at 2026-12-21 06:26:33: 917,490 states generated (917,490 s/min), 66,144 distinct states found (66,144 ds/min), 31,453 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:51:33.
+Progress(13) at 2026-12-25 06:51:36: 995,053 states generated (995,053 s/min), 70,789 distinct states found (70,789 ds/min), 33,178 states left on queue.
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -320,7 +320,7 @@ State 12: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 /\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
-1884884 states generated, 122426 distinct states found, 50940 states left on queue.
+1666434 states generated, 110277 distinct states found, 47233 states left on queue.
 The depth of the complete state graph search is 14.
-Finished in 05s at (2026-12-21 06:26:36)
-Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1797834390.tla
+Finished in 05s at (2026-12-25 06:51:38)
+Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1798181493.tla

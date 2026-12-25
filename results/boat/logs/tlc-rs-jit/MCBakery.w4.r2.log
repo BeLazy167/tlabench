@@ -1,0 +1,20 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 31 and seed -6543188534376338560 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 2806] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs-jit/MCBakery/w4/spec/MCBakery.tla
+Parsing file /bench/results/part/r/work/tlc-rs-jit/MCBakery/w4/spec/Bakery.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Naturals.tla
+File does not exist: /bench/results/part/r/work/tlc-rs-jit/MCBakery/w4/spec/TLAPS.tla while looking in these directories: jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/
+
+Fatal errors while parsing TLA+ spec in file MCBakery
+
+tla2sany.semantic.AbortException
+*** Abort messages: 1
+
+Unknown location
+
+Cannot find source file for module TLAPS imported in module Bakery.
+
+
+Starting... (2026-12-25 03:53:07)
+Error: Parsing or semantic analysis failed.
+Finished in 00s at (2026-12-25 03:53:07)

@@ -1,13 +1,13 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 87 and seed -4967664825397986836 with 1 worker on 8 cores with 3554MB heap and 64MB offheap memory [pid: 346] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z02/work/tlc/DiningPhilosophers/w1/spec/DiningPhilosophers.tla
-Parsing file /tmp/tlc-16090043965287974605/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-16090043965287974605/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-16090043965287974605/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-16090043965287974605/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-16090043965287974605/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-16090043965287974605/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-16090043965287974605/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 109 and seed -2755990416403768332 with 1 worker on 8 cores with 3554MB heap and 64MB offheap memory [pid: 399] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/DiningPhilosophers/w1/spec/DiningPhilosophers.tla
+Parsing file /tmp/tlc-11124013955051825798/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-11124013955051825798/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-11124013955051825798/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-11124013955051825798/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-11124013955051825798/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-11124013955051825798/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-11124013955051825798/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -19,13 +19,13 @@ Semantic processing of module DiningPhilosophers
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module DiningPhilosophers
-Starting... (2026-12-21 03:40:12)
+Starting... (2026-12-25 08:44:15)
 Implied-temporal checking--satisfiability problem has 1 branches.
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 03:40:13.
-Progress(6) at 2026-12-21 03:40:13: 174 states generated, 58 distinct states found, 0 states left on queue.
-Checking temporal properties for the complete state space with 58 total distinct states at (2026-12-21 03:40:13)
-Finished checking temporal properties in 00s at 2026-12-21 03:40:13
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:44:15.
+Progress(6) at 2026-12-25 08:44:15: 174 states generated, 58 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 58 total distinct states at (2026-12-25 08:44:15)
+Finished checking temporal properties in 00s at 2026-12-25 08:44:15
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -33,4 +33,4 @@ Model checking completed. No error has been found.
 174 states generated, 58 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 6.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 4).
-Finished in 00s at (2026-12-21 03:40:13)
+Finished in 00s at (2026-12-25 08:44:15)

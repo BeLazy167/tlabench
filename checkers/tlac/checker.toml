@@ -1,7 +1,7 @@
 id = "tlac"
 name = "tlac"
 repo = "https://github.com/sedited/tlac"
-pinned = "4ebd052 (no releases), Temurin JDK 21.0.13.1+2, tla2tools.jar v1.7.4"
+pinned = "7f6087f (no releases), Temurin JDK 21.0.13.1+2, tla2tools.jar v1.7.4"
 language = "Java + C"
 engine = "aot"
 workers = true

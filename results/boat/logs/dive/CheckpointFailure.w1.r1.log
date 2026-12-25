@@ -1,4 +1,4 @@
-dive check MCCheckpointCoordination.tla: profile dive, store fingerprint (fp 0), seed 4277847415278769524, 1 worker(s) requested, 1 used
+dive check MCCheckpointCoordination.tla: profile dive, store fingerprint (fp 0), seed -4166635072873374939, 1 worker(s) requested, 1 used
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>

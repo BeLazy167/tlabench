@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# tlago: a Go port of Java TLC. No release binaries for v0.1.10, so it builds from the tag with the
+# tlago: a Go port of Java TLC. No release binaries for v0.2.2, so it builds from the tag with the
 # README's command, using a pinned Go toolchain downloaded into $TOOLS.
 set -euo pipefail
 : "${TOOLS:?}" "${CACHE:?}"
-TAG=v0.1.10
-COMMIT=9120295db488762d00a65d56803869d38bcd244e
+TAG=v0.2.2
+COMMIT=f33ad325af23b3f54335536e35bb7c41dfe4f2ae
 GO_VER=go1.26.12
 GO_SHA=625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f
 

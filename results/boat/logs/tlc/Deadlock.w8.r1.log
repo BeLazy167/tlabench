@@ -1,13 +1,13 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 114 and seed -3619303304311351013 with 8 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 11422] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlc/Deadlock/w8/spec/Deadlock.tla
-Parsing file /tmp/tlc-15237422524723578606/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-15237422524723578606/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-15237422524723578606/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-15237422524723578606/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-15237422524723578606/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-15237422524723578606/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-15237422524723578606/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 62 and seed -2204993721492962339 with 8 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 1379] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/Deadlock/w8/spec/Deadlock.tla
+Parsing file /tmp/tlc-9246979583686945602/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-9246979583686945602/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-9246979583686945602/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-9246979583686945602/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-9246979583686945602/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-9246979583686945602/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-9246979583686945602/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -19,9 +19,9 @@ Semantic processing of module Deadlock
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module Deadlock
-Starting... (2026-12-21 05:01:43)
+Starting... (2026-12-25 08:35:44)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:01:43.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:35:44.
 Error: Deadlock reached.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -38,5 +38,5 @@ State 3: <TakeFirst(1) line 15, col 17 to line 18, col 49 of module Deadlock>
 
 9 states generated, 6 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 3.
-Finished in 00s at (2026-12-21 05:01:43)
-Trace exploration spec path: ./Deadlock_TTrace_1797829303.tla
+Finished in 00s at (2026-12-25 08:35:44)
+Trace exploration spec path: ./Deadlock_TTrace_1798187744.tla

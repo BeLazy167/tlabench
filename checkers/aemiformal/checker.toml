@@ -1,7 +1,7 @@
 id = "aemiformal"
 name = "AemiFormal"
 repo = "https://github.com/g-cqd/AemiFormal"
-pinned = "v1.1.9 (2431c53), Swift 6.4.0"
+pinned = "v1.1.20 (305edcd), Swift 6.4.0"
 language = "Swift"
 engine = "interpreter"
 workers = true

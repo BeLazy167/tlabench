@@ -47,9 +47,9 @@ State 4:
 /\ TimeoutCounter = 1
 /\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
 /\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> NoCheckpointLease @@ n3 :> NoCheckpointLease)
-/\ ReplicatedLog = (n1 :> <<n1, NoNode, NoNode>> @@ n2 :> <<n1, NoNode, NoNode>> @@ n3 :> <<n1, NoNode, NoNode>>)
+/\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, NoNode, NoNode>> @@ n3 :> <<n2, NoNode, NoNode>>)
 /\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
-/\ IsNodeUp = (n1 :> TRUE @@ n2 :> FALSE @@ n3 :> TRUE)
+/\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
@@ -145,17 +145,17 @@ State 11:
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
 State 12:
-/\ ExecutionCounter = (n1 :> 3 @@ n2 :> 2 @@ n3 :> 1)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 3 @@ n3 :> 2)
 /\ Leader = NoNode
 /\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
 /\ TimeoutCounter = 1
 /\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
-/\ CurrentLease = (n1 :> [node |-> n1, counter |-> 2] @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> NoCheckpointLease)
-/\ ReplicatedLog = (n1 :> <<n2, n1, NoNode>> @@ n2 :> <<n2, n1, NoNode>> @@ n3 :> <<n2, NoNode, NoNode>>)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 2] @@ n3 :> [node |-> n3, counter |-> 1])
+/\ ReplicatedLog = (n1 :> <<n3, NoNode, NoNode>> @@ n2 :> <<n3, n2, NoNode>> @@ n3 :> <<n3, n2, NoNode>>)
 /\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
-/\ IsNodeUp = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> FALSE)
-/\ CanTakeCheckpoint = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> FALSE)
+/\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
-1038074 states generated, 73276 distinct states found, 34368 states left on queue.
-Finished in 0.04s (1792041 distinct states/s, 8 threads)
+1444811 states generated, 95458 distinct states found, 41664 states left on queue.
+Finished in 0.06s (1476339 distinct states/s, 8 threads)

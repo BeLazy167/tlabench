@@ -1,19 +1,19 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 30 and seed -2648952732067931949 with 8 workers on 8 cores with 572MB heap and 64MB offheap memory [pid: 50800] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z06/work/tla-ts-bun/ReplicatedLogLive/w8/spec/MCDistributedReplicatedLog.tla
-Parsing file /bench/results/z06/work/tla-ts-bun/ReplicatedLogLive/w8/spec/DistributedReplicatedLog.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 18 and seed 7223024251206109518 with 8 workers on 8 cores with 570MB heap and 64MB offheap memory [pid: 3733] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts-bun/ReplicatedLogLive/w8/spec/MCDistributedReplicatedLog.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/ReplicatedLogLive/w8/spec/DistributedReplicatedLog.tla
 Parsing file /bench/.tools/tla-ts-bun/tla-library/FiniteSetsExt.tla
-Parsing file /tmp/tlc-2373599507571896655/_TLCTrace.tla
-Parsing file /tmp/tlc-2373599507571896655/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/ReplicatedLogLive/w8/tmp/tlc-8885889915609509053/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/ReplicatedLogLive/w8/tmp/tlc-8885889915609509053/Sequences.tla
 Parsing file /bench/.tools/tla-ts-bun/tla-library/SequencesExt.tla
-Parsing file /tmp/tlc-2373599507571896655/Integers.tla
-Parsing file /tmp/tlc-2373599507571896655/FiniteSets.tla
-Parsing file /tmp/tlc-2373599507571896655/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/ReplicatedLogLive/w8/tmp/tlc-8885889915609509053/Integers.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/ReplicatedLogLive/w8/tmp/tlc-8885889915609509053/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/ReplicatedLogLive/w8/tmp/tlc-8885889915609509053/Naturals.tla
 Parsing file /bench/.tools/tla-ts-bun/tla-library/Folds.tla
 Parsing file /bench/.tools/tla-ts-bun/tla-library/Functions.tla
-Parsing file /tmp/tlc-2373599507571896655/Bags.tla
-Parsing file /tmp/tlc-2373599507571896655/TLC.tla
-Parsing file /tmp/tlc-2373599507571896655/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/ReplicatedLogLive/w8/tmp/tlc-8885889915609509053/Bags.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/ReplicatedLogLive/w8/tmp/tlc-8885889915609509053/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/ReplicatedLogLive/w8/tmp/tlc-8885889915609509053/TLCExt.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -36,13 +36,13 @@ Linting of module DistributedReplicatedLog
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCDistributedReplicatedLog
-Starting... (2026-12-21 06:53:02)
+Starting... (2026-12-25 08:55:32)
 Implied-temporal checking--satisfiability problem has 1 branches.
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:53:02.
-Progress(4) at 2026-12-21 06:53:02: 271 states generated, 37 distinct states found, 0 states left on queue.
-Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-21 06:53:02)
-Error: Temporal property InSync was violated.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:55:32.
+Progress(4) at 2026-12-25 08:55:32: 271 states generated, 37 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-25 08:55:32)
+Error: Temporal properties AllExtending and InSync were violated.
 
 Error: The following behavior constitutes a counter-example:
 
@@ -53,18 +53,15 @@ State 2: <Extend(n2) line 35, col 5 to line 38, col 49 of module DistributedRepl
 cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<>>)
 
 State 3: <Extend(n2) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
-cLogs = (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<>>)
+cLogs = (n1 :> <<>> @@ n2 :> <<v, v>> @@ n3 :> <<>>)
 
-State 4: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
-cLogs = (n1 :> <<v, v>> @@ n2 :> <<v, v, v>> @@ n3 :> <<>>)
+State 4: <Copy(n3) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<>> @@ n2 :> <<v, v>> @@ n3 :> <<v>>)
 
-State 5: <Copy(n3) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
-cLogs = (n1 :> <<v, v>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v>>)
+Back to state 2: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
 
-Back to state 2: <Copy(n3) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
-
-Finished checking temporal properties in 00s at 2026-12-21 06:53:02
+Finished checking temporal properties in 00s at 2026-12-25 08:55:32
 271 states generated, 37 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 4.
-Finished in 00s at (2026-12-21 06:53:02)
-Trace exploration spec path: ./MCDistributedReplicatedLog_TTrace_1797835982.tla
+Finished in 00s at (2026-12-25 08:55:32)
+Trace exploration spec path: ./MCDistributedReplicatedLog_TTrace_1798188932.tla

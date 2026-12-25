@@ -4,5 +4,5 @@ warpspec 0.4.0: checking GameOfLife.tla with GameOfLife.cfg on the CPU (8 thread
 Model checking completed. No error has been found.
 131072 states generated, 65536 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
-Search took 0.01 s (25.8M states/s, 12.9M distinct states/s).
-Times: generate 0.94 s, compile 0.01 s, run 0.01 s, total 1.08 s.
+Search took 0.00 s (29.7M states/s, 14.9M distinct states/s).
+Times: generate 0.89 s, compile 0.01 s, run 0.01 s, total 1.01 s.

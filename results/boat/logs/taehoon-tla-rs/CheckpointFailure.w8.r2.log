@@ -1,8 +1,8 @@
 TLC2 Version 2026.11.19.180144 (rev: bc1b506)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 32079] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 4099] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
 Starting SANY...
-Parsing file /bench/results/z07/work/taehoon-tla-rs/CheckpointFailure/w8/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/taehoon-tla-rs/CheckpointFailure/w8/spec/CheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/CheckpointFailure/w8/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/CheckpointFailure/w8/spec/CheckpointCoordination.tla
 Parsing file <standard-modules>/FiniteSets.tla
 Parsing file <standard-modules>/Naturals.tla
 Parsing file <standard-modules>/TLC.tla
@@ -16,9 +16,9 @@ Semantic processing of module MCCheckpointCoordination
 Linting of module CheckpointCoordination
 Linting of module MCCheckpointCoordination
 SANY finished.
-Starting... (2026-12-21 05:38:17)
+Starting... (2026-12-25 06:28:12)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:38:17.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:28:12.
 Invariant SafetyInvariant is violated.
 The behavior up to this point is:
 1: <Initial predicate>
@@ -311,7 +311,7 @@ The behavior up to this point is:
 /\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
-Progress(12) at 2026-12-21 05:38:23: 1302999 states generated, 88152 distinct states found, 39290 states left on queue.
+Progress(12) at 2026-12-25 06:28:18: 1302999 states generated, 88152 distinct states found, 39290 states left on queue.
 1302999 states generated, 88152 distinct states found, 39290 states left on queue.
 The depth of the complete state graph search is 12.
-Finished in 6275ms at (2026-12-21 05:38:23)
+Finished in 6672ms at (2026-12-25 06:28:18)

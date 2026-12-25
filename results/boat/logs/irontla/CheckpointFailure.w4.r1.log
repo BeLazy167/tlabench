@@ -1,4 +1,4 @@
-IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+IronTLA 1.3.1 (TLC2 Version 2.19 compatible)
 Parsing file MCCheckpointCoordination.tla
 Parsing file CheckpointCoordination.tla
 Computing initial states...
@@ -49,10 +49,10 @@ State 4: <ProcessReplicatedRequest line 391, col 1 to line 415, col 71 of module
 /\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
 /\ Leader = n1
 /\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, NoNode, NoNode>> @@ n3 :> <<n2, NoNode, NoNode>>)
-/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 2)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 1)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
-/\ CurrentLease = (n1 :> [counter |-> 1, node |-> n2] @@ n2 :> NoCheckpointLease @@ n3 :> [counter |-> 1, node |-> n2])
-/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ CurrentLease = (n1 :> [counter |-> 1, node |-> n2] @@ n2 :> [counter |-> 1, node |-> n2] @@ n3 :> NoCheckpointLease)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)
 /\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
 /\ TimeoutCounter = 1
 /\ LatestCheckpoint = [counter |-> 1, log |-> <<NoNode, NoNode, NoNode>>]
@@ -161,5 +161,5 @@ State 12: <ProcessReplicatedRequest line 391, col 1 to line 415, col 71 of modul
 /\ TimeoutCounter = 1
 /\ LatestCheckpoint = [counter |-> 1, log |-> <<NoNode, NoNode, NoNode>>]
 
-1064572 states generated, 75869 distinct states found, 18393 states left on queue.
-The depth of the complete state graph search is 12.
+1210620 states generated, 84097 distinct states found, 26589 states left on queue.
+The depth of the complete state graph search is 13.

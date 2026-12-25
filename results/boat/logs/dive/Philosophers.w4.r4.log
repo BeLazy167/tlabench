@@ -1,4 +1,4 @@
-dive check Philosophers.tla: profile dive, store fingerprint (fp 0), seed 2478666641379709810, 4 worker(s) requested, 4 used
+dive check Philosophers.tla: profile dive, store fingerprint (fp 0), seed 7960469519904800397, 4 worker(s) requested, 4 used
 Model checking completed. No error has been found.
 524551 states generated, 128889 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 51.

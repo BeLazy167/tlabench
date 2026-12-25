@@ -1,10 +1,10 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 97 and seed 4523189859671051265 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 5090] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z03/work/tlc-rs/BinarySearch/w8/spec/MCBinarySearch.tla
-Parsing file /bench/results/z03/work/tlc-rs/BinarySearch/w8/spec/BinarySearch.tla
+Running breadth-first search Model-Checking with fp 90 and seed 4701650631830627162 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 2236] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/BinarySearch/w8/spec/MCBinarySearch.tla
+Parsing file /bench/results/part/r/work/tlc-rs/BinarySearch/w8/spec/BinarySearch.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Integers.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Sequences.tla
-File does not exist: /bench/results/z03/work/tlc-rs/BinarySearch/w8/spec/TLAPS.tla while looking in these directories: jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/
+File does not exist: /bench/results/part/r/work/tlc-rs/BinarySearch/w8/spec/TLAPS.tla while looking in these directories: jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/
 
 Fatal errors while parsing TLA+ spec in file MCBinarySearch
 
@@ -16,6 +16,6 @@ Unknown location
 Cannot find source file for module TLAPS imported in module BinarySearch.
 
 
-Starting... (2026-12-21 04:48:40)
+Starting... (2026-12-25 08:09:22)
 Error: Parsing or semantic analysis failed.
-Finished in 00s at (2026-12-21 04:48:40)
+Finished in 00s at (2026-12-25 08:09:22)

@@ -3,4 +3,4 @@ warpspec 0.4.0: checking TLCSailfish1.tla with TLCSailfish1.cfg on the CPU (1 th
 Model checking completed. No error has been found.
 314144 states generated, 109604 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 16.
-Search took 13.9 s (22.6K states/s, 7.9K distinct states/s).
+Search took 20.1 s (15.6K states/s, 5.4K distinct states/s).

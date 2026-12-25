@@ -1,4 +1,4 @@
-dive check Queue.tla: profile dive, store fingerprint (fp 0), seed 8033422745969248733, 4 worker(s) requested, 4 used
+dive check Queue.tla: profile dive, store fingerprint (fp 0), seed 1308080455533172339, 4 worker(s) requested, 4 used
 Model checking completed. No error has been found.
 87361 states generated, 44044 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 15.

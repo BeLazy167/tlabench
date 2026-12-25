@@ -2,7 +2,7 @@ Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
 Warning: Could not evaluate ASSUME 'HostMappingType ==': unexpected trailing tokens in expr: HostMappingType ==
-Starting... (2026-12-21 04:55:43)
+Starting... (2026-12-25 07:32:30)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -12,15 +12,15 @@ Worker distribution across NUMA nodes:
   Node 0: 4 workers (IDs: [0, 1, 2, 3])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:55:44.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:32:31.
 Exit checkpoint written and validated [keeping last 5]
 1 states generated, 1 distinct states found, 0 states left on queue.
-Finished in 01s at (2026-12-21 04:55:45)
+Finished in 01s at (2026-12-25 07:32:32)
 violation=true (1 violations found)
 
 --- Violation 1 ---
   message: failed evaluating invariant 'TypeInvariant': failed to resolve NoColor: expected BOOLEAN, got ModelValue("__choose_c_a8b56b628fe88b42")
-  invariant variables: pick, message
+  invariant variables: message, pick
   noise variables (not referenced by invariant): loopVariant, pc, sampleSet
   state: {"loopVariant": Function(HashedArc { inner: {ModelValue("l1"): Int(0), ModelValue("l2"): Int(0), ModelValue("l3"): Int(0)}, hash: 6170231553595567263 }), "message": Set(HashedArc { inner: {}, hash: 3561292839083623157 }), "pc": Function(HashedArc { inner: {String("ClientRequest"): String("ClientRequestLoop"), ModelValue("l1"): String("RequireColorAssignment"), ModelValue("l2"): String("RequireColorAssignment"), ModelValue("l3"): String("RequireColorAssignment"), ModelValue("q1"): String("QueryReplyLoop"), ModelValue("q2"): String("QueryReplyLoop"), ModelValue("q3"): String("QueryReplyLoop")}, hash: 13122747485173817159 }), "pick": Function(HashedArc { inner: {ModelValue("n1"): ModelValue("NoColor"), ModelValue("n2"): ModelValue("NoColor"), ModelValue("n3"): ModelValue("NoColor")}, hash: 1047342050007660812 }), "sampleSet": Function(HashedArc { inner: {ModelValue("l1"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue("l2"): Set(HashedArc { inner: {}, hash: 3561292839083623157 }), ModelValue("l3"): Set(HashedArc { inner: {}, hash: 3561292839083623157 })}, hash: 9482545099077245480 })}
   trace (1 steps):

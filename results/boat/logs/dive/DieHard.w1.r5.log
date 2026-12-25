@@ -1,4 +1,4 @@
-dive check DieHard.tla: profile dive, store fingerprint (fp 0), seed 2576676247252743426, 1 worker(s) requested, 1 used
+dive check DieHard.tla: profile dive, store fingerprint (fp 0), seed 8053780218240886993, 1 worker(s) requested, 1 used
 Error: Invariant NotSolved is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>

@@ -1,4 +1,4 @@
-dive check SlidingPuzzles.tla: profile dive, store fingerprint (fp 0), seed -1689233361428662741, 4 worker(s) requested, 4 used
+dive check SlidingPuzzles.tla: profile dive, store fingerprint (fp 0), seed 2780450067427597547, 4 worker(s) requested, 4 used
 Error: Invariant KlotskiGoal is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>

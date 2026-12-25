@@ -1,4 +1,4 @@
-dive check TokenRing.tla: profile dive, store fingerprint (fp 0), seed 8272215754545362047, 8 worker(s) requested, 8 used
+dive check TokenRing.tla: profile dive, store fingerprint (fp 0), seed 4860271588696213727, 8 worker(s) requested, 8 used
 Worker width applies to source expansion. Initial states, ordered commits, temporal analysis and trace validation each use one thread when run.
 Complete final temporal analysis: no error has been found.
 Deterministic liveness: 0 prefix checks, final check true, exhausted true.

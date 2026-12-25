@@ -1,10 +1,10 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 59 and seed 8591316599468137540 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 54114] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z07/work/tlc-rs/CoffeeCan1000/w4/spec/CoffeeCan.tla
+Running breadth-first search Model-Checking with fp 38 and seed -6434358770115270609 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 10106] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/CoffeeCan1000/w4/spec/CoffeeCan.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module CoffeeCan
-Starting... (2026-12-21 06:49:05)
+Starting... (2026-12-25 05:25:36)
 Implied-temporal checking--satisfiability problem has 5 branches.
 Computing initial states...
 Computed 2 initial states...
@@ -25,15 +25,15 @@ Computed 32768 initial states...
 Computed 65536 initial states...
 Computed 131072 initial states...
 Computed 262144 initial states...
-Finished computing initial states: 501500 distinct states generated at 2026-12-21 06:49:05.
-Checking 5 branches of temporal properties for the complete state space with 2507500 total distinct states at (2026-12-21 06:49:07)
-Finished checking temporal properties in 00s at 2026-12-21 06:49:08
+Finished computing initial states: 501500 distinct states generated at 2026-12-25 05:25:37.
+Checking 5 branches of temporal properties for the complete state space with 2507500 total distinct states at (2026-12-25 05:25:38)
+Finished checking temporal properties in 00s at 2026-12-25 05:25:38
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.1E-8
-  based on the actual fingerprints:  val = 2.1E-12
+  based on the actual fingerprints:  val = 9.9E-13
 2000002 states generated, 501500 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
 The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
-Finished in 03s at (2026-12-21 06:49:08)
+Finished in 02s at (2026-12-25 05:25:38)

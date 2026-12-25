@@ -4,7 +4,7 @@ For best performance with large fingerprint stores, consider:
 Warning: Extended module 'TLAPS' not found at TLAPS.tla
 Extracted 1 fairness constraints from specification
   WF_<<vars>>(Next) - Weak fairness
-Starting... (2026-12-21 05:16:32)
+Starting... (2026-12-25 08:12:30)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Fairness/graph-liveness properties detected - collecting labeled transitions
@@ -15,22 +15,22 @@ Worker distribution across NUMA nodes:
   Node 0: 8 workers (IDs: [0, 1, 2, 3, 4, 5, 6, 7])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 6430 distinct states generated at 2026-12-21 05:16:33.
+Finished computing initial states: 6430 distinct states generated at 2026-12-25 08:12:30.
 Exit checkpoint written and validated [keeping last 5]
 Checking fairness constraints on 27953 states with transitions...
-  Total transitions collected: 27953 (flatten: 50.14ms, serial)
+  Total transitions collected: 27953 (flatten: 39.94ms, serial)
   Unique states in graph: 27953
-  Adjacency built in 1.92ms (27953 edges, 27953 nodes)
-  Trivial-SCC pre-filter: 27953 → 27953 candidate nodes (34.20µs; avg-outdeg 1.00, trim skipped)
-  Found 27953 strongly connected components in 12.44ms
-  Non-trivial SCCs: 6430 (filter: 1.87ms)
-  Per-action shard index: 2 actions (382.59µs)
+  Adjacency built in 1.25ms (27953 edges, 27953 nodes)
+  Trivial-SCC pre-filter: 27953 → 27953 candidate nodes (20.78µs; avg-outdeg 1.00, trim skipped)
+  Found 27953 strongly connected components in 5.45ms
+  Non-trivial SCCs: 6430 (filter: 613.12µs)
+  Per-action shard index: 2 actions (331.74µs)
   Checking 1 fairness constraints against 6430 SCCs
-  Fairness check: 6430 constraint-on-SCC checks in 475.38µs
+  Fairness check: 6430 constraint-on-SCC checks in 437.03µs
   All fairness constraints satisfied
-  Liveness post-processing total: 67.35ms
+  Liveness post-processing total: 48.12ms
 34,383 states generated, 27,953 distinct states found, 0 states left on queue.
-Finished in 01s at (2026-12-21 05:16:34)
+Finished in 01s at (2026-12-25 08:12:31)
 Checking 1 temporal properties...
 violation=false
 

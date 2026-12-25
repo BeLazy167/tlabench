@@ -2,7 +2,7 @@ Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
 Warning: Could not evaluate ASSUME 'PaxosCommitAssumptions ==': unexpected trailing tokens in expr: PaxosCommitAssumptions ==
-Starting... (2026-12-21 07:51:22)
+Starting... (2026-12-25 02:08:24)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -12,20 +12,19 @@ Worker distribution across NUMA nodes:
   Node 0: 8 workers (IDs: [0, 1, 2, 3, 4, 5, 6, 7])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:51:22.
-Progress(1) at 2026-12-21 07:51:32: 1,045,500 states generated (6,270,537 s/min), 158,152 distinct states found (948,539 ds/min), 64,597 states left on queue.
-Progress(2) at 2026-12-21 07:51:42: 2,382,092 states generated (8,017,702 s/min), 323,543 distinct states found (992,117 ds/min), 112,223 states left on queue. ETA: queue growing
-Progress(3) at 2026-12-21 07:51:52: 3,819,141 states generated (8,620,587 s/min), 480,758 distinct states found (943,103 ds/min), 145,961 states left on queue. ETA: queue growing
-Progress(4) at 2026-12-21 07:52:02: 5,337,300 states generated (9,107,309 s/min), 636,965 distinct states found (937,072 ds/min), 171,739 states left on queue. ETA: queue growing
-Progress(5) at 2026-12-21 07:52:12: 6,885,568 states generated (9,287,821 s/min), 776,150 distinct states found (834,949 ds/min), 179,516 states left on queue. ETA: queue growing
-Progress(6) at 2026-12-21 07:52:22: 8,350,214 states generated (8,785,696 s/min), 897,797 distinct states found (729,700 ds/min), 177,575 states left on queue. ETA: 15.3m
-Progress(7) at 2026-12-21 07:52:32: 9,810,993 states generated (8,762,818 s/min), 1,002,951 distinct states found (630,790 ds/min), 159,139 states left on queue. ETA: 1.4m
-Progress(8) at 2026-12-21 07:52:42: 11,286,421 states generated (8,850,422 s/min), 1,106,799 distinct states found (622,936 ds/min), 137,309 states left on queue. ETA: 1.0m
-Progress(9) at 2026-12-21 07:52:52: 12,756,071 states generated (8,815,995 s/min), 1,198,431 distinct states found (549,673 ds/min), 103,945 states left on queue. ETA: 31s
-Progress(10) at 2026-12-21 07:53:02: 14,201,227 states generated (8,668,742 s/min), 1,272,956 distinct states found (447,036 ds/min), 55,443 states left on queue. ETA: 11s
+Finished computing initial states: 1 distinct state generated at 2026-12-25 02:08:24.
+Progress(1) at 2026-12-25 02:08:34: 1,312,041 states generated (7,869,651 s/min), 197,444 distinct states found (1,184,273 ds/min), 79,901 states left on queue.
+Progress(2) at 2026-12-25 02:08:44: 2,784,887 states generated (8,832,989 s/min), 370,170 distinct states found (1,035,876 ds/min), 123,480 states left on queue. ETA: queue growing
+Progress(3) at 2026-12-25 02:08:54: 4,305,932 states generated (9,124,348 s/min), 534,905 distinct states found (988,201 ds/min), 156,991 states left on queue. ETA: queue growing
+Progress(4) at 2026-12-25 02:09:04: 5,891,384 states generated (9,511,393 s/min), 689,230 distinct states found (925,821 ds/min), 176,604 states left on queue. ETA: queue growing
+Progress(5) at 2026-12-25 02:09:14: 7,609,165 states generated (10,305,037 s/min), 838,292 distinct states found (894,228 ds/min), 180,022 states left on queue. ETA: queue growing
+Progress(6) at 2026-12-25 02:09:24: 9,308,410 states generated (10,193,807 s/min), 975,438 distinct states found (822,741 ds/min), 172,927 states left on queue. ETA: 4.1m
+Progress(7) at 2026-12-25 02:09:34: 11,036,351 states generated (10,364,069 s/min), 1,090,476 distinct states found (689,989 ds/min), 142,193 states left on queue. ETA: 46s
+Progress(8) at 2026-12-25 02:09:44: 12,768,437 states generated (10,390,652 s/min), 1,198,667 distinct states found (649,029 ds/min), 103,246 states left on queue. ETA: 27s
+Progress(9) at 2026-12-25 02:09:54: 14,373,443 states generated (9,628,400 s/min), 1,277,674 distinct states found (473,961 ds/min), 45,532 states left on queue. ETA: 8s
 Exit checkpoint written and validated [keeping last 5]
 15,439,235 states generated, 1,321,761 distinct states found, 0 states left on queue.
-Finished in 01min 50s at (2026-12-21 07:53:12)
+Finished in 01min 37s at (2026-12-25 02:10:01)
 violation=false
 
 Model checking completed successfully!

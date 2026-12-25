@@ -1,10 +1,19 @@
-IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+IronTLA 1.3.1 (TLC2 Version 2.19 compatible)
 Parsing file EWD998PCal.tla
 Parsing file EWD998.tla
 Parsing file AsyncTerminationDetection.tla
 Computing initial states...
 Finished computing initial states: 8 distinct states generated.
-Model checking completed. No error has been found.
-2224776 states generated, 321370 distinct states found, 0 states left on queue.
-The depth of the complete state graph search is 47.
-Finished in 02s
+Error: Action property EWD998Spec is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+[active |-> (0 :> FALSE @@ 1 :> FALSE @@ 2 :> FALSE), color |-> (0 :> "black" @@ 1 :> "black" @@ 2 :> "black"), counter |-> (0 :> 0 @@ 1 :> 0 @@ 2 :> 0), network |-> (0 :> ([color |-> "black", q |-> 0, type |-> "tok"] :> 1) @@ 1 :> <<>> @@ 2 :> <<>>), pending |-> (0 :> 0 @@ 1 :> 0 @@ 2 :> 0), token |-> [color |-> "black", pos |-> 0, q |-> 0]]
+
+State 2: <node line 106, col 1 to line 130, col 49 of module EWD998PCal>
+[active |-> (0 :> FALSE @@ 1 :> FALSE @@ 2 :> FALSE), color |-> (0 :> "white" @@ 1 :> "black" @@ 2 :> "black"), counter |-> (0 :> 0 @@ 1 :> 0 @@ 2 :> 0), network |-> (0 :> <<>> @@ 1 :> <<>> @@ 2 :> ([color |-> "white", q |-> 0, type |-> "tok"] :> 1)), pending |-> (0 :> 0 @@ 1 :> 0 @@ 2 :> 0), token |-> [color |-> "white", pos |-> 2, q |-> 0]]
+
+State 3: <node line 106, col 1 to line 130, col 49 of module EWD998PCal>
+[active |-> (0 :> FALSE @@ 1 :> FALSE @@ 2 :> FALSE), color |-> (0 :> "white" @@ 1 :> "black" @@ 2 :> "black"), counter |-> (0 :> 0 @@ 1 :> 0 @@ 2 :> 0), network |-> (0 :> <<>> @@ 1 :> <<>> @@ 2 :> ([color |-> "white", q |-> 0, type |-> "tok"] :> 1)), pending |-> (0 :> 0 @@ 1 :> 0 @@ 2 :> 0), token |-> [color |-> "white", pos |-> 2, q |-> 0]]
+
+73 states generated, 40 distinct states found, 31 states left on queue.
+The depth of the complete state graph search is 2.

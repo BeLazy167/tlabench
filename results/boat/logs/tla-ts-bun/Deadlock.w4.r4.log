@@ -1,13 +1,13 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 127 and seed -927234234843477778 with 4 workers on 8 cores with 573MB heap and 64MB offheap memory [pid: 44419] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tla-ts-bun/Deadlock/w4/spec/Deadlock.tla
-Parsing file /tmp/tlc-11555504705345650449/Naturals.tla
-Parsing file /tmp/tlc-11555504705345650449/_TLCTrace.tla
-Parsing file /tmp/tlc-11555504705345650449/TLC.tla
-Parsing file /tmp/tlc-11555504705345650449/TLCExt.tla
-Parsing file /tmp/tlc-11555504705345650449/Sequences.tla
-Parsing file /tmp/tlc-11555504705345650449/FiniteSets.tla
-Parsing file /tmp/tlc-11555504705345650449/Integers.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 122 and seed 6396350920659576155 with 4 workers on 8 cores with 574MB heap and 64MB offheap memory [pid: 4728] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts-bun/Deadlock/w4/spec/Deadlock.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Deadlock/w4/tmp/tlc-14417322582551976808/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Deadlock/w4/tmp/tlc-14417322582551976808/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Deadlock/w4/tmp/tlc-14417322582551976808/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Deadlock/w4/tmp/tlc-14417322582551976808/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Deadlock/w4/tmp/tlc-14417322582551976808/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Deadlock/w4/tmp/tlc-14417322582551976808/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Deadlock/w4/tmp/tlc-14417322582551976808/Integers.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -19,9 +19,9 @@ Semantic processing of module Deadlock
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module Deadlock
-Starting... (2026-12-21 06:56:08)
+Starting... (2026-12-25 08:37:52)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:56:08.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:37:52.
 Error: Deadlock reached.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -38,5 +38,5 @@ State 3: <TakeFirst(2) line 15, col 17 to line 18, col 49 of module Deadlock>
 
 8 states generated, 6 distinct states found, 1 states left on queue.
 The depth of the complete state graph search is 3.
-Finished in 00s at (2026-12-21 06:56:08)
-Trace exploration spec path: ./Deadlock_TTrace_1797836168.tla
+Finished in 00s at (2026-12-25 08:37:52)
+Trace exploration spec path: ./Deadlock_TTrace_1798187871.tla

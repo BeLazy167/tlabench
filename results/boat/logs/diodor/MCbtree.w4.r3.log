@@ -2,4 +2,4 @@ Computing initial states...
 Model checking completed. No error has been found.
 2820091 states generated, 374727 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 38.
-Finished in 01s at (2026-12-21 06:01:16)
+Finished in 01s at (2026-12-25 05:40:01)

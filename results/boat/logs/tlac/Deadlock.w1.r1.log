@@ -13,5 +13,5 @@ State 3:
 /\ owner = <<1, 2>>
 /\ pc = <<"one", "one">>
 
-8 states generated, 6 distinct states found, 48 states left on queue.
-Finished in 0.00s (16145 distinct states/s, 1 threads)
+9 states generated, 6 distinct states found, 0 states left on queue.
+Finished in 0.00s (13762 distinct states/s, 1 threads)

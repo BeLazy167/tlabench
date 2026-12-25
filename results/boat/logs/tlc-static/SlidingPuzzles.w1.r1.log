@@ -1,15 +1,15 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 94 and seed 4654230720714248044 with 1 worker on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tlc-static/SlidingPuzzles/w1/spec/SlidingPuzzles.tla
-Parsing file /tmp/tlc-10292365321852930842/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-10292365321852930842/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-10292365321852930842/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-10292365321852930842/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-10292365321852930842/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-10292365321852930842/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-10292365321852930842/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Running breadth-first search Model-Checking with fp 87 and seed 4731690466417307430 with 1 worker on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/SlidingPuzzles/w1/spec/SlidingPuzzles.tla
+Parsing file /tmp/tlc-5117884171449805445/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-5117884171449805445/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-5117884171449805445/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-5117884171449805445/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-5117884171449805445/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-5117884171449805445/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-5117884171449805445/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -21,9 +21,9 @@ Semantic processing of module SlidingPuzzles
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module SlidingPuzzles
-Starting... (2026-12-21 04:30:58)
+Starting... (2026-12-25 08:08:52)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:30:58.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:08:52.
 Error: Invariant KlotskiGoal is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -1432,5 +1432,5 @@ board = { {<<0, 2>>},
 
 81561 states generated, 24005 distinct states found, 74 states left on queue.
 The depth of the complete state graph search is 117.
-Finished in 02s at (2026-12-21 04:31:00)
-Trace exploration spec path: ./SlidingPuzzles_TTrace_1797827458.tla
+Finished in 02s at (2026-12-25 08:08:54)
+Trace exploration spec path: ./SlidingPuzzles_TTrace_1798186132.tla

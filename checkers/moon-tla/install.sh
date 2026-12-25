@@ -5,7 +5,7 @@
 # without that script's edits to the shell profile.
 set -euo pipefail
 : "${TOOLS:?}"
-COMMIT=dfc8abd117ef577375561f48db7dea4f74b5ad6e
+COMMIT=cb965df024fda6908b821f7baa9d67d9070dfc7f
 MOON_VER='1.0.0-rc2+ca74ebe6d'
 MOON_SHA=bfc70b6806cc3f4bee8a15ef5ead4b74f152982801168cee663de4cc77d2d4ca   # published .sha256
 CORE_SHA=34512ac4ba2847b4c372424dd068baf82a862a7c103bedac259f5b977cff8b64   # none published; hashed on first download
@@ -50,4 +50,4 @@ if [ ! -x bin/moon-tla ]; then
   mkdir -p bin
   cp "$(find src/_build/native/release/build/cmd/main -maxdepth 1 -type f -perm -u+x -name 'main*' | head -1)" bin/moon-tla
 fi
-echo "moon-tla 0.8.0 main@$COMMIT, MoonBit $MOON_VER ($(moonc -v 2>&1 | head -1))" > VERSION
+echo "moon-tla 0.9.0 main@$COMMIT, MoonBit $MOON_VER ($(moonc -v 2>&1 | head -1))" > VERSION

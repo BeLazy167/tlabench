@@ -1,7 +1,7 @@
 id = "tlc-rs"
 name = "tlc-rs"
 repo = "https://github.com/samuraisatoshi/tlc-rs"
-pinned = "v0.4.0 (4ecfbb8)"
+pinned = "v0.6.0 (425052a)"
 language = "Rust"
 engine = "interpreter"
 workers = true

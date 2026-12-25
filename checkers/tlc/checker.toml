@@ -1,7 +1,7 @@
 id = "tlc"
 name = "TLC"
 repo = "https://github.com/tlaplus/tlaplus"
-pinned = "v1.8.0 (tla2tools.jar), Temurin JDK 25.0.5.1+2"
+pinned = "v1.8.0, build 2026.12.24.191811 (a121004), Temurin JDK 25.0.5.1+2"
 language = "Java"
 engine = "interpreter"
 workers = true

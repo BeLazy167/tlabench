@@ -1,5 +1,5 @@
 tla-mc: MCCheckpointCoordination (11 variables, 5 symmetry permutations), 1 workers, generated engine; loaded in 0.002s
-tla-mc: the seen set holds 180584448 fingerprints in memory (1837 MB of tables), then its shards spill to the metadir
+tla-mc: the seen set holds 182452224 fingerprints in memory (1856 MB of tables), then its shards spill to the metadir
 State 1:
 /\ IsNodeUp = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
@@ -157,4 +157,4 @@ State 12:
 /\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
 
 Error: Invariant SafetyInvariant is violated.
-1253776 states generated, 88152 distinct states found. Depth 11. Checked in 2.997s (29417 distinct/s).
+1253776 states generated, 88152 distinct states found. Depth 11. Checked in 3.109s (28356 distinct/s).

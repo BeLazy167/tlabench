@@ -1,15 +1,15 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 130 and seed 7212984156706104525 with 4 workers on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z04/work/tlc-static/GameOfLife/w4/spec/GameOfLife.tla
-Parsing file /tmp/tlc-14068229861263793034/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-14068229861263793034/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-14068229861263793034/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-14068229861263793034/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-14068229861263793034/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-14068229861263793034/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-14068229861263793034/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Running breadth-first search Model-Checking with fp 98 and seed -1037794724971791416 with 4 workers on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/GameOfLife/w4/spec/GameOfLife.tla
+Parsing file /tmp/tlc-15154811799978277248/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-15154811799978277248/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-15154811799978277248/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-15154811799978277248/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-15154811799978277248/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-15154811799978277248/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-15154811799978277248/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -21,7 +21,7 @@ Semantic processing of module GameOfLife
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module GameOfLife
-Starting... (2026-12-21 05:56:00)
+Starting... (2026-12-25 03:39:23)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
@@ -38,14 +38,14 @@ Computed 4096 initial states...
 Computed 8192 initial states...
 Computed 16384 initial states...
 Computed 32768 initial states...
-Finished computing initial states: 65536 distinct states generated at 2026-12-21 05:56:00.
-Progress(1) at 2026-12-21 05:56:03: 82,622 states generated (82,622 s/min), 65,536 distinct states found (65,536 ds/min), 48,446 states left on queue.
+Finished computing initial states: 65536 distinct states generated at 2026-12-25 03:39:23.
+Progress(1) at 2026-12-25 03:39:26: 81,583 states generated (81,583 s/min), 65,536 distinct states found (65,536 ds/min), 49,484 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 2.3E-10
-  based on the actual fingerprints:  val = 1.8E-14
+  based on the actual fingerprints:  val = 6.4E-14
 131072 states generated, 65536 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
 The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
-Finished in 11s at (2026-12-21 05:56:11)
+Finished in 12s at (2026-12-25 03:39:36)

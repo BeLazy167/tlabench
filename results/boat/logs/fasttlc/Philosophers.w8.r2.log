@@ -1,10 +1,10 @@
 TLC2 Version 2.19 of 08 August 2024 (fasttlc 0.7.0)
 Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory (fasttlc 0.7.0, Rust, HashFPSet, MemStateQueue).
-Parsing file /bench/results/z06/work/fasttlc/Philosophers/w8/spec/Philosophers.tla
+Parsing file /bench/results/part/r/work/fasttlc/Philosophers/w8/spec/Philosophers.tla
 Semantic processing of module Philosophers
-Starting... (2026-12-21 04:42:28)
+Starting... (2026-12-25 08:27:16)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:42:28.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:27:16.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -12,4 +12,4 @@ Model checking completed. No error has been found.
 524551 states generated, 128889 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 51.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).
-Finished in 00s at (2026-12-21 04:42:28)
+Finished in 00s at (2026-12-25 08:27:16)

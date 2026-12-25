@@ -1,4 +1,4 @@
-IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+IronTLA 1.3.1 (TLC2 Version 2.19 compatible)
 Parsing file MCCheckpointCoordination.tla
 Parsing file CheckpointCoordination.tla
 Computing initial states...
@@ -161,5 +161,5 @@ State 12: <ProcessReplicatedRequest line 391, col 1 to line 415, col 71 of modul
 /\ TimeoutCounter = 1
 /\ LatestCheckpoint = [counter |-> 1, log |-> <<NoNode, NoNode, NoNode>>]
 
-825472 states generated, 60592 distinct states found, 3114 states left on queue.
-The depth of the complete state graph search is 12.
+1215102 states generated, 83800 distinct states found, 26292 states left on queue.
+The depth of the complete state graph search is 13.

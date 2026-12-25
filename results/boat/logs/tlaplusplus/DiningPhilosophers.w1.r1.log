@@ -4,7 +4,7 @@ For best performance with large fingerprint stores, consider:
 Warning: Could not evaluate ASSUME 'NIsPosNat == N \in Nat \ {0}': unexpected trailing tokens in expr: NIsPosNat == N
 Warning: Could not evaluate ASSUME 'ForksDistinct == \A p \in P : RightFork(p) \in P /\ RightFork(p) # LeftFork(p)': unexpected trailing tokens in expr: ForksDistinct == \A p
 Warning: Could not evaluate ASSUME 'ForksCovered == {RightFork(p) : p \in P} = P': unexpected trailing tokens in expr: ForksCovered == {RightFork(p) : p \in P}
-Starting... (2026-12-21 03:40:10)
+Starting... (2026-12-25 08:44:12)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -14,10 +14,10 @@ Worker distribution across NUMA nodes:
   Node 0: 1 workers (IDs: [0])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 03:40:11.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:44:12.
 Exit checkpoint written and validated [keeping last 5]
 174 states generated, 58 distinct states found, 0 states left on queue.
-Finished in 01s at (2026-12-21 03:40:12)
+Finished in 01s at (2026-12-25 08:44:13)
 Checking 2 temporal properties...
 violation=false
 

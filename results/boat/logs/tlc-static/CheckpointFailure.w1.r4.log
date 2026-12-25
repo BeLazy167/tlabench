@@ -1,16 +1,16 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 65 and seed -8891877059569207470 with 1 worker on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tlc-static/CheckpointFailure/w1/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/tlc-static/CheckpointFailure/w1/spec/CheckpointCoordination.tla
-Parsing file /tmp/tlc-1755806109094998839/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-1755806109094998839/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-1755806109094998839/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-1755806109094998839/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-1755806109094998839/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-1755806109094998839/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-1755806109094998839/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Running breadth-first search Model-Checking with fp 94 and seed 863005820119975015 with 1 worker on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/CheckpointFailure/w1/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/tlc-static/CheckpointFailure/w1/spec/CheckpointCoordination.tla
+Parsing file /tmp/tlc-16018993458350537250/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-16018993458350537250/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-16018993458350537250/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-16018993458350537250/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-16018993458350537250/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-16018993458350537250/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-16018993458350537250/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -24,10 +24,10 @@ Linting of module CheckpointCoordination
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCCheckpointCoordination
-Starting... (2026-12-21 07:05:31)
+Starting... (2026-12-25 06:57:13)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:05:31.
-Progress(9) at 2026-12-21 07:05:34: 145,154 states generated (145,154 s/min), 12,793 distinct states found (12,793 ds/min), 7,421 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:57:13.
+Progress(10) at 2026-12-25 06:57:16: 163,599 states generated (163,599 s/min), 14,062 distinct states found (14,062 ds/min), 7,975 states left on queue.
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -322,5 +322,5 @@ State 12: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 
 1302999 states generated, 88152 distinct states found, 39290 states left on queue.
 The depth of the complete state graph search is 12.
-Finished in 23s at (2026-12-21 07:05:54)
-Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1797836731.tla
+Finished in 23s at (2026-12-25 06:57:36)
+Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1798181833.tla

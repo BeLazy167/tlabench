@@ -1,4 +1,4 @@
-tla-mc: PaxosCommit (3 variables, 0 symmetry permutations), 8 workers, generated engine; loaded in 0.001s
-tla-mc: the seen set holds 180387840 fingerprints in memory (1835 MB of tables), then its shards spill to the metadir
+tla-mc: PaxosCommit (3 variables, 0 symmetry permutations), 8 workers, generated engine; loaded in 0.002s
+tla-mc: the seen set holds 183140352 fingerprints in memory (1863 MB of tables), then its shards spill to the metadir
 Model checking completed. No error has been found.
-15242979 states generated, 1321761 distinct states found. Depth 28. Checked in 2.725s (485018 distinct/s).
+15242979 states generated, 1321761 distinct states found. Depth 28. Checked in 3.848s (343494 distinct/s).

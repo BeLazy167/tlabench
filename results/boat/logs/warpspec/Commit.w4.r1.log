@@ -3,14 +3,14 @@ warpspec: interpreter promoted: the compiled model was ready first
 warpspec 0.4.0: checking Commit.tla with Commit.cfg on the CPU (4 threads) with the Cranelift JIT
 fingerprint table grown to 2^13 slots (64 KiB) at depth 6 with 2676 states
 fingerprint table grown to 2^14 slots (128 KiB) at depth 7 with 7289 states
-fingerprint table grown to 2^15 slots (256 KiB) at depth 7 with 15628 states
+fingerprint table grown to 2^15 slots (256 KiB) at depth 7 with 15695 states
 fingerprint table grown to 2^16 slots (512 KiB) at depth 8 with 17111 states
 fingerprint table grown to 2^17 slots (1 MiB) at depth 9 with 34914 states
-fingerprint table grown to 2^18 slots (2 MiB) at depth 10 with 68845 states
-fingerprint table grown to 2^19 slots (4 MiB) at depth 11 with 133216 states
-fingerprint table grown to 2^20 slots (8 MiB) at depth 15 with 263981 states
+fingerprint table grown to 2^18 slots (2 MiB) at depth 10 with 74350 states
+fingerprint table grown to 2^19 slots (4 MiB) at depth 11 with 135356 states
+fingerprint table grown to 2^20 slots (8 MiB) at depth 15 with 264200 states
 Model checking completed. No error has been found.
 2304538 states generated, 282251 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 23.
-Search took 0.07 s (31.7M states/s, 3.9M distinct states/s).
-Times: generate 0.05 s, compile 0.01 s, run 0.08 s, total 0.30 s.
+Search took 0.07 s (35.1M states/s, 4.3M distinct states/s).
+Times: generate 0.03 s, compile 0.01 s, run 0.07 s, total 0.25 s.

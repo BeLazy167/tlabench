@@ -1,6 +1,6 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 101 and seed 6823439419504044448 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 1946] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z04/work/tlc-rs/SlushSmall/w1/spec/Slush.tla
+Running breadth-first search Model-Checking with fp 20 and seed -1947981915098732911 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 519] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/SlushSmall/w1/spec/Slush.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/FiniteSets.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Sequences.tla
@@ -8,16 +8,16 @@ Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
 Semantic processing of module Slush
-Starting... (2026-12-21 04:09:04)
+Starting... (2026-12-25 07:09:45)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:09:04.
-Progress(29) at 2026-12-21 04:09:07: 1.118.368 states generated (22.344.995 s/min), 201.997 distinct states found (4.035.884 ds/min), 13.582 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:09:45.
+Progress(35) at 2026-12-25 07:09:48: 1.491.181 states generated (29.813.662 s/min), 258.757 distinct states found (5.173.395 ds/min), 6.854 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 2.0E-8
-  based on the actual fingerprints:  val = 4.1E-9
+  based on the actual fingerprints:  val = 3.0E-8
 1621541 states generated, 274678 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 43.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 2).
-Finished in 04s at (2026-12-21 04:09:08)
+Finished in 03s at (2026-12-25 07:09:48)

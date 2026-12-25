@@ -1,4 +1,4 @@
-dive check MCBinarySearch.tla: profile dive, store fingerprint (fp 0), seed -7528443152267231467, 1 worker(s) requested, 1 used
+dive check MCBinarySearch.tla: profile dive, store fingerprint (fp 0), seed 4891568858615855832, 1 worker(s) requested, 1 used
 Complete final temporal analysis: no error has been found.
 Deterministic liveness: 0 prefix checks, final check true, exhausted true.
 34383 states generated, 27953 distinct states, depth 6.

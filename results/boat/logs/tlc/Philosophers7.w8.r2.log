@@ -1,13 +1,13 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 85 and seed -8507327641474483556 with 8 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 11333] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z01/work/tlc/Philosophers7/w8/spec/Philosophers.tla
-Parsing file /tmp/tlc-1025004125372492602/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-1025004125372492602/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-1025004125372492602/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-1025004125372492602/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-1025004125372492602/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-1025004125372492602/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-1025004125372492602/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 88 and seed -779825060984880408 with 8 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 14178] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/Philosophers7/w8/spec/Philosophers.tla
+Parsing file /tmp/tlc-836733434244873472/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-836733434244873472/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-836733434244873472/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-836733434244873472/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-836733434244873472/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-836733434244873472/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-836733434244873472/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -19,16 +19,16 @@ Semantic processing of module Philosophers
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module Philosophers
-Starting... (2026-12-21 06:20:32)
+Starting... (2026-12-25 00:19:01)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:20:32.
-Progress(22) at 2026-12-21 06:20:35: 6,205,052 states generated (6,205,052 s/min), 1,158,005 distinct states found (1,158,005 ds/min), 251,801 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 00:19:01.
+Progress(21) at 2026-12-25 00:19:04: 4,534,778 states generated (4,534,778 s/min), 858,783 distinct states found (858,783 ds/min), 202,816 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 5.2E-5
-  based on the actual fingerprints:  val = 1.5E-5
+  based on the actual fingerprints:  val = 3.9E-6
 81295747 states generated, 14267241 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 71.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).
-Finished in 48s at (2026-12-21 06:21:20)
+Finished in 50s at (2026-12-25 00:19:51)

@@ -2,7 +2,7 @@ Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
 Warning: Could not evaluate ASSUME 'HostMappingType ==': unexpected trailing tokens in expr: HostMappingType ==
-Starting... (2026-12-21 04:49:59)
+Starting... (2026-12-25 07:26:11)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -12,10 +12,10 @@ Worker distribution across NUMA nodes:
   Node 0: 1 workers (IDs: [0])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:49:59.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:26:14.
 Exit checkpoint written and validated [keeping last 5]
 1 states generated, 1 distinct states found, 0 states left on queue.
-Finished in 01s at (2026-12-21 04:50:00)
+Finished in 01s at (2026-12-25 07:26:15)
 violation=true (1 violations found)
 
 --- Violation 1 ---

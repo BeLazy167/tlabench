@@ -1,7 +1,7 @@
 id = "statehound"
 name = "Statehound"
 repo = "https://github.com/allthingssecurity/statehound"
-pinned = "v0.4.1 (3d6aa0c), source build; engine everystate 28fd7c5 (0.4.1) + statehound patches"
+pinned = "v0.4.2 (ace09df), source build; engine everystate 28fd7c5 (0.4.1) + statehound patches"
 language = "Rust"
 engine = "interpreter"
 workers = true
@@ -9,7 +9,7 @@ workers = true
 # workers, plus guided hunters (1 with 1 worker, 2 with more) that can only end a run early with a real
 # violation. That is the product's default and stays on. The contract has no field for environment
 # variables, so `env` sets two and then execs statehound in place:
-#   STATEHOUND_EVERYSTATE  the engine this adapter built (the default is any `everystate` on PATH)
+#   STATEHOUND_EVERYSTATE  the engine this adapter built (the default is the `everystate` beside statehound, then PATH)
 #   STATEHOUND_CACHE=off   statehound otherwise replays a stored result from ~/.cache/statehound for an
 #                          identical check, and every round of a cell runs in the same folder
 run = ["/usr/bin/env", "STATEHOUND_CACHE=off", "STATEHOUND_EVERYSTATE={tools}/bin/everystate",

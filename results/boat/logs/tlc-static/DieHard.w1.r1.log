@@ -1,15 +1,15 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 70 and seed -5588619145091079317 with 1 worker on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z04/work/tlc-static/DieHard/w1/spec/DieHard.tla
-Parsing file /tmp/tlc-1444009310265279841/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-1444009310265279841/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-1444009310265279841/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-1444009310265279841/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-1444009310265279841/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-1444009310265279841/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-1444009310265279841/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Running breadth-first search Model-Checking with fp 121 and seed -5927858864654264948 with 1 worker on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/DieHard/w1/spec/DieHard.tla
+Parsing file /tmp/tlc-14018342787580320958/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-14018342787580320958/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-14018342787580320958/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-14018342787580320958/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-14018342787580320958/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-14018342787580320958/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-14018342787580320958/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -21,9 +21,9 @@ Semantic processing of module DieHard
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module DieHard
-Starting... (2026-12-21 04:23:26)
+Starting... (2026-12-25 08:39:12)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:23:26.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:39:12.
 Error: Invariant NotSolved is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -56,5 +56,5 @@ State 7: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
 
 73 states generated, 14 distinct states found, 1 states left on queue.
 The depth of the complete state graph search is 7.
-Finished in 00s at (2026-12-21 04:23:26)
-Trace exploration spec path: ./DieHard_TTrace_1797827006.tla
+Finished in 00s at (2026-12-25 08:39:12)
+Trace exploration spec path: ./DieHard_TTrace_1798187952.tla

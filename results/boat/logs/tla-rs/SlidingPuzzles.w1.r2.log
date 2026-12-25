@@ -9,30 +9,30 @@ Checking spec: SlidingPuzzles.tla
   Exploring states...
   Progress: 10 states explored, queue: 9
   Progress: 100 states explored, queue: 23
-  1000 states explored | 7441/s | depth: 30 | queue: 69
-  2000 states explored | 7720/s | depth: 41 | queue: 208
-  3000 states explored | 7842/s | depth: 44 | queue: 378
-  4000 states explored | 7964/s | depth: 47 | queue: 411
-  5000 states explored | 8111/s | depth: 49 | queue: 442
-  6000 states explored | 8278/s | depth: 52 | queue: 553
-  7000 states explored | 8406/s | depth: 53 | queue: 576
-  8000 states explored | 8511/s | depth: 55 | queue: 652
-  9000 states explored | 8592/s | depth: 57 | queue: 753
-  10000 states explored | 8611/s | depth: 58 | queue: 744
-  11000 states explored | 8670/s | depth: 59 | queue: 713
-  12000 states explored | 8720/s | depth: 61 | queue: 615
-  13000 states explored | 8788/s | depth: 62 | queue: 490
-  14000 states explored | 8832/s | depth: 64 | queue: 479
-  15000 states explored | 8869/s | depth: 67 | queue: 409
-  16000 states explored | 8897/s | depth: 70 | queue: 274
-  17000 states explored | 8935/s | depth: 74 | queue: 131
-  18000 states explored | 8948/s | depth: 88 | queue: 105
-  19000 states explored | 8976/s | depth: 94 | queue: 227
-  20000 states explored | 8997/s | depth: 98 | queue: 298
-  21000 states explored | 9012/s | depth: 101 | queue: 347
-  22000 states explored | 9027/s | depth: 105 | queue: 223
-  23000 states explored | 9053/s | depth: 109 | queue: 175
-  24000 states explored | 9066/s | depth: 117 | queue: 72
+  1000 states explored | 8104/s | depth: 30 | queue: 69
+  2000 states explored | 7848/s | depth: 41 | queue: 208
+  3000 states explored | 7628/s | depth: 44 | queue: 378
+  4000 states explored | 7562/s | depth: 47 | queue: 411
+  5000 states explored | 7522/s | depth: 49 | queue: 442
+  6000 states explored | 7505/s | depth: 52 | queue: 553
+  7000 states explored | 7488/s | depth: 53 | queue: 576
+  8000 states explored | 7485/s | depth: 55 | queue: 652
+  9000 states explored | 7479/s | depth: 57 | queue: 753
+  10000 states explored | 7503/s | depth: 58 | queue: 744
+  11000 states explored | 7523/s | depth: 59 | queue: 713
+  12000 states explored | 7550/s | depth: 61 | queue: 615
+  13000 states explored | 7579/s | depth: 62 | queue: 490
+  14000 states explored | 7595/s | depth: 64 | queue: 479
+  15000 states explored | 7614/s | depth: 67 | queue: 409
+  16000 states explored | 7615/s | depth: 70 | queue: 274
+  17000 states explored | 7632/s | depth: 74 | queue: 131
+  18000 states explored | 7621/s | depth: 88 | queue: 105
+  19000 states explored | 7539/s | depth: 94 | queue: 227
+  20000 states explored | 7562/s | depth: 98 | queue: 298
+  21000 states explored | 7583/s | depth: 101 | queue: 347
+  22000 states explored | 7608/s | depth: 105 | queue: 223
+  23000 states explored | 7623/s | depth: 109 | queue: 175
+  24000 states explored | 7642/s | depth: 117 | queue: 72
 Invariant 1 (KlotskiGoal) violated!
 
 Counterexample trace (117 states):
@@ -623,4 +623,4 @@ State 116 of 116 [FINAL]
 
   States explored: 24005
   Transitions: 77957
-  Time: 2.648s
+  Time: 3.141s

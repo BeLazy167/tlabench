@@ -14,4 +14,4 @@ State 3:
 /\ pc = <<"one", "one">>
 
 9 states generated, 6 distinct states found, 0 states left on queue.
-Finished in 0.00s (7019 distinct states/s, 8 threads)
+Finished in 0.00s (8525 distinct states/s, 8 threads)

@@ -1,13 +1,13 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 65 and seed -3087337547799336387 with 8 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 24998] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlago/Commit/w8/spec/Commit.tla
-Parsing file /tmp/tlc-1864055086/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-1864055086/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-1864055086/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-1864055086/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-1864055086/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-1864055086/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-1864055086/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 72 and seed 2139539051927961283 with 8 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 8267] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/Commit/w8/spec/Commit.tla
+Parsing file /tmp/tlc-2703491336/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2703491336/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-2703491336/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-2703491336/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2703491336/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2703491336/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2703491336/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -17,18 +17,16 @@ Semantic processing of module TLCExt
 Semantic processing of module _TLCTrace
 Semantic processing of module Commit
 Linting of module Commit
-Starting... (2026-12-21 05:54:11)
+Starting... (2026-12-25 08:09:57)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:54:11.
-Progress(9) at 2026-12-21 05:54:14: 40,569 states generated (40,569 s/min), 10,183 distinct states found (10,183 ds/min), 6,144 states left on queue.
-Progress(13) at 2026-12-21 05:55:14: 940,499 states generated (899,930 s/min), 152,573 distinct states found (142,390 ds/min), 46,437 states left on queue.
-Progress(17) at 2026-12-21 05:56:14: 2,098,405 states generated (1,157,906 s/min), 270,128 distinct states found (117,555 ds/min), 16,297 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:09:57.
+Progress(10) at 2026-12-25 08:10:00: 94,761 states generated (94,761 s/min), 21,336 distinct states found (21,336 ds/min), 11,660 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 3.1E-8
-  based on the actual fingerprints:  val = 2.7E-9
+  based on the actual fingerprints:  val = 1.7E-9
 2304538 states generated, 282251 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 23.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 13 and the 95th percentile is 4).
-Finished in 02min 10s at (2026-12-21 05:56:22)
+Finished in 56s at (2026-12-25 08:10:54)

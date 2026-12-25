@@ -1,13 +1,13 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 128 and seed -6444057107242476394 with 1 worker on 8 cores with 3554MB heap and 64MB offheap memory [pid: 18309] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z04/work/tlc/DieHard/w1/spec/DieHard.tla
-Parsing file /tmp/tlc-8716258977410438998/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-8716258977410438998/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-8716258977410438998/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-8716258977410438998/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-8716258977410438998/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-8716258977410438998/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-8716258977410438998/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 79 and seed 5551120214378422171 with 1 worker on 8 cores with 3554MB heap and 64MB offheap memory [pid: 1918] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/DieHard/w1/spec/DieHard.tla
+Parsing file /tmp/tlc-3772892606016148493/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-3772892606016148493/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-3772892606016148493/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-3772892606016148493/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-3772892606016148493/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-3772892606016148493/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-3772892606016148493/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -19,9 +19,9 @@ Semantic processing of module DieHard
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module DieHard
-Starting... (2026-12-21 04:59:17)
+Starting... (2026-12-25 08:40:02)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:59:18.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:40:02.
 Error: Invariant NotSolved is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -54,5 +54,5 @@ State 7: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
 
 73 states generated, 14 distinct states found, 1 states left on queue.
 The depth of the complete state graph search is 7.
-Finished in 00s at (2026-12-21 04:59:18)
-Trace exploration spec path: ./DieHard_TTrace_1797829157.tla
+Finished in 00s at (2026-12-25 08:40:02)
+Trace exploration spec path: ./DieHard_TTrace_1798188002.tla

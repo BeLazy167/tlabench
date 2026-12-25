@@ -1,19 +1,19 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 35 and seed -5559726457642525974 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 13568] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z01/work/tlc-rs/Philosophers7/w4/spec/Philosophers.tla
+Running breadth-first search Model-Checking with fp 83 and seed 1836596674932981916 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 16999] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/Philosophers7/w4/spec/Philosophers.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module Philosophers
-Starting... (2026-12-21 07:05:02)
+Starting... (2026-12-25 01:06:02)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:05:02.
-Progress(25) at 2026-12-21 07:05:05: 11.373.487 states generated (226.789.351 s/min), 2.077.675 distinct states found (41.429.192 ds/min), 371.803 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 01:06:02.
+Progress(23) at 2026-12-25 01:06:05: 8.584.107 states generated (171.396.459 s/min), 1.581.240 distinct states found (31.572.159 ds/min), 308.008 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 5.2E-5
-  based on the actual fingerprints:  val = 2.2E-4
+  based on the actual fingerprints:  val = 3.0E-5
 81295747 states generated, 14267241 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 71.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).
-Finished in 25s at (2026-12-21 07:05:27)
+Finished in 27s at (2026-12-25 01:06:30)

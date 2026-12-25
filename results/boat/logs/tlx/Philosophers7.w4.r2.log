@@ -1,16 +1,17 @@
-tlx version 0.3.2
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 7993MB fingerprint memory [pid: 8207] (linux x86_64, tlx 0.3.2).
-Starting... (2026-12-21 06:12:07)
+tlx version 0.3.3
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 7993MB fingerprint memory [pid: 10803] (linux x86_64, tlx 0.3.3).
+Starting... (2026-12-25 00:05:24)
 Computing initial states...
-compile: pre-run: 0.01s, 2002 states (layout settled)
-compile: lowering and code generation: 0.01s
+compile: pre-run: 0.03s, 2003 states (layout settled)
+compile: lowering and code generation: 0.07s
 compile: layout: 2 words; 35/35 actions lowered, 35 fully typed; IR nodes 903 (0 boxed, 0 interpreter)
 compile: IR invariants: 2 lowered; IR nodes 176 (0 boxed, 0 interpreter)
 compile: IR action properties: 0 lowered; IR nodes 0 (0 boxed, 0 interpreter)
 compile: native code: 35/35 actions, 2/2 invariants, Init
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:12:07.
-compile: native code (JIT) ready after 0.007s (compile 0.007s)
-compile: native code (-O2) ready after 1.77s
+Finished computing initial states: 1 distinct state generated at 2026-12-25 00:05:24.
+Progress(41) at 2026-12-25 00:05:27: 64,784,281 states generated (64,784,281 s/min), 11,356,722 distinct states found (11,356,722 ds/min), 498,668 states left on queue.
+compile: native code (JIT) ready after 0.037s (compile 0.036s)
+compile: native code (-O2) ready after 2.00s
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -18,4 +19,4 @@ Model checking completed. No error has been found.
 81295747 states generated, 14267241 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 71.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 11 and the 95th percentile is 3).
-Finished in 02s at (2026-12-21 06:12:10)
+Finished in 03s at (2026-12-25 00:05:28)

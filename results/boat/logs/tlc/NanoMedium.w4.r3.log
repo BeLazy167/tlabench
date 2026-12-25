@@ -1,15 +1,15 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 84 and seed -4764915600548767197 with 4 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 15462] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z03/work/tlc/NanoMedium/w4/spec/MCNano.tla
-Parsing file /tmp/tlc-7558860050358424173/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-7558860050358424173/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-7558860050358424173/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /bench/results/z03/work/tlc/NanoMedium/w4/spec/Nano.tla
-Parsing file /tmp/tlc-7558860050358424173/Bags.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Bags.tla)
-Parsing file /tmp/tlc-7558860050358424173/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-7558860050358424173/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-7558860050358424173/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-7558860050358424173/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 58 and seed 4375402705231623736 with 4 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 4642] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/NanoMedium/w4/spec/MCNano.tla
+Parsing file /tmp/tlc-12491694259150793076/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-12491694259150793076/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-12491694259150793076/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /bench/results/part/r/work/tlc/NanoMedium/w4/spec/Nano.tla
+Parsing file /tmp/tlc-12491694259150793076/Bags.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Bags.tla)
+Parsing file /tmp/tlc-12491694259150793076/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-12491694259150793076/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-12491694259150793076/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-12491694259150793076/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -24,16 +24,16 @@ Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module Nano
 Linting of module MCNano
-Starting... (2026-12-21 05:31:34)
+Starting... (2026-12-25 08:07:33)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:31:34.
-Progress(11) at 2026-12-21 05:31:37: 994,035 states generated (994,035 s/min), 516,529 distinct states found (516,529 ds/min), 96,079 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:07:33.
+Progress(11) at 2026-12-25 08:07:36: 697,378 states generated (697,378 s/min), 395,273 distinct states found (395,273 ds/min), 136,026 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 1.7E-8
-  based on the actual fingerprints:  val = 2.5E-8
+  based on the actual fingerprints:  val = 1.1E-7
 1120079 states generated, 530587 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 11.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
-Finished in 03s at (2026-12-21 05:31:37)
+Finished in 04s at (2026-12-25 08:07:38)

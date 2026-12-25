@@ -1,13 +1,13 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 84 and seed 3415458586293893191 with 4 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 34797] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tla-ts/Commit/w4/spec/Commit.tla
-Parsing file /tmp/tlc-825416607891324050/_TLCTrace.tla
-Parsing file /tmp/tlc-825416607891324050/TLC.tla
-Parsing file /tmp/tlc-825416607891324050/TLCExt.tla
-Parsing file /tmp/tlc-825416607891324050/Sequences.tla
-Parsing file /tmp/tlc-825416607891324050/Naturals.tla
-Parsing file /tmp/tlc-825416607891324050/FiniteSets.tla
-Parsing file /tmp/tlc-825416607891324050/Integers.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 125 and seed -6945905327559310291 with 4 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 9883] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/Commit/w4/spec/Commit.tla
+Parsing file /bench/results/part/r/work/tla-ts/Commit/w4/tmp/tlc-15291475197588289703/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/Commit/w4/tmp/tlc-15291475197588289703/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/Commit/w4/tmp/tlc-15291475197588289703/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/Commit/w4/tmp/tlc-15291475197588289703/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/Commit/w4/tmp/tlc-15291475197588289703/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts/Commit/w4/tmp/tlc-15291475197588289703/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts/Commit/w4/tmp/tlc-15291475197588289703/Integers.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -19,15 +19,15 @@ Semantic processing of module Commit
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module Commit
-Starting... (2026-12-21 06:26:10)
+Starting... (2026-12-25 08:14:24)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:26:10.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:14:24.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 3.1E-8
-  based on the actual fingerprints:  val = 4.0E-8
+  based on the actual fingerprints:  val = 3.0E-9
 2304538 states generated, 282251 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 23.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile is 4).
-Finished in 00s at (2026-12-21 06:26:10)
+Finished in 00s at (2026-12-25 08:14:24)

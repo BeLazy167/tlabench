@@ -11,5 +11,5 @@ warpspec 0.4.0: checking CoffeeCan.tla with CoffeeCan1000Beans.cfg on the CPU (1
 Model checking completed. No error has been found.
 2000002 states generated, 501500 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
-Search took 0.71 s (2.8M states/s, 706.2K distinct states/s).
-Times: generate 1.96 s, compile 0.04 s, run 0.72 s, total 2.81 s.
+Search took 0.73 s (2.7M states/s, 687.2K distinct states/s).
+Times: generate 2.61 s, compile 0.04 s, run 0.75 s, total 3.88 s.

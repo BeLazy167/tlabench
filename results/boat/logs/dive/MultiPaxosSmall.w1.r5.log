@@ -1,4 +1,4 @@
-dive check MultiPaxos_MC.tla: profile dive, store fingerprint (fp 0), seed 4116247889279594196, 1 worker(s) requested, 1 used
+dive check MultiPaxos_MC.tla: profile dive, store fingerprint (fp 0), seed -1531108232361344733, 1 worker(s) requested, 1 used
 Model checking completed. No error has been found.
 736012 states generated, 343796 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.

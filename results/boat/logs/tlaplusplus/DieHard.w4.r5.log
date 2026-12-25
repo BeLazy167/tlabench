@@ -1,7 +1,7 @@
 Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
-Starting... (2026-12-21 06:51:58)
+Starting... (2026-12-25 08:43:01)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -11,33 +11,18 @@ Worker distribution across NUMA nodes:
   Node 0: 4 workers (IDs: [0, 1, 2, 3])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:51:58.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:43:01.
 Exit checkpoint written and validated [keeping last 5]
-Trace minimization: 8 -> 7 steps in 477.728µs (1 iter)
-Trace minimization: 7 -> 7 steps in 295.365µs (0 iters)
-85 states generated, 16 distinct states found, 0 states left on queue.
-Finished in 01s at (2026-12-21 06:51:59)
-violation=true (2 violations found)
+Trace minimization: 8 -> 7 steps in 469.791µs (1 iter)
+61 states generated, 11 distinct states found, 0 states left on queue.
+Finished in 01s at (2026-12-25 08:43:02)
+violation=true (1 violations found)
 
 --- Violation 1 ---
   message: invariant 'NotSolved' violated
   invariant variables: big
   noise variables (not referenced by invariant): small
   state: {"big": Int(4), "small": Int(0)}
-  trace (7 steps):
-    step 0: {"big": Int(0), "small": Int(0)}
-    step 1: {"big": Int(5), "small": Int(0)}
-    step 2: {"big": Int(2), "small": Int(3)}
-    step 3: {"big": Int(2), "small": Int(0)}
-    step 4: {"big": Int(0), "small": Int(2)}
-    step 5: {"big": Int(5), "small": Int(2)}
-    step 6: {"big": Int(4), "small": Int(3)}
-
---- Violation 2 ---
-  message: invariant 'NotSolved' violated
-  invariant variables: big
-  noise variables (not referenced by invariant): small
-  state: {"big": Int(4), "small": Int(3)}
   trace (7 steps):
     step 0: {"big": Int(0), "small": Int(0)}
     step 1: {"big": Int(5), "small": Int(0)}

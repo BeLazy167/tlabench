@@ -1,7 +1,7 @@
 TLC2 Version 2026.11.19.180144 (rev: bc1b506)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 5461MB heap and 64MB offheap memory [pid: 40230] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 5461MB heap and 64MB offheap memory [pid: 17134] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
 Starting SANY...
-Parsing file /bench/results/z04/work/taehoon-tla-rs/SlushSmall/w1/spec/Slush.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/SlushSmall/w1/spec/Slush.tla
 Parsing file <standard-modules>/Naturals.tla
 Parsing file <standard-modules>/FiniteSets.tla
 Parsing file <standard-modules>/Sequences.tla
@@ -11,15 +11,15 @@ Semantic processing of module FiniteSets
 Semantic processing of module Slush
 Linting of module Slush
 SANY finished.
-Starting... (2026-12-21 06:43:24)
+Starting... (2026-12-25 07:56:14)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:43:24.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:56:14.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 0.0
-Progress(43) at 2026-12-21 06:43:26: 1621541 states generated, 274678 distinct states found, 0 states left on queue.
+Progress(43) at 2026-12-25 07:56:16: 1621541 states generated, 274678 distinct states found, 0 states left on queue.
 1621541 states generated, 274678 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 43.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 2).
-Finished in 2198ms at (2026-12-21 06:43:26)
+Finished in 2235ms at (2026-12-25 07:56:16)

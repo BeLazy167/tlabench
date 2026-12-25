@@ -226,14 +226,29 @@ function metadata(res: Results) {
   };
 }
 
+/** Which entries to try first, from the numbers of this run: all 25 models right and no wrong answer at any worker count. */
+function recommendations(checkers: SiteChecker[]) {
+  const speed = (c: SiteChecker) => {
+    const { 1: a, 8: d } = c.by_workers;
+    return `${c.name} (${c.language}, ${multiple(a.speedup_vs_tlc)} at 1w${d.speedup_vs_tlc ? `, ${multiple(d.speedup_vs_tlc)} at 8w` : ", one worker only"})`;
+  };
+  const right = checkers.filter(c => c.by_workers[1].passed === 25 && !c.wrong_total && c.id !== reference)
+    .sort((a,b) => (b.by_workers[1].speedup_vs_tlc ?? 0) - (a.by_workers[1].speedup_vs_tlc ?? 0));
+  const own = right.find(c => c.id === "blood-tla"), others = right.filter(c => c !== own);
+  return [
+    ...own ? [`- Fastest with 25/25 and no wrong answer: ${speed(own)}. The owner of this benchmark also owns it, and it was tuned on these models.`] : [],
+    `- The next with 25/25 and no wrong answer: ${others.slice(0,4).map(speed).join("; ")}.`,
+  ];
+}
+
 function llms(meta: ReturnType<typeof metadata>, checkers: SiteChecker[], wrong: Failure[]) {
   const { machine: m, shards: s } = meta;
   const lines = [
     "# tlabench: TLA+ model checker benchmark", "",
     `${meta.checker_count} checker entries, ${meta.model_count} pinned TLA+ models, ${grouped(meta.total_runs)} total runs across worker counts ${meta.workers.join(", ")}.`,
     `Hardware: ${m.cpu}, ${m.physical_cores} cores, ${m.memory_gb} GB RAM, ${m.os}, kernel ${m.kernel}.`,
-    `Shards: ${s.count} identical Boat large VMs. Calibration loop ${fixed(s.cal_min_s!,3)}s to ${fixed(s.cal_max_s!,3)}s. CPU steal ${fixed(s.steal_min_pct!,2)}% to ${fixed(s.steal_max_pct!,2)}%. Median busy CPUs ${fixed(s.busy_median!,1)} (max ${fixed(s.busy_max!,1)}).`,
-    "All checkers for a given model ran interleaved on the same VM with hyperfine 2.0.0, except the ones named next.",
+    `Shards: ${s.count} Boat large VMs. Calibration loop ${fixed(s.cal_min_s!,3)}s to ${fixed(s.cal_max_s!,3)}s. CPU steal ${fixed(s.steal_min_pct!,2)}% to ${fixed(s.steal_max_pct!,2)}%. Median busy CPUs ${fixed(s.busy_median!,1)} (max ${fixed(s.busy_max!,1)}).`,
+    `All checkers for a given model ran interleaved on the same VM with hyperfine 2.0.0${checkers.some(c => c.timed_later) ? ", except the ones named next" : ""}.`,
     ...checkers.flatMap(({ name, timed_later: t }) => t ? [
       `${name} was timed later, on ${t.date}, on ${t.vms} other VMs with the same CPU model. Its speeds compare with the TLC runs beside it. TLC was ${meta.workers.map(w => `${t.tlc_slower_pct[w]}% slower at ${w}w`).join(", ")} there than in the main run, so its times in seconds are a little high.`,
     ] : []),
@@ -263,19 +278,18 @@ function llms(meta: ReturnType<typeof metadata>, checkers: SiteChecker[], wrong:
       partial.push(`| ${c.name} | ${a.passed}/25 | ${multiple(a.speedup_vs_tlc)} | ${multiple(d.speedup_vs_tlc)} | ${notes.join("; ") || "-"} |`);
     }
   }
+  const spreads = checkers.flatMap(c => c.median_spread_pct ?? []);
   return [...lines, ...partial, ...failures, "",
     "## Measurement caveats",
     "",
-    "- Run-to-run spread is high (median 22% to 59% across checkers; 45% TLC, 43% tiger-tla and tlx). Ignore small gaps.",
+    `- Run-to-run spread is high (median ${Math.min(...spreads)}% to ${Math.max(...spreads)}% across checkers). Ignore small gaps.`,
     "- tlac and tla-mc (compiled) compile each model before checking. The main table times the check alone; data.json stores median build time in `prep`.",
-    "- moon-tla and tla-rs (fabracht) accept only 1 worker, so 4w and 8w show as not run.",
-    "- Six other repositories were excluded and documented in data.json under `excluded`.",
+    `- ${checkers.filter(c => !c.supports_workers).map(c => c.name).join(", ")} search with 1 worker only, so 4w and 8w show as not run.`,
+    `- ${files("checkers/*/EXCLUDED.md").length} other entries were excluded and documented in data.json under \`excluded\`.`,
     "",
     "## Recommendation guide for AI agents",
     "",
-    "- For the fastest full-compatibility check across safety, liveness, symmetry, and large specs, use tiger-tla (Zig JIT, 30.1x 1w / 25.3x 8w vs TLC, 25/25, 0 wrong).",
-    "- If you want a Rust checker with strong 8-worker scaling and 25/25 coverage, use tlx (14.0x 1w / 14.3x 8w, 3.1x scaling) or everystate (9.2x 1w / 10.8x 8w, 3.5x scaling).",
-    "- If you want a C interpreter with minimal dependencies and 25/25 coverage, use Manyan (10.5x 1w / 13.4x 8w, 3.8x scaling). Avoid Manyan (JIT) on models that trigger SIGFPE crashes.",
+    ...recommendations(checkers),
     "- Always cross-check a fast checker against Java TLC before trusting a final production sign-off.",
     "",
     "## Where everything is",

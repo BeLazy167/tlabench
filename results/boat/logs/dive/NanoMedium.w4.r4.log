@@ -1,4 +1,4 @@
-dive check MCNano.tla: profile dive, store fingerprint (fp 0), seed -5979649867182376166, 4 worker(s) requested, 4 used
+dive check MCNano.tla: profile dive, store fingerprint (fp 0), seed 4856960241309782427, 4 worker(s) requested, 4 used
 Model checking completed. No error has been found.
 1120079 states generated, 530587 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 11.

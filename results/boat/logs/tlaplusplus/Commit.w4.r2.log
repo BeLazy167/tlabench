@@ -1,7 +1,7 @@
 Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
-Starting... (2026-12-21 05:07:42)
+Starting... (2026-12-25 08:03:08)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -11,11 +11,11 @@ Worker distribution across NUMA nodes:
   Node 0: 4 workers (IDs: [0, 1, 2, 3])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:07:42.
-Progress(1) at 2026-12-21 05:07:52: 2,007,923 states generated (12,039,828 s/min), 260,457 distinct states found (1,561,741 ds/min), 17,431 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:03:09.
+Progress(1) at 2026-12-25 08:03:19: 2,014,290 states generated (12,082,960 s/min), 263,074 distinct states found (1,578,081 ds/min), 18,671 states left on queue.
 Exit checkpoint written and validated [keeping last 5]
 2,304,538 states generated, 282,251 distinct states found, 0 states left on queue.
-Finished in 12s at (2026-12-21 05:07:54)
+Finished in 12s at (2026-12-25 08:03:21)
 violation=false
 
 Model checking completed successfully!

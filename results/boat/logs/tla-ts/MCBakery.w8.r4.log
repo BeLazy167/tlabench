@@ -1,15 +1,15 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 54 and seed 3831418344767879940 with 8 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 36846] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z06/work/tla-ts/MCBakery/w8/spec/MCBakery.tla
-Parsing file /bench/results/z06/work/tla-ts/MCBakery/w8/spec/Bakery.tla
-Parsing file /tmp/tlc-11717746299241063714/_TLCTrace.tla
-Parsing file /tmp/tlc-11717746299241063714/Naturals.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 84 and seed -2575135030683424785 with 8 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 6754] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/MCBakery/w8/spec/MCBakery.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCBakery/w8/spec/Bakery.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCBakery/w8/tmp/tlc-4136607185355899748/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCBakery/w8/tmp/tlc-4136607185355899748/Naturals.tla
 Parsing file /bench/.tools/tla-ts/tla-library/TLAPS.tla
-Parsing file /tmp/tlc-11717746299241063714/TLC.tla
-Parsing file /tmp/tlc-11717746299241063714/TLCExt.tla
-Parsing file /tmp/tlc-11717746299241063714/Sequences.tla
-Parsing file /tmp/tlc-11717746299241063714/FiniteSets.tla
-Parsing file /tmp/tlc-11717746299241063714/Integers.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCBakery/w8/tmp/tlc-4136607185355899748/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCBakery/w8/tmp/tlc-4136607185355899748/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCBakery/w8/tmp/tlc-4136607185355899748/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCBakery/w8/tmp/tlc-4136607185355899748/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCBakery/w8/tmp/tlc-4136607185355899748/Integers.tla
 Semantic processing of module Naturals
 Semantic processing of module TLAPS
 Semantic processing of module Bakery
@@ -25,7 +25,7 @@ Linting of module Bakery
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCBakery
-Starting... (2026-12-21 06:09:36)
+Starting... (2026-12-25 04:30:01)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
@@ -46,13 +46,13 @@ Computed 65536 initial states...
 Computed 131072 initial states...
 Computed 262144 initial states...
 Computed 524288 initial states...
-Finished computing initial states: 655200 distinct states generated at 2026-12-21 06:09:37.
+Finished computing initial states: 655200 distinct states generated at 2026-12-25 04:30:02.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 9.8E-8
-  based on the actual fingerprints:  val = 4.6E-9
+  based on the actual fingerprints:  val = 1.4E-9
 3403584 states generated, 655200 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
 The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
-Finished in 01s at (2026-12-21 06:09:37)
+Finished in 01s at (2026-12-25 04:30:03)

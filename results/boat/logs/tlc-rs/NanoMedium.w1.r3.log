@@ -1,9 +1,9 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 23 and seed -1645139075792598987 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 15137] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z03/work/tlc-rs/NanoMedium/w1/spec/MCNano.tla
+Running breadth-first search Model-Checking with fp 38 and seed -2524498533189236197 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 4164] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/NanoMedium/w1/spec/MCNano.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/FiniteSets.tla
-Parsing file /bench/results/z03/work/tlc-rs/NanoMedium/w1/spec/Nano.tla
+Parsing file /bench/results/part/r/work/tlc-rs/NanoMedium/w1/spec/Nano.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Bags.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/TLC.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Sequences.tla
@@ -14,16 +14,16 @@ Semantic processing of module TLC
 Semantic processing of module Bags
 Semantic processing of module Nano
 Semantic processing of module MCNano
-Starting... (2026-12-21 05:29:48)
+Starting... (2026-12-25 08:03:48)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:29:48.
-Progress(8) at 2026-12-21 05:29:51: 178.909 states generated (3.546.243 s/min), 120.307 distinct states found (2.384.658 ds/min), 75.764 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:03:48.
+Progress(8) at 2026-12-25 08:03:51: 118.032 states generated (2.341.884 s/min), 81.658 distinct states found (1.620.178 ds/min), 55.035 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 1.7E-8
-  based on the actual fingerprints:  val = 6.5E-9
+  based on the actual fingerprints:  val = 1.1E-8
 1120079 states generated, 530587 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 11.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
-Finished in 15s at (2026-12-21 05:30:03)
+Finished in 23s at (2026-12-25 08:04:11)

@@ -1,7 +1,7 @@
 Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
-Starting... (2026-12-21 06:58:33)
+Starting... (2026-12-25 08:19:02)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -11,13 +11,14 @@ Worker distribution across NUMA nodes:
   Node 0: 1 workers (IDs: [0])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:58:34.
-Progress(1) at 2026-12-21 06:58:44: 713,341 states generated (4,278,988 s/min), 120,651 distinct states found (723,727 ds/min), 41,796 states left on queue.
-Progress(2) at 2026-12-21 06:58:54: 1,328,886 states generated (3,692,493 s/min), 196,704 distinct states found (456,222 ds/min), 43,067 states left on queue. ETA: queue growing
-Progress(3) at 2026-12-21 06:59:04: 1,912,883 states generated (3,503,287 s/min), 254,859 distinct states found (348,860 ds/min), 26,069 states left on queue. ETA: 15s
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:19:02.
+Progress(1) at 2026-12-25 08:19:12: 595,192 states generated (3,570,258 s/min), 100,969 distinct states found (605,662 ds/min), 35,823 states left on queue.
+Progress(2) at 2026-12-25 08:19:22: 1,155,360 states generated (3,360,304 s/min), 176,951 distinct states found (455,796 ds/min), 44,804 states left on queue. ETA: queue growing
+Progress(3) at 2026-12-25 08:19:32: 1,670,632 states generated (3,091,032 s/min), 232,621 distinct states found (333,955 ds/min), 35,468 states left on queue. ETA: 38s
+Progress(4) at 2026-12-25 08:19:42: 2,167,050 states generated (2,977,952 s/min), 274,523 distinct states found (251,365 ds/min), 10,996 states left on queue. ETA: 4s
 Exit checkpoint written and validated [keeping last 5]
 2,304,538 states generated, 282,251 distinct states found, 0 states left on queue.
-Finished in 38s at (2026-12-21 06:59:12)
+Finished in 43s at (2026-12-25 08:19:45)
 violation=false
 
 Model checking completed successfully!

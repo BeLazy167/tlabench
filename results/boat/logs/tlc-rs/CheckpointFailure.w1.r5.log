@@ -1,7 +1,7 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 58 and seed 2899424924476225088 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 77717] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z07/work/tlc-rs/CheckpointFailure/w1/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/tlc-rs/CheckpointFailure/w1/spec/CheckpointCoordination.tla
+Running breadth-first search Model-Checking with fp 118 and seed -1563372358942833431 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 9791] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/CheckpointFailure/w1/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/tlc-rs/CheckpointFailure/w1/spec/CheckpointCoordination.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/FiniteSets.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/TLC.tla
@@ -12,10 +12,10 @@ Semantic processing of module FiniteSets
 Semantic processing of module CheckpointCoordination
 Semantic processing of module TLC
 Semantic processing of module MCCheckpointCoordination
-Starting... (2026-12-21 07:42:07)
+Starting... (2026-12-25 07:16:31)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:42:07.
-Progress(11) at 2026-12-21 07:42:10: 371.125 states generated (7.375.766 s/min), 29.134 distinct states found (578.993 ds/min), 15.311 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:16:31.
+Progress(11) at 2026-12-25 07:16:34: 478.072 states generated (9.441.823 s/min), 36.940 distinct states found (729.539 ds/min), 19.021 states left on queue.
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -311,4 +311,4 @@ State 12: <ProcessReplicatedRequest line 394, col 3 to line 415, col 71 of modul
 1302999 states generated, 88152 distinct states found, 39290 states left on queue.
 The depth of the complete state graph search is 12.
 The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 10 and the 95th percentile is 5).
-Finished in 09s at (2026-12-21 07:42:17)
+Finished in 07s at (2026-12-25 07:16:39)

@@ -1,4 +1,4 @@
-manyan version 0.31.1
+manyan version 0.35.2
 Finished computing initial states: 1 distinct state generated.
 Error: Temporal properties AllExtending and InSync were violated.
 
@@ -23,4 +23,4 @@ Back to state 3: <Copy(n2) line 26, col 9 to line 32, col 96 of module Distribut
 
 271 states generated, 37 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 4.
-Trace exploration spec path: ./MCDistributedReplicatedLog_TTrace_1797827731.tla
+Trace exploration spec path: ./MCDistributedReplicatedLog_TTrace_1798188549.tla

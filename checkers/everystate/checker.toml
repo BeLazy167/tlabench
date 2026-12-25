@@ -1,7 +1,7 @@
 id = "everystate"
 name = "everystate"
 repo = "https://github.com/mattzcarey/everystate"
-pinned = "npm everystate@0.4.13"
+pinned = "npm everystate@0.4.14"
 language = "Rust"
 engine = "interpreter"
 workers = true

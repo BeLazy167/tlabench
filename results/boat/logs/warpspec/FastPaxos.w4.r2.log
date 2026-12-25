@@ -6,5 +6,5 @@ warpspec 0.4.0: checking FastPaxos.tla with FastPaxos.cfg on the CPU (4 threads)
 Model checking completed. No error has been found.
 320053 states generated, 25617 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 22.
-Search took 0.36 s (879.8K states/s, 70.4K distinct states/s).
-Times: generate 1.68 s, compile 0.11 s, run 0.37 s, total 2.21 s.
+Search took 0.31 s (1.0M states/s, 82.5K distinct states/s).
+Times: generate 1.54 s, compile 0.10 s, run 0.31 s, total 2.03 s.

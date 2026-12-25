@@ -1,13 +1,13 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 93 and seed -5911421252417155536 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 41521] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z06/work/tlago/Philosophers/w1/spec/Philosophers.tla
-Parsing file /tmp/tlc-1466418312/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-1466418312/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-1466418312/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-1466418312/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-1466418312/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-1466418312/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-1466418312/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 36 and seed -8953969066006828172 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 18417] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/Philosophers/w1/spec/Philosophers.tla
+Parsing file /tmp/tlc-3428784732/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-3428784732/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-3428784732/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-3428784732/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-3428784732/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-3428784732/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-3428784732/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -17,16 +17,16 @@ Semantic processing of module TLCExt
 Semantic processing of module _TLCTrace
 Semantic processing of module Philosophers
 Linting of module Philosophers
-Starting... (2026-12-21 06:24:30)
+Starting... (2026-12-25 08:32:44)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:24:30.
-Progress(19) at 2026-12-21 06:24:33: 127,526 states generated (127,526 s/min), 32,345 distinct states found (32,345 ds/min), 5,771 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:32:44.
+Progress(20) at 2026-12-25 08:32:47: 155,788 states generated (155,788 s/min), 38,947 distinct states found (38,947 ds/min), 5,908 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 2.8E-9
-  based on the actual fingerprints:  val = 2.2E-10
+  based on the actual fingerprints:  val = 5.8E-10
 524551 states generated, 128889 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 51.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 2).
-Finished in 14s at (2026-12-21 06:24:45)
+Finished in 11s at (2026-12-25 08:32:56)

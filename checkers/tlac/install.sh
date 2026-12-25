@@ -4,7 +4,7 @@
 # The repository has no releases, so this pins a commit.
 set -euo pipefail
 : "${TOOLS:?}" "${CACHE:?}"
-REV=4ebd0527ca4cc91d794c0b1e13857c1be9984769
+REV=7f6087fc3c6b3c27b5b7b5a08a59d46b236b377e
 JDK_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz'
 JDK_SHA=bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e
 SRC="$TOOLS/src"

@@ -1,4 +1,4 @@
-dive check MCbtree.tla: profile dive, store fingerprint (fp 0), seed 3814682376436142800, 1 worker(s) requested, 1 used
+dive check MCbtree.tla: profile dive, store fingerprint (fp 0), seed 8757585646558475394, 1 worker(s) requested, 1 used
 Model checking completed. No error has been found.
 2820091 states generated, 374727 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 38.

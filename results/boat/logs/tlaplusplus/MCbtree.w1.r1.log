@@ -5,7 +5,7 @@ Extracted 1 fairness constraints from specification
   WF_<<op>>(\E key \in Keys: GetReq(key)) - Weak fairness
 Warning: Could not evaluate ASSUME 'KeyDomainIsNonEmpty == MaxKey \in Nat \ {0}': unexpected trailing tokens in expr: KeyDomainIsNonEmpty == MaxKey
 Warning: Could not evaluate ASSUME 'NodeBoundIsNat == MaxNode \in Nat': unexpected trailing tokens in expr: NodeBoundIsNat == MaxNode
-Starting... (2026-12-21 03:58:54)
+Starting... (2026-12-25 04:56:36)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -15,11 +15,11 @@ Worker distribution across NUMA nodes:
   Node 0: 1 workers (IDs: [0])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 03:58:54.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 04:56:37.
 Exit checkpoint written and validated [keeping last 5]
-Trace minimization: 9 -> 9 steps in 355.669µs (0 iters)
+Trace minimization: 9 -> 9 steps in 336.302µs (0 iters)
 13,117 states generated, 3,909 distinct states found, 0 states left on queue.
-Finished in 02s at (2026-12-21 03:58:56)
+Finished in 02s at (2026-12-25 04:56:39)
 violation=true (1 violations found)
 
 --- Violation 1 ---

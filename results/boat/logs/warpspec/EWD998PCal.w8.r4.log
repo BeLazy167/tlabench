@@ -4,4 +4,4 @@ warpspec 0.4.0: checking EWD998PCal.tla with EWD998PCal.cfg on the CPU (1 thread
 Model checking completed. No error has been found.
 2808396 states generated, 321370 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 47.
-Search took 10.2 s (274.8K states/s, 31.4K distinct states/s).
+Search took 12.7 s (221.5K states/s, 25.3K distinct states/s).

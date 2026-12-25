@@ -3,4 +3,4 @@ warpspec 0.4.0: checking MCNano.tla with MCNanoMedium.cfg on the CPU (1 thread) 
 Model checking completed. No error has been found.
 1120079 states generated, 530587 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 11.
-Search took 9.34 s (120.0K states/s, 56.8K distinct states/s).
+Search took 11.3 s (99.6K states/s, 47.2K distinct states/s).

@@ -1,7 +1,7 @@
-tlx version 0.3.2
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 7993MB fingerprint memory [pid: 44544] (linux x86_64, tlx 0.3.2).
+tlx version 0.3.3
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 7993MB fingerprint memory [pid: 11562] (linux x86_64, tlx 0.3.3).
 Symmetry: Permutations(participants) is provable for safety checking and not declared; to use it, run without -tlc, or define Perms == Permutations(participants) and add "SYMMETRY Perms" to the cfg.
-Starting... (2026-12-21 06:50:16)
+Starting... (2026-12-25 08:37:42)
 Computing initial states...
 compile: pre-run: 0.01s, 2008 states (layout settled)
 compile: lowering and code generation: 0.01s
@@ -10,7 +10,7 @@ compile: IR invariants: 0 lowered; IR nodes 0 (0 boxed, 0 interpreter)
 compile: IR action properties: 0 lowered; IR nodes 0 (0 boxed, 0 interpreter)
 compile: native code: 29/29 actions, 0/0 invariants, Init
 compile: archive retention elided: every compiled layout slot is provably closed
-Finished computing initial states: 8 distinct states generated at 2026-12-21 06:50:16.
+Finished computing initial states: 8 distinct states generated at 2026-12-25 08:37:42.
 compile: native code (JIT) ready after 0.006s (compile 0.006s)
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
@@ -19,4 +19,4 @@ Model checking completed. No error has been found.
 218352 states generated, 54944 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 21.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 4).
-Finished in 00s at (2026-12-21 06:50:16)
+Finished in 00s at (2026-12-25 08:37:42)

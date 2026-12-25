@@ -3,7 +3,7 @@ For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
 Warning: Extended module 'TLAPS' not found at TLAPS.tla
 Warning: Could not evaluate ASSUME 'NAssumption == N \in Nat \ {0}': unexpected trailing tokens in expr: NAssumption == N
-Starting... (2026-12-21 05:41:46)
+Starting... (2026-12-25 07:15:54)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -13,13 +13,14 @@ Worker distribution across NUMA nodes:
   Node 0: 1 workers (IDs: [0])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 8 distinct states generated at 2026-12-21 05:41:47.
-Progress(1) at 2026-12-21 05:41:57: 757,739 states generated (4,545,299 s/min), 111,744 distinct states found (670,296 ds/min), 25,900 states left on queue.
-Progress(2) at 2026-12-21 05:42:07: 1,512,268 states generated (4,526,422 s/min), 197,288 distinct states found (513,178 ds/min), 24,579 states left on queue. ETA: 3.1m
-Progress(3) at 2026-12-21 05:42:17: 2,257,109 states generated (4,468,341 s/min), 269,052 distinct states found (430,516 ds/min), 8,866 states left on queue. ETA: 6s
+Finished computing initial states: 8 distinct states generated at 2026-12-25 07:15:54.
+Progress(1) at 2026-12-25 07:16:04: 581,389 states generated (3,487,557 s/min), 89,090 distinct states found (534,421 ds/min), 23,031 states left on queue.
+Progress(2) at 2026-12-25 07:16:14: 1,174,555 states generated (3,558,338 s/min), 160,345 distinct states found (427,451 ds/min), 26,525 states left on queue. ETA: queue growing
+Progress(3) at 2026-12-25 07:16:24: 1,783,891 states generated (3,655,374 s/min), 224,066 distinct states found (382,258 ds/min), 19,773 states left on queue. ETA: 29s
+Progress(4) at 2026-12-25 07:16:34: 2,380,056 states generated (3,576,329 s/min), 281,388 distinct states found (343,868 ds/min), 7,100 states left on queue. ETA: 6s
 Exit checkpoint written and validated [keeping last 5]
 2,808,396 states generated, 321,370 distinct states found, 0 states left on queue.
-Finished in 38s at (2026-12-21 05:42:25)
+Finished in 47s at (2026-12-25 07:16:41)
 violation=false
 
 Model checking completed successfully!

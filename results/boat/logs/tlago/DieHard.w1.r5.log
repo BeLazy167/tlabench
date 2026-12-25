@@ -1,13 +1,13 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 69 and seed 7924659515446249815 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 47088] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z04/work/tlago/DieHard/w1/spec/DieHard.tla
-Parsing file /tmp/tlc-2489588805/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-2489588805/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-2489588805/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-2489588805/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-2489588805/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-2489588805/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-2489588805/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 14 and seed -8644977140491965544 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 6460] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/DieHard/w1/spec/DieHard.tla
+Parsing file /tmp/tlc-2083669786/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2083669786/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2083669786/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-2083669786/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-2083669786/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2083669786/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2083669786/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -17,9 +17,9 @@ Semantic processing of module TLCExt
 Semantic processing of module _TLCTrace
 Semantic processing of module DieHard
 Linting of module DieHard
-Starting... (2026-12-21 06:51:37)
+Starting... (2026-12-25 08:42:44)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:51:37.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:42:44.
 Error: Invariant NotSolved is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -52,5 +52,5 @@ State 7: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
 
 73 states generated, 14 distinct states found, 1 states left on queue.
 The depth of the complete state graph search is 7.
-Finished in 00s at (2026-12-21 06:51:37)
-Trace exploration spec path: DieHard_TTrace_1797835897.tla
+Finished in 00s at (2026-12-25 08:42:44)
+Trace exploration spec path: DieHard_TTrace_1798188164.tla

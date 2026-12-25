@@ -1,16 +1,16 @@
-tlx version 0.3.2
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 7993MB fingerprint memory [pid: 12560] (linux x86_64, tlx 0.3.2).
+tlx version 0.3.3
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 7993MB fingerprint memory [pid: 3420] (linux x86_64, tlx 0.3.3).
 Symmetry: Permutations(Items) is provable for safety checking and not declared; to use it, run without -tlc, or define Perms == Permutations(Items) and add "SYMMETRY Perms" to the cfg.
-Starting... (2026-12-21 05:40:23)
+Starting... (2026-12-25 08:35:22)
 Computing initial states...
-compile: pre-run: 0.01s, 4282 states (layout settled)
-compile: lowering and code generation: 0.01s
+compile: pre-run: 0.01s, 3481 states (layout settled)
+compile: lowering and code generation: 0.00s
 compile: layout: 4 words; 4/4 actions lowered, 4 fully typed; IR nodes 35 (0 boxed, 0 interpreter)
 compile: IR invariants: 2 lowered; IR nodes 31 (0 boxed, 0 interpreter)
 compile: IR action properties: 0 lowered; IR nodes 0 (0 boxed, 0 interpreter)
 compile: native code: 4/4 actions, 2/2 invariants, Init
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:40:23.
-compile: native code (JIT) ready after 0.007s (compile 0.007s)
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:35:22.
+compile: native code (JIT) ready after 0.003s (compile 0.003s)
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -18,4 +18,4 @@ Model checking completed. No error has been found.
 87361 states generated, 44044 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 15.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 4).
-Finished in 00s at (2026-12-21 05:40:23)
+Finished in 00s at (2026-12-25 08:35:22)

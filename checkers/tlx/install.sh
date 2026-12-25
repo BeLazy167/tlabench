@@ -2,15 +2,16 @@
 # tlx: the release binary for Linux x86_64, checked against the SHA-256 the release publishes.
 set -euo pipefail
 : "${TOOLS:?}" "${CACHE:?}"
-VER=0.3.2
-COMMIT=e290dd5d597ce384d099fb4fd672c4fcc625f460
+VER=0.3.3
+COMMIT=0e81b1fed22ebb3efb277fe72e1ca76f694fde86
 URL="https://github.com/tlaplus-x/tlx/releases/download/v$VER/tlx-x86_64-unknown-linux-gnu-v$VER.tar.gz"
-SHA=2dac7fc24e8ce379fee0af5caedb6fd5133dfa0b51aeb3b09f7a411cfa7d7e0a
+SHA=7fefbd27f02f45eb0508eb647a7bad41bd5771b633c289b1286c5f8c21cd164a
 cd "$TOOLS"
-if [ ! -f tlx.tar.gz ]; then
+if ! { [ -f tlx.tar.gz ] && echo "$SHA  tlx.tar.gz" | sha256sum -c --status -; }; then
   curl -fsSL --retry 3 -o tlx.tar.gz.part "$URL"
   echo "$SHA  tlx.tar.gz.part" | sha256sum -c - >/dev/null
   mv tlx.tar.gz.part tlx.tar.gz
+  rm -rf bin
 fi
 if [ ! -x bin/tlx ]; then
   rm -rf pkg && mkdir pkg && tar -xzf tlx.tar.gz -C pkg

@@ -1,10 +1,10 @@
 TLC2 Version 2026.11.19.180144 (rev: bc1b506)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 5461MB heap and 64MB offheap memory [pid: 1857] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 5461MB heap and 64MB offheap memory [pid: 165] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
 Starting SANY...
-Parsing file /bench/results/z03/work/taehoon-tla-rs/NanoMedium/w1/spec/MCNano.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/NanoMedium/w1/spec/MCNano.tla
 Parsing file <standard-modules>/Naturals.tla
 Parsing file <standard-modules>/FiniteSets.tla
-Parsing file /bench/results/z03/work/taehoon-tla-rs/NanoMedium/w1/spec/Nano.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/NanoMedium/w1/spec/Nano.tla
 Parsing file <standard-modules>/Bags.tla
 Parsing file <standard-modules>/Sequences.tla
 Semantic processing of module Naturals
@@ -16,15 +16,15 @@ Semantic processing of module MCNano
 Linting of module Nano
 Linting of module MCNano
 SANY finished.
-Starting... (2026-12-21 04:21:26)
+Starting... (2026-12-25 07:34:45)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:21:26.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:34:45.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 0.0
-Progress(11) at 2026-12-21 04:21:31: 1120079 states generated, 530587 distinct states found, 0 states left on queue.
+Progress(11) at 2026-12-25 07:34:51: 1120079 states generated, 530587 distinct states found, 0 states left on queue.
 1120079 states generated, 530587 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 11.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
-Finished in 5591ms at (2026-12-21 04:21:31)
+Finished in 6196ms at (2026-12-25 07:34:51)

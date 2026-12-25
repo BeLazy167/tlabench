@@ -1,14 +1,14 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 20 and seed 4111595568202536675 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 75376] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z07/work/tlc-rs/SlidingPuzzles/w8/spec/SlidingPuzzles.tla
+Running breadth-first search Model-Checking with fp 92 and seed -5043717089369508213 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 33679] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/SlidingPuzzles/w8/spec/SlidingPuzzles.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Integers.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module SlidingPuzzles
-Starting... (2026-12-21 07:36:48)
+Starting... (2026-12-25 08:33:17)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:36:48.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:33:17.
 Error: Invariant KlotskiGoal is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -192,8 +192,8 @@ board = { {<<0, 3>>},
   {<<1, 0>>, <<1, 1>>, <<2, 0>>, <<2, 1>>} }
 
 State 16: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
-board = { {<<0, 4>>},
-  {<<2, 3>>},
+board = { {<<0, 3>>},
+  {<<2, 2>>},
   {<<2, 4>>},
   {<<3, 4>>},
   {<<0, 0>>, <<0, 1>>},
@@ -204,9 +204,9 @@ board = { {<<0, 4>>},
   {<<1, 0>>, <<1, 1>>, <<2, 0>>, <<2, 1>>} }
 
 State 17: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
-board = { {<<0, 4>>},
+board = { {<<0, 3>>},
   {<<2, 2>>},
-  {<<2, 4>>},
+  {<<2, 3>>},
   {<<3, 4>>},
   {<<0, 0>>, <<0, 1>>},
   {<<0, 2>>, <<1, 2>>},
@@ -1415,7 +1415,7 @@ board = { {<<0, 3>>},
   {<<3, 0>>, <<3, 1>>},
   {<<1, 3>>, <<1, 4>>, <<2, 3>>, <<2, 4>>} }
 
-81553 states generated, 24014 distinct states found, 28 states left on queue.
-The depth of the complete state graph search is 118.
+81387 states generated, 23953 distinct states found, 21 states left on queue.
+The depth of the complete state graph search is 117.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).
-Finished in 00s at (2026-12-21 07:36:48)
+Finished in 00s at (2026-12-25 08:33:17)

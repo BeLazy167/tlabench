@@ -1,20 +1,20 @@
-tlx version 0.3.2
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 7993MB fingerprint memory [pid: 27752] (linux x86_64, tlx 0.3.2).
-Starting... (2026-12-21 05:44:00)
+tlx version 0.3.3
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 7993MB fingerprint memory [pid: 8615] (linux x86_64, tlx 0.3.3).
+Starting... (2026-12-25 07:18:45)
 Computing initial states...
-compile: pre-run: 0.05s, 4922 states (layout settled)
-compile: lowering and code generation: 0.02s
+compile: pre-run: 0.08s, 4922 states (layout settled)
+compile: lowering and code generation: 0.19s
 compile: materialized definitions: token, pending, vars
 compile: layout: 43 words; 15/15 actions lowered, 15 fully typed; IR nodes 800 (0 boxed, 0 interpreter)
 compile: IR invariants: 1 lowered; IR nodes 9 (0 boxed, 0 interpreter)
-compile: IR action properties: 1 lowered; IR nodes 457 (0 boxed, 0 interpreter)
+compile: IR action properties: 1 lowered; IR nodes 479 (0 boxed, 0 interpreter)
 compile: native code: 15/15 actions, 1/1 invariants, Init, 1/1 action properties
-Finished computing initial states: 8 distinct states generated at 2026-12-21 05:44:00.
-compile: native code (JIT) ready after 0.017s (compile 0.017s)
+Finished computing initial states: 8 distinct states generated at 2026-12-25 07:18:46.
+compile: native code (JIT) ready after 0.134s (compile 0.132s)
 compile: layout miss on network (value (0 :> <<>> @@ 1 :> ([color |-> "black", type |-> "tok", q |-> -4] :> 1) @@ 2 :> <<>>)); widening and restarting
-compile: lowering and code generation: 0.02s
+compile: lowering and code generation: 0.08s
 compile: resuming the search at depth 11: 24467 states re-encoded in 0.01s
-compile: native code (JIT) ready after 0.013s (compile 0.013s)
+compile: native code (JIT) ready after 0.075s (compile 0.075s)
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -22,4 +22,4 @@ Model checking completed. No error has been found.
 2808396 states generated, 321370 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 47.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).
-Finished in 01s at (2026-12-21 05:44:01)
+Finished in 02s at (2026-12-25 07:18:47)

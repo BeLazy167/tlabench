@@ -7,13 +7,13 @@ warpspec 0.4.0: checking MCbtree.tla with MCbtree.cfg on the CPU (4 threads) wit
 fingerprint table grown to 2^13 slots (64 KiB) at depth 8 with 2613 states
 fingerprint table grown to 2^14 slots (128 KiB) at depth 10 with 5421 states
 fingerprint table grown to 2^15 slots (256 KiB) at depth 13 with 15357 states
-fingerprint table grown to 2^16 slots (512 KiB) at depth 13 with 19365 states
-fingerprint table grown to 2^17 slots (1 MiB) at depth 15 with 43181 states
-fingerprint table grown to 2^18 slots (2 MiB) at depth 17 with 74823 states
-fingerprint table grown to 2^19 slots (4 MiB) at depth 20 with 141851 states
-fingerprint table grown to 2^20 slots (8 MiB) at depth 28 with 271144 states
+fingerprint table grown to 2^16 slots (512 KiB) at depth 13 with 19358 states
+fingerprint table grown to 2^17 slots (1 MiB) at depth 15 with 41102 states
+fingerprint table grown to 2^18 slots (2 MiB) at depth 17 with 74035 states
+fingerprint table grown to 2^19 slots (4 MiB) at depth 20 with 141497 states
+fingerprint table grown to 2^20 slots (8 MiB) at depth 28 with 270482 states
 Model checking completed. No error has been found.
 2820091 states generated, 374727 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 38.
-Search took 0.15 s (18.7M states/s, 2.5M distinct states/s).
-Times: generate 2.56 s, compile 0.55 s, run 0.15 s, total 3.34 s.
+Search took 0.16 s (18.1M states/s, 2.4M distinct states/s).
+Times: generate 2.22 s, compile 0.46 s, run 0.16 s, total 2.92 s.

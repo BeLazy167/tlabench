@@ -15,7 +15,7 @@ export function Footer({ d }: { d: BenchData }) {
               {meta.checker_count} checker entries, {meta.model_count} pinned TLA+ models, {fmtInt(meta.total_runs)} total runs.
             </p>
             <p className="footer-hw">
-              {meta.shards.count} identical Boat large VMs · {shortCpu(d)}, {meta.machine.logical_cpus} cores, {meta.machine.memory_gb} GB RAM ·{" "}
+              {meta.shards.count} Boat large VMs · {shortCpu(d)}, {meta.machine.logical_cpus} cores, {meta.machine.memory_gb} GB RAM ·{" "}
               {meta.machine.os} · {meta.hyperfine}
             </p>
           </div>

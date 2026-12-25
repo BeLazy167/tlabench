@@ -1,13 +1,13 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 79 and seed 2390854854148600658 with 1 worker on 8 cores with 3554MB heap and 64MB offheap memory [pid: 7642] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tlc/SlidingPuzzles/w1/spec/SlidingPuzzles.tla
-Parsing file /tmp/tlc-4062055009142375443/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-4062055009142375443/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-4062055009142375443/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-4062055009142375443/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-4062055009142375443/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-4062055009142375443/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-4062055009142375443/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 72 and seed -2691821531234861659 with 1 worker on 8 cores with 3554MB heap and 64MB offheap memory [pid: 644] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/SlidingPuzzles/w1/spec/SlidingPuzzles.tla
+Parsing file /tmp/tlc-4993648509239448592/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-4993648509239448592/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-4993648509239448592/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-4993648509239448592/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-4993648509239448592/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-4993648509239448592/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-4993648509239448592/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -19,9 +19,9 @@ Semantic processing of module SlidingPuzzles
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module SlidingPuzzles
-Starting... (2026-12-21 04:30:54)
+Starting... (2026-12-25 08:08:55)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:30:54.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:08:55.
 Error: Invariant KlotskiGoal is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -1430,5 +1430,5 @@ board = { {<<0, 2>>},
 
 81561 states generated, 24005 distinct states found, 74 states left on queue.
 The depth of the complete state graph search is 117.
-Finished in 01s at (2026-12-21 04:30:55)
-Trace exploration spec path: ./SlidingPuzzles_TTrace_1797827454.tla
+Finished in 01s at (2026-12-25 08:08:56)
+Trace exploration spec path: ./SlidingPuzzles_TTrace_1798186135.tla

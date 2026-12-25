@@ -1,14 +1,14 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 23 and seed -2997965081386688284 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 26599] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z02/work/tla-ts/PaxosCommit/w1/spec/PaxosCommit.tla
-Parsing file /tmp/tlc-5855680576191316415/Integers.tla
-Parsing file /tmp/tlc-5855680576191316415/_TLCTrace.tla
-Parsing file /tmp/tlc-5855680576191316415/Naturals.tla
-Parsing file /bench/results/z02/work/tla-ts/PaxosCommit/w1/spec/TCommit.tla
-Parsing file /tmp/tlc-5855680576191316415/TLC.tla
-Parsing file /tmp/tlc-5855680576191316415/TLCExt.tla
-Parsing file /tmp/tlc-5855680576191316415/Sequences.tla
-Parsing file /tmp/tlc-5855680576191316415/FiniteSets.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 17 and seed 4568916734646150648 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 8826] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/PaxosCommit/w1/spec/PaxosCommit.tla
+Parsing file /bench/results/part/r/work/tla-ts/PaxosCommit/w1/tmp/tlc-3860389295610524282/Integers.tla
+Parsing file /bench/results/part/r/work/tla-ts/PaxosCommit/w1/tmp/tlc-3860389295610524282/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/PaxosCommit/w1/tmp/tlc-3860389295610524282/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts/PaxosCommit/w1/spec/TCommit.tla
+Parsing file /bench/results/part/r/work/tla-ts/PaxosCommit/w1/tmp/tlc-3860389295610524282/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/PaxosCommit/w1/tmp/tlc-3860389295610524282/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/PaxosCommit/w1/tmp/tlc-3860389295610524282/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/PaxosCommit/w1/tmp/tlc-3860389295610524282/FiniteSets.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -22,16 +22,17 @@ Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module TCommit
 Linting of module PaxosCommit
-Starting... (2026-12-21 07:26:07)
+Starting... (2026-12-25 01:46:32)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:26:07.
-Progress(13) at 2026-12-21 07:26:10: 676,040 states generated (676,040 s/min), 107,041 distinct states found (107,041 ds/min), 45,574 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 01:46:33.
+Progress(12) at 2026-12-25 01:46:36: 510,126 states generated (510,126 s/min), 83,920 distinct states found (83,920 ds/min), 37,189 states left on queue.
+Progress(21) at 2026-12-25 01:47:36: 14,269,464 states generated (13,759,338 s/min), 1,238,755 distinct states found (1,154,835 ds/min), 97,110 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 1.1E-6
-  based on the actual fingerprints:  val = 5.9E-8
+  based on the actual fingerprints:  val = 4.3E-8
 16959159 states generated, 1321761 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 3).
-Finished in 01min 03s at (2026-12-21 07:27:11)
+Finished in 01min 15s at (2026-12-25 01:47:48)

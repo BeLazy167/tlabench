@@ -6,5 +6,5 @@ warpspec 0.4.0: checking TokenRing.tla with TokenRing.cfg on the CPU (4 threads)
 Model checking completed. No error has been found.
 248832 states generated, 46656 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
-Search took 0.04 s (7.1M states/s, 1.3M distinct states/s).
-Times: generate 0.16 s, compile 0.01 s, run 0.04 s, total 0.24 s.
+Search took 0.04 s (6.0M states/s, 1.1M distinct states/s).
+Times: generate 0.17 s, compile 0.01 s, run 0.04 s, total 0.27 s.

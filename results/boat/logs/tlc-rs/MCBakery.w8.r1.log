@@ -1,9 +1,9 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 105 and seed -6213569033270607515 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 5902] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z06/work/tlc-rs/MCBakery/w8/spec/MCBakery.tla
-Parsing file /bench/results/z06/work/tlc-rs/MCBakery/w8/spec/Bakery.tla
+Running breadth-first search Model-Checking with fp 81 and seed -819725591887315053 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 1678] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/MCBakery/w8/spec/MCBakery.tla
+Parsing file /bench/results/part/r/work/tlc-rs/MCBakery/w8/spec/Bakery.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
-File does not exist: /bench/results/z06/work/tlc-rs/MCBakery/w8/spec/TLAPS.tla while looking in these directories: jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/
+File does not exist: /bench/results/part/r/work/tlc-rs/MCBakery/w8/spec/TLAPS.tla while looking in these directories: jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/
 
 Fatal errors while parsing TLA+ spec in file MCBakery
 
@@ -15,6 +15,6 @@ Unknown location
 Cannot find source file for module TLAPS imported in module Bakery.
 
 
-Starting... (2026-12-21 03:58:04)
+Starting... (2026-12-25 03:41:29)
 Error: Parsing or semantic analysis failed.
-Finished in 00s at (2026-12-21 03:58:04)
+Finished in 00s at (2026-12-25 03:41:29)

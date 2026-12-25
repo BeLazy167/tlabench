@@ -1,7 +1,7 @@
 Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
-Starting... (2026-12-21 05:49:49)
+Starting... (2026-12-25 08:06:53)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -11,13 +11,13 @@ Worker distribution across NUMA nodes:
   Node 0: 1 workers (IDs: [0])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:49:49.
-Progress(1) at 2026-12-21 05:49:59: 705,108 states generated (4,229,680 s/min), 119,136 distinct states found (714,652 ds/min), 41,535 states left on queue.
-Progress(2) at 2026-12-21 05:50:09: 1,349,521 states generated (3,865,667 s/min), 198,852 distinct states found (478,195 ds/min), 42,816 states left on queue. ETA: queue growing
-Progress(3) at 2026-12-21 05:50:19: 1,901,431 states generated (3,310,739 s/min), 253,556 distinct states found (328,152 ds/min), 26,317 states left on queue. ETA: 16s
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:06:54.
+Progress(1) at 2026-12-25 08:07:04: 652,605 states generated (3,914,957 s/min), 110,841 distinct states found (664,931 ds/min), 39,453 states left on queue.
+Progress(2) at 2026-12-25 08:07:14: 1,250,757 states generated (3,588,446 s/min), 185,537 distinct states found (448,117 ds/min), 41,758 states left on queue. ETA: queue growing
+Progress(3) at 2026-12-25 08:07:24: 1,807,374 states generated (3,339,274 s/min), 245,422 distinct states found (359,264 ds/min), 30,391 states left on queue. ETA: 27s
 Exit checkpoint written and validated [keeping last 5]
 2,304,538 states generated, 282,251 distinct states found, 0 states left on queue.
-Finished in 40s at (2026-12-21 05:50:29)
+Finished in 40s at (2026-12-25 08:07:34)
 violation=false
 
 Model checking completed successfully!

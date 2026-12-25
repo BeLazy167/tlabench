@@ -1,4 +1,4 @@
-dive check TLCSailfish1.tla: profile dive, store fingerprint (fp 0), seed -7448478578481177838, 4 worker(s) requested, 4 used
+dive check TLCSailfish1.tla: profile dive, store fingerprint (fp 0), seed -8169319915748412219, 4 worker(s) requested, 4 used
 Model checking completed. No error has been found.
 314144 states generated, 109604 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 16.

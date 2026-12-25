@@ -1,21 +1,21 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 12695] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z03/work/bbcvc-tla-rs/TokenRing/w8/spec/TokenRing.tla
-Parsing file /tmp/tlc-898915148886864737/Naturals.tla
-Parsing file /tmp/tlc-898915148886864737/FiniteSets.tla
-Parsing file /tmp/tlc-898915148886864737/Sequences.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 2588] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/TokenRing/w8/spec/TokenRing.tla
+Parsing file /tmp/tlc-899093646194461173/Naturals.tla
+Parsing file /tmp/tlc-899093646194461173/FiniteSets.tla
+Parsing file /tmp/tlc-899093646194461173/Sequences.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
 Semantic processing of module TokenRing
 Linting of module TokenRing
-Starting... (2026-12-21 05:18:17)
+Starting... (2026-12-25 08:28:12)
 Implied-temporal checking--satisfiability problem has 1 branches.
 Computing initial states...
-Finished computing initial states: 46656 distinct states generated at 2026-12-21 05:18:17.
-Progress(1) at 2026-12-21 05:18:18: 248832 states generated, 46656 distinct states found, 0 states left on queue.
-Checking temporal properties for the complete state space with 46656 total distinct states at (2026-12-21 05:18:18)
-Finished checking temporal properties in 00s at 2026-12-21 05:18:18
+Finished computing initial states: 46656 distinct states generated at 2026-12-25 08:28:12.
+Progress(1) at 2026-12-25 08:28:13: 248832 states generated, 46656 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 46656 total distinct states at (2026-12-25 08:28:13)
+Finished checking temporal properties in 00s at 2026-12-25 08:28:13
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -23,4 +23,4 @@ Model checking completed. No error has been found.
 248832 states generated, 46656 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
 The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
-Finished in 00s at (2026-12-21 05:18:18)
+Finished in 00s at (2026-12-25 08:28:13)

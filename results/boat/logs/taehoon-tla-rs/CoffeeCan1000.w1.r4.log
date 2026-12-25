@@ -1,25 +1,25 @@
 TLC2 Version 2026.11.19.180144 (rev: bc1b506)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 5461MB heap and 64MB offheap memory [pid: 53376] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 5461MB heap and 64MB offheap memory [pid: 8919] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
 Starting SANY...
-Parsing file /bench/results/z07/work/taehoon-tla-rs/CoffeeCan1000/w1/spec/CoffeeCan.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/CoffeeCan1000/w1/spec/CoffeeCan.tla
 Parsing file <standard-modules>/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module CoffeeCan
 Linting of module CoffeeCan
 SANY finished.
-Starting... (2026-12-21 06:41:52)
+Starting... (2026-12-25 05:13:39)
 Implied-temporal checking--satisfiability problem has 5 branches.
 Computing initial states...
-Finished computing initial states: 501500 distinct states generated at 2026-12-21 06:41:53.
-Progress(1) at 2026-12-21 06:41:54: 2000002 states generated, 501500 distinct states found, 0 states left on queue.
-Checking 5 branches of temporal properties for the complete state space with 2507490 total distinct states at (2026-12-21 06:42:03)
-Finished checking temporal properties in 09s at 2026-12-21 06:42:04
+Finished computing initial states: 501500 distinct states generated at 2026-12-25 05:13:40.
+Progress(1) at 2026-12-25 05:13:41: 2000002 states generated, 501500 distinct states found, 0 states left on queue.
+Checking 5 branches of temporal properties for the complete state space with 2507490 total distinct states at (2026-12-25 05:13:45)
+Finished checking temporal properties in 04s at 2026-12-25 05:13:46
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 0.0
-Progress(1) at 2026-12-21 06:42:04: 2000002 states generated, 501500 distinct states found, 0 states left on queue.
+Progress(1) at 2026-12-25 05:13:46: 2000002 states generated, 501500 distinct states found, 0 states left on queue.
 2000002 states generated, 501500 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
 The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
-Finished in 11790ms at (2026-12-21 06:42:04)
+Finished in 6496ms at (2026-12-25 05:13:46)

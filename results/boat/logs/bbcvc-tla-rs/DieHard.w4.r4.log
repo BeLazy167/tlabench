@@ -1,13 +1,13 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 38051] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z04/work/bbcvc-tla-rs/DieHard/w4/spec/DieHard.tla
-Parsing file /tmp/tlc-898916934932485203/Naturals.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 5492] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/DieHard/w4/spec/DieHard.tla
+Parsing file /tmp/tlc-899094065917901092/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module DieHard
 Linting of module DieHard
-Starting... (2026-12-21 06:17:49)
+Starting... (2026-12-25 08:42:11)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:17:49.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:42:11.
 Error: Invariant NotSolved is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -40,4 +40,4 @@ State 7: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
 
 73 states generated, 14 distinct states found, 1 states left on queue.
 The depth of the complete state graph search is 7.
-Finished in 00s at (2026-12-21 06:17:49)
+Finished in 00s at (2026-12-25 08:42:11)

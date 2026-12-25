@@ -1,17 +1,17 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 47 and seed 3873626021088738006 with 1 worker on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z03/work/tlc-static/NanoMedium/w1/spec/MCNano.tla
-Parsing file /tmp/tlc-18175115820742975574/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-18175115820742975574/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-18175115820742975574/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /bench/results/z03/work/tlc-static/NanoMedium/w1/spec/Nano.tla
-Parsing file /tmp/tlc-18175115820742975574/Bags.tla (resource:/tla2sany/StandardModules/Bags.tla)
-Parsing file /tmp/tlc-18175115820742975574/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-18175115820742975574/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-18175115820742975574/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-18175115820742975574/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Running breadth-first search Model-Checking with fp 98 and seed -1318915515704675477 with 1 worker on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/NanoMedium/w1/spec/MCNano.tla
+Parsing file /tmp/tlc-17383291202978793944/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-17383291202978793944/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-17383291202978793944/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /bench/results/part/r/work/tlc-static/NanoMedium/w1/spec/Nano.tla
+Parsing file /tmp/tlc-17383291202978793944/Bags.tla (resource:/tla2sany/StandardModules/Bags.tla)
+Parsing file /tmp/tlc-17383291202978793944/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-17383291202978793944/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-17383291202978793944/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-17383291202978793944/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -26,16 +26,16 @@ Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module Nano
 Linting of module MCNano
-Starting... (2026-12-21 05:49:05)
+Starting... (2026-12-25 08:14:11)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:49:05.
-Progress(8) at 2026-12-21 05:49:08: 98,105 states generated (98,105 s/min), 69,044 distinct states found (69,044 ds/min), 48,410 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:14:11.
+Progress(7) at 2026-12-25 08:14:14: 73,721 states generated (73,721 s/min), 52,747 distinct states found (52,747 ds/min), 38,385 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 1.7E-8
-  based on the actual fingerprints:  val = 2.3E-8
+  based on the actual fingerprints:  val = 4.3E-8
 1120079 states generated, 530587 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 11.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
-Finished in 28s at (2026-12-21 05:49:33)
+Finished in 36s at (2026-12-25 08:14:47)

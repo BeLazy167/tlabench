@@ -1,15 +1,15 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 19461] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z03/work/bbcvc-tla-rs/Sailfish/w1/spec/TLCSailfish1.tla
-Parsing file /tmp/tlc-898915906332437339/Integers.tla
-Parsing file /tmp/tlc-898915906332437339/FiniteSets.tla
-Parsing file /tmp/tlc-898915906332437339/Naturals.tla
-Parsing file /bench/results/z03/work/bbcvc-tla-rs/Sailfish/w1/spec/Sailfish.tla
-Parsing file /tmp/tlc-898915906332437339/Sequences.tla
-Parsing file /bench/results/z03/work/bbcvc-tla-rs/Sailfish/w1/spec/BlockDag.tla
-Parsing file /bench/results/z03/work/bbcvc-tla-rs/Sailfish/w1/spec/Utils.tla
-Parsing file /bench/results/z03/work/bbcvc-tla-rs/Sailfish/w1/spec/Digraph.tla
-Parsing file /tmp/tlc-898915906332437339/TLC.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 6774] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/Sailfish/w1/spec/TLCSailfish1.tla
+Parsing file /tmp/tlc-899092916685341453/Integers.tla
+Parsing file /tmp/tlc-899092916685341453/FiniteSets.tla
+Parsing file /tmp/tlc-899092916685341453/Naturals.tla
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/Sailfish/w1/spec/Sailfish.tla
+Parsing file /tmp/tlc-899092916685341453/Sequences.tla
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/Sailfish/w1/spec/BlockDag.tla
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/Sailfish/w1/spec/Utils.tla
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/Sailfish/w1/spec/Digraph.tla
+Parsing file /tmp/tlc-899092916685341453/TLC.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -25,9 +25,9 @@ Linting of module Digraph
 Linting of module BlockDag
 Linting of module Sailfish
 Linting of module TLCSailfish1
-Starting... (2026-12-21 05:43:32)
+Starting... (2026-12-25 08:03:53)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:43:32.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:03:53.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -35,4 +35,4 @@ Model checking completed. No error has been found.
 314144 states generated, 109604 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 16.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 5).
-Finished in 39s at (2026-12-21 05:44:12)
+Finished in 43s at (2026-12-25 08:04:36)

@@ -1,5 +1,5 @@
-tla-mc: SlidingPuzzles (1 variables, 0 symmetry permutations), 1 workers, generated engine; loaded in 0.001s
-tla-mc: the seen set holds 179798016 fingerprints in memory (1829 MB of tables), then its shards spill to the metadir
+tla-mc: SlidingPuzzles (1 variables, 0 symmetry permutations), 1 workers, generated engine; loaded in 0.000s
+tla-mc: the seen set holds 177635328 fingerprints in memory (1807 MB of tables), then its shards spill to the metadir
 State 1:
 /\ board = {{<<0, 4>>}, {<<1, 3>>}, {<<2, 3>>}, {<<3, 4>>}, {<<0, 0>>, <<0, 1>>}, {<<0, 2>>, <<0, 3>>}, {<<1, 2>>, <<2, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<3, 2>>, <<3, 3>>}, {<<1, 0>>, <<1, 1>>, <<2, 0>>, <<2, 1>>}}
 
@@ -352,4 +352,4 @@ State 117:
 /\ board = {{<<0, 2>>}, {<<1, 2>>}, {<<3, 3>>}, {<<3, 4>>}, {<<0, 0>>, <<0, 1>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 2>>, <<3, 2>>}, {<<3, 0>>, <<3, 1>>}, {<<1, 3>>, <<1, 4>>, <<2, 3>>, <<2, 4>>}}
 
 Error: Invariant KlotskiGoal is violated.
-81563 states generated, 24005 distinct states found. Depth 116. Checked in 0.364s (66018 distinct/s).
+81563 states generated, 24005 distinct states found. Depth 116. Checked in 0.508s (47254 distinct/s).

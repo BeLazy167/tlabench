@@ -1,16 +1,16 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 23 and seed 5584783296964402493 with 8 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 6344] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlago/MCbtree/w8/spec/MCbtree.tla
-Parsing file /bench/results/z05/work/tlago/MCbtree/w8/spec/btree.tla
-Parsing file /tmp/tlc-4101652859/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-4101652859/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-4101652859/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-4101652859/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 114 and seed -9003123641984653713 with 8 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 3762] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/MCbtree/w8/spec/MCbtree.tla
+Parsing file /bench/results/part/r/work/tlago/MCbtree/w8/spec/btree.tla
+Parsing file /tmp/tlc-2691204166/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2691204166/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2691204166/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2691204166/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
 Parsing file /bench/.tools/tlago/tla-library/Relation.tla
-Parsing file /bench/results/z05/work/tlago/MCbtree/w8/spec/kvstore.tla
-Parsing file /tmp/tlc-4101652859/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-4101652859/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-4101652859/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Parsing file /bench/results/part/r/work/tlago/MCbtree/w8/spec/kvstore.tla
+Parsing file /tmp/tlc-2691204166/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-2691204166/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-2691204166/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -26,11 +26,19 @@ Linting of module Relation
 Linting of module kvstore
 Linting of module btree
 Linting of module MCbtree
-Starting... (2026-12-21 04:09:17)
+Starting... (2026-12-25 05:06:05)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:09:17.
-Progress(13) at 2026-12-21 04:09:20: 16,354 states generated (16,354 s/min), 3,864 distinct states found (3,864 ds/min), 1,620 states left on queue.
-Progress(22) at 2026-12-21 04:10:20: 353,380 states generated (337,026 s/min), 71,448 distinct states found (67,584 ds/min), 19,779 states left on queue.
-Progress(25) at 2026-12-21 04:11:20: 757,905 states generated (404,525 s/min), 138,799 distinct states found (67,351 ds/min), 28,062 states left on queue.
-Progress(27) at 2026-12-21 04:12:20: 1,150,060 states generated (392,155 s/min), 190,133 distinct states found (51,334 ds/min), 28,563 states left on queue.
-Progress(29) at 2026-12-21 04:13:20: 1,564,872 states generated (414,812 s/min), 227,017 distinct states found (36,884 ds/min), 13,168 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 05:06:05.
+Progress(14) at 2026-12-25 05:06:08: 30,887 states generated (30,887 s/min), 6,047 distinct states found (6,047 ds/min), 1,156 states left on queue.
+Progress(23) at 2026-12-25 05:07:08: 658,981 states generated (628,094 s/min), 117,914 distinct states found (111,867 ds/min), 22,350 states left on queue.
+Progress(27) at 2026-12-25 05:08:08: 1,325,724 states generated (666,743 s/min), 206,795 distinct states found (88,881 ds/min), 15,442 states left on queue.
+Progress(34) at 2026-12-25 05:09:08: 2,045,085 states generated (719,361 s/min), 295,480 distinct states found (88,685 ds/min), 16,190 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.0E-8
+  based on the actual fingerprints:  val = 1.9E-9
+2820091 states generated, 374727 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 41.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 28 and the 95th percentile is 1).
+Finished in 04min 00s at (2026-12-25 05:10:05)

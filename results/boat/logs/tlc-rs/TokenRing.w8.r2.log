@@ -1,6 +1,6 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 60 and seed -1998484115392774287 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 13152] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z03/work/tlc-rs/TokenRing/w8/spec/TokenRing.tla
+Running breadth-first search Model-Checking with fp 120 and seed 6897521230413150004 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 3073] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/TokenRing/w8/spec/TokenRing.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/FiniteSets.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Sequences.tla
@@ -8,7 +8,7 @@ Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
 Semantic processing of module TokenRing
-Starting... (2026-12-21 05:19:01)
+Starting... (2026-12-25 08:28:56)
 Error: The property ALIAS specified in the configuration file
 is not defined in the specification.
-Finished in 00s at (2026-12-21 05:19:01)
+Finished in 00s at (2026-12-25 08:28:56)

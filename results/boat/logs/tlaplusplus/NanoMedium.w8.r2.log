@@ -1,7 +1,7 @@
 Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
-Starting... (2026-12-21 05:11:33)
+Starting... (2026-12-25 07:58:20)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -11,15 +11,14 @@ Worker distribution across NUMA nodes:
   Node 0: 8 workers (IDs: [0, 1, 2, 3, 4, 5, 6, 7])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:11:34.
-Progress(1) at 2026-12-21 05:11:44: 64,964 states generated (389,635 s/min), 36,638 distinct states found (219,744 ds/min), 15,180 states left on queue.
-Progress(2) at 2026-12-21 05:11:54: 136,294 states generated (427,869 s/min), 69,787 distinct states found (198,842 ds/min), 15,578 states left on queue. ETA: queue growing
-Progress(3) at 2026-12-21 05:12:04: 209,792 states generated (440,883 s/min), 104,035 distinct states found (205,439 ds/min), 15,790 states left on queue. ETA: queue growing
-Progress(4) at 2026-12-21 05:12:14: 276,795 states generated (401,905 s/min), 131,353 distinct states found (163,862 ds/min), 7,324 states left on queue. ETA: 9s
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:58:21.
+Progress(1) at 2026-12-25 07:58:31: 92,315 states generated (553,653 s/min), 49,588 distinct states found (297,401 ds/min), 16,527 states left on queue.
+Progress(2) at 2026-12-25 07:58:41: 181,747 states generated (536,433 s/min), 90,840 distinct states found (247,438 ds/min), 16,097 states left on queue. ETA: 6.2m
+Progress(3) at 2026-12-25 07:58:51: 265,010 states generated (499,454 s/min), 124,790 distinct states found (203,649 ds/min), 6,192 states left on queue. ETA: 6s
 Exit checkpoint written and validated [keeping last 5]
 296,143 states generated, 136,539 distinct states found, 0 states left on queue.
 swallowed eval errors: 96
-Finished in 43s at (2026-12-21 05:12:17)
+Finished in 34s at (2026-12-25 07:58:55)
 violation=false
 
 Model checking completed successfully!

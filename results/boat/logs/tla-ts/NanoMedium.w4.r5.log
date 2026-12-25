@@ -1,15 +1,15 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 20 and seed -1778146010928496613 with 4 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 26948] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z03/work/tla-ts/NanoMedium/w4/spec/MCNano.tla
-Parsing file /tmp/tlc-8612359343599998014/Naturals.tla
-Parsing file /tmp/tlc-8612359343599998014/FiniteSets.tla
-Parsing file /tmp/tlc-8612359343599998014/_TLCTrace.tla
-Parsing file /bench/results/z03/work/tla-ts/NanoMedium/w4/spec/Nano.tla
-Parsing file /tmp/tlc-8612359343599998014/Bags.tla
-Parsing file /tmp/tlc-8612359343599998014/Sequences.tla
-Parsing file /tmp/tlc-8612359343599998014/TLC.tla
-Parsing file /tmp/tlc-8612359343599998014/TLCExt.tla
-Parsing file /tmp/tlc-8612359343599998014/Integers.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 29 and seed 6323616154289265797 with 4 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 7778] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/NanoMedium/w4/spec/MCNano.tla
+Parsing file /bench/results/part/r/work/tla-ts/NanoMedium/w4/tmp/tlc-8086674398469401986/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts/NanoMedium/w4/tmp/tlc-8086674398469401986/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts/NanoMedium/w4/tmp/tlc-8086674398469401986/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/NanoMedium/w4/spec/Nano.tla
+Parsing file /bench/results/part/r/work/tla-ts/NanoMedium/w4/tmp/tlc-8086674398469401986/Bags.tla
+Parsing file /bench/results/part/r/work/tla-ts/NanoMedium/w4/tmp/tlc-8086674398469401986/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/NanoMedium/w4/tmp/tlc-8086674398469401986/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/NanoMedium/w4/tmp/tlc-8086674398469401986/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/NanoMedium/w4/tmp/tlc-8086674398469401986/Integers.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -24,15 +24,15 @@ Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module Nano
 Linting of module MCNano
-Starting... (2026-12-21 06:10:34)
+Starting... (2026-12-25 08:27:08)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:10:34.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:27:08.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 1.7E-8
-  based on the actual fingerprints:  val = 1.0E-8
+  based on the actual fingerprints:  val = 7.2E-7
 1120079 states generated, 530587 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 11.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
-Finished in 00s at (2026-12-21 06:10:35)
+Finished in 01s at (2026-12-25 08:27:09)

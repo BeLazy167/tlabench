@@ -1,8 +1,8 @@
 TLC2 Version 2026.11.19.180144 (rev: bc1b506)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 50777] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 3717] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
 Starting SANY...
-Parsing file /bench/results/z06/work/taehoon-tla-rs/ReplicatedLogLive/w8/spec/MCDistributedReplicatedLog.tla
-Parsing file /bench/results/z06/work/taehoon-tla-rs/ReplicatedLogLive/w8/spec/DistributedReplicatedLog.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/ReplicatedLogLive/w8/spec/MCDistributedReplicatedLog.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/ReplicatedLogLive/w8/spec/DistributedReplicatedLog.tla
 Parsing file /bench/.tools/taehoon-tla-rs/tla-library/FiniteSetsExt.tla
 Parsing file <standard-modules>/Sequences.tla
 Parsing file /bench/.tools/taehoon-tla-rs/tla-library/SequencesExt.tla
@@ -32,12 +32,12 @@ Linting of module SequencesExt
 Linting of module DistributedReplicatedLog
 Linting of module MCDistributedReplicatedLog
 SANY finished.
-Starting... (2026-12-21 06:53:01)
+Starting... (2026-12-25 08:55:32)
 Implied-temporal checking--satisfiability problem has 1 branches.
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:53:01.
-Progress(4) at 2026-12-21 06:53:01: 271 states generated, 37 distinct states found, 0 states left on queue.
-Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-21 06:53:01)
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:55:32.
+Progress(4) at 2026-12-25 08:55:32: 271 states generated, 37 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-25 08:55:32)
 Temporal property InSync was violated.
 
 The following behavior constitutes a counter-example:
@@ -61,8 +61,8 @@ cLogs = (n1 :> <<v, v>> @@ n2 :> <<v, v, v, v, v>> @@ n3 :> <<v, v, v>>)
 cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<v, v, v, v, v>> @@ n3 :> <<v, v, v>>)
 
 2: Back to state: <Extend(n2) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
-Finished checking temporal properties in 00s at 2026-12-21 06:53:01
-Progress(4) at 2026-12-21 06:53:01: 271 states generated, 37 distinct states found, 0 states left on queue.
+Finished checking temporal properties in 00s at 2026-12-25 08:55:32
+Progress(4) at 2026-12-25 08:55:32: 271 states generated, 37 distinct states found, 0 states left on queue.
 271 states generated, 37 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 4.
-Finished in 9ms at (2026-12-21 06:53:01)
+Finished in 6ms at (2026-12-25 08:55:32)

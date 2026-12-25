@@ -1,4 +1,4 @@
-dive check DiningPhilosophers.tla: profile dive, store fingerprint (fp 0), seed -5993655841116283353, 1 worker(s) requested, 1 used
+dive check DiningPhilosophers.tla: profile dive, store fingerprint (fp 0), seed -6817700920469530470, 1 worker(s) requested, 1 used
 Complete final temporal analysis: no error has been found.
 Deterministic liveness: 0 prefix checks, final check true, exhausted true.
 174 states generated, 58 distinct states, depth 6.

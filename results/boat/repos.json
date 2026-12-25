@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23T19:43:46Z",
+  "fetched_at": "2026-12-25T09:13:03Z",
   "repos": {
     "ANRGUSC/stateright-frontends": {
       "stars": 2,
@@ -29,7 +29,7 @@
       }
     },
     "aidenybai/tla-ts": {
-      "stars": 1531,
+      "stars": 1567,
       "licence": {
         "spdx": "NOASSERTION",
         "label": "MIT, modified",
@@ -119,7 +119,7 @@
       }
     },
     "jeffreykentjr/dive": {
-      "stars": 1,
+      "stars": 2,
       "licence": {
         "spdx": "MIT",
         "label": "MIT",
@@ -128,7 +128,7 @@
       }
     },
     "mattzcarey/everystate": {
-      "stars": 1309,
+      "stars": 1313,
       "licence": {
         "spdx": "MIT",
         "label": "MIT",
@@ -155,7 +155,7 @@
       }
     },
     "samuraisatoshi/tlc-rs": {
-      "stars": 2,
+      "stars": 3,
       "licence": {
         "spdx": "NOASSERTION",
         "label": "MIT",
@@ -191,7 +191,7 @@
       }
     },
     "tlaplus-x/tlx": {
-      "stars": 30,
+      "stars": 31,
       "licence": {
         "spdx": "MIT",
         "label": "MIT",
@@ -200,7 +200,7 @@
       }
     },
     "tlaplus/tlaplus": {
-      "stars": 3511,
+      "stars": 3522,
       "licence": {
         "spdx": "MIT",
         "label": "MIT",
@@ -209,7 +209,7 @@
       }
     },
     "voiys/tiger-tla": {
-      "stars": 5,
+      "stars": 6,
       "licence": {
         "spdx": "NOASSERTION",
         "label": "MITNC-1.0",

@@ -1,11 +1,11 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 47332] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z07/work/bbcvc-tla-rs/CheckpointFailure/w4/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/bbcvc-tla-rs/CheckpointFailure/w4/spec/CheckpointCoordination.tla
-Parsing file /tmp/tlc-898917135434236883/FiniteSets.tla
-Parsing file /tmp/tlc-898917135434236883/Naturals.tla
-Parsing file /tmp/tlc-898917135434236883/TLC.tla
-Parsing file /tmp/tlc-898917135434236883/Sequences.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 6012] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/CheckpointFailure/w4/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/CheckpointFailure/w4/spec/CheckpointCoordination.tla
+Parsing file /tmp/tlc-899090558123856558/FiniteSets.tla
+Parsing file /tmp/tlc-899090558123856558/Naturals.tla
+Parsing file /tmp/tlc-899090558123856558/TLC.tla
+Parsing file /tmp/tlc-899090558123856558/Sequences.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -14,9 +14,9 @@ Semantic processing of module TLC
 Semantic processing of module MCCheckpointCoordination
 Linting of module CheckpointCoordination
 Linting of module MCCheckpointCoordination
-Starting... (2026-12-21 06:24:30)
+Starting... (2026-12-25 06:45:16)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:24:30.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:45:16.
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -311,4 +311,4 @@ State 12: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 
 1302999 states generated, 88152 distinct states found, 39290 states left on queue.
 The depth of the complete state graph search is 12.
-Finished in 27s at (2026-12-21 06:24:57)
+Finished in 35s at (2026-12-25 06:45:51)

@@ -1,15 +1,15 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 92 and seed -4248500489745481015 with 8 workers on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tlc-static/SlidingPuzzles/w8/spec/SlidingPuzzles.tla
-Parsing file /tmp/tlc-16423065375990001923/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-16423065375990001923/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-16423065375990001923/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-16423065375990001923/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-16423065375990001923/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-16423065375990001923/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-16423065375990001923/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Running breadth-first search Model-Checking with fp 12 and seed -3198582130551249647 with 8 workers on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/SlidingPuzzles/w8/spec/SlidingPuzzles.tla
+Parsing file /tmp/tlc-11384253976007025723/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-11384253976007025723/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-11384253976007025723/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-11384253976007025723/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-11384253976007025723/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-11384253976007025723/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-11384253976007025723/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -21,9 +21,9 @@ Semantic processing of module SlidingPuzzles
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module SlidingPuzzles
-Starting... (2026-12-21 06:59:31)
+Starting... (2026-12-25 08:28:24)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:59:31.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:28:24.
 Error: Invariant KlotskiGoal is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -39,10 +39,10 @@ board = { {<<0, 4>>},
   {<<1, 0>>, <<1, 1>>, <<2, 0>>, <<2, 1>>} }
 
 State 2: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
-board = { {<<0, 4>>},
-  {<<1, 3>>},
+board = { {<<1, 3>>},
+  {<<1, 4>>},
   {<<2, 3>>},
-  {<<2, 4>>},
+  {<<3, 4>>},
   {<<0, 0>>, <<0, 1>>},
   {<<0, 2>>, <<0, 3>>},
   {<<1, 2>>, <<2, 2>>},
@@ -51,51 +51,51 @@ board = { {<<0, 4>>},
   {<<1, 0>>, <<1, 1>>, <<2, 0>>, <<2, 1>>} }
 
 State 3: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
-board = { {<<0, 4>>},
-  {<<1, 3>>},
+board = { {<<1, 3>>},
+  {<<1, 4>>},
   {<<2, 3>>},
-  {<<2, 4>>},
+  {<<3, 4>>},
   {<<0, 0>>, <<0, 1>>},
-  {<<0, 2>>, <<0, 3>>},
+  {<<0, 3>>, <<0, 4>>},
   {<<1, 2>>, <<2, 2>>},
   {<<3, 0>>, <<3, 1>>},
-  {<<3, 3>>, <<3, 4>>},
+  {<<3, 2>>, <<3, 3>>},
   {<<1, 0>>, <<1, 1>>, <<2, 0>>, <<2, 1>>} }
 
 State 4: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
 board = { {<<1, 3>>},
   {<<1, 4>>},
   {<<2, 3>>},
-  {<<2, 4>>},
+  {<<3, 4>>},
   {<<0, 0>>, <<0, 1>>},
-  {<<0, 2>>, <<0, 3>>},
-  {<<1, 2>>, <<2, 2>>},
+  {<<0, 2>>, <<1, 2>>},
+  {<<0, 3>>, <<0, 4>>},
   {<<3, 0>>, <<3, 1>>},
-  {<<3, 3>>, <<3, 4>>},
+  {<<3, 2>>, <<3, 3>>},
   {<<1, 0>>, <<1, 1>>, <<2, 0>>, <<2, 1>>} }
 
 State 5: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
 board = { {<<1, 3>>},
   {<<1, 4>>},
-  {<<2, 3>>},
-  {<<2, 4>>},
+  {<<2, 2>>},
+  {<<3, 4>>},
   {<<0, 0>>, <<0, 1>>},
+  {<<0, 2>>, <<1, 2>>},
   {<<0, 3>>, <<0, 4>>},
-  {<<1, 2>>, <<2, 2>>},
   {<<3, 0>>, <<3, 1>>},
-  {<<3, 3>>, <<3, 4>>},
+  {<<3, 2>>, <<3, 3>>},
   {<<1, 0>>, <<1, 1>>, <<2, 0>>, <<2, 1>>} }
 
 State 6: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
 board = { {<<1, 3>>},
   {<<1, 4>>},
-  {<<2, 3>>},
+  {<<2, 2>>},
   {<<2, 4>>},
   {<<0, 0>>, <<0, 1>>},
   {<<0, 2>>, <<1, 2>>},
   {<<0, 3>>, <<0, 4>>},
   {<<3, 0>>, <<3, 1>>},
-  {<<3, 3>>, <<3, 4>>},
+  {<<3, 2>>, <<3, 3>>},
   {<<1, 0>>, <<1, 1>>, <<2, 0>>, <<2, 1>>} }
 
 State 7: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
@@ -255,10 +255,10 @@ board = { {<<1, 2>>},
   {<<1, 0>>, <<1, 1>>, <<2, 0>>, <<2, 1>>} }
 
 State 20: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
-board = { {<<1, 2>>},
+board = { {<<0, 2>>},
   {<<1, 3>>},
   {<<1, 4>>},
-  {<<3, 4>>},
+  {<<3, 3>>},
   {<<0, 0>>, <<0, 1>>},
   {<<0, 3>>, <<0, 4>>},
   {<<2, 2>>, <<3, 2>>},
@@ -270,10 +270,10 @@ State 21: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
 board = { {<<0, 2>>},
   {<<1, 3>>},
   {<<1, 4>>},
-  {<<3, 4>>},
+  {<<3, 3>>},
   {<<0, 0>>, <<0, 1>>},
   {<<0, 3>>, <<0, 4>>},
-  {<<2, 2>>, <<3, 2>>},
+  {<<1, 2>>, <<2, 2>>},
   {<<2, 3>>, <<2, 4>>},
   {<<3, 0>>, <<3, 1>>},
   {<<1, 0>>, <<1, 1>>, <<2, 0>>, <<2, 1>>} }
@@ -351,11 +351,11 @@ board = { {<<0, 1>>},
   {<<2, 0>>, <<2, 1>>, <<3, 0>>, <<3, 1>>} }
 
 State 28: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
-board = { {<<0, 1>>},
+board = { {<<0, 0>>},
   {<<1, 3>>},
   {<<1, 4>>},
   {<<3, 4>>},
-  {<<0, 2>>, <<0, 3>>},
+  {<<0, 3>>, <<0, 4>>},
   {<<1, 0>>, <<1, 1>>},
   {<<1, 2>>, <<2, 2>>},
   {<<2, 3>>, <<2, 4>>},
@@ -759,14 +759,14 @@ board = { {<<1, 0>>},
   {<<2, 0>>, <<2, 1>>, <<3, 0>>, <<3, 1>>} }
 
 State 62: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
-board = { {<<0, 0>>},
+board = { {<<1, 0>>},
   {<<1, 1>>},
   {<<3, 3>>},
   {<<3, 4>>},
   {<<0, 1>>, <<0, 2>>},
   {<<0, 3>>, <<0, 4>>},
-  {<<1, 2>>, <<2, 2>>},
   {<<1, 3>>, <<1, 4>>},
+  {<<2, 2>>, <<3, 2>>},
   {<<2, 3>>, <<2, 4>>},
   {<<2, 0>>, <<2, 1>>, <<3, 0>>, <<3, 1>>} }
 
@@ -784,12 +784,12 @@ board = { {<<0, 0>>},
 
 State 64: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
 board = { {<<0, 0>>},
-  {<<1, 0>>},
+  {<<1, 1>>},
   {<<3, 3>>},
   {<<3, 4>>},
   {<<0, 1>>, <<0, 2>>},
   {<<0, 3>>, <<0, 4>>},
-  {<<1, 3>>, <<1, 4>>},
+  {<<1, 2>>, <<1, 3>>},
   {<<2, 2>>, <<3, 2>>},
   {<<2, 3>>, <<2, 4>>},
   {<<2, 0>>, <<2, 1>>, <<3, 0>>, <<3, 1>>} }
@@ -951,11 +951,11 @@ board = { {<<2, 0>>},
   {<<2, 1>>, <<2, 2>>, <<3, 1>>, <<3, 2>>} }
 
 State 78: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
-board = { {<<1, 4>>},
-  {<<2, 0>>},
+board = { {<<2, 0>>},
+  {<<2, 4>>},
   {<<3, 0>>},
   {<<3, 4>>},
-  {<<0, 1>>, <<0, 2>>},
+  {<<0, 0>>, <<0, 1>>},
   {<<0, 3>>, <<0, 4>>},
   {<<1, 0>>, <<1, 1>>},
   {<<1, 2>>, <<1, 3>>},
@@ -963,12 +963,12 @@ board = { {<<1, 4>>},
   {<<2, 1>>, <<2, 2>>, <<3, 1>>, <<3, 2>>} }
 
 State 79: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
-board = { {<<1, 4>>},
-  {<<2, 0>>},
+board = { {<<2, 0>>},
+  {<<2, 4>>},
   {<<3, 0>>},
   {<<3, 4>>},
   {<<0, 0>>, <<0, 1>>},
-  {<<0, 3>>, <<0, 4>>},
+  {<<0, 2>>, <<0, 3>>},
   {<<1, 0>>, <<1, 1>>},
   {<<1, 2>>, <<1, 3>>},
   {<<2, 3>>, <<3, 3>>},
@@ -1133,8 +1133,8 @@ board = { {<<0, 4>>},
 State 93: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
 board = { {<<0, 4>>},
   {<<1, 4>>},
-  {<<3, 0>>},
-  {<<3, 3>>},
+  {<<3, 1>>},
+  {<<3, 2>>},
   {<<0, 0>>, <<0, 1>>},
   {<<0, 2>>, <<0, 3>>},
   {<<1, 0>>, <<1, 1>>},
@@ -1287,10 +1287,10 @@ board = { {<<0, 4>>},
   {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>} }
 
 State 106: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
-board = { {<<1, 4>>},
+board = { {<<0, 4>>},
   {<<2, 2>>},
-  {<<2, 4>>},
   {<<3, 2>>},
+  {<<3, 4>>},
   {<<0, 0>>, <<0, 1>>},
   {<<1, 0>>, <<1, 1>>},
   {<<2, 0>>, <<2, 1>>},
@@ -1347,9 +1347,9 @@ board = { {<<1, 2>>},
   {<<0, 3>>, <<0, 4>>, <<1, 3>>, <<1, 4>>} }
 
 State 111: <Next line 59, col 13 to line 59, col 56 of module SlidingPuzzles>
-board = { {<<1, 2>>},
-  {<<2, 2>>},
+board = { {<<0, 2>>},
   {<<2, 4>>},
+  {<<3, 2>>},
   {<<3, 4>>},
   {<<0, 0>>, <<0, 1>>},
   {<<1, 0>>, <<1, 1>>},
@@ -1430,7 +1430,7 @@ board = { {<<0, 2>>},
   {<<3, 0>>, <<3, 1>>},
   {<<1, 3>>, <<1, 4>>, <<2, 3>>, <<2, 4>>} }
 
-83060 states generated, 24439 distinct states found, 27 states left on queue.
-The depth of the complete state graph search is 127.
-Finished in 00s at (2026-12-21 06:59:31)
-Trace exploration spec path: ./SlidingPuzzles_TTrace_1797836371.tla
+83222 states generated, 24497 distinct states found, 32 states left on queue.
+The depth of the complete state graph search is 129.
+Finished in 00s at (2026-12-25 08:28:25)
+Trace exploration spec path: ./SlidingPuzzles_TTrace_1798187304.tla

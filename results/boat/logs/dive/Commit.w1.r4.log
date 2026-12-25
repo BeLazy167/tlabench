@@ -1,4 +1,4 @@
-dive check Commit.tla: profile dive, store fingerprint (fp 0), seed -4188682372654914310, 1 worker(s) requested, 1 used
+dive check Commit.tla: profile dive, store fingerprint (fp 0), seed 1223031654435899104, 1 worker(s) requested, 1 used
 Model checking completed. No error has been found.
 2304538 states generated, 282251 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 23.

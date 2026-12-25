@@ -1,18 +1,19 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 17090] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z02/work/bbcvc-tla-rs/PaxosCommit/w4/spec/PaxosCommit.tla
-Parsing file /tmp/tlc-898917363506248668/Integers.tla
-Parsing file /tmp/tlc-898917363506248668/Naturals.tla
-Parsing file /bench/results/z02/work/bbcvc-tla-rs/PaxosCommit/w4/spec/TCommit.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 5365] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/PaxosCommit/w4/spec/PaxosCommit.tla
+Parsing file /tmp/tlc-899080760524836074/Integers.tla
+Parsing file /tmp/tlc-899080760524836074/Naturals.tla
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/PaxosCommit/w4/spec/TCommit.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module TCommit
 Semantic processing of module PaxosCommit
 Linting of module TCommit
 Linting of module PaxosCommit
-Starting... (2026-12-21 06:32:07)
+Starting... (2026-12-25 01:18:41)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:32:07.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 01:18:41.
+Progress(23) at 2026-12-25 01:19:43: 16445709 states generated, 1313483 distinct states found, 20964 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -20,4 +21,4 @@ Model checking completed. No error has been found.
 16959159 states generated, 1321761 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 3).
-Finished in 40s at (2026-12-21 06:32:47)
+Finished in 01min 04s at (2026-12-25 01:19:45)

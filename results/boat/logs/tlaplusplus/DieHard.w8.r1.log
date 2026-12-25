@@ -1,7 +1,7 @@
 Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
-Starting... (2026-12-21 04:24:03)
+Starting... (2026-12-25 08:39:43)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -11,18 +11,18 @@ Worker distribution across NUMA nodes:
   Node 0: 8 workers (IDs: [0, 1, 2, 3, 4, 5, 6, 7])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:24:03.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:39:43.
 Exit checkpoint written and validated [keeping last 5]
-Trace minimization: 7 -> 7 steps in 549.214µs (0 iters)
-79 states generated, 15 distinct states found, 0 states left on queue.
-Finished in 01s at (2026-12-21 04:24:04)
+Trace minimization: 8 -> 7 steps in 441.929µs (1 iter)
+67 states generated, 12 distinct states found, 0 states left on queue.
+Finished in 01s at (2026-12-25 08:39:44)
 violation=true (1 violations found)
 
 --- Violation 1 ---
   message: invariant 'NotSolved' violated
   invariant variables: big
   noise variables (not referenced by invariant): small
-  state: {"big": Int(4), "small": Int(3)}
+  state: {"big": Int(4), "small": Int(0)}
   trace (7 steps):
     step 0: {"big": Int(0), "small": Int(0)}
     step 1: {"big": Int(5), "small": Int(0)}

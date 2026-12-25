@@ -1,17 +1,17 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 10139] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z06/work/bbcvc-tla-rs/ReplicatedLogLive/w4/spec/MCDistributedReplicatedLog.tla
-Parsing file /bench/results/z06/work/bbcvc-tla-rs/ReplicatedLogLive/w4/spec/DistributedReplicatedLog.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 441] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/ReplicatedLogLive/w4/spec/MCDistributedReplicatedLog.tla
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/ReplicatedLogLive/w4/spec/DistributedReplicatedLog.tla
 Parsing file /bench/.tools/bbcvc-tla-rs/tla-library/FiniteSetsExt.tla
-Parsing file /tmp/tlc-898913710864635234/Sequences.tla
+Parsing file /tmp/tlc-899094119607727131/Sequences.tla
 Parsing file /bench/.tools/bbcvc-tla-rs/tla-library/SequencesExt.tla
-Parsing file /tmp/tlc-898913710864635234/Integers.tla
-Parsing file /tmp/tlc-898913710864635234/FiniteSets.tla
-Parsing file /tmp/tlc-898913710864635234/Naturals.tla
+Parsing file /tmp/tlc-899094119607727131/Integers.tla
+Parsing file /tmp/tlc-899094119607727131/FiniteSets.tla
+Parsing file /tmp/tlc-899094119607727131/Naturals.tla
 Parsing file /bench/.tools/bbcvc-tla-rs/tla-library/Folds.tla
 Parsing file /bench/.tools/bbcvc-tla-rs/tla-library/Functions.tla
-Parsing file /tmp/tlc-898913710864635234/Bags.tla
-Parsing file /tmp/tlc-898913710864635234/TLC.tla
+Parsing file /tmp/tlc-899094119607727131/Bags.tla
+Parsing file /tmp/tlc-899094119607727131/TLC.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -30,12 +30,12 @@ Linting of module FiniteSetsExt
 Linting of module SequencesExt
 Linting of module DistributedReplicatedLog
 Linting of module MCDistributedReplicatedLog
-Starting... (2026-12-21 04:30:21)
+Starting... (2026-12-25 08:43:59)
 Implied-temporal checking--satisfiability problem has 1 branches.
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:30:21.
-Progress(4) at 2026-12-21 04:30:21: 271 states generated, 37 distinct states found, 0 states left on queue.
-Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-21 04:30:21)
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:43:59.
+Progress(4) at 2026-12-25 08:43:59: 271 states generated, 37 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-25 08:43:59)
 Error: Temporal property InSync was violated.
 
 Error: The following behavior constitutes a counter-example:
@@ -60,7 +60,7 @@ cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<v, v, v, v, v>> @@ n3 :> <<v, v, v>>)
 
 Back to state 2: <Extend(n2) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
 
-Finished checking temporal properties in 00s at 2026-12-21 04:30:21
+Finished checking temporal properties in 00s at 2026-12-25 08:43:59
 271 states generated, 37 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 4.
-Finished in 00s at (2026-12-21 04:30:21)
+Finished in 00s at (2026-12-25 08:43:59)

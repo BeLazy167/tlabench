@@ -1,4 +1,4 @@
-tla-mc: Commit (4 variables, 0 symmetry permutations), 8 workers, generated engine; loaded in 0.001s
-tla-mc: the seen set holds 179699712 fingerprints in memory (1828 MB of tables), then its shards spill to the metadir
+tla-mc: Commit (4 variables, 0 symmetry permutations), 8 workers, generated engine; loaded in 0.000s
+tla-mc: the seen set holds 181370880 fingerprints in memory (1845 MB of tables), then its shards spill to the metadir
 Model checking completed. No error has been found.
-2304538 states generated, 282251 distinct states found. Depth 23. Checked in 0.125s (2263878 distinct/s).
+2304538 states generated, 282251 distinct states found. Depth 23. Checked in 0.137s (2053361 distinct/s).

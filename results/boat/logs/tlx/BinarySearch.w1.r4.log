@@ -1,6 +1,6 @@
-tlx version 0.3.2
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 7993MB fingerprint memory [pid: 22545] (linux x86_64, tlx 0.3.2).
-Starting... (2026-12-21 05:54:19)
+tlx version 0.3.3
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 7993MB fingerprint memory [pid: 6533] (linux x86_64, tlx 0.3.3).
+Starting... (2026-12-25 08:17:26)
 Implied-temporal checking--satisfiability problem has 1 branches.
 Computing initial states...
 compile: pre-run: 0.04s, 6802 states
@@ -9,11 +9,11 @@ compile: layout: 3 words; 2/2 actions lowered, 2 fully typed; IR nodes 61 (0 box
 compile: IR invariants: 4 lowered; IR nodes 1324 (0 boxed, 0 interpreter)
 compile: IR action properties: 1 lowered; IR nodes 180 (0 boxed, 0 interpreter)
 compile: native code: 2/2 actions, 4/4 invariants, Init, 1/1 action properties
-Finished computing initial states: 6430 distinct states generated at 2026-12-21 05:54:19.
-compile: native code (JIT) ready after 0.014s (compile 0.014s)
-Progress(6) at 2026-12-21 05:54:20: 34,383 states generated, 27,953 distinct states found, 0 states left on queue.
-Checking temporal properties for the complete state space with 27953 total distinct states at (2026-12-21 05:54:20)
-Finished checking temporal properties in 00s at 2026-12-21 05:54:20
+Finished computing initial states: 6430 distinct states generated at 2026-12-25 08:17:26.
+compile: native code (JIT) ready after 0.016s (compile 0.015s)
+Progress(6) at 2026-12-25 08:17:26: 34,383 states generated, 27,953 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 27953 total distinct states at (2026-12-25 08:17:26)
+Finished checking temporal properties in 00s at 2026-12-25 08:17:26
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -21,4 +21,4 @@ Model checking completed. No error has been found.
 34383 states generated, 27953 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 6.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).
-Finished in 00s at (2026-12-21 05:54:20)
+Finished in 00s at (2026-12-25 08:17:26)

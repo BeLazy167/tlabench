@@ -1,14 +1,14 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 14 and seed 4038049297373766420 with 4 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 62638] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tlc/CheckpointFailure/w4/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/tlc/CheckpointFailure/w4/spec/CheckpointCoordination.tla
-Parsing file /tmp/tlc-13969247157822653324/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-13969247157822653324/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-13969247157822653324/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-13969247157822653324/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-13969247157822653324/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-13969247157822653324/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-13969247157822653324/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 53 and seed 6931644436636156645 with 4 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 8180] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/CheckpointFailure/w4/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/tlc/CheckpointFailure/w4/spec/CheckpointCoordination.tla
+Parsing file /tmp/tlc-6439794973959496071/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-6439794973959496071/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-6439794973959496071/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-6439794973959496071/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-6439794973959496071/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-6439794973959496071/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-6439794973959496071/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -22,10 +22,10 @@ Linting of module CheckpointCoordination
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCCheckpointCoordination
-Starting... (2026-12-21 07:07:52)
+Starting... (2026-12-25 07:03:31)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:07:52.
-Progress(12) at 2026-12-21 07:07:55: 1,094,836 states generated (1,094,836 s/min), 76,343 distinct states found (76,343 ds/min), 35,210 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:03:31.
+Progress(10) at 2026-12-25 07:03:34: 174,943 states generated (174,943 s/min), 14,856 distinct states found (14,856 ds/min), 8,243 states left on queue.
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -318,7 +318,7 @@ State 12: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 /\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
-1742910 states generated, 113993 distinct states found, 48118 states left on queue.
+1718259 states generated, 112785 distinct states found, 47852 states left on queue.
 The depth of the complete state graph search is 13.
-Finished in 04s at (2026-12-21 07:07:56)
-Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1797836871.tla
+Finished in 15s at (2026-12-25 07:03:45)
+Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1798182210.tla

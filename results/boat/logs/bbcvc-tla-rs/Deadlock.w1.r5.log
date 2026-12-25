@@ -1,13 +1,13 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 55271] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z05/work/bbcvc-tla-rs/Deadlock/w1/spec/Deadlock.tla
-Parsing file /tmp/tlc-898919023110228751/Naturals.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 5958] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/Deadlock/w1/spec/Deadlock.tla
+Parsing file /tmp/tlc-899093954584247749/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module Deadlock
 Linting of module Deadlock
-Starting... (2026-12-21 07:27:26)
+Starting... (2026-12-25 08:38:29)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:27:26.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:38:29.
 Error: Deadlock reached.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -24,4 +24,4 @@ State 3: <TakeFirst(2) line 15, col 17 to line 18, col 49 of module Deadlock>
 
 8 states generated, 6 distinct states found, 1 states left on queue.
 The depth of the complete state graph search is 3.
-Finished in 00s at (2026-12-21 07:27:26)
+Finished in 00s at (2026-12-25 08:38:29)

@@ -1,0 +1,21 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 1 and seed 7466884684479751976 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 4355] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs-jit/Queue/w8/spec/Queue.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Naturals.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module Queue
+Starting... (2026-12-25 08:35:38)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:35:38.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.0E-10
+  based on the actual fingerprints:  val = 8.9E-12
+87361 states generated, 44044 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 15.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 4).
+tlc-rs engine: interp (requested Auto) flat-states=0 interpreted-states=0 outside-layout=0 trapped=0 refused: TypeOK: the operator Sequences!Seq is not compiled yet
+Finished in 00s at (2026-12-25 08:35:38)

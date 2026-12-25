@@ -1,7 +1,7 @@
 Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
-Starting... (2026-12-21 06:08:11)
+Starting... (2026-12-25 08:18:55)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -11,13 +11,14 @@ Worker distribution across NUMA nodes:
   Node 0: 1 workers (IDs: [0])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:08:11.
-Progress(1) at 2026-12-21 06:08:21: 42,635 states generated (255,734 s/min), 12,871 distinct states found (77,203 ds/min), 530 states left on queue.
-Progress(2) at 2026-12-21 06:08:31: 80,371 states generated (226,352 s/min), 23,696 distinct states found (64,931 ds/min), 30 states left on queue. ETA: 1s
-Progress(3) at 2026-12-21 06:08:41: 80,371 states generated (0 s/min), 23,696 distinct states found (0 ds/min), 30 states left on queue. ETA: stabilizing
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:18:56.
+Progress(1) at 2026-12-25 08:19:06: 35,748 states generated (214,433 s/min), 10,980 distinct states found (65,863 ds/min), 782 states left on queue.
+Progress(2) at 2026-12-25 08:19:16: 71,799 states generated (216,250 s/min), 21,340 distinct states found (62,144 ds/min), 285 states left on queue. ETA: 6s
+Progress(3) at 2026-12-25 08:19:26: 80,371 states generated (51,420 s/min), 23,696 distinct states found (14,132 ds/min), 30 states left on queue. ETA: 1s
+Progress(4) at 2026-12-25 08:19:36: 80,371 states generated (0 s/min), 23,696 distinct states found (0 ds/min), 30 states left on queue. ETA: stabilizing
 Exit checkpoint written and validated [keeping last 5]
 81,819 states generated, 24,084 distinct states found, 0 states left on queue.
-Finished in 37s at (2026-12-21 06:08:48)
+Finished in 41s at (2026-12-25 08:19:37)
 violation=true (1 violations found)
 
 --- Violation 1 ---

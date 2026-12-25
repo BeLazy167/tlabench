@@ -1,14 +1,14 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 9 and seed -2414508733446631504 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 46675] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tlago/CheckpointFailure/w1/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/tlago/CheckpointFailure/w1/spec/CheckpointCoordination.tla
-Parsing file /tmp/tlc-1115814881/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-1115814881/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-1115814881/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-1115814881/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-1115814881/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-1115814881/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-1115814881/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 73 and seed 9182521849303657601 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 5198] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/CheckpointFailure/w1/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/tlago/CheckpointFailure/w1/spec/CheckpointCoordination.tla
+Parsing file /tmp/tlc-2027731319/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2027731319/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2027731319/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-2027731319/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2027731319/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2027731319/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-2027731319/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -20,12 +20,12 @@ Semantic processing of module _TLCTrace
 Semantic processing of module MCCheckpointCoordination
 Linting of module CheckpointCoordination
 Linting of module MCCheckpointCoordination
-Starting... (2026-12-21 06:13:47)
+Starting... (2026-12-25 06:36:02)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:13:47.
-Progress(8) at 2026-12-21 06:13:50: 20,391 states generated (20,391 s/min), 2,189 distinct states found (2,189 ds/min), 1,432 states left on queue.
-Progress(11) at 2026-12-21 06:14:50: 418,056 states generated (397,665 s/min), 32,712 distinct states found (30,523 ds/min), 17,093 states left on queue.
-Progress(12) at 2026-12-21 06:15:50: 877,543 states generated (459,487 s/min), 62,597 distinct states found (29,885 ds/min), 29,726 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:36:02.
+Progress(8) at 2026-12-25 06:36:05: 25,777 states generated (25,777 s/min), 2,707 distinct states found (2,707 ds/min), 1,737 states left on queue.
+Progress(11) at 2026-12-25 06:37:05: 574,111 states generated (548,334 s/min), 43,443 distinct states found (40,736 ds/min), 21,926 states left on queue.
+Progress(12) at 2026-12-25 06:38:05: 1,122,417 states generated (548,306 s/min), 77,871 distinct states found (34,428 ds/min), 35,684 states left on queue.
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -320,5 +320,5 @@ State 12: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 
 1302999 states generated, 88152 distinct states found, 39290 states left on queue.
 The depth of the complete state graph search is 12.
-Finished in 02min 57s at (2026-12-21 06:16:44)
-Trace exploration spec path: MCCheckpointCoordination_TTrace_1797833627.tla
+Finished in 02min 22s at (2026-12-25 06:38:24)
+Trace exploration spec path: MCCheckpointCoordination_TTrace_1798180562.tla

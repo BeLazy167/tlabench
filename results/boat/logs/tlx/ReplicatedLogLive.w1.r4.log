@@ -1,20 +1,20 @@
-tlx version 0.3.2
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 7993MB fingerprint memory [pid: 40751] (linux x86_64, tlx 0.3.2).
-Starting... (2026-12-21 06:23:55)
+tlx version 0.3.3
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 7993MB fingerprint memory [pid: 2926] (linux x86_64, tlx 0.3.3).
+Starting... (2026-12-25 08:55:05)
 Implied-temporal checking--satisfiability problem has 1 branches.
 Computing initial states...
-compile: pre-run: 0.01s, 37 states
-compile: lowering and code generation: 0.02s
+compile: pre-run: 0.00s, 37 states
+compile: lowering and code generation: 0.01s
 compile: materialized definitions: DropCommonPrefix
 compile: layout: 6 words; 12/12 actions lowered, 9 fully typed; IR nodes 603 (6 boxed, 3 interpreter)
 compile: IR invariants: 11 lowered; IR nodes 108 (0 boxed, 0 interpreter)
 compile: IR action properties: 9 lowered; IR nodes 486 (6 boxed, 3 interpreter)
 compile: native code: 12/12 actions, 11/11 invariants, Init, 9/9 action properties; mixed: 6 functions, 9 regions
 compile: view: fingerprints of the encoded VIEW (IR)
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:23:55.
-compile: native code (JIT) ready after 0.012s (compile 0.012s)
-Progress(4) at 2026-12-21 06:23:55: 271 states generated, 37 distinct states found, 0 states left on queue.
-Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-21 06:23:55)
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:55:05.
+compile: native code (JIT) ready after 0.006s (compile 0.006s)
+Progress(4) at 2026-12-25 08:55:05: 271 states generated, 37 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-25 08:55:05)
 Error: Temporal properties AllExtending and InSync were violated.
 
 Error: The following behavior constitutes a counter-example:
@@ -33,7 +33,7 @@ cLogs = (n1 :> <<v, v>> @@ n2 :> <<v>> @@ n3 :> <<>>)
 
 Back to state 2: <Copy(n3) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
 
-Finished checking temporal properties in 00s at 2026-12-21 06:23:55
+Finished checking temporal properties in 00s at 2026-12-25 08:55:05
 271 states generated, 37 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 4.
-Finished in 00s at (2026-12-21 06:23:55)
+Finished in 00s at (2026-12-25 08:55:05)

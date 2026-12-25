@@ -1,14 +1,14 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 25 and seed 240098326792647325 with 8 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 9738] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlago/MultiPaxosSmall/w8/spec/MultiPaxos_MC.tla
-Parsing file /bench/results/z05/work/tlago/MultiPaxosSmall/w8/spec/MultiPaxos.tla
-Parsing file /tmp/tlc-2744834433/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-2744834433/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-2744834433/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-2744834433/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-2744834433/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-2744834433/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-2744834433/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 62 and seed -675052554867658704 with 8 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 3462] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/MultiPaxosSmall/w8/spec/MultiPaxos_MC.tla
+Parsing file /bench/results/part/r/work/tlago/MultiPaxosSmall/w8/spec/MultiPaxos.tla
+Parsing file /tmp/tlc-1230542375/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-1230542375/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-1230542375/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-1230542375/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-1230542375/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-1230542375/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-1230542375/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -20,11 +20,11 @@ Semantic processing of module _TLCTrace
 Semantic processing of module MultiPaxos_MC
 Linting of module MultiPaxos
 Linting of module MultiPaxos_MC
-Starting... (2026-12-21 04:50:35)
+Starting... (2026-12-25 02:01:31)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:50:35.
-Progress(12) at 2026-12-21 04:50:38: 2,637 states generated (2,637 s/min), 1,408 distinct states found (1,408 ds/min), 730 states left on queue.
-Progress(15) at 2026-12-21 04:51:38: 43,457 states generated (40,820 s/min), 21,268 distinct states found (19,860 ds/min), 10,013 states left on queue.
-Progress(16) at 2026-12-21 04:52:38: 78,677 states generated (35,220 s/min), 36,157 distinct states found (14,889 ds/min), 15,528 states left on queue.
-Progress(17) at 2026-12-21 04:53:38: 111,535 states generated (32,858 s/min), 49,496 distinct states found (13,339 ds/min), 19,794 states left on queue.
-Progress(18) at 2026-12-21 04:54:38: 153,029 states generated (41,494 s/min), 66,453 distinct states found (16,957 ds/min), 24,536 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 02:01:31.
+Progress(11) at 2026-12-25 02:01:34: 2,047 states generated (2,047 s/min), 1,088 distinct states found (1,088 ds/min), 553 states left on queue.
+Progress(15) at 2026-12-25 02:02:34: 37,228 states generated (35,181 s/min), 18,501 distinct states found (17,413 ds/min), 8,834 states left on queue.
+Progress(17) at 2026-12-25 02:03:34: 74,728 states generated (37,500 s/min), 34,677 distinct states found (16,176 ds/min), 14,824 states left on queue.
+Progress(17) at 2026-12-25 02:04:34: 112,642 states generated (37,914 s/min), 50,097 distinct states found (15,420 ds/min), 19,846 states left on queue.
+Progress(18) at 2026-12-25 02:05:34: 150,156 states generated (37,514 s/min), 65,864 distinct states found (15,767 ds/min), 24,357 states left on queue.

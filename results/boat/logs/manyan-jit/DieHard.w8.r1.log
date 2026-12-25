@@ -1,4 +1,4 @@
-manyan version 0.31.1
+manyan version 0.35.2
 Finished computing initial states: 1 distinct state generated.
 Error: Invariant NotSolved is violated.
 Error: The behavior up to this point is:
@@ -32,4 +32,4 @@ State 7: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
 
 73 states generated, 14 distinct states found, 1 states left on queue.
 The depth of the complete state graph search is 7.
-Trace exploration spec path: ./DieHard_TTrace_1797827028.tla
+Trace exploration spec path: ./DieHard_TTrace_1798187971.tla

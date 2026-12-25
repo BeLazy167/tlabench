@@ -30,6 +30,6 @@ State 2 of 2 [FINAL]
 
   States explored: 4
   Transitions: 6
-  Time: 0.002s
+  Time: 0.000s
 
 Use --allow-deadlock to suppress this error.

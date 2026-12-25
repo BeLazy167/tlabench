@@ -1,10 +1,10 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 33 and seed 4161127652697201427 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 53652] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z07/work/tlc-rs/CoffeeCan1000/w1/spec/CoffeeCan.tla
+Running breadth-first search Model-Checking with fp 116 and seed 8284788303750801832 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 9233] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/CoffeeCan1000/w1/spec/CoffeeCan.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module CoffeeCan
-Starting... (2026-12-21 06:43:41)
+Starting... (2026-12-25 05:18:04)
 Implied-temporal checking--satisfiability problem has 5 branches.
 Computing initial states...
 Computed 2 initial states...
@@ -25,18 +25,18 @@ Computed 32768 initial states...
 Computed 65536 initial states...
 Computed 131072 initial states...
 Computed 262144 initial states...
-Finished computing initial states: 501500 distinct states generated at 2026-12-21 06:43:42.
-Checking 5 branches of temporal properties for the current state space with 2507500 total distinct states at (2026-12-21 06:43:45)
-Finished checking temporal properties in 00s at 2026-12-21 06:43:46
-Progress(1) at 2026-12-21 06:43:46: 1.253.328 states generated (11.440.446 s/min), 501.500 distinct states found (0 ds/min), 249.597 states left on queue.
-Checking 5 branches of temporal properties for the complete state space with 2507500 total distinct states at (2026-12-21 06:43:48)
-Finished checking temporal properties in 02s at 2026-12-21 06:43:50
+Finished computing initial states: 501500 distinct states generated at 2026-12-25 05:18:05.
+Checking 5 branches of temporal properties for the current state space with 2507500 total distinct states at (2026-12-25 05:18:08)
+Finished checking temporal properties in 00s at 2026-12-25 05:18:08
+Progress(1) at 2026-12-25 05:18:08: 1.776.144 states generated (21.537.212 s/min), 501.500 distinct states found (0 ds/min), 75.005 states left on queue.
+Checking 5 branches of temporal properties for the complete state space with 2507500 total distinct states at (2026-12-25 05:18:09)
+Finished checking temporal properties in 00s at 2026-12-25 05:18:09
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.1E-8
-  based on the actual fingerprints:  val = 2.1E-12
+  based on the actual fingerprints:  val = 1.1E-11
 2000002 states generated, 501500 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
 The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
-Finished in 09s at (2026-12-21 06:43:50)
+Finished in 05s at (2026-12-25 05:18:09)

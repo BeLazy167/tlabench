@@ -1,0 +1,31 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 65 and seed 1216101063964405098 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 11862] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs-jit/MultiPaxosSmall/w4/spec/MultiPaxos_MC.tla
+Parsing file /bench/results/part/r/work/tlc-rs-jit/MultiPaxosSmall/w4/spec/MultiPaxos.tla
+!! WARNING: The PlusCal algorithm in module MultiPaxos has changed since its last translation.
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/FiniteSets.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Sequences.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Integers.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/TLC.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Integers
+Semantic processing of module TLC
+Semantic processing of module MultiPaxos
+Semantic processing of module MultiPaxos_MC
+Starting... (2026-12-25 03:05:10)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-25 03:05:10.
+Progress(23) at 2026-12-25 03:05:14: 657.599 states generated (13.086.527 s/min), 314.974 distinct states found (6.268.119 ds/min), 31.605 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 7.3E-9
+  based on the actual fingerprints:  val = 3.1E-9
+736012 states generated, 343796 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
+tlc-rs engine: interp (requested Auto) flat-states=0 interpreted-states=0 outside-layout=0 trapped=0 refused: rloop: the operator Integers!DotDot is not compiled yet; rloop: the operator Integers!DotDot is not compiled yet; rloop: the operator Integers!DotDot is not compiled yet; TypeOK: an element whose type has no key form; Linearizability: the operator Integers!DotDot is not compiled yet
+Finished in 03s at (2026-12-25 03:05:14)

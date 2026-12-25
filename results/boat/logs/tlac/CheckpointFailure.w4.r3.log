@@ -137,11 +137,11 @@ State 11:
 /\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
 /\ TimeoutCounter = 1
 /\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
-/\ CurrentLease = (n1 :> [node |-> n2, counter |-> 1] @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> NoCheckpointLease)
-/\ ReplicatedLog = (n1 :> <<n2, n1, NoNode>> @@ n2 :> <<n2, n1, NoNode>> @@ n3 :> <<n2, NoNode, NoNode>>)
+/\ CurrentLease = (n1 :> [node |-> n1, counter |-> 1] @@ n2 :> [node |-> n1, counter |-> 1] @@ n3 :> NoCheckpointLease)
+/\ ReplicatedLog = (n1 :> <<n1, n2, NoNode>> @@ n2 :> <<n1, n2, NoNode>> @@ n3 :> <<n1, NoNode, NoNode>>)
 /\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
 /\ IsNodeUp = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> FALSE)
-/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)
+/\ CanTakeCheckpoint = (n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
 State 12:
@@ -157,5 +157,5 @@ State 12:
 /\ CanTakeCheckpoint = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> FALSE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
-1247426 states generated, 85694 distinct states found, 38528 states left on queue.
-Finished in 0.10s (889184 distinct states/s, 4 threads)
+1444811 states generated, 95458 distinct states found, 41536 states left on queue.
+Finished in 0.09s (1013798 distinct states/s, 4 threads)

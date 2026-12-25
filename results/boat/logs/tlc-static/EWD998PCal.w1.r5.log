@@ -1,22 +1,22 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 57 and seed -1910629229864046727 with 1 worker on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z06/work/tlc-static/EWD998PCal/w1/spec/EWD998PCal.tla
-Parsing file /tmp/tlc-13173807861576716856/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-13173807861576716856/Bags.tla (resource:/tla2sany/StandardModules/Bags.tla)
+Running breadth-first search Model-Checking with fp 51 and seed 6870313191309696774 with 1 worker on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/EWD998PCal/w1/spec/EWD998PCal.tla
+Parsing file /tmp/tlc-11498158090811749134/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-11498158090811749134/Bags.tla (resource:/tla2sany/StandardModules/Bags.tla)
 Parsing file /bench/.tools/tlc-static/tla-library/BagsExt.tla
-Parsing file /tmp/tlc-13173807861576716856/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-13173807861576716856/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /bench/results/z06/work/tlc-static/EWD998PCal/w1/spec/EWD998.tla
-Parsing file /tmp/tlc-13173807861576716856/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-11498158090811749134/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-11498158090811749134/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /bench/results/part/r/work/tlc-static/EWD998PCal/w1/spec/EWD998.tla
+Parsing file /tmp/tlc-11498158090811749134/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
 Parsing file /bench/.tools/tlc-static/tla-library/Functions.tla
 Parsing file /bench/.tools/tlc-static/tla-library/TLAPS.tla
-Parsing file /bench/results/z06/work/tlc-static/EWD998PCal/w1/spec/Folds.tla
-Parsing file /tmp/tlc-13173807861576716856/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-13173807861576716856/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-13173807861576716856/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /bench/results/z06/work/tlc-static/EWD998PCal/w1/spec/AsyncTerminationDetection.tla
+Parsing file /bench/results/part/r/work/tlc-static/EWD998PCal/w1/spec/Folds.tla
+Parsing file /tmp/tlc-11498158090811749134/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-11498158090811749134/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-11498158090811749134/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /bench/results/part/r/work/tlc-static/EWD998PCal/w1/spec/AsyncTerminationDetection.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Bags
@@ -41,19 +41,19 @@ Linting of module TLAPS
 Linting of module AsyncTerminationDetection
 Linting of module EWD998
 Linting of module EWD998PCal
-Starting... (2026-12-21 06:45:42)
+Starting... (2026-12-25 07:42:29)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
-Finished computing initial states: 8 distinct states generated at 2026-12-21 06:45:42.
-Progress(11) at 2026-12-21 06:45:45: 116,696 states generated (116,696 s/min), 19,494 distinct states found (19,494 ds/min), 6,343 states left on queue.
-Progress(28) at 2026-12-21 06:46:45: 2,593,677 states generated (2,476,981 s/min), 302,595 distinct states found (283,101 ds/min), 3,616 states left on queue.
+Finished computing initial states: 8 distinct states generated at 2026-12-25 07:42:30.
+Progress(11) at 2026-12-25 07:42:33: 102,494 states generated (102,494 s/min), 16,832 distinct states found (16,832 ds/min), 5,449 states left on queue.
+Progress(22) at 2026-12-25 07:43:33: 2,123,416 states generated (2,020,922 s/min), 259,040 distinct states found (242,208 ds/min), 14,708 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.3E-8
-  based on the actual fingerprints:  val = 4.6E-9
+  based on the actual fingerprints:  val = 3.4E-9
 2808396 states generated, 321370 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 47.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).
-Finished in 01min 07s at (2026-12-21 06:46:50)
+Finished in 01min 23s at (2026-12-25 07:43:53)

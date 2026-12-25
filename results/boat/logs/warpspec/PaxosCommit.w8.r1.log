@@ -2,17 +2,17 @@ warpspec: interpreter promoted: longer than 25 ms
 warpspec: interpreter promoted: the compiled model was ready first
 warpspec 0.4.0: checking PaxosCommit.tla with PaxosCommit.cfg on the CPU (8 threads) with the Cranelift JIT
 fingerprint table grown to 2^13 slots (64 KiB) at depth 7 with 3152 states
-fingerprint table grown to 2^14 slots (128 KiB) at depth 7 with 5448 states
+fingerprint table grown to 2^14 slots (128 KiB) at depth 8 with 7016 states
 fingerprint table grown to 2^15 slots (256 KiB) at depth 9 with 14540 states
-fingerprint table grown to 2^16 slots (512 KiB) at depth 9 with 27047 states
-fingerprint table grown to 2^17 slots (1 MiB) at depth 10 with 47571 states
-fingerprint table grown to 2^18 slots (2 MiB) at depth 11 with 78211 states
-fingerprint table grown to 2^19 slots (4 MiB) at depth 12 with 141030 states
-fingerprint table grown to 2^20 slots (8 MiB) at depth 14 with 277944 states
-fingerprint table grown to 2^21 slots (16 MiB) at depth 16 with 542394 states
-fingerprint table grown to 2^22 slots (32 MiB) at depth 19 with 1057756 states
+fingerprint table grown to 2^16 slots (512 KiB) at depth 9 with 23004 states
+fingerprint table grown to 2^17 slots (1 MiB) at depth 10 with 46186 states
+fingerprint table grown to 2^18 slots (2 MiB) at depth 11 with 78191 states
+fingerprint table grown to 2^19 slots (4 MiB) at depth 12 with 142819 states
+fingerprint table grown to 2^20 slots (8 MiB) at depth 14 with 279544 states
+fingerprint table grown to 2^21 slots (16 MiB) at depth 16 with 540406 states
+fingerprint table grown to 2^22 slots (32 MiB) at depth 19 with 1059192 states
 Model checking completed. No error has been found.
 16959159 states generated, 1321761 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
-Search took 0.32 s (52.9M states/s, 4.1M distinct states/s).
-Times: generate 0.20 s, compile 0.03 s, run 0.33 s, total 0.60 s.
+Search took 0.25 s (66.6M states/s, 5.2M distinct states/s).
+Times: generate 0.24 s, compile 0.02 s, run 0.26 s, total 1.01 s.

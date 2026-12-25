@@ -7,7 +7,7 @@ warpspec: note: meals[3]: Next steps past the invariant's 0..2; encoded as 0..3 
 warpspec: note: meals[4]: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
 warpspec: note: meals[5]: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
 warpspec: note: meals[6]: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
-progress: depth 31, 32,343,403 states generated, 5,730,421 distinct, 632,408 on queue (16.2M states/s, 0:02)
+progress: depth 29, 25,260,166 states generated, 4,496,384 distinct, 567,420 on queue (12.6M states/s, 0:02)
 warpspec 0.4.0: checking Philosophers.tla with Philosophers.cfg on the CPU (1 thread) with the Cranelift JIT
 fingerprint table grown to 2^13 slots (64 KiB) at depth 6 with 2048 states
 fingerprint table grown to 2^14 slots (128 KiB) at depth 7 with 4096 states
@@ -25,5 +25,5 @@ fingerprint table grown to 2^25 slots (256 MiB) at depth 35 with 8388608 states
 Model checking completed. No error has been found.
 81295747 states generated, 14267241 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 71.
-Search took 5.57 s (14.6M states/s, 2.6M distinct states/s).
-Times: generate 0.08 s, compile 0.01 s, run 5.58 s, total 6.15 s.
+Search took 6.29 s (12.9M states/s, 2.3M distinct states/s).
+Times: generate 0.29 s, compile 0.01 s, run 6.31 s, total 8.07 s.

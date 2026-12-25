@@ -1,14 +1,14 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 38 and seed 1431236425667561234 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 30824] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tla-ts/CheckpointFailure/w1/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/tla-ts/CheckpointFailure/w1/spec/CheckpointCoordination.tla
-Parsing file /tmp/tlc-10110333145676248519/FiniteSets.tla
-Parsing file /tmp/tlc-10110333145676248519/Naturals.tla
-Parsing file /tmp/tlc-10110333145676248519/TLC.tla
-Parsing file /tmp/tlc-10110333145676248519/_TLCTrace.tla
-Parsing file /tmp/tlc-10110333145676248519/Sequences.tla
-Parsing file /tmp/tlc-10110333145676248519/TLCExt.tla
-Parsing file /tmp/tlc-10110333145676248519/Integers.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 118 and seed -1796221733998625520 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 2664] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/CheckpointFailure/w1/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/tla-ts/CheckpointFailure/w1/spec/CheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/tla-ts/CheckpointFailure/w1/tmp/tlc-17632099868776765053/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts/CheckpointFailure/w1/tmp/tlc-17632099868776765053/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts/CheckpointFailure/w1/tmp/tlc-17632099868776765053/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/CheckpointFailure/w1/tmp/tlc-17632099868776765053/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/CheckpointFailure/w1/tmp/tlc-17632099868776765053/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/CheckpointFailure/w1/tmp/tlc-17632099868776765053/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/CheckpointFailure/w1/tmp/tlc-17632099868776765053/Integers.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -22,9 +22,9 @@ Linting of module CheckpointCoordination
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCCheckpointCoordination
-Starting... (2026-12-21 05:27:00)
+Starting... (2026-12-25 06:17:46)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:27:00.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:17:46.
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -319,5 +319,5 @@ State 12: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 
 1302999 states generated, 88152 distinct states found, 39290 states left on queue.
 The depth of the complete state graph search is 12.
-Finished in 00s at (2026-12-21 05:27:00)
-Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1797830820.tla
+Finished in 01s at (2026-12-25 06:17:48)
+Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1798179466.tla

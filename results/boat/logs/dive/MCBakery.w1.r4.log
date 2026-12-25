@@ -1,4 +1,4 @@
-dive check MCBakery.tla: profile dive, store fingerprint (fp 0), seed 8471226354484261740, 1 worker(s) requested, 1 used
+dive check MCBakery.tla: profile dive, store fingerprint (fp 0), seed 2127977233801337455, 1 worker(s) requested, 1 used
 Model checking completed. No error has been found.
 3403584 states generated, 655200 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.

@@ -1,17 +1,17 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 18 and seed 7952904913562876870 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 11893] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z05/work/tlc-rs/Commit/w1/spec/Commit.tla
+Running breadth-first search Model-Checking with fp 110 and seed 7376293752116258970 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 3458] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/Commit/w1/spec/Commit.tla
 Semantic processing of module Commit
-Starting... (2026-12-21 05:05:11)
+Starting... (2026-12-25 08:01:24)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:05:11.
-Progress(15) at 2026-12-21 05:05:14: 1.807.371 states generated (36.099.267 s/min), 245.422 distinct states found (4.901.884 ds/min), 30.383 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:01:24.
+Progress(17) at 2026-12-25 08:01:27: 2.159.639 states generated (43.163.984 s/min), 274.130 distinct states found (5.478.927 ds/min), 11.987 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 3.1E-8
-  based on the actual fingerprints:  val = 4.0E-8
+  based on the actual fingerprints:  val = 1.0E-9
 2304538 states generated, 282251 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 23.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile is 4).
-Finished in 03s at (2026-12-21 05:05:15)
+Finished in 03s at (2026-12-25 08:01:27)

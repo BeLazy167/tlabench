@@ -1,20 +1,20 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 5 and seed 8174272723215983965 with 1 worker on 8 cores with 573MB heap and 64MB offheap memory [pid: 6272] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z06/work/tla-ts-bun/EWD998PCal/w1/spec/EWD998PCal.tla
-Parsing file /tmp/tlc-15943724935191133800/Integers.tla
-Parsing file /tmp/tlc-15943724935191133800/Bags.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 39 and seed -5971308346561315429 with 1 worker on 8 cores with 618MB heap and 64MB offheap memory [pid: 340] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/spec/EWD998PCal.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/tmp/tlc-17475105332166985981/Integers.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/tmp/tlc-17475105332166985981/Bags.tla
 Parsing file /bench/.tools/tla-ts-bun/tla-library/BagsExt.tla
-Parsing file /tmp/tlc-15943724935191133800/_TLCTrace.tla
-Parsing file /tmp/tlc-15943724935191133800/Naturals.tla
-Parsing file /bench/results/z06/work/tla-ts-bun/EWD998PCal/w1/spec/EWD998.tla
-Parsing file /tmp/tlc-15943724935191133800/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/tmp/tlc-17475105332166985981/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/tmp/tlc-17475105332166985981/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/spec/EWD998.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/tmp/tlc-17475105332166985981/FiniteSets.tla
 Parsing file /bench/.tools/tla-ts-bun/tla-library/Functions.tla
 Parsing file /bench/.tools/tla-ts-bun/tla-library/TLAPS.tla
-Parsing file /bench/results/z06/work/tla-ts-bun/EWD998PCal/w1/spec/Folds.tla
-Parsing file /tmp/tlc-15943724935191133800/TLC.tla
-Parsing file /tmp/tlc-15943724935191133800/TLCExt.tla
-Parsing file /tmp/tlc-15943724935191133800/Sequences.tla
-Parsing file /bench/results/z06/work/tla-ts-bun/EWD998PCal/w1/spec/AsyncTerminationDetection.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/spec/Folds.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/tmp/tlc-17475105332166985981/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/tmp/tlc-17475105332166985981/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/tmp/tlc-17475105332166985981/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w1/spec/AsyncTerminationDetection.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Bags
@@ -39,18 +39,18 @@ Linting of module TLAPS
 Linting of module AsyncTerminationDetection
 Linting of module EWD998
 Linting of module EWD998PCal
-Starting... (2026-12-21 04:01:14)
+Starting... (2026-12-25 06:36:49)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
-Finished computing initial states: 8 distinct states generated at 2026-12-21 04:01:14.
-Progress(21) at 2026-12-21 04:01:17: 1,917,465 states generated (1,917,465 s/min), 240,789 distinct states found (240,789 ds/min), 20,756 states left on queue.
+Finished computing initial states: 8 distinct states generated at 2026-12-25 06:36:49.
+Progress(27) at 2026-12-25 06:36:52: 2,559,163 states generated (2,559,163 s/min), 299,386 distinct states found (299,386 ds/min), 4,281 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.3E-8
-  based on the actual fingerprints:  val = 5.8E-9
+  based on the actual fingerprints:  val = 9.1E-9
 2808396 states generated, 321370 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 47.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).
-Finished in 04s at (2026-12-21 04:01:18)
+Finished in 03s at (2026-12-25 06:36:52)

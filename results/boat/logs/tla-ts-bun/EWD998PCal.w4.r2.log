@@ -1,20 +1,20 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 64 and seed 9012443799795280453 with 4 workers on 8 cores with 572MB heap and 64MB offheap memory [pid: 18200] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z06/work/tla-ts-bun/EWD998PCal/w4/spec/EWD998PCal.tla
-Parsing file /tmp/tlc-7101901358681067442/Integers.tla
-Parsing file /tmp/tlc-7101901358681067442/Bags.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 106 and seed -8307935965577059078 with 4 workers on 8 cores with 562MB heap and 64MB offheap memory [pid: 5813] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/spec/EWD998PCal.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/tmp/tlc-5568827675353512231/Integers.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/tmp/tlc-5568827675353512231/Bags.tla
 Parsing file /bench/.tools/tla-ts-bun/tla-library/BagsExt.tla
-Parsing file /tmp/tlc-7101901358681067442/_TLCTrace.tla
-Parsing file /tmp/tlc-7101901358681067442/Naturals.tla
-Parsing file /bench/results/z06/work/tla-ts-bun/EWD998PCal/w4/spec/EWD998.tla
-Parsing file /tmp/tlc-7101901358681067442/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/tmp/tlc-5568827675353512231/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/tmp/tlc-5568827675353512231/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/spec/EWD998.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/tmp/tlc-5568827675353512231/FiniteSets.tla
 Parsing file /bench/.tools/tla-ts-bun/tla-library/Functions.tla
 Parsing file /bench/.tools/tla-ts-bun/tla-library/TLAPS.tla
-Parsing file /bench/results/z06/work/tla-ts-bun/EWD998PCal/w4/spec/Folds.tla
-Parsing file /tmp/tlc-7101901358681067442/TLC.tla
-Parsing file /tmp/tlc-7101901358681067442/TLCExt.tla
-Parsing file /tmp/tlc-7101901358681067442/Sequences.tla
-Parsing file /bench/results/z06/work/tla-ts-bun/EWD998PCal/w4/spec/AsyncTerminationDetection.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/spec/Folds.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/tmp/tlc-5568827675353512231/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/tmp/tlc-5568827675353512231/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/tmp/tlc-5568827675353512231/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/EWD998PCal/w4/spec/AsyncTerminationDetection.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Bags
@@ -39,17 +39,17 @@ Linting of module TLAPS
 Linting of module AsyncTerminationDetection
 Linting of module EWD998
 Linting of module EWD998PCal
-Starting... (2026-12-21 05:11:50)
+Starting... (2026-12-25 07:10:12)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
-Finished computing initial states: 8 distinct states generated at 2026-12-21 05:11:50.
+Finished computing initial states: 8 distinct states generated at 2026-12-25 07:10:12.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.3E-8
-  based on the actual fingerprints:  val = 3.8E-9
+  based on the actual fingerprints:  val = 1.2E-8
 2808396 states generated, 321370 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 47.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).
-Finished in 02s at (2026-12-21 05:11:53)
+Finished in 01s at (2026-12-25 07:10:14)

@@ -1,14 +1,14 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 91 and seed -2475164753730361564 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 20327] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z03/work/tlc-rs/Sailfish/w8/spec/TLCSailfish1.tla
+Running breadth-first search Model-Checking with fp 55 and seed 4695311225521945382 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 7762] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/Sailfish/w8/spec/TLCSailfish1.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Integers.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/FiniteSets.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
-Parsing file /bench/results/z03/work/tlc-rs/Sailfish/w8/spec/Sailfish.tla
+Parsing file /bench/results/part/r/work/tlc-rs/Sailfish/w8/spec/Sailfish.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Sequences.tla
-Parsing file /bench/results/z03/work/tlc-rs/Sailfish/w8/spec/BlockDag.tla
-Parsing file /bench/results/z03/work/tlc-rs/Sailfish/w8/spec/Utils.tla
-Parsing file /bench/results/z03/work/tlc-rs/Sailfish/w8/spec/Digraph.tla
+Parsing file /bench/results/part/r/work/tlc-rs/Sailfish/w8/spec/BlockDag.tla
+Parsing file /bench/results/part/r/work/tlc-rs/Sailfish/w8/spec/Utils.tla
+Parsing file /bench/results/part/r/work/tlc-rs/Sailfish/w8/spec/Digraph.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/TLC.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
@@ -20,16 +20,16 @@ Semantic processing of module TLC
 Semantic processing of module BlockDag
 Semantic processing of module Sailfish
 Semantic processing of module TLCSailfish1
-Starting... (2026-12-21 05:46:43)
+Starting... (2026-12-25 08:07:57)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:46:43.
-Progress(16) at 2026-12-21 05:46:46: 182.146 states generated (3.633.211 s/min), 81.806 distinct states found (1.631.748 ds/min), 38.784 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:07:57.
+Progress(16) at 2026-12-25 08:08:00: 233.533 states generated (4.659.767 s/min), 95.347 distinct states found (1.902.480 ds/min), 32.253 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 1.2E-9
-  based on the actual fingerprints:  val = 4.7E-10
+  based on the actual fingerprints:  val = 2.6E-10
 314144 states generated, 109604 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 16.
-The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 5).
-Finished in 04s at (2026-12-21 05:46:48)
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 5).
+Finished in 03s at (2026-12-25 08:08:01)

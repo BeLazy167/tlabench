@@ -1,14 +1,14 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 64 and seed 1081953147391650759 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 34714] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z04/work/tla-ts/ACP_SB/w1/spec/ACP_SB_TLC.tla
-Parsing file /bench/results/z04/work/tla-ts/ACP_SB/w1/spec/ACP_SB.tla
-Parsing file /tmp/tlc-8024848217858515500/TLC.tla
-Parsing file /tmp/tlc-8024848217858515500/_TLCTrace.tla
-Parsing file /tmp/tlc-8024848217858515500/Naturals.tla
-Parsing file /tmp/tlc-8024848217858515500/Sequences.tla
-Parsing file /tmp/tlc-8024848217858515500/FiniteSets.tla
-Parsing file /tmp/tlc-8024848217858515500/TLCExt.tla
-Parsing file /tmp/tlc-8024848217858515500/Integers.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 13 and seed 3583649177811951029 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 8558] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/ACP_SB/w1/spec/ACP_SB_TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/ACP_SB/w1/spec/ACP_SB.tla
+Parsing file /bench/results/part/r/work/tla-ts/ACP_SB/w1/tmp/tlc-5575571275619847829/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/ACP_SB/w1/tmp/tlc-5575571275619847829/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/ACP_SB/w1/tmp/tlc-5575571275619847829/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts/ACP_SB/w1/tmp/tlc-5575571275619847829/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/ACP_SB/w1/tmp/tlc-5575571275619847829/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts/ACP_SB/w1/tmp/tlc-5575571275619847829/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/ACP_SB/w1/tmp/tlc-5575571275619847829/Integers.tla
 Semantic processing of module ACP_SB
 Semantic processing of module Naturals
 Semantic processing of module Sequences
@@ -22,17 +22,17 @@ Linting of module ACP_SB
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module ACP_SB_TLC
-Starting... (2026-12-21 06:15:44)
+Starting... (2026-12-25 08:35:43)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
-Finished computing initial states: 8 distinct states generated at 2026-12-21 06:15:44.
+Finished computing initial states: 8 distinct states generated at 2026-12-25 08:35:43.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.9E-10
-  based on the actual fingerprints:  val = 5.6E-12
+  based on the actual fingerprints:  val = 2.0E-12
 218352 states generated, 54944 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 21.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 4).
-Finished in 00s at (2026-12-21 06:15:44)
+Finished in 00s at (2026-12-25 08:35:43)
