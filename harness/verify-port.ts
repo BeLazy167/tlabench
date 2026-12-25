@@ -7,7 +7,7 @@ const root = join(import.meta.dir, "..");
 const boat = join(root, "results/boat");
 const temp = mkdtempSync(join(tmpdir(), "tlabench-"));
 const out = join(temp, "results/boat");
-const later = { "results/boat-2026-12-23": 1089, "results/boat-2026-12-23-blood-tla": 847 };
+const later: Record<string, number> = {};      // runs of folders that env.json names under `later`
 const lines: string[] = [];
 const read = (file: string) => readFileSync(file, "utf8");
 const runs = (dir: string): Run[] => read(join(dir, "runs.jsonl")).trimEnd().split("\n").map(line => JSON.parse(line));
@@ -55,7 +55,7 @@ function classification() {
   const specs = loadCheckers();
   const { model } = loadModels();
   let checked = 0, timeout = 0, missing = 0;
-  compare(8861, recorded.length, "Boat rows");
+  compare(9362, recorded.length, "Boat rows");
   const rows = recorded.map(row => ({ row, dir: boat }));
   for (const [folder, count] of Object.entries(later)) {
     const dir = join(root, folder), added = runs(dir);

@@ -1,13 +1,13 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 90 and seed 5627565478698411402 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 30915] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z04/work/tlago/SlushSmall/w1/spec/Slush.tla
-Parsing file /tmp/tlc-2208121794/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-2208121794/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-2208121794/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-2208121794/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-2208121794/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-2208121794/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-2208121794/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 25 and seed -6280500116831521305 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 13282] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/SlushSmall/w1/spec/Slush.tla
+Parsing file /tmp/tlc-611554830/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-611554830/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-611554830/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-611554830/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-611554830/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-611554830/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-611554830/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -17,17 +17,16 @@ Semantic processing of module TLCExt
 Semantic processing of module _TLCTrace
 Semantic processing of module Slush
 Linting of module Slush
-Starting... (2026-12-21 06:05:33)
+Starting... (2026-12-25 07:47:19)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:05:33.
-Progress(16) at 2026-12-21 06:05:36: 113,866 states generated (113,866 s/min), 26,127 distinct states found (26,127 ds/min), 6,782 states left on queue.
-Progress(33) at 2026-12-21 06:06:36: 1,394,091 states generated (1,280,225 s/min), 244,416 distinct states found (218,289 ds/min), 9,268 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:47:19.
+Progress(17) at 2026-12-25 07:47:22: 139,954 states generated (139,954 s/min), 31,624 distinct states found (31,624 ds/min), 7,865 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 2.0E-8
-  based on the actual fingerprints:  val = 7.9E-8
+  based on the actual fingerprints:  val = 2.0E-9
 1621541 states generated, 274678 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 43.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 2).
-Finished in 01min 20s at (2026-12-21 06:06:53)
+Finished in 48s at (2026-12-25 07:48:08)

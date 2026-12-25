@@ -1,4 +1,4 @@
-manyan version 0.31.1
+manyan version 0.35.2
 Finished computing initial states: 65536 distinct states generated.
 Model checking completed. No error has been found.
 131072 states generated, 65536 distinct states found, 0 states left on queue.

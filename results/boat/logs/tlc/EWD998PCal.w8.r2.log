@@ -1,20 +1,20 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 105 and seed 4360412893183672324 with 8 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 20368] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z06/work/tlc/EWD998PCal/w8/spec/EWD998PCal.tla
-Parsing file /tmp/tlc-147762618065831779/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-147762618065831779/Bags.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Bags.tla)
-Parsing file /tmp/tlc-147762618065831779/BagsExt.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/BagsExt.tla)
-Parsing file /tmp/tlc-147762618065831779/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-147762618065831779/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /bench/results/z06/work/tlc/EWD998PCal/w8/spec/EWD998.tla
-Parsing file /tmp/tlc-147762618065831779/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-147762618065831779/Functions.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/Functions.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 16 and seed -6363615532205286373 with 8 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 8066] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/EWD998PCal/w8/spec/EWD998PCal.tla
+Parsing file /tmp/tlc-11822141387637141672/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-11822141387637141672/Bags.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Bags.tla)
+Parsing file /tmp/tlc-11822141387637141672/BagsExt.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/BagsExt.tla)
+Parsing file /tmp/tlc-11822141387637141672/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-11822141387637141672/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /bench/results/part/r/work/tlc/EWD998PCal/w8/spec/EWD998.tla
+Parsing file /tmp/tlc-11822141387637141672/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-11822141387637141672/Functions.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/Functions.tla)
 Parsing file /bench/.tools/tlc/tlapm-library/TLAPS.tla
-Parsing file /bench/results/z06/work/tlc/EWD998PCal/w8/spec/Folds.tla
-Parsing file /tmp/tlc-147762618065831779/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-147762618065831779/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-147762618065831779/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /bench/results/z06/work/tlc/EWD998PCal/w8/spec/AsyncTerminationDetection.tla
+Parsing file /bench/results/part/r/work/tlc/EWD998PCal/w8/spec/Folds.tla
+Parsing file /tmp/tlc-11822141387637141672/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-11822141387637141672/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-11822141387637141672/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /bench/results/part/r/work/tlc/EWD998PCal/w8/spec/AsyncTerminationDetection.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Bags
@@ -39,18 +39,18 @@ Linting of module TLAPS
 Linting of module AsyncTerminationDetection
 Linting of module EWD998
 Linting of module EWD998PCal
-Starting... (2026-12-21 05:14:52)
+Starting... (2026-12-25 07:13:06)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
-Finished computing initial states: 8 distinct states generated at 2026-12-21 05:14:52.
-Progress(16) at 2026-12-21 05:14:55: 676,431 states generated (676,431 s/min), 104,155 distinct states found (104,155 ds/min), 26,477 states left on queue.
+Finished computing initial states: 8 distinct states generated at 2026-12-25 07:13:06.
+Progress(20) at 2026-12-25 07:13:09: 1,680,919 states generated (1,680,919 s/min), 218,751 distinct states found (218,751 ds/min), 26,328 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.3E-8
-  based on the actual fingerprints:  val = 9.8E-9
+  based on the actual fingerprints:  val = 1.6E-9
 2808396 states generated, 321370 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 47.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).
-Finished in 07s at (2026-12-21 05:15:00)
+Finished in 04s at (2026-12-25 07:13:11)

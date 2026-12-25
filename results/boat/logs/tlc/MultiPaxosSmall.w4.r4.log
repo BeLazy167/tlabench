@@ -1,14 +1,14 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 59 and seed 17264776405890202 with 4 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 41742] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlc/MultiPaxosSmall/w4/spec/MultiPaxos_MC.tla
-Parsing file /bench/results/z05/work/tlc/MultiPaxosSmall/w4/spec/MultiPaxos.tla
-Parsing file /tmp/tlc-30576877601511457/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-30576877601511457/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-30576877601511457/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-30576877601511457/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-30576877601511457/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-30576877601511457/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-30576877601511457/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 31 and seed -2942355518454037787 with 4 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 11913] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/MultiPaxosSmall/w4/spec/MultiPaxos_MC.tla
+Parsing file /bench/results/part/r/work/tlc/MultiPaxosSmall/w4/spec/MultiPaxos.tla
+Parsing file /tmp/tlc-5059960460780833556/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-5059960460780833556/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-5059960460780833556/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-5059960460780833556/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-5059960460780833556/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-5059960460780833556/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-5059960460780833556/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -22,16 +22,16 @@ Linting of module MultiPaxos
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MultiPaxos_MC
-Starting... (2026-12-21 06:51:25)
+Starting... (2026-12-25 03:05:31)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:51:26.
-Progress(22) at 2026-12-21 06:51:29: 586,403 states generated (586,403 s/min), 280,375 distinct states found (280,375 ds/min), 44,263 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 03:05:32.
+Progress(21) at 2026-12-25 03:05:35: 518,535 states generated (518,535 s/min), 244,731 distinct states found (244,731 ds/min), 48,569 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 7.3E-9
-  based on the actual fingerprints:  val = 3.2E-9
+  based on the actual fingerprints:  val = 3.7E-9
 736012 states generated, 343796 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
-Finished in 04s at (2026-12-21 06:51:29)
+Finished in 04s at (2026-12-25 03:05:36)

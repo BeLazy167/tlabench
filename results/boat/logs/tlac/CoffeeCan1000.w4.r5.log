@@ -2,4 +2,4 @@ Finished computing initial states: 501500 distinct states generated.
 Checking temporal properties for the complete state space with 501500 total distinct states
 Model checking completed. No error has been found.
 2000002 states generated, 501500 distinct states found, 0 states left on queue.
-Finished in 1.57s (320055 distinct states/s, 4 threads)
+Finished in 1.50s (334881 distinct states/s, 4 threads)

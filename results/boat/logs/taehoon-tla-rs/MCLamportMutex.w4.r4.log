@@ -1,8 +1,8 @@
 TLC2 Version 2026.11.19.180144 (rev: bc1b506)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 48861] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 17085] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
 Starting SANY...
-Parsing file /bench/results/z07/work/taehoon-tla-rs/MCLamportMutex/w4/spec/MCLamportMutex.tla
-Parsing file /bench/results/z07/work/taehoon-tla-rs/MCLamportMutex/w4/spec/LamportMutex.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/MCLamportMutex/w4/spec/MCLamportMutex.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/MCLamportMutex/w4/spec/LamportMutex.tla
 Parsing file <standard-modules>/Naturals.tla
 Parsing file <standard-modules>/Sequences.tla
 Semantic processing of module Naturals
@@ -12,15 +12,15 @@ Semantic processing of module MCLamportMutex
 Linting of module LamportMutex
 Linting of module MCLamportMutex
 SANY finished.
-Starting... (2026-12-21 06:36:32)
+Starting... (2026-12-25 07:11:20)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:36:32.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:11:20.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 0.0
-Progress(61) at 2026-12-21 06:36:34: 2729079 states generated, 724274 distinct states found, 0 states left on queue.
+Progress(61) at 2026-12-25 07:11:22: 2729079 states generated, 724274 distinct states found, 0 states left on queue.
 2729079 states generated, 724274 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 61.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
-Finished in 1807ms at (2026-12-21 06:36:34)
+Finished in 1378ms at (2026-12-25 07:11:22)

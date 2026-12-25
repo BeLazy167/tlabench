@@ -1,17 +1,17 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 31027] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z04/work/bbcvc-tla-rs/SlushSmall/w1/spec/Slush.tla
-Parsing file /tmp/tlc-898916622333497270/Naturals.tla
-Parsing file /tmp/tlc-898916622333497270/FiniteSets.tla
-Parsing file /tmp/tlc-898916622333497270/Sequences.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 13409] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/SlushSmall/w1/spec/Slush.tla
+Parsing file /tmp/tlc-899092456020258280/Naturals.tla
+Parsing file /tmp/tlc-899092456020258280/FiniteSets.tla
+Parsing file /tmp/tlc-899092456020258280/Sequences.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
 Semantic processing of module Slush
 Linting of module Slush
-Starting... (2026-12-21 06:07:24)
+Starting... (2026-12-25 07:48:32)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:07:24.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:48:32.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -19,4 +19,4 @@ Model checking completed. No error has been found.
 1621541 states generated, 274678 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 43.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 2).
-Finished in 06s at (2026-12-21 06:07:31)
+Finished in 06s at (2026-12-25 07:48:38)

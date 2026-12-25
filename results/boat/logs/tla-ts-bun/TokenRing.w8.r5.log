@@ -1,13 +1,13 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 116 and seed 699141776702719401 with 8 workers on 8 cores with 572MB heap and 64MB offheap memory [pid: 30566] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z03/work/tla-ts-bun/TokenRing/w8/spec/TokenRing.tla
-Parsing file /tmp/tlc-6157557345647377057/Naturals.tla
-Parsing file /tmp/tlc-6157557345647377057/FiniteSets.tla
-Parsing file /tmp/tlc-6157557345647377057/_TLCTrace.tla
-Parsing file /tmp/tlc-6157557345647377057/Sequences.tla
-Parsing file /tmp/tlc-6157557345647377057/TLC.tla
-Parsing file /tmp/tlc-6157557345647377057/TLCExt.tla
-Parsing file /tmp/tlc-6157557345647377057/Integers.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 24 and seed -5454601932362783130 with 8 workers on 8 cores with 575MB heap and 64MB offheap memory [pid: 6522] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts-bun/TokenRing/w8/spec/TokenRing.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/TokenRing/w8/tmp/tlc-8370410058889268727/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/TokenRing/w8/tmp/tlc-8370410058889268727/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/TokenRing/w8/tmp/tlc-8370410058889268727/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/TokenRing/w8/tmp/tlc-8370410058889268727/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/TokenRing/w8/tmp/tlc-8370410058889268727/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/TokenRing/w8/tmp/tlc-8370410058889268727/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/TokenRing/w8/tmp/tlc-8370410058889268727/Integers.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -19,7 +19,7 @@ Semantic processing of module TokenRing
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module TokenRing
-Starting... (2026-12-21 06:16:38)
+Starting... (2026-12-25 08:34:45)
 Implied-temporal checking--satisfiability problem has 1 branches.
 Computing initial states...
 Computed 2 initial states...
@@ -37,16 +37,16 @@ Computed 4096 initial states...
 Computed 8192 initial states...
 Computed 16384 initial states...
 Computed 32768 initial states...
-Finished computing initial states: 46656 distinct states generated at 2026-12-21 06:16:38.
-Progress(1) at 2026-12-21 06:16:38: 248,832 states generated, 46,656 distinct states found, 0 states left on queue.
-Checking temporal properties for the complete state space with 46656 total distinct states at (2026-12-21 06:16:38)
-Finished checking temporal properties in 00s at 2026-12-21 06:16:38
+Finished computing initial states: 46656 distinct states generated at 2026-12-25 08:34:45.
+Progress(1) at 2026-12-25 08:34:45: 248,832 states generated, 46,656 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 46656 total distinct states at (2026-12-25 08:34:45)
+Finished checking temporal properties in 00s at 2026-12-25 08:34:45
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 5.1E-10
-  based on the actual fingerprints:  val = 9.5E-14
+  based on the actual fingerprints:  val = 1.5E-13
 248832 states generated, 46656 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
 The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
-Finished in 00s at (2026-12-21 06:16:38)
+Finished in 00s at (2026-12-25 08:34:45)

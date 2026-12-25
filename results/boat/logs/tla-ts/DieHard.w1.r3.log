@@ -1,13 +1,13 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 48 and seed 6213702356266443067 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 27743] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z04/work/tla-ts/DieHard/w1/spec/DieHard.tla
-Parsing file /tmp/tlc-15100939973779346056/Naturals.tla
-Parsing file /tmp/tlc-15100939973779346056/_TLCTrace.tla
-Parsing file /tmp/tlc-15100939973779346056/TLC.tla
-Parsing file /tmp/tlc-15100939973779346056/TLCExt.tla
-Parsing file /tmp/tlc-15100939973779346056/Sequences.tla
-Parsing file /tmp/tlc-15100939973779346056/FiniteSets.tla
-Parsing file /tmp/tlc-15100939973779346056/Integers.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 115 and seed 7064582557315640074 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 3265] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/DieHard/w1/spec/DieHard.tla
+Parsing file /bench/results/part/r/work/tla-ts/DieHard/w1/tmp/tlc-6539409080318042828/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts/DieHard/w1/tmp/tlc-6539409080318042828/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/DieHard/w1/tmp/tlc-6539409080318042828/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/DieHard/w1/tmp/tlc-6539409080318042828/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/DieHard/w1/tmp/tlc-6539409080318042828/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/DieHard/w1/tmp/tlc-6539409080318042828/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts/DieHard/w1/tmp/tlc-6539409080318042828/Integers.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -19,9 +19,9 @@ Semantic processing of module DieHard
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module DieHard
-Starting... (2026-12-21 05:38:10)
+Starting... (2026-12-25 08:40:49)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:38:10.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:40:49.
 Error: Invariant NotSolved is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -54,5 +54,5 @@ State 7: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
 
 73 states generated, 14 distinct states found, 1 states left on queue.
 The depth of the complete state graph search is 7.
-Finished in 00s at (2026-12-21 05:38:10)
-Trace exploration spec path: ./DieHard_TTrace_1797831490.tla
+Finished in 00s at (2026-12-25 08:40:50)
+Trace exploration spec path: ./DieHard_TTrace_1798188049.tla

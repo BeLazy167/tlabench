@@ -1,4 +1,4 @@
-IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+IronTLA 1.3.1 (TLC2 Version 2.19 compatible)
 Parsing file MCNano.tla
 Parsing file Nano.tla
 Computing initial states...
@@ -6,4 +6,4 @@ Finished computing initial states: 1 distinct state generated.
 Model checking completed. No error has been found.
 1120079 states generated, 530587 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 11.
-Finished in 00s
+Finished in 22s

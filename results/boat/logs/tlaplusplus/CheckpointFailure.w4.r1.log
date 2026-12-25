@@ -2,8 +2,8 @@ Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
 Symmetry 'NodeSymmetry' initialized from module definition: 1 groups, 3 total values
-  Group 0: 3 values (["n2", "n3", "n1"])
-Starting... (2026-12-21 04:46:42)
+  Group 0: 3 values (["n3", "n1", "n2"])
+Starting... (2026-12-25 06:06:33)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -13,10 +13,10 @@ Worker distribution across NUMA nodes:
   Node 0: 4 workers (IDs: [0, 1, 2, 3])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:46:42.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:06:47.
 Exit checkpoint written and validated [keeping last 5]
 1 states generated, 1 distinct states found, 0 states left on queue.
-Finished in 01s at (2026-12-21 04:46:43)
+Finished in 01s at (2026-12-25 06:06:48)
 violation=true (1 violations found)
 
 --- Violation 1 ---

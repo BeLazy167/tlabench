@@ -1,16 +1,16 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 55 and seed -5506091890788002982 with 8 workers on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tlc-static/CheckpointFailure/w8/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/tlc-static/CheckpointFailure/w8/spec/CheckpointCoordination.tla
-Parsing file /tmp/tlc-7041844583979059465/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-7041844583979059465/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-7041844583979059465/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-7041844583979059465/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-7041844583979059465/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-7041844583979059465/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-7041844583979059465/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Running breadth-first search Model-Checking with fp 57 and seed 5938677924520920700 with 8 workers on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/CheckpointFailure/w8/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/tlc-static/CheckpointFailure/w8/spec/CheckpointCoordination.tla
+Parsing file /tmp/tlc-2677593037875128656/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2677593037875128656/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2677593037875128656/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-2677593037875128656/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2677593037875128656/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2677593037875128656/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-2677593037875128656/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -24,10 +24,10 @@ Linting of module CheckpointCoordination
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCCheckpointCoordination
-Starting... (2026-12-21 05:39:44)
+Starting... (2026-12-25 06:33:17)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:39:44.
-Progress(12) at 2026-12-21 05:39:47: 772,717 states generated (772,717 s/min), 56,574 distinct states found (56,574 ds/min), 27,465 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:33:17.
+Progress(13) at 2026-12-25 06:33:20: 991,711 states generated (991,711 s/min), 70,518 distinct states found (70,518 ds/min), 33,031 states left on queue.
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -245,8 +245,8 @@ State 9: <NodeRecovery(n2) line 285, col 3 to line 298, col 51 of module Checkpo
 /\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
-State 10: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of module CheckpointCoordination>
-/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 2)
+State 10: <ProcessReplicatedRequest(n2) line 394, col 3 to line 415, col 71 of module CheckpointCoordination>
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 1)
 /\ Leader = NoNode
 /\ NetworkPath = ( <<n1, n1>> :> TRUE @@
   <<n1, n2>> :> TRUE @@
@@ -260,17 +260,17 @@ State 10: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 /\ TimeoutCounter = 1
 /\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
 /\ CurrentLease = ( n1 :> NoCheckpointLease @@
-  n2 :> NoCheckpointLease @@
-  n3 :> [node |-> n2, counter |-> 1] )
+  n2 :> [node |-> n2, counter |-> 1] @@
+  n3 :> NoCheckpointLease )
 /\ ReplicatedLog = ( n1 :> <<n2, NoNode, NoNode>> @@
   n2 :> <<n2, n3, NoNode>> @@
   n3 :> <<n2, n3, NoNode>> )
 /\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
 /\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
-/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
-State 11: <ProcessReplicatedRequest(n2) line 394, col 3 to line 415, col 71 of module CheckpointCoordination>
+State 11: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of module CheckpointCoordination>
 /\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 2)
 /\ Leader = NoNode
 /\ NetworkPath = ( <<n1, n1>> :> TRUE @@
@@ -320,7 +320,7 @@ State 12: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 /\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
-1680289 states generated, 110640 distinct states found, 47134 states left on queue.
-The depth of the complete state graph search is 13.
-Finished in 06s at (2026-12-21 05:39:50)
-Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1797831584.tla
+1785407 states generated, 116771 distinct states found, 49108 states left on queue.
+The depth of the complete state graph search is 14.
+Finished in 05s at (2026-12-25 06:33:23)
+Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1798180397.tla

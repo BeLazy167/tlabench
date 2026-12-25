@@ -77,7 +77,7 @@ export function Hero({ d, w, theme, onTheme }: { d: BenchData; w: Workers; theme
             Updated {updatedDate(d)} · {runsPhrase(d)} · {fmtInt(meta.total_runs)} runs · benchmark {meta.version}
           </span>
           <span>
-            {sh.count} identical Boat large VMs · {shortCpu(d)}, {meta.machine.logical_cpus} cores, {meta.machine.memory_gb} GB · calibration{" "}
+            {sh.count} Boat large VMs · {shortCpu(d)}, {meta.machine.logical_cpus} cores, {meta.machine.memory_gb} GB · calibration{" "}
             {sh.cal_min_s.toFixed(3)}s to {sh.cal_max_s.toFixed(3)}s · CPU steal {sh.steal_min_pct.toFixed(2)}% to {sh.steal_max_pct.toFixed(2)}%
           </span>
         </div>

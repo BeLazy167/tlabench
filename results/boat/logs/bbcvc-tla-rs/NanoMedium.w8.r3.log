@@ -1,11 +1,11 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 16166] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z03/work/bbcvc-tla-rs/NanoMedium/w8/spec/MCNano.tla
-Parsing file /tmp/tlc-898915586767853472/Naturals.tla
-Parsing file /tmp/tlc-898915586767853472/FiniteSets.tla
-Parsing file /bench/results/z03/work/bbcvc-tla-rs/NanoMedium/w8/spec/Nano.tla
-Parsing file /tmp/tlc-898915586767853472/Bags.tla
-Parsing file /tmp/tlc-898915586767853472/Sequences.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 5376] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/NanoMedium/w8/spec/MCNano.tla
+Parsing file /tmp/tlc-899093079107300971/Naturals.tla
+Parsing file /tmp/tlc-899093079107300971/FiniteSets.tla
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/NanoMedium/w8/spec/Nano.tla
+Parsing file /tmp/tlc-899093079107300971/Bags.tla
+Parsing file /tmp/tlc-899093079107300971/Sequences.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -14,9 +14,9 @@ Semantic processing of module Nano
 Semantic processing of module MCNano
 Linting of module Nano
 Linting of module MCNano
-Starting... (2026-12-21 05:32:53)
+Starting... (2026-12-25 08:09:18)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:32:53.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:09:18.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -24,4 +24,4 @@ Model checking completed. No error has been found.
 1120079 states generated, 530587 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 11.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
-Finished in 03s at (2026-12-21 05:32:57)
+Finished in 04s at (2026-12-25 08:09:23)

@@ -1,19 +1,19 @@
 TLC2 Version 2026.11.19.180144 (rev: bc1b506)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 5461MB heap and 64MB offheap memory [pid: 11571] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 5461MB heap and 64MB offheap memory [pid: 3127] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
 Starting SANY...
-Parsing file /bench/results/z05/work/taehoon-tla-rs/Commit/w1/spec/Commit.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/Commit/w1/spec/Commit.tla
 Semantic processing of module Commit
 Linting of module Commit
 SANY finished.
-Starting... (2026-12-21 05:02:09)
+Starting... (2026-12-25 07:59:00)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:02:09.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:59:00.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 0.0
-Progress(23) at 2026-12-21 05:02:12: 2304538 states generated, 282251 distinct states found, 0 states left on queue.
+Progress(23) at 2026-12-25 07:59:02: 2304538 states generated, 282251 distinct states found, 0 states left on queue.
 2304538 states generated, 282251 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 23.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile is 4).
-Finished in 2610ms at (2026-12-21 05:02:12)
+Finished in 2276ms at (2026-12-25 07:59:02)

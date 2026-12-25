@@ -1,13 +1,13 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 23 and seed 3513834016961378246 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 1140] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlago/Commit/w4/spec/Commit.tla
-Parsing file /tmp/tlc-1095262865/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-1095262865/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-1095262865/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-1095262865/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-1095262865/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-1095262865/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-1095262865/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 92 and seed 2733829970995464261 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 1218] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/Commit/w4/spec/Commit.tla
+Parsing file /tmp/tlc-1145732350/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-1145732350/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-1145732350/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-1145732350/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-1145732350/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-1145732350/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-1145732350/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -17,18 +17,17 @@ Semantic processing of module TLCExt
 Semantic processing of module _TLCTrace
 Semantic processing of module Commit
 Linting of module Commit
-Starting... (2026-12-21 03:44:20)
+Starting... (2026-12-25 07:55:22)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 03:44:20.
-Progress(8) at 2026-12-21 03:44:23: 43,683 states generated (43,683 s/min), 10,548 distinct states found (10,548 ds/min), 6,232 states left on queue.
-Progress(12) at 2026-12-21 03:45:23: 753,814 states generated (710,131 s/min), 126,747 distinct states found (116,199 ds/min), 43,151 states left on queue.
-Progress(14) at 2026-12-21 03:46:23: 1,534,657 states generated (780,843 s/min), 218,738 distinct states found (91,991 ds/min), 39,032 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:55:22.
+Progress(9) at 2026-12-25 07:55:25: 78,872 states generated (78,872 s/min), 17,249 distinct states found (17,249 ds/min), 9,269 states left on queue.
+Progress(18) at 2026-12-25 07:56:25: 2,204,849 states generated (2,125,977 s/min), 277,204 distinct states found (259,955 ds/min), 8,801 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 3.1E-8
-  based on the actual fingerprints:  val = 2.9E-8
+  based on the actual fingerprints:  val = 8.6E-9
 2304538 states generated, 282251 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 23.
-The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 13 and the 95th percentile is 4).
-Finished in 02min 57s at (2026-12-21 03:47:18)
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile is 4).
+Finished in 01min 05s at (2026-12-25 07:56:27)

@@ -1,25 +1,25 @@
-tlx version 0.3.2
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 7993MB fingerprint memory [pid: 30638] (linux x86_64, tlx 0.3.2).
-Starting... (2026-12-21 06:16:57)
+tlx version 0.3.3
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 7993MB fingerprint memory [pid: 8660] (linux x86_64, tlx 0.3.3).
+Starting... (2026-12-25 02:49:22)
 Computing initial states...
-compile: pre-run: 0.02s, 2551 states (layout settled)
-compile: lowering and code generation: 0.04s
+compile: pre-run: 0.02s, 1881 states (layout settled)
+compile: lowering and code generation: 0.05s
 compile: materialized definitions: reqsMade, acksRecv
 compile: layout: 68 words; 4/4 actions lowered, 4 fully typed; IR nodes 3378 (0 boxed, 0 interpreter)
 compile: IR invariants: 2 lowered; IR nodes 667 (0 boxed, 0 interpreter)
 compile: IR action properties: 0 lowered; IR nodes 0 (0 boxed, 0 interpreter)
 compile: native code: 4/4 actions, 2/2 invariants, Init
 compile: symmetry: permuting encodings
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:16:57.
-compile: native code (JIT) ready after 0.029s (compile 0.029s)
+Finished computing initial states: 1 distinct state generated at 2026-12-25 02:49:22.
+compile: native code (JIT) ready after 0.034s (compile 0.034s)
 compile: layout miss on observed (value <<[type |-> "Req", cmd |-> w1], [type |-> "Req", cmd |-> r1], [type |-> "Ack", cmd |-> w1, val |-> "nil"], [type |-> "Ack", cmd |-> r1, val |-> w1]>>); widening and restarting
-compile: lowering and code generation: 0.03s
+compile: lowering and code generation: 0.04s
 compile: resuming the search at depth 9: 470 states re-encoded in 0.00s
-compile: native code (JIT) ready after 0.018s (compile 0.018s)
-compile: layout miss on msgs (value {[type |-> "CommitNotice", upto |-> 1], [type |-> "CommitNotice", upto |-> 2], [type |-> "Prepare", bal |-> 1, src |-> s1], [type |-> "Prepare", bal |-> 2, src |-> s3], [type |-> "PrepareReply", bal |-> 1, src |-> s1, votes |-> <<[cmd |-> "nil", bal |-> 0], [cmd |-> "nil", bal |-> 0]>>], [type |-> "PrepareReply", bal |-> 1, src |-> s2, votes |-> <<[cmd |-> "nil", bal |-> 0], [cmd |-> "nil", bal |-> 0]>>], [type |-> "PrepareReply", bal |-> 2, src |-> s1, votes |-> <<[cmd |-> w1, bal |-> 1], [cmd |-> r1, bal |-> 1]>>], [type |-> "PrepareReply", bal |-> 2, src |-> s2, votes |-> <<[cmd |-> w1, bal |-> 1], [cmd |-> r1, bal |-> 1]>>], [type |-> "PrepareReply", bal |-> 2, src |-> s3, votes |-> <<[cmd |-> w1, bal |-> 1], [cmd |-> r1, bal |-> 1]>>], [type |-> "AcceptReply", bal |-> 1, src |-> s1, slot |-> 1], [type |-> "AcceptReply", bal |-> 1, src |-> s1, slot |-> 2], [type |-> "AcceptReply", bal |-> 1, src |-> s2, slot |-> 1], [type |-> "AcceptReply", bal |-> 1, src |-> s2, slot |-> 2], [type |-> "AcceptReply", bal |-> 1, src |-> s3, slot |-> 1], [type |-> "AcceptReply", bal |-> 1, src |-> s3, slot |-> 2], [type |-> "AcceptReply", bal |-> 2, src |-> s1, slot |-> 1], [type |-> "AcceptReply", bal |-> 2, src |-> s1, slot |-> 2], [type |-> "AcceptReply", bal |-> 2, src |-> s2, slot |-> 1], [type |-> "AcceptReply", bal |-> 2, src |-> s2, slot |-> 2], [type |-> "AcceptReply", bal |-> 2, src |-> s3, slot |-> 1], [type |-> "AcceptReply", bal |-> 2, src |-> s3, slot |-> 2], [type |-> "Accept", cmd |-> w1, bal |-> 1, src |-> s1, slot |-> 1], [type |-> "Accept", cmd |-> w1, bal |-> 2, src |-> s3, slot |-> 1], [type |-> "Accept", cmd |-> r1, bal |-> 1, src |-> s1, slot |-> 2], [type |-> "Accept", cmd |-> r1, bal |-> 2, src |-> s3, slot |-> 2]}); widening and restarting
+compile: native code (JIT) ready after 0.025s (compile 0.025s)
+compile: layout miss on msgs (value {[type |-> "CommitNotice", upto |-> 1], [type |-> "Prepare", bal |-> 1, src |-> s1], [type |-> "Prepare", bal |-> 2, src |-> s2], [type |-> "PrepareReply", bal |-> 1, src |-> s1, votes |-> <<[cmd |-> "nil", bal |-> 0], [cmd |-> "nil", bal |-> 0]>>], [type |-> "PrepareReply", bal |-> 1, src |-> s2, votes |-> <<[cmd |-> "nil", bal |-> 0], [cmd |-> "nil", bal |-> 0]>>], [type |-> "PrepareReply", bal |-> 1, src |-> s3, votes |-> <<[cmd |-> "nil", bal |-> 0], [cmd |-> "nil", bal |-> 0]>>], [type |-> "PrepareReply", bal |-> 2, src |-> s1, votes |-> <<[cmd |-> w1, bal |-> 1], [cmd |-> r1, bal |-> 1]>>], [type |-> "PrepareReply", bal |-> 2, src |-> s2, votes |-> <<[cmd |-> w1, bal |-> 1], [cmd |-> r1, bal |-> 1]>>], [type |-> "PrepareReply", bal |-> 2, src |-> s3, votes |-> <<[cmd |-> w1, bal |-> 1], [cmd |-> r1, bal |-> 1]>>], [type |-> "AcceptReply", bal |-> 1, src |-> s1, slot |-> 1], [type |-> "AcceptReply", bal |-> 1, src |-> s1, slot |-> 2], [type |-> "AcceptReply", bal |-> 1, src |-> s2, slot |-> 1], [type |-> "AcceptReply", bal |-> 1, src |-> s2, slot |-> 2], [type |-> "AcceptReply", bal |-> 1, src |-> s3, slot |-> 1], [type |-> "AcceptReply", bal |-> 1, src |-> s3, slot |-> 2], [type |-> "AcceptReply", bal |-> 2, src |-> s1, slot |-> 1], [type |-> "AcceptReply", bal |-> 2, src |-> s1, slot |-> 2], [type |-> "AcceptReply", bal |-> 2, src |-> s2, slot |-> 1], [type |-> "AcceptReply", bal |-> 2, src |-> s2, slot |-> 2], [type |-> "AcceptReply", bal |-> 2, src |-> s3, slot |-> 1], [type |-> "AcceptReply", bal |-> 2, src |-> s3, slot |-> 2], [type |-> "Accept", cmd |-> w1, bal |-> 1, src |-> s1, slot |-> 1], [type |-> "Accept", cmd |-> w1, bal |-> 2, src |-> s2, slot |-> 1], [type |-> "Accept", cmd |-> r1, bal |-> 1, src |-> s1, slot |-> 2], [type |-> "Accept", cmd |-> r1, bal |-> 2, src |-> s2, slot |-> 2]}); widening and restarting
 compile: lowering and code generation: 0.03s
-compile: resuming the search at depth 21: 258781 states re-encoded in 0.07s
-compile: native code (JIT) ready after 0.017s (compile 0.017s)
+compile: resuming the search at depth 21: 258781 states re-encoded in 0.10s
+compile: native code (JIT) ready after 0.017s (compile 0.016s)
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -27,4 +27,4 @@ Model checking completed. No error has been found.
 736012 states generated, 343796 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
-Finished in 00s at (2026-12-21 06:16:58)
+Finished in 00s at (2026-12-25 02:49:22)

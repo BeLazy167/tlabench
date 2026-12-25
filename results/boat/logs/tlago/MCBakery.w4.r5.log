@@ -1,15 +1,15 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 102 and seed -2692919180834536005 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 46253] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z06/work/tlago/MCBakery/w4/spec/MCBakery.tla
-Parsing file /bench/results/z06/work/tlago/MCBakery/w4/spec/Bakery.tla
-Parsing file /tmp/tlc-1561544240/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-1561544240/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 5 and seed 4988884315145616506 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 8010] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/MCBakery/w4/spec/MCBakery.tla
+Parsing file /bench/results/part/r/work/tlago/MCBakery/w4/spec/Bakery.tla
+Parsing file /tmp/tlc-355952403/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-355952403/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
 Parsing file /bench/.tools/tlago/tla-library/TLAPS.tla
-Parsing file /tmp/tlc-1561544240/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-1561544240/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-1561544240/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-1561544240/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-1561544240/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-355952403/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-355952403/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-355952403/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-355952403/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-355952403/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module TLAPS
 Semantic processing of module Bakery
@@ -23,7 +23,7 @@ Semantic processing of module MCBakery
 Linting of module TLAPS
 Linting of module Bakery
 Linting of module MCBakery
-Starting... (2026-12-21 06:33:39)
+Starting... (2026-12-25 04:41:38)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
@@ -44,15 +44,14 @@ Computed 65536 initial states...
 Computed 131072 initial states...
 Computed 262144 initial states...
 Computed 524288 initial states...
-Finished computing initial states: 655200 distinct states generated at 2026-12-21 06:35:11.
-Progress(1) at 2026-12-21 06:35:14: 769,388 states generated (769,388 s/min), 655,200 distinct states found (655,200 ds/min), 631,214 states left on queue.
-Progress(1) at 2026-12-21 06:36:14: 3,245,381 states generated (2,475,993 s/min), 655,200 distinct states found (0 ds/min), 38,156 states left on queue.
+Finished computing initial states: 655200 distinct states generated at 2026-12-25 04:42:58.
+Progress(1) at 2026-12-25 04:43:01: 874,362 states generated (874,362 s/min), 655,200 distinct states found (655,200 ds/min), 608,396 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 9.8E-8
-  based on the actual fingerprints:  val = 1.2E-9
+  based on the actual fingerprints:  val = 5.2E-9
 3403584 states generated, 655200 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
 The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
-Finished in 02min 39s at (2026-12-21 06:36:18)
+Finished in 02min 00s at (2026-12-25 04:43:38)

@@ -1,6 +1,6 @@
-TLC2 Version 2.19 of 08 August 2024 (tiger-tla 0.14.0)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory (tiger-tla 0.14.0, Zig).
-Starting... (2026-12-21 04:46:59)
+TLC2 Version 2.19 of 08 August 2024 (tiger-tla 0.17.0)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory (tiger-tla 0.17.0, Zig).
+Starting... (2026-12-25 06:07:17)
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -158,6 +158,6 @@ State 12: <ProcessReplicatedRequest line 394, col 3 to line 415, col 71 of modul
 /\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
-1302999 states generated, 88152 distinct states found, 39290 states left on queue.
+1293644 states generated, 87575 distinct states found, 39079 states left on queue.
 The depth of the complete state graph search is 12.
-Finished in 00s at (2026-12-21 04:46:59)
+Finished in 00s at (2026-12-25 06:07:17)

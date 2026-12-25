@@ -1,4 +1,4 @@
-dive check ACP_SB_TLC.tla: profile dive, store fingerprint (fp 0), seed 1193088449232105498, 8 worker(s) requested, 8 used
+dive check ACP_SB_TLC.tla: profile dive, store fingerprint (fp 0), seed 7133620886998937410, 8 worker(s) requested, 8 used
 Model checking completed. No error has been found.
 218352 states generated, 54944 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 21.

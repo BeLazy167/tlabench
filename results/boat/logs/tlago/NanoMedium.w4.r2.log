@@ -1,15 +1,15 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 61 and seed -1489295474693555683 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 9155] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z03/work/tlago/NanoMedium/w4/spec/MCNano.tla
-Parsing file /tmp/tlc-793635100/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-793635100/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-793635100/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /bench/results/z03/work/tlago/NanoMedium/w4/spec/Nano.tla
-Parsing file /tmp/tlc-793635100/Bags.tla (embedded:/tla2sany/StandardModules/Bags.tla)
-Parsing file /tmp/tlc-793635100/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-793635100/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-793635100/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-793635100/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 24 and seed 6372741254389195298 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 2861] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/NanoMedium/w4/spec/MCNano.tla
+Parsing file /tmp/tlc-2001659805/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2001659805/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2001659805/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /bench/results/part/r/work/tlago/NanoMedium/w4/spec/Nano.tla
+Parsing file /tmp/tlc-2001659805/Bags.tla (embedded:/tla2sany/StandardModules/Bags.tla)
+Parsing file /tmp/tlc-2001659805/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-2001659805/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2001659805/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-2001659805/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -22,7 +22,7 @@ Semantic processing of module Nano
 Semantic processing of module MCNano
 Linting of module Nano
 Linting of module MCNano
-Starting... (2026-12-21 05:09:10)
+Starting... (2026-12-25 07:55:42)
 Computing initial states...
 Error: TLC attempted to evaluate an unbounded CHOOSE.
 Make sure that the expression is of form CHOOSE x \in S: P(x).
@@ -44,4 +44,4 @@ Make sure that the expression is of form CHOOSE x \in S: P(x).
 line 101, col 12 to line 101, col 42 of module Nano
 0 states generated, 0 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 0.
-Finished in 00s at (2026-12-21 05:09:10)
+Finished in 00s at (2026-12-25 07:55:42)

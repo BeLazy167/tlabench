@@ -5,10 +5,10 @@ Extracted 2 fairness constraints from specification
   SF_<<messages, decision, maxBallot, maxVBallot, maxValue, cValue>>(FastDecide) - Strong fairness
   SF_<<messages, decision, maxBallot, maxVBallot, maxValue, cValue>>(ClassicDecide) - Strong fairness
 Symmetry 'PaxosSymmetry' initialized from module definition: 2 groups, 7 total values
-  Group 0: 3 values (["v2", "v3", "v1"])
-  Group 1: 4 values (["r4", "r2", "r1", "r3"])
+  Group 0: 3 values (["v1", "v2", "v3"])
+  Group 1: 4 values (["r4", "r3", "r2", "r1"])
 Warning: Could not evaluate ASSUME 'PaxosAssume /\ FastAssume': expected BOOLEAN, got ModelValue("PaxosAssume")
-Starting... (2026-12-21 08:09:51)
+Starting... (2026-12-24 23:05:35)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -18,13 +18,14 @@ Worker distribution across NUMA nodes:
   Node 0: 8 workers (IDs: [0, 1, 2, 3, 4, 5, 6, 7])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 08:09:51.
-Progress(1) at 2026-12-21 08:10:01: 87,342 states generated (523,937 s/min), 11,888 distinct states found (71,312 ds/min), 3,883 states left on queue.
-Progress(2) at 2026-12-21 08:10:11: 176,354 states generated (533,996 s/min), 19,004 distinct states found (42,689 ds/min), 3,639 states left on queue. ETA: 2.5m
-Progress(3) at 2026-12-21 08:10:21: 263,361 states generated (521,958 s/min), 23,963 distinct states found (29,749 ds/min), 1,338 states left on queue. ETA: 6s
+Finished computing initial states: 1 distinct state generated at 2026-12-24 23:05:55.
+Progress(1) at 2026-12-24 23:06:05: 70,606 states generated (423,085 s/min), 9,912 distinct states found (59,394 ds/min), 3,637 states left on queue.
+Progress(2) at 2026-12-24 23:06:15: 144,327 states generated (441,848 s/min), 16,483 distinct states found (39,383 ds/min), 3,653 states left on queue. ETA: stabilizing
+Progress(3) at 2026-12-24 23:06:25: 210,082 states generated (394,444 s/min), 21,403 distinct states found (29,513 ds/min), 3,406 states left on queue. ETA: 2.3m
+Progress(4) at 2026-12-24 23:06:35: 269,925 states generated (358,983 s/min), 24,246 distinct states found (17,054 ds/min), 1,616 states left on queue. ETA: 9s
 Exit checkpoint written and validated [keeping last 5]
 320,053 states generated, 25,617 distinct states found, 0 states left on queue.
-Finished in 37s at (2026-12-21 08:10:28)
+Finished in 48s at (2026-12-24 23:06:44)
 violation=false
 
 Model checking completed successfully!

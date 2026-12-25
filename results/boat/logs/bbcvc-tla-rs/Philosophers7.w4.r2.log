@@ -1,14 +1,14 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 6642] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z01/work/bbcvc-tla-rs/Philosophers7/w4/spec/Philosophers.tla
-Parsing file /tmp/tlc-898916267020348047/Naturals.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 8913] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/Philosophers7/w4/spec/Philosophers.tla
+Parsing file /tmp/tlc-899077909276702953/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module Philosophers
 Linting of module Philosophers
-Starting... (2026-12-21 05:55:34)
+Starting... (2026-12-24 23:43:38)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:55:34.
-Progress(39) at 2026-12-21 05:56:36: 60882172 states generated, 10662020 distinct states found, 534961 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-24 23:43:38.
+Progress(35) at 2026-12-24 23:44:42: 47293926 states generated, 8313141 distinct states found, 639023 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -16,4 +16,4 @@ Model checking completed. No error has been found.
 81295747 states generated, 14267241 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 71.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 2).
-Finished in 01min 29s at (2026-12-21 05:57:03)
+Finished in 01min 57s at (2026-12-24 23:45:35)

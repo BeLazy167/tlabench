@@ -10,22 +10,22 @@ Warning: ASSUME 'CorrectNodesFormQuorum' evaluated to non-boolean: ModelValue("C
 Warning: ASSUME 'QuorumsAreMonotone' evaluated to non-boolean: ModelValue("QuorumsAreMonotone")
 Warning: ASSUME 'QuorumMinusByzantineIsBlocking' evaluated to non-boolean: ModelValue("QuorumMinusByzantineIsBlocking")
 Warning: ASSUME 'BlockingSetsIntersectQuorums' evaluated to non-boolean: ModelValue("BlockingSetsIntersectQuorums")
-Starting... (2026-12-21 03:52:47)
+Starting... (2026-12-25 07:06:39)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 === NUMA Topology Diagnostics ===
 NUMA nodes detected: 1
 Worker distribution across NUMA nodes:
-Finished computing initial states: 1 distinct state generated at 2026-12-21 03:52:48.
   Node 0: 1 workers (IDs: [0])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:06:40.
 Exit checkpoint written and validated [keeping last 5]
-Trace minimization: 8 -> 8 steps in 441.676µs (0 iters)
+Trace minimization: 8 -> 8 steps in 432.632µs (0 iters)
 854 states generated, 388 distinct states found, 0 states left on queue.
 swallowed eval errors: 1
-Finished in 01s at (2026-12-21 03:52:49)
+Finished in 01s at (2026-12-25 07:06:41)
 violation=true (1 violations found)
 
 --- Violation 1 ---

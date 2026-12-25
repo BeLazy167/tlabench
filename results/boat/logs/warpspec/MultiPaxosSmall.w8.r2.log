@@ -1,27 +1,6 @@
 warpspec: interpreter promoted: longer than 25 ms
-warpspec: interpreter promoted: the compiled model was ready first
-warpspec: note: msgs: type inferred from Init and widened from Next (subset of 811 values)
-warpspec: note: node: the value at a key typed by an invariant's `node[k] \in S` or `node[k] \subseteq S`
-warpspec: note: node: type inferred from Init and widened from Next ([3 keys -> [leader: enum of 4, kvalue: enum of 2, commitUpTo: 0..2, balPrepared: 0..2, balMaxKnown: 0..2, insts: [2 keys -> [cmd: enum of 3, status: enum of 4, voted: [cmd: enum of 3, bal: 0..2]]]]])
-warpspec: note: pending: type inferred from Init and widened from Next (Seq(enum of 2) cap ?)
-warpspec: note: observed: type inferred from Init and widened from Next (Seq(enum of 8) cap ?)
-warpspec: note: pc: type inferred from Init and widened from Next ([3 keys -> enum of 2])
-warpspec: note: node[s1].commitUpTo: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
-warpspec: note: node[s2].commitUpTo: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
-warpspec: note: node[s3].commitUpTo: Next steps past the invariant's 0..2; encoded as 0..3 so the violation is checked
-warpspec: note: SYMMETRY SymmetricPerms: fingerprints the least of each state's 6 images
-warpspec: note: 27 checks raised in the INVARIANTs stop the run if they fail
-warpspec 0.4.0: checking MultiPaxos_MC.tla with MultiPaxos_MC_small.cfg on the CPU (8 threads) with the Cranelift JIT
-fingerprint table grown to 2^13 slots (64 KiB) at depth 10 with 2048 states
-fingerprint table grown to 2^14 slots (128 KiB) at depth 11 with 4096 states
-fingerprint table grown to 2^15 slots (256 KiB) at depth 12 with 8192 states
-fingerprint table grown to 2^16 slots (512 KiB) at depth 13 with 16384 states
-fingerprint table grown to 2^17 slots (1 MiB) at depth 15 with 32768 states
-fingerprint table grown to 2^18 slots (2 MiB) at depth 16 with 65536 states
-fingerprint table grown to 2^19 slots (4 MiB) at depth 18 with 131072 states
-fingerprint table grown to 2^20 slots (8 MiB) at depth 21 with 262144 states
+warpspec 0.4.0: checking MultiPaxos_MC.tla with MultiPaxos_MC_small.cfg on the CPU (1 thread) with the interpreter
 Model checking completed. No error has been found.
 736012 states generated, 343796 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
-Search took 0.42 s (1.8M states/s, 826.6K distinct states/s).
-Times: generate 28.6 s, compile 0.42 s, run 0.42 s, total 29.7 s.
+Search took 20.8 s (35.4K states/s, 16.5K distinct states/s).

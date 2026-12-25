@@ -1,12 +1,12 @@
 TLC2 Version 2.19 of 08 August 2024 (fasttlc 0.7.0)
 Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory (fasttlc 0.7.0, Rust, HashFPSet, MemStateQueue).
-Parsing file /bench/results/z07/work/fasttlc/CheckpointFailure/w4/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/fasttlc/CheckpointFailure/w4/spec/CheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/fasttlc/CheckpointFailure/w4/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/fasttlc/CheckpointFailure/w4/spec/CheckpointCoordination.tla
 Semantic processing of module CheckpointCoordination
 Semantic processing of module MCCheckpointCoordination
-Starting... (2026-12-21 06:17:53)
+Starting... (2026-12-25 06:39:55)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:17:53.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:39:55.
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -301,4 +301,4 @@ State 12: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 
 1302999 states generated, 88152 distinct states found, 39290 states left on queue.
 The depth of the complete state graph search is 12.
-Finished in 01s at (2026-12-21 06:17:55)
+Finished in 01s at (2026-12-25 06:39:56)

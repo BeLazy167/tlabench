@@ -1,4 +1,4 @@
-dive check DiningPhilosophers.tla: profile dive, store fingerprint (fp 0), seed 404664071151455449, 4 worker(s) requested, 4 used
+dive check DiningPhilosophers.tla: profile dive, store fingerprint (fp 0), seed -2437930246281264084, 4 worker(s) requested, 4 used
 Worker width applies to source expansion. Initial states, ordered commits, temporal analysis and trace validation each use one thread when run.
 Complete final temporal analysis: no error has been found.
 Deterministic liveness: 0 prefix checks, final check true, exhausted true.

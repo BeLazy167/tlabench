@@ -1,13 +1,13 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 19 and seed -8503964213982631436 with 1 worker on 8 cores with 696MB heap and 64MB offheap memory [pid: 307] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z01/work/tla-ts-bun/Philosophers7/w1/spec/Philosophers.tla
-Parsing file /tmp/tlc-12337594138154815632/Naturals.tla
-Parsing file /tmp/tlc-12337594138154815632/_TLCTrace.tla
-Parsing file /tmp/tlc-12337594138154815632/TLC.tla
-Parsing file /tmp/tlc-12337594138154815632/TLCExt.tla
-Parsing file /tmp/tlc-12337594138154815632/Sequences.tla
-Parsing file /tmp/tlc-12337594138154815632/FiniteSets.tla
-Parsing file /tmp/tlc-12337594138154815632/Integers.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 10 and seed -4207286623771751237 with 1 worker on 8 cores with 683MB heap and 64MB offheap memory [pid: 769] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts-bun/Philosophers7/w1/spec/Philosophers.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Philosophers7/w1/tmp/tlc-13565082105014133925/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Philosophers7/w1/tmp/tlc-13565082105014133925/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Philosophers7/w1/tmp/tlc-13565082105014133925/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Philosophers7/w1/tmp/tlc-13565082105014133925/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Philosophers7/w1/tmp/tlc-13565082105014133925/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Philosophers7/w1/tmp/tlc-13565082105014133925/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Philosophers7/w1/tmp/tlc-13565082105014133925/Integers.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -19,16 +19,16 @@ Semantic processing of module Philosophers
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module Philosophers
-Starting... (2026-12-21 04:07:03)
+Starting... (2026-12-24 21:37:14)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:07:03.
-Progress(30) at 2026-12-21 04:07:06: 25,472,575 states generated (25,472,575 s/min), 4,539,016 distinct states found (4,539,016 ds/min), 573,959 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-24 21:37:14.
+Progress(29) at 2026-12-24 21:37:17: 24,827,512 states generated (24,827,512 s/min), 4,426,876 distinct states found (4,426,876 ds/min), 566,843 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 5.2E-5
-  based on the actual fingerprints:  val = 6.1E-6
+  based on the actual fingerprints:  val = 5.2E-6
 81294851 states generated, 14267049 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 71.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 2).
-Finished in 10s at (2026-12-21 04:07:13)
+Finished in 11s at (2026-12-24 21:37:25)

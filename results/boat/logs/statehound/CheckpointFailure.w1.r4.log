@@ -1,12 +1,12 @@
 TLC2 Version 2.19 of 08 August 2024 (everystate 0.4.1)
 Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 1 cores with 0MB heap and 0MB offheap memory (everystate 0.4.1, Rust, HashFPSet, MemStateQueue).
-Parsing file /bench/results/z07/work/statehound/CheckpointFailure/w1/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/statehound/CheckpointFailure/w1/spec/CheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/statehound/CheckpointFailure/w1/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/statehound/CheckpointFailure/w1/spec/CheckpointCoordination.tla
 Semantic processing of module CheckpointCoordination
 Semantic processing of module MCCheckpointCoordination
-Starting... (2026-12-21 06:59:53)
+Starting... (2026-12-25 06:52:52)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:59:53.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:52:52.
 statehound: violation found by guided hunter 1 (everystate -hunt); exhaustive search stopped
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
@@ -831,6 +831,6 @@ State 33: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 
 The number of states generated: 177167
 Simulation using seed 1000003 and aril 0
-Hunt finished (violation): 42580 distinct states archived, 175806 successor observations, 6852 rollouts, deepest state at depth 45, 3.7s. Good-Turing estimate of the probability that the next successor is a new state: 1.32e-1. A hunt without a violation is not a proof: it is not exhaustive.
+Hunt finished (violation): 42580 distinct states archived, 175806 successor observations, 6852 rollouts, deepest state at depth 45, 4.4s. Good-Turing estimate of the probability that the next successor is a new state: 1.32e-1. A hunt without a violation is not a proof: it is not exhaustive.
 Progress: 177167 states checked, 6852 traces generated (trace length: mean=0, var(x)=0, sd=0)
-Finished in 03s at (2026-12-21 06:59:57)
+Finished in 04s at (2026-12-25 06:52:57)

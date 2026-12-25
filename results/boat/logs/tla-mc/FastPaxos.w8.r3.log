@@ -1,4 +1,4 @@
-tla-mc: FastPaxos (6 variables, 143 symmetry permutations), 8 workers, interp engine; loaded in 0.004s
-tla-mc: the seen set holds 180092928 fingerprints in memory (1832 MB of tables), then its shards spill to the metadir
+tla-mc: FastPaxos (6 variables, 143 symmetry permutations), 8 workers, interp engine; loaded in 0.060s
+tla-mc: the seen set holds 183238656 fingerprints in memory (1864 MB of tables), then its shards spill to the metadir
 Model checking completed. No error has been found.
-320053 states generated, 25617 distinct states found. Depth 22. Checked in 5.995s (4273 distinct/s).
+320053 states generated, 25617 distinct states found. Depth 22. Checked in 7.520s (3407 distinct/s).

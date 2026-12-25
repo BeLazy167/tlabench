@@ -1,16 +1,16 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 46 and seed -5389100138890307565 with 1 worker on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlc-static/MultiPaxosSmall/w1/spec/MultiPaxos_MC.tla
-Parsing file /bench/results/z05/work/tlc-static/MultiPaxosSmall/w1/spec/MultiPaxos.tla
-Parsing file /tmp/tlc-2227442062495345094/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-2227442062495345094/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-2227442062495345094/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-2227442062495345094/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-2227442062495345094/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-2227442062495345094/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-2227442062495345094/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Running breadth-first search Model-Checking with fp 96 and seed 4926416044119506408 with 1 worker on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/MultiPaxosSmall/w1/spec/MultiPaxos_MC.tla
+Parsing file /bench/results/part/r/work/tlc-static/MultiPaxosSmall/w1/spec/MultiPaxos.tla
+Parsing file /tmp/tlc-13851312550174496886/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-13851312550174496886/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-13851312550174496886/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-13851312550174496886/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-13851312550174496886/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-13851312550174496886/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-13851312550174496886/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -24,16 +24,16 @@ Linting of module MultiPaxos
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MultiPaxos_MC
-Starting... (2026-12-21 04:32:19)
+Starting... (2026-12-25 01:43:13)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:32:19.
-Progress(15) at 2026-12-21 04:32:22: 55,893 states generated (55,893 s/min), 26,054 distinct states found (26,054 ds/min), 11,811 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 01:43:13.
+Progress(15) at 2026-12-25 01:43:16: 57,310 states generated (57,310 s/min), 26,594 distinct states found (26,594 ds/min), 11,982 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 7.3E-9
-  based on the actual fingerprints:  val = 3.1E-9
+  based on the actual fingerprints:  val = 2.2E-7
 736012 states generated, 343796 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
-Finished in 45s at (2026-12-21 04:33:04)
+Finished in 43s at (2026-12-25 01:43:56)

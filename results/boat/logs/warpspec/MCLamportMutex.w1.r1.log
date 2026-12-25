@@ -15,4 +15,4 @@ Model checking completed. No error has been found.
 2729079 states generated, 724274 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 61.
 Search took 0.37 s (7.4M states/s, 2.0M distinct states/s).
-Times: generate 0.43 s, compile 0.04 s, run 0.37 s, total 0.93 s.
+Times: generate 0.36 s, compile 0.04 s, run 0.37 s, total 0.84 s.

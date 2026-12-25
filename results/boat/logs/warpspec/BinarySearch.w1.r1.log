@@ -4,4 +4,4 @@ warpspec 0.4.0: checking MCBinarySearch.tla with MCBinarySearch.cfg on the CPU (
 Model checking completed. No error has been found.
 34383 states generated, 27953 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 6.
-Search took 1.88 s (18.2K states/s, 14.8K distinct states/s).
+Search took 1.92 s (17.9K states/s, 14.6K distinct states/s).

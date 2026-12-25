@@ -1,13 +1,13 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 130 and seed 5118420487265858690 with 4 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 10359] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z04/work/tla-ts/GameOfLife/w4/spec/GameOfLife.tla
-Parsing file /tmp/tlc-15249701530556815267/Integers.tla
-Parsing file /tmp/tlc-15249701530556815267/_TLCTrace.tla
-Parsing file /tmp/tlc-15249701530556815267/Naturals.tla
-Parsing file /tmp/tlc-15249701530556815267/TLC.tla
-Parsing file /tmp/tlc-15249701530556815267/TLCExt.tla
-Parsing file /tmp/tlc-15249701530556815267/Sequences.tla
-Parsing file /tmp/tlc-15249701530556815267/FiniteSets.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 56 and seed 5728162894623789719 with 4 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 2740] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/GameOfLife/w4/spec/GameOfLife.tla
+Parsing file /bench/results/part/r/work/tla-ts/GameOfLife/w4/tmp/tlc-452151255383432305/Integers.tla
+Parsing file /bench/results/part/r/work/tla-ts/GameOfLife/w4/tmp/tlc-452151255383432305/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/GameOfLife/w4/tmp/tlc-452151255383432305/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts/GameOfLife/w4/tmp/tlc-452151255383432305/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/GameOfLife/w4/tmp/tlc-452151255383432305/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/GameOfLife/w4/tmp/tlc-452151255383432305/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/GameOfLife/w4/tmp/tlc-452151255383432305/FiniteSets.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -19,7 +19,7 @@ Semantic processing of module GameOfLife
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module GameOfLife
-Starting... (2026-12-21 04:36:21)
+Starting... (2026-12-25 02:49:21)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
@@ -36,13 +36,13 @@ Computed 4096 initial states...
 Computed 8192 initial states...
 Computed 16384 initial states...
 Computed 32768 initial states...
-Finished computing initial states: 65536 distinct states generated at 2026-12-21 04:36:21.
+Finished computing initial states: 65536 distinct states generated at 2026-12-25 02:49:21.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 2.3E-10
-  based on the actual fingerprints:  val = 1.8E-14
+  based on the actual fingerprints:  val = 1.7E-13
 131072 states generated, 65536 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
 The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
-Finished in 00s at (2026-12-21 04:36:21)
+Finished in 00s at (2026-12-25 02:49:21)

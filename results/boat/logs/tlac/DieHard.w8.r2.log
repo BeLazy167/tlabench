@@ -29,5 +29,5 @@ State 7:
 /\ big = 4
 /\ small = 3
 
-73 states generated, 13 distinct states found, 64 states left on queue.
-Finished in 0.00s (13418 distinct states/s, 8 threads)
+73 states generated, 14 distinct states found, 64 states left on queue.
+Finished in 0.00s (10835 distinct states/s, 8 threads)

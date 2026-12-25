@@ -1,4 +1,4 @@
-IronTLA 1.0.8 (TLC2 Version 2.19 compatible)
+IronTLA 1.3.1 (TLC2 Version 2.19 compatible)
 Parsing file SlidingPuzzles.tla
 Computing initial states...
 Finished computing initial states: 1 distinct state generated.
@@ -323,7 +323,7 @@ State 106: <Action>
 board = {{<<1, 4>>}, {<<2, 2>>}, {<<2, 4>>}, {<<3, 2>>}, {<<0, 0>>, <<0, 1>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}}
 
 State 107: <Action>
-board = {{<<1, 4>>Error: Attempted to enumerate a set of size exceeding maxSetSize
+board = {{<<1, 4>>Error: Undefined identifier (line 59)
 Error: Undefined identifier (line 59)
 Error: Undefined identifier (line 59)
 Error: Undefined identifier (line 59)
@@ -430,7 +430,7 @@ Error: Undefined identifier (line 59)
 Error: Undefined identifier (line 59)
 Error: Undefined identifier (line 59)
 Error: Undefined identifier (line 59)
-}, {<<2, 2>>}, {<<3, 2>>}, {<<3, 4>>}, {<<0, 0>>, <<0, 1>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}}
+Error: Undefined identifier}, {<<2, 2>>}, {<<3, 2>>}, {<<3, 4>>}, {<<0, 0>>, <<0, 1>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}}
 
 State 108: <Action>
 board = {{<<2, 2>>}, {<<2, 4>>}, {<<3, 2>>}, {<<3, 4>>}, {<<0, 0>>, <<0, 1>>}, {<<1, 0>>, <<1, 1>>}, {<<2, 0>>, <<2, 1>>}, {<<2, 3>>, <<3, 3>>}, {<<3, 0>>, <<3, 1>>}, {<<0, 2>>, <<0, 3>>, <<1, 2>>, <<1, 3>>}}
@@ -464,8 +464,7 @@ board = {{<<0, 2>>}, {<<1, 2>>}, {<<3, 3>>}, {<<3, 4>>}, {<<0, 0>>, <<0, 1>>}, {
 
 81561 states generated, 24005 distinct states found, 75 states left on queue.
 The depth of the complete state graph search is 117.
-Error: Undefined identifier (line 59)
-Error: Undefined identifier (line 59)
+ (line 59)
 Error: Undefined identifier (line 59)
 Error: Undefined identifier (line 59)
 Error: Undefined identifier (line 59)

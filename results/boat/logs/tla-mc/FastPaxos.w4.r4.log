@@ -1,5 +1,5 @@
-tla-mc: FastPaxos (6 variables, 143 symmetry permutations), 4 workers, interp engine; loaded in 0.005s
-tla-mc: the seen set holds 179896320 fingerprints in memory (1830 MB of tables), then its shards spill to the metadir
-progress: depth 18, 276535 generated, 24833 distinct (0 fingerprint spills), 1497 on queue (0 on disk), 10.8s
+tla-mc: FastPaxos (6 variables, 143 symmetry permutations), 4 workers, interp engine; loaded in 0.062s
+tla-mc: the seen set holds 183336960 fingerprints in memory (1865 MB of tables), then its shards spill to the metadir
+progress: depth 16, 185487 generated, 20519 distinct (0 fingerprint spills), 3894 on queue (0 on disk), 10.0s
 Model checking completed. No error has been found.
-320053 states generated, 25617 distinct states found. Depth 22. Checked in 11.678s (2194 distinct/s).
+320053 states generated, 25617 distinct states found. Depth 22. Checked in 14.499s (1767 distinct/s).

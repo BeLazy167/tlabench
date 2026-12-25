@@ -1,7 +1,7 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 50 and seed 637455724343888160 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 4149] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z02/work/tlc-rs/FastPaxos/w1/spec/FastPaxos.tla
-Parsing file /bench/results/z02/work/tlc-rs/FastPaxos/w1/spec/Paxos.tla
+Running breadth-first search Model-Checking with fp 130 and seed -5828859077541956252 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 721] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/FastPaxos/w1/spec/FastPaxos.tla
+Parsing file /bench/results/part/r/work/tlc-rs/FastPaxos/w1/spec/Paxos.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/TLC.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/FiniteSets.tla
@@ -14,16 +14,16 @@ Semantic processing of module TLC
 Semantic processing of module Integers
 Semantic processing of module Paxos
 Semantic processing of module FastPaxos
-Starting... (2026-12-21 04:02:41)
+Starting... (2026-12-24 21:28:09)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:02:41.
-Progress(13) at 2026-12-21 04:02:44: 47.708 states generated (877.773 s/min), 7.694 distinct states found (141.545 ds/min), 3.087 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-24 21:28:09.
+Progress(13) at 2026-12-24 21:28:12: 47.708 states generated (892.832 s/min), 7.694 distinct states found (143.973 ds/min), 3.087 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.1E-10
-  based on the actual fingerprints:  val = 1.1E-11
+  based on the actual fingerprints:  val = 1.2E-10
 320053 states generated, 25617 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 22.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).
-Finished in 21s at (2026-12-21 04:03:02)
+Finished in 22s at (2026-12-24 21:28:31)

@@ -1,7 +1,8 @@
 tla-mc: Philosophers (3 variables, 0 symmetry permutations), 1 workers, generated engine; loaded in 0.000s
-tla-mc: the seen set holds 180682752 fingerprints in memory (1838 MB of tables), then its shards spill to the metadir
-progress: depth 29, 25260166 generated, 4496384 distinct (0 fingerprint spills), 567420 on queue (0 on disk), 10.8s
-progress: depth 35, 47293926 generated, 8313141 distinct (0 fingerprint spills), 639023 on queue (0 on disk), 21.2s
-progress: depth 42, 68774546 generated, 12038934 distinct (0 fingerprint spills), 418544 on queue (0 on disk), 31.7s
+tla-mc: the seen set holds 182845440 fingerprints in memory (1860 MB of tables), then its shards spill to the metadir
+progress: depth 27, 18922695 generated, 3393387 distinct (0 fingerprint spills), 502369 on queue (0 on disk), 11.0s
+progress: depth 32, 36113008 generated, 6379790 distinct (0 fingerprint spills), 649369 on queue (0 on disk), 21.5s
+progress: depth 37, 54461947 generated, 9552975 distinct (0 fingerprint spills), 609364 on queue (0 on disk), 32.9s
+progress: depth 43, 70905325 generated, 12409641 distinct (0 fingerprint spills), 370707 on queue (0 on disk), 43.4s
 Model checking completed. No error has been found.
-81295747 states generated, 14267241 distinct states found. Depth 71. Checked in 39.106s (364831 distinct/s).
+81295747 states generated, 14267241 distinct states found. Depth 71. Checked in 50.935s (280109 distinct/s).

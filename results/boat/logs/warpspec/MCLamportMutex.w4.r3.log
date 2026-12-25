@@ -8,11 +8,11 @@ fingerprint table grown to 2^15 slots (256 KiB) at depth 14 with 11094 states
 fingerprint table grown to 2^16 slots (512 KiB) at depth 15 with 19571 states
 fingerprint table grown to 2^17 slots (1 MiB) at depth 18 with 35133 states
 fingerprint table grown to 2^18 slots (2 MiB) at depth 21 with 68762 states
-fingerprint table grown to 2^19 slots (4 MiB) at depth 23 with 134809 states
-fingerprint table grown to 2^20 slots (8 MiB) at depth 28 with 266221 states
-fingerprint table grown to 2^21 slots (16 MiB) at depth 35 with 527167 states
+fingerprint table grown to 2^19 slots (4 MiB) at depth 23 with 135127 states
+fingerprint table grown to 2^20 slots (8 MiB) at depth 28 with 266168 states
+fingerprint table grown to 2^21 slots (16 MiB) at depth 35 with 527045 states
 Model checking completed. No error has been found.
 2729079 states generated, 724274 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 61.
-Search took 0.12 s (23.2M states/s, 6.1M distinct states/s).
-Times: generate 0.33 s, compile 0.04 s, run 0.12 s, total 0.53 s.
+Search took 0.11 s (23.9M states/s, 6.3M distinct states/s).
+Times: generate 0.27 s, compile 0.03 s, run 0.12 s, total 0.46 s.

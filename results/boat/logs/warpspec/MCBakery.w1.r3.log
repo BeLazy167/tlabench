@@ -3,4 +3,4 @@ warpspec 0.4.0: checking MCBakery.tla with MCBakery.cfg on the CPU (1 thread) wi
 Model checking completed. No error has been found.
 3403584 states generated, 655200 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
-Search took 18.1 s (188.3K states/s, 36.3K distinct states/s).
+Search took 19.6 s (173.6K states/s, 33.4K distinct states/s).

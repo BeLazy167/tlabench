@@ -157,5 +157,5 @@ State 12:
 /\ CanTakeCheckpoint = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> FALSE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
-1302633 states generated, 88123 distinct states found, 39232 states left on queue.
-Finished in 0.27s (321093 distinct states/s, 1 threads)
+1444811 states generated, 95458 distinct states found, 41472 states left on queue.
+Finished in 0.34s (277767 distinct states/s, 1 threads)

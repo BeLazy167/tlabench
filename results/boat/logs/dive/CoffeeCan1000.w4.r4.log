@@ -1,4 +1,4 @@
-dive check CoffeeCan.tla: profile dive, store fingerprint (fp 0), seed 2169611348032382167, 4 worker(s) requested, 1 used
+dive check CoffeeCan.tla: profile dive, store fingerprint (fp 0), seed 7933963851359984794, 4 worker(s) requested, 1 used
 Worker width applies to source expansion. Initial states, ordered commits, temporal analysis and trace validation each use one thread when run.
 temporal capture has 501500 initial states and short, non-enumerating actions. One worker expands and commits each source inline
 Complete final temporal analysis: no error has been found.

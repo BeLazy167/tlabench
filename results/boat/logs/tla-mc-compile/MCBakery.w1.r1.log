@@ -1,4 +1,4 @@
-tla-mc: MCBakery (6 variables, 0 symmetry permutations), 1 workers, generated engine; loaded in 0.001s
-tla-mc: the seen set holds 179994624 fingerprints in memory (1831 MB of tables), then its shards spill to the metadir
+tla-mc: MCBakery (6 variables, 0 symmetry permutations), 1 workers, generated engine; loaded in 0.002s
+tla-mc: the seen set holds 182157312 fingerprints in memory (1853 MB of tables), then its shards spill to the metadir
 Model checking completed. No error has been found.
-3403584 states generated, 655200 distinct states found. Depth 1. Checked in 2.693s (243258 distinct/s).
+3403584 states generated, 655200 distinct states found. Depth 1. Checked in 2.652s (247031 distinct/s).

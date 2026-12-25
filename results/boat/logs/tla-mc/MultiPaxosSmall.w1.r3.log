@@ -1,4 +1,5 @@
 tla-mc: MultiPaxos_MC (5 variables, 5 symmetry permutations), 1 workers, interp engine; loaded in 0.002s
-tla-mc: the seen set holds 181370880 fingerprints in memory (1845 MB of tables), then its shards spill to the metadir
+tla-mc: the seen set holds 182943744 fingerprints in memory (1861 MB of tables), then its shards spill to the metadir
+progress: depth 25, 729324 generated, 342452 distinct (0 fingerprint spills), 4787 on queue (0 on disk), 10.1s
 Model checking completed. No error has been found.
-735918 states generated, 343796 distinct states found. Depth 28. Checked in 8.814s (39005 distinct/s).
+735918 states generated, 343796 distinct states found. Depth 28. Checked in 10.202s (33697 distinct/s).

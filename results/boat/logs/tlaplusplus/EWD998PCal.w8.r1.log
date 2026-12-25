@@ -3,7 +3,7 @@ For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
 Warning: Extended module 'TLAPS' not found at TLAPS.tla
 Warning: Could not evaluate ASSUME 'NAssumption == N \in Nat \ {0}': unexpected trailing tokens in expr: NAssumption == N
-Starting... (2026-12-21 04:24:14)
+Starting... (2026-12-25 07:00:16)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -13,10 +13,10 @@ Worker distribution across NUMA nodes:
   Node 0: 8 workers (IDs: [0, 1, 2, 3, 4, 5, 6, 7])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 8 distinct states generated at 2026-12-21 04:24:15.
+Finished computing initial states: 8 distinct states generated at 2026-12-25 07:00:16.
 Exit checkpoint written and validated [keeping last 5]
 2,808,396 states generated, 321,370 distinct states found, 0 states left on queue.
-Finished in 07s at (2026-12-21 04:24:22)
+Finished in 07s at (2026-12-25 07:00:23)
 violation=false
 
 Model checking completed successfully!

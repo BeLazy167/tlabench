@@ -6,9 +6,11 @@ This repository compares 30 TLA+ model checker entries across 25 models in six s
 - Results as a report: [results/boat/REPORT.md](results/boat/REPORT.md), with the raw output of every run in `results/boat/logs/`
 - Add your checker or dispute a result: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-The published run is in `results/boat`: 9,358 runs on 9 cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider, on 2026-12-24. Every checker ran at its newest version of 2026-12-24 02:20 UTC, except blood-tla, which ran at v0.1.0. Each model ran on one VM, with all checkers taking turns on it.
+The published run is in `results/boat`: 9,362 runs on 5 cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider, on 2026-12-24 and 2026-12-25. Every checker ran at its newest version of 2026-12-24 19:28 UTC. Each model ran on one VM, with all checkers taking turns on it.
 
-A model's part of the run counts only when it passed a rule that was written down before: other users of the VM's host took less than 2% of the CPU time, and the entries without a new version took on average between 0.8 and 1.25 times as long as in the run before. 14 parts did not pass and were run again. `results/boat/env.json` lists them under `rejected`.
+A model's part of the run counts only when it passed a rule that was written down before: other users of the VM's host took less than 2% of the CPU time, and the entries without a new version took on average between 0.8 and 1.25 times as long as in the run of 21 December. Four parts did not pass and were run again.
+
+`Deadlock` is an exception. It did not pass in eight attempts on a quiet VM, because the entries were faster than the rule allows, 0.55 to 0.69 times the time of 21 December. The VM of that day started small programs slowly, so the comparison is wrong for this model. The first attempt counts. With any of the other seven, no entry in the first six places changes its place. `results/boat/env.json` lists all parts that do not count under `rejected`.
 
 The runs of 21 and 23 December are in the history of this repository, at commit `287a28d`.
 
@@ -113,7 +115,7 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 - **tla-ts and tla-ts-bun:** passing `-DTLA-Library=` puts `tla-ts` into JVM-argument mode, so both adapters place `tlc2.TLC` before TLC flags. The package keeps its own compiled JavaScript in `$TMPDIR/node-compile-cache` between runs, so both adapters set `TMPDIR={tmp}`. Runs before 0.0.24 did not, so their later rounds could reuse that cache.
 - **dive:** uses its default `dive` profile (not `--compat=tlc`) and 64-bit fingerprints.
 - **tlc-rs-jit:** the second binary of tlc-rs. It compiles the next-state relation when the model allows it and uses the interpreter of `tlc-rs` when it does not (`TLCRS_ENGINE=auto`, its default). In v0.6.0 it compiles 9 of the 25 models; the log line that starts with `tlc-rs engine:` names the engine.
-- **ttla:** several models take much longer than with v0.14.0, also with the official release binaries: `GameOfLife` took 4 ms and takes 1.8 s, and `Commit`, `Queue` and `Philosophers7` take 3 to 10 times as long. The change came with v0.15.0. Since v0.16.0 its licence is "MIT + NO CLAUDE" (MITNC-1.0). Read its section 2 before you use it. v0.15.0 is the last release under the MIT licence.
+- **ttla:** several models take much longer than with v0.14.0, also with the official release binaries: `GameOfLife` took 4 ms and takes 1.7 s, and `Commit`, `Queue` and `Philosophers7` take 3 to 10 times as long. The change came with v0.15.0. Since v0.16.0 its licence is "MIT + NO CLAUDE" (MITNC-1.0). Read its section 2 before you use it. v0.15.0 is the last release under the MIT licence.
 - **tla-rs, tlc-rs and tlc-rs-jit:** none exposes a library-folder flag, so models that import external modules fail on them.
 - **aemiformal:** has no `Package.resolved` (resolved dependencies are recorded in `.tools/aemiformal/VERSION`). Its parser rejects standard TLA+ syntax in our models, though it passes its own example model `Proofs/models/TLCCheckerBFS`.
 - **tlc:** the project replaces `tla2tools.jar` under the same name `v1.8.0`, so `checkers/tlc/install.sh` checks the build that the file prints as well as its checksum.

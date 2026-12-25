@@ -1,15 +1,15 @@
 TLC2 Version 2026.11.19.180144 (rev: bc1b506)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 44332] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 4649] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
 Starting SANY...
-Parsing file /bench/results/z05/work/taehoon-tla-rs/Deadlock/w4/spec/Deadlock.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/Deadlock/w4/spec/Deadlock.tla
 Parsing file <standard-modules>/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module Deadlock
 Linting of module Deadlock
 SANY finished.
-Starting... (2026-12-21 06:55:56)
+Starting... (2026-12-25 08:37:43)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:55:56.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:37:43.
 Deadlock reached.
 The behavior up to this point is:
 1: <Initial predicate>
@@ -24,7 +24,7 @@ The behavior up to this point is:
 /\ owner = <<1, 2>>
 /\ pc = <<"one", "one">>
 
-Progress(3) at 2026-12-21 06:55:56: 8 states generated, 6 distinct states found, 1 states left on queue.
+Progress(3) at 2026-12-25 08:37:43: 8 states generated, 6 distinct states found, 1 states left on queue.
 8 states generated, 6 distinct states found, 1 states left on queue.
 The depth of the complete state graph search is 3.
-Finished in 2ms at (2026-12-21 06:55:56)
+Finished in 1ms at (2026-12-25 08:37:43)

@@ -1,12 +1,12 @@
 TLC2 Version 2.19 of 08 August 2024 (everystate 0.4.1)
 Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 1 cores with 0MB heap and 0MB offheap memory (everystate 0.4.1, Rust, HashFPSet, MemStateQueue).
-Parsing file /bench/results/z07/work/statehound/MCLamportMutex/w1/spec/MCLamportMutex.tla
-Parsing file /bench/results/z07/work/statehound/MCLamportMutex/w1/spec/LamportMutex.tla
+Parsing file /bench/results/part/r/work/statehound/MCLamportMutex/w1/spec/MCLamportMutex.tla
+Parsing file /bench/results/part/r/work/statehound/MCLamportMutex/w1/spec/LamportMutex.tla
 Semantic processing of module LamportMutex
 Semantic processing of module MCLamportMutex
-Starting... (2026-12-21 05:40:40)
+Starting... (2026-12-25 06:47:31)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:40:40.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:47:31.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -14,4 +14,4 @@ Model checking completed. No error has been found.
 2729079 states generated, 724274 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 61.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
-Finished in 06s at (2026-12-21 05:40:46)
+Finished in 05s at (2026-12-25 06:47:37)

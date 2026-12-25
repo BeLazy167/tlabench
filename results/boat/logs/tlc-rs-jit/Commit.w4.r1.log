@@ -1,0 +1,17 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 95 and seed -1042068600997473252 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 1272] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs-jit/Commit/w4/spec/Commit.tla
+Semantic processing of module Commit
+Starting... (2026-12-25 07:56:41)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:56:41.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 3.1E-8
+  based on the actual fingerprints:  val = 3.9E-9
+2304538 states generated, 282251 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 23.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile is 4).
+tlc-rs engine: flat-jit (requested Auto) flat-states=282251 interpreted-states=0 outside-layout=0 trapped=0
+Finished in 00s at (2026-12-25 07:56:41)

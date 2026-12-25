@@ -1,6 +1,6 @@
-TLC2 Version 2.19 of 08 August 2024 (tiger-tla 0.14.0)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory (tiger-tla 0.14.0, Zig).
-Starting... (2026-12-21 06:26:36)
+TLC2 Version 2.19 of 08 August 2024 (tiger-tla 0.17.0)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory (tiger-tla 0.17.0, Zig).
+Starting... (2026-12-25 06:51:41)
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -121,16 +121,16 @@ State 9: <NodeRecovery(n2) line 285, col 3 to line 298, col 51 of module Checkpo
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
 State 10: <ProcessReplicatedRequest line 394, col 3 to line 415, col 71 of module CheckpointCoordination>
-/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 2 @@ n3 :> 1)
+/\ ExecutionCounter = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 2)
 /\ Leader = NoNode
 /\ NetworkPath = (<<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE)
 /\ TimeoutCounter = 1
 /\ LatestCheckpoint = [log |-> <<NoNode, NoNode, NoNode>>, counter |-> 1]
-/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> [node |-> n2, counter |-> 1] @@ n3 :> NoCheckpointLease)
+/\ CurrentLease = (n1 :> NoCheckpointLease @@ n2 :> NoCheckpointLease @@ n3 :> [node |-> n2, counter |-> 1])
 /\ ReplicatedLog = (n1 :> <<n2, NoNode, NoNode>> @@ n2 :> <<n2, n3, NoNode>> @@ n3 :> <<n2, n3, NoNode>>)
 /\ IsTakingCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
 /\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
-/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)
+/\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
 State 11: <ProcessReplicatedRequest line 394, col 3 to line 415, col 71 of module CheckpointCoordination>
@@ -158,6 +158,6 @@ State 12: <ProcessReplicatedRequest line 394, col 3 to line 415, col 71 of modul
 /\ IsNodeUp = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
-1302999 states generated, 88152 distinct states found, 39290 states left on queue.
+1298293 states generated, 87716 distinct states found, 39034 states left on queue.
 The depth of the complete state graph search is 12.
-Finished in 00s at (2026-12-21 06:26:36)
+Finished in 00s at (2026-12-25 06:51:41)

@@ -15,5 +15,5 @@ fingerprint table grown to 2^18 slots (2 MiB) at depth 24 with 66024 states
 Model checking completed. No error has been found.
 524551 states generated, 128889 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 51.
-Search took 0.02 s (31.0M states/s, 7.6M distinct states/s).
-Times: generate 0.03 s, compile 0.00 s, run 0.02 s, total 0.13 s.
+Search took 0.02 s (34.1M states/s, 8.4M distinct states/s).
+Times: generate 0.04 s, compile 0.01 s, run 0.02 s, total 0.17 s.

@@ -1,7 +1,7 @@
 tla-mc: CoffeeCan (1 variables, 0 symmetry permutations), 1 workers, generated engine; loaded in 0.000s
-tla-mc: the seen set holds 179896320 fingerprints in memory (1830 MB of tables), then its shards spill to the metadir
+tla-mc: the seen set holds 182452224 fingerprints in memory (1856 MB of tables), then its shards spill to the metadir
 liveness: checking 3 property instances under 1 fairness instances
-liveness: graph of 501500 nodes loaded in 0.3s
-liveness: all properties checked in 0.6s
+liveness: graph of 501500 nodes loaded in 0.2s
+liveness: all properties checked in 0.5s
 Model checking completed. No error has been found.
-2000002 states generated, 501500 distinct states found. Depth 1. Checked in 3.350s (149713 distinct/s).
+2000002 states generated, 501500 distinct states found. Depth 1. Checked in 3.622s (138474 distinct/s).

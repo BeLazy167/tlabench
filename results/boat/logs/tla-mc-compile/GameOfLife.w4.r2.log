@@ -1,4 +1,4 @@
 tla-mc: GameOfLife (1 variables, 0 symmetry permutations), 4 workers, generated engine; loaded in 0.000s
-tla-mc: the seen set holds 180092928 fingerprints in memory (1832 MB of tables), then its shards spill to the metadir
+tla-mc: the seen set holds 182550528 fingerprints in memory (1857 MB of tables), then its shards spill to the metadir
 Model checking completed. No error has been found.
-131072 states generated, 65536 distinct states found. Depth 1. Checked in 3.281s (19973 distinct/s).
+131072 states generated, 65536 distinct states found. Depth 1. Checked in 3.939s (16639 distinct/s).

@@ -1,13 +1,13 @@
 TLC2 Version 2026.11.19.180144 (rev: bc1b506)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 5465] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 2861] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
 Starting SANY...
-Parsing file /bench/results/z05/work/taehoon-tla-rs/MCbtree/w8/spec/MCbtree.tla
-Parsing file /bench/results/z05/work/taehoon-tla-rs/MCbtree/w8/spec/btree.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/MCbtree/w8/spec/MCbtree.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/MCbtree/w8/spec/btree.tla
 Parsing file <standard-modules>/Naturals.tla
 Parsing file <standard-modules>/FiniteSets.tla
 Parsing file <standard-modules>/Sequences.tla
 Parsing file /bench/.tools/taehoon-tla-rs/tla-library/Relation.tla
-Parsing file /bench/results/z05/work/taehoon-tla-rs/MCbtree/w8/spec/kvstore.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/MCbtree/w8/spec/kvstore.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -20,15 +20,15 @@ Linting of module kvstore
 Linting of module btree
 Linting of module MCbtree
 SANY finished.
-Starting... (2026-12-21 04:07:48)
+Starting... (2026-12-25 05:04:13)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:07:48.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 05:04:13.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 0.0
-Progress(38) at 2026-12-21 04:07:49: 2820091 states generated, 374727 distinct states found, 0 states left on queue.
+Progress(38) at 2026-12-25 05:04:14: 2820091 states generated, 374727 distinct states found, 0 states left on queue.
 2820091 states generated, 374727 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 38.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 28 and the 95th percentile is 1).
-Finished in 1076ms at (2026-12-21 04:07:49)
+Finished in 1092ms at (2026-12-25 05:04:14)

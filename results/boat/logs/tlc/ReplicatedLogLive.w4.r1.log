@@ -1,19 +1,19 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 57 and seed -2991494524297096490 with 4 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 10380] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z06/work/tlc/ReplicatedLogLive/w4/spec/MCDistributedReplicatedLog.tla
-Parsing file /bench/results/z06/work/tlc/ReplicatedLogLive/w4/spec/DistributedReplicatedLog.tla
-Parsing file /tmp/tlc-10534965217909967095/FiniteSetsExt.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/FiniteSetsExt.tla)
-Parsing file /tmp/tlc-10534965217909967095/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-10534965217909967095/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-10534965217909967095/SequencesExt.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/SequencesExt.tla)
-Parsing file /tmp/tlc-10534965217909967095/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-10534965217909967095/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-10534965217909967095/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-10534965217909967095/Folds.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/Folds.tla)
-Parsing file /tmp/tlc-10534965217909967095/Functions.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/Functions.tla)
-Parsing file /tmp/tlc-10534965217909967095/Bags.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Bags.tla)
-Parsing file /tmp/tlc-10534965217909967095/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-10534965217909967095/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 5 and seed -8708496992154010167 with 4 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 783] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/ReplicatedLogLive/w4/spec/MCDistributedReplicatedLog.tla
+Parsing file /bench/results/part/r/work/tlc/ReplicatedLogLive/w4/spec/DistributedReplicatedLog.tla
+Parsing file /tmp/tlc-10471711012616232519/FiniteSetsExt.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/FiniteSetsExt.tla)
+Parsing file /tmp/tlc-10471711012616232519/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-10471711012616232519/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-10471711012616232519/SequencesExt.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/SequencesExt.tla)
+Parsing file /tmp/tlc-10471711012616232519/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-10471711012616232519/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-10471711012616232519/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-10471711012616232519/Folds.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/Folds.tla)
+Parsing file /tmp/tlc-10471711012616232519/Functions.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/Functions.tla)
+Parsing file /tmp/tlc-10471711012616232519/Bags.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Bags.tla)
+Parsing file /tmp/tlc-10471711012616232519/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-10471711012616232519/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -36,35 +36,38 @@ Linting of module DistributedReplicatedLog
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCDistributedReplicatedLog
-Starting... (2026-12-21 04:35:27)
+Starting... (2026-12-25 08:49:05)
 Implied-temporal checking--satisfiability problem has 1 branches.
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:35:27.
-Progress(4) at 2026-12-21 04:35:27: 271 states generated, 37 distinct states found, 0 states left on queue.
-Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-21 04:35:27)
-Error: Temporal properties AllExtending and InSync were violated.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:49:05.
+Progress(4) at 2026-12-25 08:49:06: 271 states generated, 37 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 37 total distinct states at (2026-12-25 08:49:06)
+Error: Temporal property InSync was violated.
 
 Error: The following behavior constitutes a counter-example:
 
 State 1: <Initial predicate>
 cLogs = (n1 :> <<>> @@ n2 :> <<>> @@ n3 :> <<>>)
 
-State 2: <Extend(n2) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
-cLogs = (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<>>)
+State 2: <Extend(n1) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<>> @@ n3 :> <<>>)
 
 State 3: <Copy(n3) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
-cLogs = (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>)
+cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
 
-State 4: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
-cLogs = (n1 :> <<v>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>)
+State 4: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<v, v>> @@ n3 :> <<v, v, v>>)
 
-State 5: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
-cLogs = (n1 :> <<v, v>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v>>)
+State 5: <Extend(n1) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v, v, v>> @@ n2 :> <<v, v>> @@ n3 :> <<v, v, v>>)
 
-Back to state 2: <Extend(n2) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+State 6: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<v, v, v, v>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v, v>>)
 
-Finished checking temporal properties in 00s at 2026-12-21 04:35:27
+Back to state 2: <Extend(n1) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+
+Finished checking temporal properties in 00s at 2026-12-25 08:49:06
 271 states generated, 37 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 4.
-Finished in 00s at (2026-12-21 04:35:27)
-Trace exploration spec path: ./MCDistributedReplicatedLog_TTrace_1797827726.tla
+Finished in 00s at (2026-12-25 08:49:06)
+Trace exploration spec path: ./MCDistributedReplicatedLog_TTrace_1798188545.tla

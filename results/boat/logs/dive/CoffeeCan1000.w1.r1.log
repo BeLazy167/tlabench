@@ -1,4 +1,4 @@
-dive check CoffeeCan.tla: profile dive, store fingerprint (fp 0), seed -2336277237707577998, 1 worker(s) requested, 1 used
+dive check CoffeeCan.tla: profile dive, store fingerprint (fp 0), seed -901159784483943966, 1 worker(s) requested, 1 used
 Complete final temporal analysis: no error has been found.
 Deterministic liveness: 0 prefix checks, final check true, exhausted true.
 2000002 states generated, 501500 distinct states, depth 1.

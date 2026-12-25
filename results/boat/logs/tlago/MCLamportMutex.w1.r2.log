@@ -1,14 +1,14 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 78 and seed -4599778199641179009 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 16818] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tlago/MCLamportMutex/w1/spec/MCLamportMutex.tla
-Parsing file /bench/results/z07/work/tlago/MCLamportMutex/w1/spec/LamportMutex.tla
-Parsing file /tmp/tlc-57282857/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-57282857/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-57282857/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-57282857/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-57282857/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-57282857/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-57282857/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 121 and seed 1894109514467855219 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 6064] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/MCLamportMutex/w1/spec/MCLamportMutex.tla
+Parsing file /bench/results/part/r/work/tlago/MCLamportMutex/w1/spec/LamportMutex.tla
+Parsing file /tmp/tlc-3863048814/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-3863048814/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-3863048814/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-3863048814/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-3863048814/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-3863048814/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-3863048814/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module LamportMutex
@@ -20,18 +20,17 @@ Semantic processing of module _TLCTrace
 Semantic processing of module MCLamportMutex
 Linting of module LamportMutex
 Linting of module MCLamportMutex
-Starting... (2026-12-21 04:58:56)
+Starting... (2026-12-25 06:34:50)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:58:56.
-Progress(16) at 2026-12-21 04:58:59: 50,140 states generated (50,140 s/min), 18,614 distinct states found (18,614 ds/min), 4,978 states left on queue.
-Progress(31) at 2026-12-21 04:59:59: 1,078,423 states generated (1,028,283 s/min), 333,615 distinct states found (315,001 ds/min), 37,190 states left on queue.
-Progress(37) at 2026-12-21 05:00:59: 1,951,142 states generated (872,719 s/min), 555,522 distinct states found (221,907 ds/min), 25,778 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:34:50.
+Progress(18) at 2026-12-25 06:34:53: 84,922 states generated (84,922 s/min), 30,605 distinct states found (30,605 ds/min), 7,036 states left on queue.
+Progress(35) at 2026-12-25 06:35:53: 1,736,053 states generated (1,651,131 s/min), 503,897 distinct states found (473,292 ds/min), 35,512 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 7.9E-8
-  based on the actual fingerprints:  val = 5.5E-8
+  based on the actual fingerprints:  val = 2.3E-8
 2729079 states generated, 724274 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 61.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
-Finished in 02min 59s at (2026-12-21 05:01:56)
+Finished in 01min 41s at (2026-12-25 06:36:31)

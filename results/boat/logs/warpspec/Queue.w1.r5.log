@@ -5,5 +5,5 @@ warpspec 0.4.0: checking Queue.tla with Queue.cfg on the CPU (1 thread) with the
 Model checking completed. No error has been found.
 87361 states generated, 44044 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 15.
-Search took 0.00 s (29.8M states/s, 15.0M distinct states/s).
-Times: generate 0.02 s, compile 0.00 s, run 0.00 s, total 0.11 s.
+Search took 0.00 s (27.0M states/s, 13.6M distinct states/s).
+Times: generate 0.02 s, compile 0.00 s, run 0.00 s, total 0.13 s.

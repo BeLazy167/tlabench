@@ -1,16 +1,16 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 119 and seed 1881494930836277842 with 1 worker on 8 cores with 573MB heap and 64MB offheap memory [pid: 14575] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tla-ts-bun/MCbtree/w1/spec/MCbtree.tla
-Parsing file /bench/results/z05/work/tla-ts-bun/MCbtree/w1/spec/btree.tla
-Parsing file /tmp/tlc-491944916375928855/_TLCTrace.tla
-Parsing file /tmp/tlc-491944916375928855/Naturals.tla
-Parsing file /tmp/tlc-491944916375928855/FiniteSets.tla
-Parsing file /tmp/tlc-491944916375928855/Sequences.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 130 and seed 3365960415241708624 with 1 worker on 8 cores with 576MB heap and 64MB offheap memory [pid: 4623] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts-bun/MCbtree/w1/spec/MCbtree.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/MCbtree/w1/spec/btree.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/MCbtree/w1/tmp/tlc-15492341002735271591/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/MCbtree/w1/tmp/tlc-15492341002735271591/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/MCbtree/w1/tmp/tlc-15492341002735271591/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/MCbtree/w1/tmp/tlc-15492341002735271591/Sequences.tla
 Parsing file /bench/.tools/tla-ts-bun/tla-library/Relation.tla
-Parsing file /bench/results/z05/work/tla-ts-bun/MCbtree/w1/spec/kvstore.tla
-Parsing file /tmp/tlc-491944916375928855/TLC.tla
-Parsing file /tmp/tlc-491944916375928855/TLCExt.tla
-Parsing file /tmp/tlc-491944916375928855/Integers.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/MCbtree/w1/spec/kvstore.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/MCbtree/w1/tmp/tlc-15492341002735271591/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/MCbtree/w1/tmp/tlc-15492341002735271591/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/MCbtree/w1/tmp/tlc-15492341002735271591/Integers.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -28,15 +28,15 @@ Linting of module btree
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCbtree
-Starting... (2026-12-21 05:14:42)
+Starting... (2026-12-25 05:13:45)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:14:42.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 05:13:45.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 5.0E-8
-  based on the actual fingerprints:  val = 1.2E-8
+  based on the actual fingerprints:  val = 6.0E-9
 2820091 states generated, 374727 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 38.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 28 and the 95th percentile is 1).
-Finished in 02s at (2026-12-21 05:14:44)
+Finished in 02s at (2026-12-25 05:13:48)

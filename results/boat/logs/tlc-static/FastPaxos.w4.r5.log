@@ -1,16 +1,16 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 17 and seed 3989946202554516394 with 4 workers on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z02/work/tlc-static/FastPaxos/w4/spec/FastPaxos.tla
-Parsing file /bench/results/z02/work/tlc-static/FastPaxos/w4/spec/Paxos.tla
-Parsing file /tmp/tlc-2517560572167346831/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-2517560572167346831/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-2517560572167346831/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-2517560572167346831/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-2517560572167346831/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-2517560572167346831/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-2517560572167346831/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Running breadth-first search Model-Checking with fp 77 and seed -769484060891743379 with 4 workers on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/FastPaxos/w4/spec/FastPaxos.tla
+Parsing file /bench/results/part/r/work/tlc-static/FastPaxos/w4/spec/Paxos.tla
+Parsing file /tmp/tlc-1259995782547071875/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-1259995782547071875/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-1259995782547071875/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-1259995782547071875/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-1259995782547071875/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-1259995782547071875/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-1259995782547071875/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -24,16 +24,16 @@ Linting of module Paxos
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module FastPaxos
-Starting... (2026-12-21 08:22:57)
+Starting... (2026-12-24 23:26:53)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 08:22:57.
-Progress(15) at 2026-12-21 08:23:00: 121,995 states generated (121,995 s/min), 15,679 distinct states found (15,679 ds/min), 4,257 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-24 23:26:54.
+Progress(14) at 2026-12-24 23:26:57: 81,652 states generated (81,652 s/min), 11,712 distinct states found (11,712 ds/min), 3,969 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.1E-10
-  based on the actual fingerprints:  val = 2.0E-10
+  based on the actual fingerprints:  val = 7.7E-11
 320053 states generated, 25617 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 22.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).
-Finished in 07s at (2026-12-21 08:23:05)
+Finished in 10s at (2026-12-24 23:27:03)

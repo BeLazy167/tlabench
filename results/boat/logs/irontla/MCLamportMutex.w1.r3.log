@@ -1,0 +1,9 @@
+IronTLA 1.3.1 (TLC2 Version 2.19 compatible)
+Parsing file MCLamportMutex.tla
+Parsing file LamportMutex.tla
+Computing initial states...
+Finished computing initial states: 1 distinct state generated.
+Model checking completed. No error has been found.
+2729079 states generated, 724274 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 61.
+Finished in 12s

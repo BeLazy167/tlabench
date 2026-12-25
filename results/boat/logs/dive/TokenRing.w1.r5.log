@@ -1,4 +1,4 @@
-dive check TokenRing.tla: profile dive, store fingerprint (fp 0), seed -8212997623794767954, 1 worker(s) requested, 1 used
+dive check TokenRing.tla: profile dive, store fingerprint (fp 0), seed 2447462835601004825, 1 worker(s) requested, 1 used
 Complete final temporal analysis: no error has been found.
 Deterministic liveness: 0 prefix checks, final check true, exhausted true.
 248832 states generated, 46656 distinct states, depth 1.

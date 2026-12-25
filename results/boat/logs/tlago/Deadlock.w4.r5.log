@@ -1,13 +1,13 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 129 and seed -6989156385165365736 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 55561] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlago/Deadlock/w4/spec/Deadlock.tla
-Parsing file /tmp/tlc-1844983882/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-1844983882/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-1844983882/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-1844983882/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-1844983882/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-1844983882/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-1844983882/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 124 and seed -6635407459825605663 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 6266] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/Deadlock/w4/spec/Deadlock.tla
+Parsing file /tmp/tlc-699857323/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-699857323/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-699857323/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-699857323/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-699857323/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-699857323/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-699857323/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -17,9 +17,9 @@ Semantic processing of module TLCExt
 Semantic processing of module _TLCTrace
 Semantic processing of module Deadlock
 Linting of module Deadlock
-Starting... (2026-12-21 07:27:40)
+Starting... (2026-12-25 08:38:41)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:27:40.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:38:41.
 Error: Deadlock reached.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -34,7 +34,7 @@ State 3: <TakeFirst(2) line 15, col 17 to line 18, col 49 of module Deadlock>
 /\ owner = <<1, 2>>
 /\ pc = <<"one", "one">>
 
-9 states generated, 6 distinct states found, 0 states left on queue.
+8 states generated, 6 distinct states found, 1 states left on queue.
 The depth of the complete state graph search is 3.
-Finished in 00s at (2026-12-21 07:27:40)
-Trace exploration spec path: Deadlock_TTrace_1797838060.tla
+Finished in 00s at (2026-12-25 08:38:41)
+Trace exploration spec path: Deadlock_TTrace_1798187921.tla

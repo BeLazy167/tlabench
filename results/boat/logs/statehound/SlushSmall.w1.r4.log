@@ -1,10 +1,10 @@
 TLC2 Version 2.19 of 08 August 2024 (everystate 0.4.1)
 Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 1 cores with 0MB heap and 0MB offheap memory (everystate 0.4.1, Rust, HashFPSet, MemStateQueue).
-Parsing file /bench/results/z04/work/statehound/SlushSmall/w1/spec/Slush.tla
+Parsing file /bench/results/part/r/work/statehound/SlushSmall/w1/spec/Slush.tla
 Semantic processing of module Slush
-Starting... (2026-12-21 06:03:51)
+Starting... (2026-12-25 07:45:24)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:03:51.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:45:24.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -12,4 +12,4 @@ Model checking completed. No error has been found.
 1621541 states generated, 274678 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 43.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 2).
-Finished in 02s at (2026-12-21 06:03:53)
+Finished in 02s at (2026-12-25 07:45:27)

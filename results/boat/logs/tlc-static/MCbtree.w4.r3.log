@@ -1,18 +1,18 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 130 and seed -4945796461704679025 with 4 workers on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlc-static/MCbtree/w4/spec/MCbtree.tla
-Parsing file /bench/results/z05/work/tlc-static/MCbtree/w4/spec/btree.tla
-Parsing file /tmp/tlc-7825707211094444945/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-7825707211094444945/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-7825707211094444945/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-7825707211094444945/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Running breadth-first search Model-Checking with fp 42 and seed 4174078404840308949 with 4 workers on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/MCbtree/w4/spec/MCbtree.tla
+Parsing file /bench/results/part/r/work/tlc-static/MCbtree/w4/spec/btree.tla
+Parsing file /tmp/tlc-14414481917168145429/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-14414481917168145429/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-14414481917168145429/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-14414481917168145429/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
 Parsing file /bench/.tools/tlc-static/tla-library/Relation.tla
-Parsing file /bench/results/z05/work/tlc-static/MCbtree/w4/spec/kvstore.tla
-Parsing file /tmp/tlc-7825707211094444945/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-7825707211094444945/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-7825707211094444945/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Parsing file /bench/results/part/r/work/tlc-static/MCbtree/w4/spec/kvstore.tla
+Parsing file /tmp/tlc-14414481917168145429/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-14414481917168145429/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-14414481917168145429/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -30,16 +30,16 @@ Linting of module btree
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCbtree
-Starting... (2026-12-21 06:03:17)
+Starting... (2026-12-25 05:45:29)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:03:17.
-Progress(21) at 2026-12-21 06:03:20: 556,709 states generated (556,709 s/min), 101,525 distinct states found (101,525 ds/min), 22,591 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 05:45:29.
+Progress(19) at 2026-12-25 05:45:32: 372,575 states generated (372,575 s/min), 75,676 distinct states found (75,676 ds/min), 16,916 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 5.0E-8
-  based on the actual fingerprints:  val = 6.0E-9
+  based on the actual fingerprints:  val = 6.2E-8
 2820091 states generated, 374727 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 38.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 28 and the 95th percentile is 1).
-Finished in 14s at (2026-12-21 06:03:31)
+Finished in 17s at (2026-12-25 05:45:46)

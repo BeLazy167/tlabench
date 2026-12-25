@@ -1,15 +1,15 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 32 and seed -3008056027302963308 with 8 workers on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlc-static/Deadlock/w8/spec/Deadlock.tla
-Parsing file /tmp/tlc-6883994600375203207/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-6883994600375203207/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-6883994600375203207/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-6883994600375203207/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-6883994600375203207/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-6883994600375203207/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-6883994600375203207/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Running breadth-first search Model-Checking with fp 0 and seed 5313575322943691189 with 8 workers on 8 cores with 12789MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/Deadlock/w8/spec/Deadlock.tla
+Parsing file /tmp/tlc-6381796595415784745/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-6381796595415784745/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-6381796595415784745/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-6381796595415784745/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-6381796595415784745/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-6381796595415784745/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-6381796595415784745/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -21,9 +21,9 @@ Semantic processing of module Deadlock
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module Deadlock
-Starting... (2026-12-21 07:27:59)
+Starting... (2026-12-25 08:38:59)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:28:00.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:38:59.
 Error: Deadlock reached.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -40,5 +40,5 @@ State 3: <TakeFirst(1) line 15, col 17 to line 18, col 49 of module Deadlock>
 
 9 states generated, 6 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 3.
-Finished in 00s at (2026-12-21 07:28:00)
-Trace exploration spec path: ./Deadlock_TTrace_1797838079.tla
+Finished in 00s at (2026-12-25 08:38:59)
+Trace exploration spec path: ./Deadlock_TTrace_1798187939.tla

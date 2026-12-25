@@ -1,18 +1,18 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 8247] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z02/work/bbcvc-tla-rs/PaxosCommit/w8/spec/PaxosCommit.tla
-Parsing file /tmp/tlc-898915302621813876/Integers.tla
-Parsing file /tmp/tlc-898915302621813876/Naturals.tla
-Parsing file /bench/results/z02/work/bbcvc-tla-rs/PaxosCommit/w8/spec/TCommit.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 2510] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/PaxosCommit/w8/spec/PaxosCommit.tla
+Parsing file /tmp/tlc-899079436959518182/Integers.tla
+Parsing file /tmp/tlc-899079436959518182/Naturals.tla
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/PaxosCommit/w8/spec/TCommit.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module TCommit
 Semantic processing of module PaxosCommit
 Linting of module TCommit
 Linting of module PaxosCommit
-Starting... (2026-12-21 05:23:25)
+Starting... (2026-12-25 00:34:33)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:23:25.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 00:34:33.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -20,4 +20,4 @@ Model checking completed. No error has been found.
 16959159 states generated, 1321761 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 3).
-Finished in 28s at (2026-12-21 05:23:53)
+Finished in 39s at (2026-12-25 00:35:13)

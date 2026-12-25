@@ -1,13 +1,13 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 7 and seed 1682451264767767487 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 12499] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z03/work/tlago/TokenRing/w4/spec/TokenRing.tla
-Parsing file /tmp/tlc-3561259212/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-3561259212/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-3561259212/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-3561259212/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-3561259212/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-3561259212/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-3561259212/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 48 and seed -5824183384141885924 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 2380] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/TokenRing/w4/spec/TokenRing.tla
+Parsing file /tmp/tlc-3017857848/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-3017857848/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-3017857848/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-3017857848/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-3017857848/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-3017857848/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-3017857848/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -17,7 +17,7 @@ Semantic processing of module TLCExt
 Semantic processing of module _TLCTrace
 Semantic processing of module TokenRing
 Linting of module TokenRing
-Starting... (2026-12-21 05:17:53)
+Starting... (2026-12-25 08:27:47)
 Implied-temporal checking--satisfiability problem has 1 branches.
 Computing initial states...
 Computed 2 initial states...
@@ -35,19 +35,19 @@ Computed 4096 initial states...
 Computed 8192 initial states...
 Computed 16384 initial states...
 Computed 32768 initial states...
-Finished computing initial states: 46656 distinct states generated at 2026-12-21 05:17:53.
-Checking temporal properties for the current state space with 8514 total distinct states at (2026-12-21 05:17:56)
-Finished checking temporal properties in 00s at 2026-12-21 05:17:56
-Progress(1) at 2026-12-21 05:17:56: 83,592 states generated (83,592 s/min), 46,656 distinct states found (46,656 ds/min), 38,140 states left on queue.
-Progress(1) at 2026-12-21 05:18:09: 248,832 states generated, 46,656 distinct states found, 0 states left on queue.
-Checking temporal properties for the complete state space with 46656 total distinct states at (2026-12-21 05:18:09)
-Finished checking temporal properties in 00s at 2026-12-21 05:18:10
+Finished computing initial states: 46656 distinct states generated at 2026-12-25 08:27:48.
+Checking temporal properties for the current state space with 10489 total distinct states at (2026-12-25 08:27:51)
+Finished checking temporal properties in 00s at 2026-12-25 08:27:51
+Progress(1) at 2026-12-25 08:27:51: 91,272 states generated (91,272 s/min), 46,656 distinct states found (46,656 ds/min), 36,163 states left on queue.
+Progress(1) at 2026-12-25 08:28:02: 248,832 states generated, 46,656 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 46656 total distinct states at (2026-12-25 08:28:02)
+Finished checking temporal properties in 00s at 2026-12-25 08:28:03
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 5.1E-10
-  based on the actual fingerprints:  val = 6.2E-14
+  based on the actual fingerprints:  val = 1.2E-13
 248832 states generated, 46656 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.
 The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
-Finished in 16s at (2026-12-21 05:18:10)
+Finished in 15s at (2026-12-25 08:28:03)

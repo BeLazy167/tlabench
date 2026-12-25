@@ -1,4 +1,4 @@
-dive check MCLamportMutex.tla: profile dive, store fingerprint (fp 0), seed -636914160243009203, 1 worker(s) requested, 1 used
+dive check MCLamportMutex.tla: profile dive, store fingerprint (fp 0), seed -6643421476642431558, 1 worker(s) requested, 1 used
 Model checking completed. No error has been found.
 2729079 states generated, 724274 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 61.

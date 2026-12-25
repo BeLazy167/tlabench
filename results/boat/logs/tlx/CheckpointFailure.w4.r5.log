@@ -1,20 +1,20 @@
-tlx version 0.3.2
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 7993MB fingerprint memory [pid: 78242] (linux x86_64, tlx 0.3.2).
-Starting... (2026-12-21 07:44:45)
+tlx version 0.3.3
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 7993MB fingerprint memory [pid: 10494] (linux x86_64, tlx 0.3.3).
+Starting... (2026-12-25 07:22:51)
 Computing initial states...
-compile: pre-run: 0.02s, 2077 states (layout settled)
-compile: lowering and code generation: 0.03s
+compile: pre-run: 0.04s, 1198 states (layout settled)
+compile: lowering and code generation: 0.11s
 compile: layout: 8 words; 49/49 actions lowered, 49 fully typed; IR nodes 5689 (0 boxed, 0 interpreter)
 compile: IR invariants: 3 lowered; IR nodes 636 (0 boxed, 0 interpreter)
 compile: IR action properties: 0 lowered; IR nodes 0 (0 boxed, 0 interpreter)
 compile: native code: 49/49 actions, 3/3 invariants, Init
 compile: symmetry: permuting encodings
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:44:45.
-compile: native code (JIT) ready after 0.025s (compile 0.025s)
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:22:52.
+compile: native code (JIT) ready after 0.049s (compile 0.048s)
 compile: layout miss on LatestCheckpoint (value [log |-> <<n2>>, counter |-> 2]); widening and restarting
-compile: lowering and code generation: 0.02s
+compile: lowering and code generation: 0.06s
 compile: resuming the search at depth 5: 220 states re-encoded in 0.00s
-compile: native code (JIT) ready after 0.018s (compile 0.018s)
+compile: native code (JIT) ready after 0.051s (compile 0.051s)
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -173,6 +173,6 @@ State 12: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 /\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
-1444811 states generated, 95458 distinct states found, 41001 states left on queue.
+1444811 states generated, 95458 distinct states found, 11768 states left on queue.
 The depth of the complete state graph search is 12.
-Finished in 00s at (2026-12-21 07:44:45)
+Finished in 00s at (2026-12-25 07:22:52)

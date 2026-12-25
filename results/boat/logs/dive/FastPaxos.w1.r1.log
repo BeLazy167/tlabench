@@ -1,4 +1,4 @@
-dive check FastPaxos.tla: profile dive, store fingerprint (fp 0), seed -1538791549758168292, 1 worker(s) requested, 1 used
+dive check FastPaxos.tla: profile dive, store fingerprint (fp 0), seed 5531962579070110825, 1 worker(s) requested, 1 used
 Model checking completed. No error has been found.
 320053 states generated, 25617 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 22.

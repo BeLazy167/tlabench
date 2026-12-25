@@ -3,16 +3,16 @@ warpspec: interpreter promoted: the compiled model was ready first
 warpspec 0.4.0: checking PaxosCommit.tla with PaxosCommit.cfg on the CPU (4 threads) with the Cranelift JIT
 fingerprint table grown to 2^13 slots (64 KiB) at depth 7 with 3152 states
 fingerprint table grown to 2^14 slots (128 KiB) at depth 8 with 7016 states
-fingerprint table grown to 2^15 slots (256 KiB) at depth 8 with 14476 states
-fingerprint table grown to 2^16 slots (512 KiB) at depth 9 with 23257 states
-fingerprint table grown to 2^17 slots (1 MiB) at depth 10 with 38773 states
-fingerprint table grown to 2^18 slots (2 MiB) at depth 11 with 71402 states
-fingerprint table grown to 2^19 slots (4 MiB) at depth 12 with 136496 states
-fingerprint table grown to 2^20 slots (8 MiB) at depth 14 with 270515 states
-fingerprint table grown to 2^21 slots (16 MiB) at depth 16 with 533070 states
-fingerprint table grown to 2^22 slots (32 MiB) at depth 19 with 1053415 states
+fingerprint table grown to 2^15 slots (256 KiB) at depth 8 with 12777 states
+fingerprint table grown to 2^16 slots (512 KiB) at depth 9 with 23533 states
+fingerprint table grown to 2^17 slots (1 MiB) at depth 10 with 38040 states
+fingerprint table grown to 2^18 slots (2 MiB) at depth 11 with 70207 states
+fingerprint table grown to 2^19 slots (4 MiB) at depth 12 with 137893 states
+fingerprint table grown to 2^20 slots (8 MiB) at depth 14 with 271611 states
+fingerprint table grown to 2^21 slots (16 MiB) at depth 16 with 532165 states
+fingerprint table grown to 2^22 slots (32 MiB) at depth 19 with 1053869 states
 Model checking completed. No error has been found.
 16959159 states generated, 1321761 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
-Search took 0.36 s (46.7M states/s, 3.6M distinct states/s).
-Times: generate 0.24 s, compile 0.02 s, run 0.37 s, total 0.68 s.
+Search took 0.24 s (70.8M states/s, 5.5M distinct states/s).
+Times: generate 0.29 s, compile 0.02 s, run 0.24 s, total 1.08 s.

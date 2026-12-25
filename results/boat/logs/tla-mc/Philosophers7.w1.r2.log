@@ -1,12 +1,15 @@
-tla-mc: Philosophers (3 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.000s
-tla-mc: the seen set holds 181370880 fingerprints in memory (1845 MB of tables), then its shards spill to the metadir
-progress: depth 24, 11103142 generated, 2021541 distinct (0 fingerprint spills), 358820 on queue (0 on disk), 11.1s
-progress: depth 28, 22009506 generated, 3928964 distinct (0 fingerprint spills), 535577 on queue (0 on disk), 22.1s
-progress: depth 31, 32343403 generated, 5730421 distinct (0 fingerprint spills), 632408 on queue (0 on disk), 32.6s
-progress: depth 34, 43617988 generated, 7674118 distinct (0 fingerprint spills), 644413 on queue (0 on disk), 44.9s
-progress: depth 37, 54461947 generated, 9552975 distinct (0 fingerprint spills), 609364 on queue (0 on disk), 56.6s
-progress: depth 40, 63733559 generated, 11159573 distinct (0 fingerprint spills), 497553 on queue (0 on disk), 68.2s
-progress: depth 44, 72755152 generated, 12734259 distinct (0 fingerprint spills), 324618 on queue (0 on disk), 79.4s
-progress: depth 53, 80516815 generated, 14120065 distinct (0 fingerprint spills), 55783 on queue (0 on disk), 89.7s
+tla-mc: Philosophers (3 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.048s
+tla-mc: the seen set holds 182943744 fingerprints in memory (1861 MB of tables), then its shards spill to the metadir
+progress: depth 22, 7324808 generated, 1348953 distinct (0 fingerprint spills), 273756 on queue (0 on disk), 10.1s
+progress: depth 26, 16031366 generated, 2891018 distinct (0 fingerprint spills), 459921 on queue (0 on disk), 23.0s
+progress: depth 29, 25260166 generated, 4496384 distinct (0 fingerprint spills), 567420 on queue (0 on disk), 36.8s
+progress: depth 31, 32343403 generated, 5730421 distinct (0 fingerprint spills), 632408 on queue (0 on disk), 47.3s
+progress: depth 33, 39894086 generated, 7029705 distinct (0 fingerprint spills), 649915 on queue (0 on disk), 59.5s
+progress: depth 35, 47293926 generated, 8313141 distinct (0 fingerprint spills), 639023 on queue (0 on disk), 71.4s
+progress: depth 37, 54461947 generated, 9552975 distinct (0 fingerprint spills), 609364 on queue (0 on disk), 83.1s
+progress: depth 39, 60882172 generated, 10662020 distinct (0 fingerprint spills), 534961 on queue (0 on disk), 93.6s
+progress: depth 42, 68774546 generated, 12038934 distinct (0 fingerprint spills), 418544 on queue (0 on disk), 106.4s
+progress: depth 46, 75736501 generated, 13262304 distinct (0 fingerprint spills), 245182 on queue (0 on disk), 118.5s
+progress: depth 57, 81124499 generated, 14233815 distinct (0 fingerprint spills), 16653 on queue (0 on disk), 128.6s
 Model checking completed. No error has been found.
-81295747 states generated, 14267241 distinct states found. Depth 71. Checked in 90.855s (157034 distinct/s).
+81295747 states generated, 14267241 distinct states found. Depth 71. Checked in 129.071s (110538 distinct/s).

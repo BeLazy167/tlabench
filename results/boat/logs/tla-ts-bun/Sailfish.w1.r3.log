@@ -1,17 +1,17 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 31 and seed 5269196597621262288 with 1 worker on 8 cores with 572MB heap and 64MB offheap memory [pid: 13366] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z03/work/tla-ts-bun/Sailfish/w1/spec/TLCSailfish1.tla
-Parsing file /tmp/tlc-3007617476298084004/Integers.tla
-Parsing file /tmp/tlc-3007617476298084004/FiniteSets.tla
-Parsing file /tmp/tlc-3007617476298084004/_TLCTrace.tla
-Parsing file /tmp/tlc-3007617476298084004/Naturals.tla
-Parsing file /bench/results/z03/work/tla-ts-bun/Sailfish/w1/spec/Sailfish.tla
-Parsing file /tmp/tlc-3007617476298084004/Sequences.tla
-Parsing file /tmp/tlc-3007617476298084004/TLC.tla
-Parsing file /tmp/tlc-3007617476298084004/TLCExt.tla
-Parsing file /bench/results/z03/work/tla-ts-bun/Sailfish/w1/spec/BlockDag.tla
-Parsing file /bench/results/z03/work/tla-ts-bun/Sailfish/w1/spec/Utils.tla
-Parsing file /bench/results/z03/work/tla-ts-bun/Sailfish/w1/spec/Digraph.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 44 and seed -3704214517152161737 with 1 worker on 8 cores with 565MB heap and 64MB offheap memory [pid: 4590] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/spec/TLCSailfish1.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/tmp/tlc-2643679543550480707/Integers.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/tmp/tlc-2643679543550480707/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/tmp/tlc-2643679543550480707/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/tmp/tlc-2643679543550480707/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/spec/Sailfish.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/tmp/tlc-2643679543550480707/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/tmp/tlc-2643679543550480707/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/tmp/tlc-2643679543550480707/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/spec/BlockDag.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/spec/Utils.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/Sailfish/w1/spec/Digraph.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -31,16 +31,16 @@ Linting of module Digraph
 Linting of module BlockDag
 Linting of module Sailfish
 Linting of module TLCSailfish1
-Starting... (2026-12-21 05:20:50)
+Starting... (2026-12-25 07:48:26)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:20:50.
-Progress(15) at 2026-12-21 05:20:53: 164,676 states generated (164,676 s/min), 74,461 distinct states found (74,461 ds/min), 36,700 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:48:26.
+Progress(15) at 2026-12-25 07:48:29: 183,104 states generated (183,104 s/min), 82,196 distinct states found (82,196 ds/min), 40,019 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 1.2E-9
-  based on the actual fingerprints:  val = 7.1E-10
+  based on the actual fingerprints:  val = 2.0E-9
 314144 states generated, 109604 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 16.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 5).
-Finished in 05s at (2026-12-21 05:20:55)
+Finished in 04s at (2026-12-25 07:48:31)

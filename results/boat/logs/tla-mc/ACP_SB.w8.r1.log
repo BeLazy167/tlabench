@@ -1,4 +1,4 @@
 tla-mc: ACP_SB_TLC (2 variables, 0 symmetry permutations), 8 workers, interp engine; loaded in 0.001s
-tla-mc: the seen set holds 179601408 fingerprints in memory (1827 MB of tables), then its shards spill to the metadir
+tla-mc: the seen set holds 181665792 fingerprints in memory (1848 MB of tables), then its shards spill to the metadir
 Model checking completed. No error has been found.
-218128 states generated, 54944 distinct states found. Depth 21. Checked in 0.047s (1168968 distinct/s).
+218128 states generated, 54944 distinct states found. Depth 21. Checked in 0.042s (1304327 distinct/s).

@@ -1,5 +1,5 @@
-tla-mc: MCBinarySearch (6 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.508s
-tla-mc: the seen set holds 177537024 fingerprints in memory (1806 MB of tables), then its shards spill to the metadir
+tla-mc: MCBinarySearch (6 variables, 0 symmetry permutations), 1 workers, interp engine; loaded in 0.842s
+tla-mc: the seen set holds 179208192 fingerprints in memory (1823 MB of tables), then its shards spill to the metadir
 liveness: 6430 expanded states checked, no violation yet (0.0s)
 liveness: 12860 expanded states checked, no violation yet (0.0s)
 liveness: 27513 expanded states checked, no violation yet (0.0s)
@@ -7,4 +7,4 @@ liveness: checking 1 property instances under 1 fairness instances
 liveness: graph of 27953 nodes loaded in 0.0s
 liveness: all properties checked in 0.0s
 Model checking completed. No error has been found.
-34383 states generated, 27953 distinct states found. Depth 6. Checked in 0.067s (416270 distinct/s).
+34383 states generated, 27953 distinct states found. Depth 6. Checked in 0.092s (304607 distinct/s).

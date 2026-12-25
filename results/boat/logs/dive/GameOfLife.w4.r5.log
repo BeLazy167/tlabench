@@ -1,4 +1,4 @@
-dive check GameOfLife.tla: profile dive, store fingerprint (fp 0), seed -5534073627367724683, 4 worker(s) requested, 4 used
+dive check GameOfLife.tla: profile dive, store fingerprint (fp 0), seed -5286293985287624303, 4 worker(s) requested, 4 used
 Model checking completed. No error has been found.
 131072 states generated, 65536 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 1.

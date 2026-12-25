@@ -1,12 +1,12 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 76 and seed -689814351047051451 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 21887] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z05/work/tlc-rs/Deadlock/w1/spec/Deadlock.tla
+Running breadth-first search Model-Checking with fp 61 and seed -831906057559512130 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 1743] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/Deadlock/w1/spec/Deadlock.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module Deadlock
-Starting... (2026-12-21 05:46:34)
+Starting... (2026-12-25 08:36:00)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:46:34.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:36:00.
 Error: Deadlock reached.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -24,4 +24,4 @@ State 3: <TakeFirst line 15, col 17 to line 18, col 49 of module Deadlock>
 8 states generated, 6 distinct states found, 1 states left on queue.
 The depth of the complete state graph search is 3.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).
-Finished in 00s at (2026-12-21 05:46:34)
+Finished in 00s at (2026-12-25 08:36:00)

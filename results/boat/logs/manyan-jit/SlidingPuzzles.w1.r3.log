@@ -1,4 +1,4 @@
-manyan version 0.31.1
+manyan version 0.35.2
 Finished computing initial states: 1 distinct state generated.
 Error: Invariant KlotskiGoal is violated.
 Error: The behavior up to this point is:
@@ -1408,4 +1408,4 @@ board = { {<<0, 2>>},
 
 81561 states generated, 24005 distinct states found, 74 states left on queue.
 The depth of the complete state graph search is 117.
-Trace exploration spec path: ./SlidingPuzzles_TTrace_1797833251.tla
+Trace exploration spec path: ./SlidingPuzzles_TTrace_1798186692.tla

@@ -1,17 +1,17 @@
 TLC2 Version 2026.11.19.180144 (rev: bc1b506)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 5461MB heap and 64MB offheap memory [pid: 37323] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 5461MB heap and 64MB offheap memory [pid: 11857] (tlc-rs, Rust, MSBDiskFPSet, DiskStateQueue).
 Starting SANY...
-Parsing file /bench/results/z06/work/taehoon-tla-rs/EWD998PCal/w1/spec/EWD998PCal.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/EWD998PCal/w1/spec/EWD998PCal.tla
 Parsing file <standard-modules>/Integers.tla
 Parsing file <standard-modules>/Bags.tla
 Parsing file /bench/.tools/taehoon-tla-rs/tla-library/BagsExt.tla
 Parsing file <standard-modules>/Naturals.tla
-Parsing file /bench/results/z06/work/taehoon-tla-rs/EWD998PCal/w1/spec/EWD998.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/EWD998PCal/w1/spec/EWD998.tla
 Parsing file <standard-modules>/FiniteSets.tla
 Parsing file /bench/.tools/taehoon-tla-rs/tla-library/Functions.tla
 Parsing file /bench/.tools/taehoon-tla-rs/tla-library/TLAPS.tla
-Parsing file /bench/results/z06/work/taehoon-tla-rs/EWD998PCal/w1/spec/Folds.tla
-Parsing file /bench/results/z06/work/taehoon-tla-rs/EWD998PCal/w1/spec/AsyncTerminationDetection.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/EWD998PCal/w1/spec/Folds.tla
+Parsing file /bench/results/part/r/work/taehoon-tla-rs/EWD998PCal/w1/spec/AsyncTerminationDetection.tla
 Parsing file <standard-modules>/Sequences.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
@@ -33,15 +33,15 @@ Linting of module AsyncTerminationDetection
 Linting of module EWD998
 Linting of module EWD998PCal
 SANY finished.
-Starting... (2026-12-21 06:14:57)
+Starting... (2026-12-25 07:28:02)
 Computing initial states...
-Finished computing initial states: 8 distinct states generated at 2026-12-21 06:14:57.
+Finished computing initial states: 8 distinct states generated at 2026-12-25 07:28:02.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 0.0
-Progress(47) at 2026-12-21 06:15:05: 2808396 states generated, 321370 distinct states found, 0 states left on queue.
+Progress(47) at 2026-12-25 07:28:12: 2808396 states generated, 321370 distinct states found, 0 states left on queue.
 2808396 states generated, 321370 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 47.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).
-Finished in 8004ms at (2026-12-21 06:15:05)
+Finished in 9378ms at (2026-12-25 07:28:12)

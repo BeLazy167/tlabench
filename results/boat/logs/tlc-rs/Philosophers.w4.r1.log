@@ -1,18 +1,18 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 33 and seed -7502835444382911429 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 1750] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z06/work/tlc-rs/Philosophers/w4/spec/Philosophers.tla
+Running breadth-first search Model-Checking with fp 115 and seed -8795165764061679990 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 1752] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/Philosophers/w4/spec/Philosophers.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module Philosophers
-Starting... (2026-12-21 03:41:36)
+Starting... (2026-12-25 08:24:56)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 03:41:36.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:24:56.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 2.8E-9
-  based on the actual fingerprints:  val = 4.5E-9
+  based on the actual fingerprints:  val = 8.3E-10
 524551 states generated, 128889 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 51.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
-Finished in 00s at (2026-12-21 03:41:36)
+Finished in 00s at (2026-12-25 08:24:56)

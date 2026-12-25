@@ -1,16 +1,16 @@
 TLC2 Version 2026.12.16.021107 (rev: 7c00e6c)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 92 and seed -8989988208217995669 with 4 workers on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tlc-static/MCLamportMutex/w4/spec/MCLamportMutex.tla
-Parsing file /bench/results/z07/work/tlc-static/MCLamportMutex/w4/spec/LamportMutex.tla
-Parsing file /tmp/tlc-11829991034323829779/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-11829991034323829779/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-11829991034323829779/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-11829991034323829779/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-11829991034323829779/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-11829991034323829779/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-11829991034323829779/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
+Running breadth-first search Model-Checking with fp 55 and seed 1679884094019621055 with 4 workers on 8 cores with 12790MB heap and 64MB offheap memory (Linux 7.0.0-44-generic amd64, GraalVM Community 25.0.2 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc-static/MCLamportMutex/w4/spec/MCLamportMutex.tla
+Parsing file /bench/results/part/r/work/tlc-static/MCLamportMutex/w4/spec/LamportMutex.tla
+Parsing file /tmp/tlc-12209403166215714023/_TLCTrace.tla (resource:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-12209403166215714023/Naturals.tla (resource:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-12209403166215714023/Sequences.tla (resource:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-12209403166215714023/TLC.tla (resource:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-12209403166215714023/TLCExt.tla (resource:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-12209403166215714023/FiniteSets.tla (resource:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-12209403166215714023/Integers.tla (resource:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module LamportMutex
@@ -24,16 +24,16 @@ Linting of module LamportMutex
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCLamportMutex
-Starting... (2026-12-21 03:57:38)
+Starting... (2026-12-25 06:22:45)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 03:57:38.
-Progress(25) at 2026-12-21 03:57:41: 327,902 states generated (327,902 s/min), 112,140 distinct states found (112,140 ds/min), 23,273 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:22:45.
+Progress(26) at 2026-12-25 06:22:48: 566,651 states generated (566,651 s/min), 183,818 distinct states found (183,818 ds/min), 29,050 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 7.9E-8
-  based on the actual fingerprints:  val = 2.4E-8
+  based on the actual fingerprints:  val = 3.6E-8
 2729079 states generated, 724274 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 61.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
-Finished in 24s at (2026-12-21 03:58:02)
+Finished in 15s at (2026-12-25 06:23:00)

@@ -1,13 +1,13 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 66 and seed -6273172289986000487 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 70922] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tla-ts/SlidingPuzzles/w1/spec/SlidingPuzzles.tla
-Parsing file /tmp/tlc-16561901806517491804/Integers.tla
-Parsing file /tmp/tlc-16561901806517491804/_TLCTrace.tla
-Parsing file /tmp/tlc-16561901806517491804/Naturals.tla
-Parsing file /tmp/tlc-16561901806517491804/TLC.tla
-Parsing file /tmp/tlc-16561901806517491804/TLCExt.tla
-Parsing file /tmp/tlc-16561901806517491804/Sequences.tla
-Parsing file /tmp/tlc-16561901806517491804/FiniteSets.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 84 and seed -498011689228675332 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 29143] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/SlidingPuzzles/w1/spec/SlidingPuzzles.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlidingPuzzles/w1/tmp/tlc-17563091191948687628/Integers.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlidingPuzzles/w1/tmp/tlc-17563091191948687628/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlidingPuzzles/w1/tmp/tlc-17563091191948687628/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlidingPuzzles/w1/tmp/tlc-17563091191948687628/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlidingPuzzles/w1/tmp/tlc-17563091191948687628/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlidingPuzzles/w1/tmp/tlc-17563091191948687628/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlidingPuzzles/w1/tmp/tlc-17563091191948687628/FiniteSets.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -19,9 +19,9 @@ Semantic processing of module SlidingPuzzles
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module SlidingPuzzles
-Starting... (2026-12-21 07:32:52)
+Starting... (2026-12-25 08:29:01)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:32:52.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:29:02.
 Error: Invariant KlotskiGoal is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -1430,5 +1430,5 @@ board = { {<<0, 2>>},
 
 81561 states generated, 24005 distinct states found, 74 states left on queue.
 The depth of the complete state graph search is 117.
-Finished in 00s at (2026-12-21 07:32:52)
-Trace exploration spec path: ./SlidingPuzzles_TTrace_1797838372.tla
+Finished in 00s at (2026-12-25 08:29:02)
+Trace exploration spec path: ./SlidingPuzzles_TTrace_1798187341.tla

@@ -1,0 +1,23 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 92 and seed 8987816494839344840 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 20078] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs-jit/SlushSmall/w8/spec/Slush.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Naturals.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/FiniteSets.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Slush
+Starting... (2026-12-25 08:06:41)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:06:41.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 2.0E-8
+  based on the actual fingerprints:  val = 6.1E-9
+1621541 states generated, 274678 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 43.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 2).
+tlc-rs engine: flat-jit (requested Auto) flat-states=79216 interpreted-states=195462 outside-layout=156120 trapped=39342
+Finished in 00s at (2026-12-25 08:06:42)

@@ -1,0 +1,28 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 12 and seed -4063542652767536994 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 4509] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs-jit/Deadlock/w1/spec/Deadlock.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Deadlock
+Starting... (2026-12-25 08:37:39)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:37:39.
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ owner = <<0, 0>>
+/\ pc = <<"start", "start">>
+
+State 2: <TakeFirst line 15, col 17 to line 18, col 49 of module Deadlock>
+/\ owner = <<1, 0>>
+/\ pc = <<"one", "start">>
+
+State 3: <TakeFirst line 15, col 17 to line 18, col 49 of module Deadlock>
+/\ owner = <<1, 2>>
+/\ pc = <<"one", "one">>
+
+8 states generated, 6 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).
+tlc-rs engine: flat-jit (requested Auto) flat-states=5 interpreted-states=0 outside-layout=0 trapped=0
+Finished in 00s at (2026-12-25 08:37:39)

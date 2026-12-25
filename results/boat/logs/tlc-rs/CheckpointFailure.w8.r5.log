@@ -1,7 +1,7 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 62 and seed 2660765216551260155 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 78967] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z07/work/tlc-rs/CheckpointFailure/w8/spec/MCCheckpointCoordination.tla
-Parsing file /bench/results/z07/work/tlc-rs/CheckpointFailure/w8/spec/CheckpointCoordination.tla
+Running breadth-first search Model-Checking with fp 110 and seed -2549751866695979228 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 11312] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/CheckpointFailure/w8/spec/MCCheckpointCoordination.tla
+Parsing file /bench/results/part/r/work/tlc-rs/CheckpointFailure/w8/spec/CheckpointCoordination.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/FiniteSets.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/TLC.tla
@@ -12,9 +12,9 @@ Semantic processing of module FiniteSets
 Semantic processing of module CheckpointCoordination
 Semantic processing of module TLC
 Semantic processing of module MCCheckpointCoordination
-Starting... (2026-12-21 07:46:35)
+Starting... (2026-12-25 07:29:32)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:46:35.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:29:32.
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -307,7 +307,7 @@ State 12: <ProcessReplicatedRequest line 394, col 3 to line 415, col 71 of modul
 /\ CanTakeCheckpoint = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
 /\ LastVotePayload = (n1 :> 1 @@ n2 :> 1 @@ n3 :> 1)
 
-1059340 states generated, 75199 distinct states found, 33967 states left on queue.
+1181981 states generated, 82712 distinct states found, 36257 states left on queue.
 The depth of the complete state graph search is 12.
 The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 13 and the 95th percentile is 6).
-Finished in 01s at (2026-12-21 07:46:36)
+Finished in 01s at (2026-12-25 07:29:33)

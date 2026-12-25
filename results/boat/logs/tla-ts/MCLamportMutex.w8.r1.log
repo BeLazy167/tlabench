@@ -1,14 +1,14 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 40 and seed 6320534088202613237 with 8 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 4362] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z07/work/tla-ts/MCLamportMutex/w8/spec/MCLamportMutex.tla
-Parsing file /bench/results/z07/work/tla-ts/MCLamportMutex/w8/spec/LamportMutex.tla
-Parsing file /tmp/tlc-10923732598618045848/_TLCTrace.tla
-Parsing file /tmp/tlc-10923732598618045848/Naturals.tla
-Parsing file /tmp/tlc-10923732598618045848/Sequences.tla
-Parsing file /tmp/tlc-10923732598618045848/TLC.tla
-Parsing file /tmp/tlc-10923732598618045848/TLCExt.tla
-Parsing file /tmp/tlc-10923732598618045848/FiniteSets.tla
-Parsing file /tmp/tlc-10923732598618045848/Integers.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 4 and seed 9076288845100577611 with 8 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 4698] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/MCLamportMutex/w8/spec/MCLamportMutex.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCLamportMutex/w8/spec/LamportMutex.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCLamportMutex/w8/tmp/tlc-9364100176987233480/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCLamportMutex/w8/tmp/tlc-9364100176987233480/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCLamportMutex/w8/tmp/tlc-9364100176987233480/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCLamportMutex/w8/tmp/tlc-9364100176987233480/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCLamportMutex/w8/tmp/tlc-9364100176987233480/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCLamportMutex/w8/tmp/tlc-9364100176987233480/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts/MCLamportMutex/w8/tmp/tlc-9364100176987233480/Integers.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module LamportMutex
@@ -22,15 +22,15 @@ Linting of module LamportMutex
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCLamportMutex
-Starting... (2026-12-21 03:59:50)
+Starting... (2026-12-25 06:24:34)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 03:59:50.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:24:34.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 7.9E-8
-  based on the actual fingerprints:  val = 1.8E-8
+  based on the actual fingerprints:  val = 1.1E-8
 2729079 states generated, 724274 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 61.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
-Finished in 00s at (2026-12-21 03:59:51)
+Finished in 00s at (2026-12-25 06:24:34)

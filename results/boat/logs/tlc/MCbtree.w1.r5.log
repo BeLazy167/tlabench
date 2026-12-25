@@ -1,16 +1,16 @@
-TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Running breadth-first search Model-Checking with fp 20 and seed -2658130342551520673 with 1 worker on 8 cores with 3554MB heap and 64MB offheap memory [pid: 48441] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlc/MCbtree/w1/spec/MCbtree.tla
-Parsing file /bench/results/z05/work/tlc/MCbtree/w1/spec/btree.tla
-Parsing file /tmp/tlc-1582886185088558195/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-1582886185088558195/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-1582886185088558195/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-1582886185088558195/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-1582886185088558195/Relation.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/Relation.tla)
-Parsing file /bench/results/z05/work/tlc/MCbtree/w1/spec/kvstore.tla
-Parsing file /tmp/tlc-1582886185088558195/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-1582886185088558195/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-1582886185088558195/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 52 and seed -7768075483699949000 with 1 worker on 8 cores with 3554MB heap and 64MB offheap memory [pid: 17515] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/MCbtree/w1/spec/MCbtree.tla
+Parsing file /bench/results/part/r/work/tlc/MCbtree/w1/spec/btree.tla
+Parsing file /tmp/tlc-1334184106426302178/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-1334184106426302178/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-1334184106426302178/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-1334184106426302178/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-1334184106426302178/Relation.tla (jar:file:/bench/.tools/tlc/CommunityModules-deps.jar!/Relation.tla)
+Parsing file /bench/results/part/r/work/tlc/MCbtree/w1/spec/kvstore.tla
+Parsing file /tmp/tlc-1334184106426302178/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-1334184106426302178/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-1334184106426302178/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -28,16 +28,16 @@ Linting of module btree
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module MCbtree
-Starting... (2026-12-21 07:06:18)
+Starting... (2026-12-25 06:19:08)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:06:18.
-Progress(18) at 2026-12-21 07:06:21: 314,788 states generated (314,788 s/min), 66,471 distinct states found (66,471 ds/min), 16,405 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 06:19:09.
+Progress(17) at 2026-12-25 06:19:12: 204,035 states generated (204,035 s/min), 47,458 distinct states found (47,458 ds/min), 18,166 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 5.0E-8
-  based on the actual fingerprints:  val = 9.4E-8
+  based on the actual fingerprints:  val = 3.3E-9
 2820091 states generated, 374727 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 38.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 28 and the 95th percentile is 1).
-Finished in 19s at (2026-12-21 07:06:38)
+Finished in 26s at (2026-12-25 06:19:35)

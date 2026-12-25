@@ -1,0 +1,29 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 34 and seed 2072974486688129964 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 9523] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs-jit/FastPaxos/w8/spec/FastPaxos.tla
+Parsing file /bench/results/part/r/work/tlc-rs-jit/FastPaxos/w8/spec/Paxos.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/TLC.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Naturals.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/FiniteSets.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Integers.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module Paxos
+Semantic processing of module FastPaxos
+Starting... (2026-12-24 22:38:18)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-24 22:38:18.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.1E-10
+  based on the actual fingerprints:  val = 1.7E-9
+320053 states generated, 25617 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 22.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile is 4).
+tlc-rs engine: interp (requested Auto) flat-states=0 interpreted-states=0 outside-layout=0 trapped=0 refused: action properties
+Finished in 02s at (2026-12-24 22:38:21)

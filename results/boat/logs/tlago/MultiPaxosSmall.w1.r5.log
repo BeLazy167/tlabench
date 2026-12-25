@@ -1,14 +1,14 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 26 and seed 7167019261026862954 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 52255] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z05/work/tlago/MultiPaxosSmall/w1/spec/MultiPaxos_MC.tla
-Parsing file /bench/results/z05/work/tlago/MultiPaxosSmall/w1/spec/MultiPaxos.tla
-Parsing file /tmp/tlc-355347189/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-355347189/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-355347189/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-355347189/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-355347189/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-355347189/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-355347189/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 125 and seed 4094531403237753500 with 1 worker on 8 cores with 3996MB heap and 64MB offheap memory [pid: 14349] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/MultiPaxosSmall/w1/spec/MultiPaxos_MC.tla
+Parsing file /bench/results/part/r/work/tlago/MultiPaxosSmall/w1/spec/MultiPaxos.tla
+Parsing file /tmp/tlc-232323535/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-232323535/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-232323535/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-232323535/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-232323535/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-232323535/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-232323535/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -20,19 +20,18 @@ Semantic processing of module _TLCTrace
 Semantic processing of module MultiPaxos_MC
 Linting of module MultiPaxos
 Linting of module MultiPaxos_MC
-Starting... (2026-12-21 07:15:26)
+Starting... (2026-12-25 03:13:32)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:15:26.
-Progress(13) at 2026-12-21 07:15:29: 14,963 states generated (14,963 s/min), 7,766 distinct states found (7,766 ds/min), 4,107 states left on queue.
-Progress(18) at 2026-12-21 07:16:29: 260,617 states generated (245,654 s/min), 112,333 distinct states found (104,567 ds/min), 35,442 states left on queue.
-Progress(20) at 2026-12-21 07:17:29: 456,972 states generated (196,355 s/min), 211,006 distinct states found (98,673 ds/min), 48,276 states left on queue.
-Progress(23) at 2026-12-21 07:18:29: 666,461 states generated (209,489 s/min), 318,584 distinct states found (107,578 ds/min), 29,328 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 03:13:32.
+Progress(14) at 2026-12-25 03:13:35: 18,658 states generated (18,658 s/min), 9,796 distinct states found (9,796 ds/min), 5,004 states left on queue.
+Progress(19) at 2026-12-25 03:14:35: 335,957 states generated (317,299 s/min), 148,964 distinct states found (139,168 ds/min), 41,935 states left on queue.
+Progress(22) at 2026-12-25 03:15:35: 609,731 states generated (273,774 s/min), 292,379 distinct states found (143,415 ds/min), 41,910 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 7.3E-9
-  based on the actual fingerprints:  val = 2.4E-8
+  based on the actual fingerprints:  val = 4.8E-8
 736012 states generated, 343796 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
-Finished in 03min 19s at (2026-12-21 07:18:45)
+Finished in 02min 25s at (2026-12-25 03:15:58)

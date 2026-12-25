@@ -1,7 +1,7 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 97 and seed -969333446546858364 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 45119] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z04/work/tlc-rs/ACP_SB/w4/spec/ACP_SB_TLC.tla
-Parsing file /bench/results/z04/work/tlc-rs/ACP_SB/w4/spec/ACP_SB.tla
+Running breadth-first search Model-Checking with fp 66 and seed 236500045934567532 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 12127] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/ACP_SB/w4/spec/ACP_SB_TLC.tla
+Parsing file /bench/results/part/r/work/tlc-rs/ACP_SB/w4/spec/ACP_SB.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/TLC.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Naturals.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Sequences.tla
@@ -12,17 +12,17 @@ Semantic processing of module Sequences
 Semantic processing of module FiniteSets
 Semantic processing of module TLC
 Semantic processing of module ACP_SB_TLC
-Starting... (2026-12-21 06:50:49)
+Starting... (2026-12-25 08:38:12)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
-Finished computing initial states: 8 distinct states generated at 2026-12-21 06:50:49.
+Finished computing initial states: 8 distinct states generated at 2026-12-25 08:38:12.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.9E-10
-  based on the actual fingerprints:  val = 2.1E-11
+  based on the actual fingerprints:  val = 3.0E-12
 218352 states generated, 54944 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 21.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 4).
-Finished in 00s at (2026-12-21 06:50:49)
+Finished in 00s at (2026-12-25 08:38:12)

@@ -1,4 +1,4 @@
-dive check Slush.tla: profile dive, store fingerprint (fp 0), seed -5980535659622518939, 4 worker(s) requested, 4 used
+dive check Slush.tla: profile dive, store fingerprint (fp 0), seed 1709828340701212047, 4 worker(s) requested, 4 used
 Model checking completed. No error has been found.
 1621541 states generated, 274678 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 43.

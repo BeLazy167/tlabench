@@ -1,5 +1,5 @@
 tla-mc: Deadlock (2 variables, 0 symmetry permutations), 4 workers, generated engine; loaded in 0.000s
-tla-mc: the seen set holds 179994624 fingerprints in memory (1831 MB of tables), then its shards spill to the metadir
+tla-mc: the seen set holds 181960704 fingerprints in memory (1851 MB of tables), then its shards spill to the metadir
 State 1:
 /\ owner = <<0, 0>>
 /\ pc = <<"start", "start">>
@@ -13,4 +13,4 @@ State 3:
 /\ pc = <<"one", "one">>
 
 Error: Deadlock reached.
-8 states generated, 6 distinct states found. Depth 3. Checked in 0.007s (900 distinct/s).
+8 states generated, 6 distinct states found. Depth 3. Checked in 0.008s (744 distinct/s).

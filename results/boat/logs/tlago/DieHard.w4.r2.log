@@ -1,13 +1,13 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 100 and seed -1737844410890203814 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 18751] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z04/work/tlago/DieHard/w4/spec/DieHard.tla
-Parsing file /tmp/tlc-1191024959/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-1191024959/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-1191024959/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /tmp/tlc-1191024959/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /tmp/tlc-1191024959/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-1191024959/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file /tmp/tlc-1191024959/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 104 and seed 8128181872746482887 with 4 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 2341] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/DieHard/w4/spec/DieHard.tla
+Parsing file /tmp/tlc-3064167125/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-3064167125/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-3064167125/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-3064167125/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-3064167125/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-3064167125/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-3064167125/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -17,48 +17,40 @@ Semantic processing of module TLCExt
 Semantic processing of module _TLCTrace
 Semantic processing of module DieHard
 Linting of module DieHard
-Starting... (2026-12-21 04:59:32)
+Starting... (2026-12-25 08:40:16)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:59:32.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:40:16.
 Error: Invariant NotSolved is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
 /\ big = 0
 /\ small = 0
 
-State 2: <FillSmallJug line 65, col 18 to line 66, col 30 of module DieHard>
-/\ big = 0
-/\ small = 3
-
-State 3: <SmallToBig line 94, col 15 to line 95, col 46 of module DieHard>
-/\ big = 3
-/\ small = 0
-
-State 4: <FillSmallJug line 65, col 18 to line 66, col 30 of module DieHard>
-/\ big = 3
-/\ small = 3
-
-State 5: <SmallToBig line 94, col 15 to line 95, col 46 of module DieHard>
+State 2: <FillBigJug line 68, col 18 to line 69, col 34 of module DieHard>
 /\ big = 5
-/\ small = 1
-
-State 6: <EmptyBigJug line 74, col 18 to line 75, col 34 of module DieHard>
-/\ big = 0
-/\ small = 1
-
-State 7: <SmallToBig line 94, col 15 to line 95, col 46 of module DieHard>
-/\ big = 1
 /\ small = 0
 
-State 8: <FillSmallJug line 65, col 18 to line 66, col 30 of module DieHard>
-/\ big = 1
+State 3: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
+/\ big = 2
 /\ small = 3
 
-State 9: <SmallToBig line 94, col 15 to line 95, col 46 of module DieHard>
-/\ big = 4
+State 4: <EmptySmallJug line 71, col 18 to line 72, col 30 of module DieHard>
+/\ big = 2
 /\ small = 0
 
-84 states generated, 16 distinct states found, 0 states left on queue.
-The depth of the complete state graph search is 9.
-Finished in 00s at (2026-12-21 04:59:32)
-Trace exploration spec path: DieHard_TTrace_1797829171.tla
+State 5: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
+/\ big = 0
+/\ small = 2
+
+State 6: <FillBigJug line 68, col 18 to line 69, col 34 of module DieHard>
+/\ big = 5
+/\ small = 2
+
+State 7: <BigToSmall line 97, col 15 to line 98, col 48 of module DieHard>
+/\ big = 4
+/\ small = 3
+
+79 states generated, 15 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 8.
+Finished in 00s at (2026-12-25 08:40:16)
+Trace exploration spec path: DieHard_TTrace_1798188016.tla

@@ -1,0 +1,36 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 97 and seed -4757723192453569602 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 4280] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs-jit/Sailfish/w8/spec/TLCSailfish1.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Integers.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/FiniteSets.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Naturals.tla
+Parsing file /bench/results/part/r/work/tlc-rs-jit/Sailfish/w8/spec/Sailfish.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/Sequences.tla
+Parsing file /bench/results/part/r/work/tlc-rs-jit/Sailfish/w8/spec/BlockDag.tla
+Parsing file /bench/results/part/r/work/tlc-rs-jit/Sailfish/w8/spec/Utils.tla
+Parsing file /bench/results/part/r/work/tlc-rs-jit/Sailfish/w8/spec/Digraph.tla
+Parsing file jar:file:/bench/.tools/tlc-rs-jit/bin/tlc-rs-jit!/tla2sany/StandardModules/TLC.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Utils
+Semantic processing of module Digraph
+Semantic processing of module TLC
+Semantic processing of module BlockDag
+Semantic processing of module Sailfish
+Semantic processing of module TLCSailfish1
+Starting... (2026-12-25 07:45:21)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:45:21.
+Progress(16) at 2026-12-25 07:45:24: 231.766 states generated (4.622.972 s/min), 94.985 distinct states found (1.894.627 ds/min), 32.519 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.2E-9
+  based on the actual fingerprints:  val = 3.6E-10
+314144 states generated, 109604 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 5).
+tlc-rs engine: interp (requested Auto) flat-states=0 interpreted-states=0 outside-layout=0 trapped=0 refused: Next: the operator sits under an INSTANCE substitution; TypeOK: the operator sits under an INSTANCE substitution; Agreement: the operator sits under an INSTANCE substitution; Liveness: the operator sits under an INSTANCE substitution
+Finished in 03s at (2026-12-25 07:45:25)

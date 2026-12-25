@@ -1,4 +1,4 @@
-manyan version 0.31.1
+manyan version 0.35.2
 Finished computing initial states: 1 distinct state generated.
 Error: Invariant SafetyInvariant is violated.
 Error: The behavior up to this point is:
@@ -294,4 +294,4 @@ State 12: <ProcessReplicatedRequest(n3) line 394, col 3 to line 415, col 71 of m
 
 1302999 states generated, 88152 distinct states found, 39290 states left on queue.
 The depth of the complete state graph search is 12.
-Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1797836926.tla
+Trace exploration spec path: ./MCCheckpointCoordination_TTrace_1798182276.tla

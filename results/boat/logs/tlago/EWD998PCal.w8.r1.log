@@ -1,20 +1,20 @@
-TLC2 Version 2026.10.27.132150 (rev: 9120295)
-Running breadth-first search Model-Checking with fp 63 and seed -7469801091430084164 with 8 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 9583] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z06/work/tlago/EWD998PCal/w8/spec/EWD998PCal.tla
-Parsing file /tmp/tlc-2428843321/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
-Parsing file /tmp/tlc-2428843321/Bags.tla (embedded:/tla2sany/StandardModules/Bags.tla)
+TLC2 Version 2026.12.23.221011 (rev: f33ad32)
+Running breadth-first search Model-Checking with fp 3 and seed 8181369044821561089 with 8 workers on 8 cores with 3996MB heap and 64MB offheap memory [pid: 3956] (linux  amd64, Go go1.26.12 amd64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlago/EWD998PCal/w8/spec/EWD998PCal.tla
+Parsing file /tmp/tlc-2174587575/Integers.tla (embedded:/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-2174587575/Bags.tla (embedded:/tla2sany/StandardModules/Bags.tla)
 Parsing file /bench/.tools/tlago/tla-library/BagsExt.tla
-Parsing file /tmp/tlc-2428843321/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file /tmp/tlc-2428843321/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
-Parsing file /tmp/tlc-2428843321/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
-Parsing file /bench/results/z06/work/tlago/EWD998PCal/w8/spec/EWD998.tla
-Parsing file /tmp/tlc-2428843321/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2174587575/_TLCTrace.tla (embedded:/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2174587575/Naturals.tla (embedded:/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2174587575/TLC.tla (embedded:/tla2sany/StandardModules/TLC.tla)
+Parsing file /bench/results/part/r/work/tlago/EWD998PCal/w8/spec/EWD998.tla
+Parsing file /tmp/tlc-2174587575/FiniteSets.tla (embedded:/tla2sany/StandardModules/FiniteSets.tla)
 Parsing file /bench/.tools/tlago/tla-library/Functions.tla
 Parsing file /bench/.tools/tlago/tla-library/TLAPS.tla
-Parsing file /bench/results/z06/work/tlago/EWD998PCal/w8/spec/Folds.tla
-Parsing file /tmp/tlc-2428843321/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
-Parsing file /tmp/tlc-2428843321/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
-Parsing file /bench/results/z06/work/tlago/EWD998PCal/w8/spec/AsyncTerminationDetection.tla
+Parsing file /bench/results/part/r/work/tlago/EWD998PCal/w8/spec/Folds.tla
+Parsing file /tmp/tlc-2174587575/Sequences.tla (embedded:/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2174587575/TLCExt.tla (embedded:/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /bench/results/part/r/work/tlago/EWD998PCal/w8/spec/AsyncTerminationDetection.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -37,13 +37,13 @@ Linting of module TLAPS
 Linting of module AsyncTerminationDetection
 Linting of module EWD998
 Linting of module EWD998PCal
-Starting... (2026-12-21 04:19:14)
+Starting... (2026-12-25 06:55:16)
 Computing initial states...
 Computed 2 initial states...
 Computed 4 initial states...
-Finished computing initial states: 8 distinct states generated at 2026-12-21 04:19:14.
-Progress(7) at 2026-12-21 04:19:17: 12,805 states generated (12,805 s/min), 2,777 distinct states found (2,777 ds/min), 1,504 states left on queue.
-Progress(12) at 2026-12-21 04:20:17: 178,279 states generated (165,474 s/min), 30,456 distinct states found (27,679 ds/min), 10,023 states left on queue.
-Progress(14) at 2026-12-21 04:21:17: 333,332 states generated (155,053 s/min), 55,464 distinct states found (25,008 ds/min), 16,930 states left on queue.
-Progress(15) at 2026-12-21 04:22:17: 570,224 states generated (236,892 s/min), 90,075 distinct states found (34,611 ds/min), 24,491 states left on queue.
-Progress(16) at 2026-12-21 04:23:17: 767,382 states generated (197,158 s/min), 116,363 distinct states found (26,288 ds/min), 28,398 states left on queue.
+Finished computing initial states: 8 distinct states generated at 2026-12-25 06:55:16.
+Progress(7) at 2026-12-25 06:55:19: 12,723 states generated (12,723 s/min), 2,660 distinct states found (2,660 ds/min), 1,393 states left on queue.
+Progress(13) at 2026-12-25 06:56:19: 270,651 states generated (257,928 s/min), 45,860 distinct states found (43,200 ds/min), 14,715 states left on queue.
+Progress(15) at 2026-12-25 06:57:19: 521,006 states generated (250,355 s/min), 83,082 distinct states found (37,222 ds/min), 23,265 states left on queue.
+Progress(16) at 2026-12-25 06:58:19: 766,606 states generated (245,600 s/min), 116,131 distinct states found (33,049 ds/min), 28,328 states left on queue.
+Progress(17) at 2026-12-25 06:59:19: 998,430 states generated (231,824 s/min), 144,765 distinct states found (28,634 ds/min), 30,816 states left on queue.

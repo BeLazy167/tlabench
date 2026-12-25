@@ -1,21 +1,21 @@
-tlx version 0.3.2
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 7993MB fingerprint memory [pid: 25127] (linux x86_64, tlx 0.3.2).
+tlx version 0.3.3
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 7993MB fingerprint memory [pid: 8435] (linux x86_64, tlx 0.3.3).
 Symmetry: Permutations(Participants) is provable for safety checking and not declared; to use it, run without -tlc, or define Perms == Permutations(Participants) and add "SYMMETRY Perms" to the cfg.
-Starting... (2026-12-21 05:56:33)
+Starting... (2026-12-25 08:11:07)
 Computing initial states...
-compile: pre-run: 0.01s, 2001 states (layout settled)
+compile: pre-run: 0.01s, 2004 states (layout settled)
 compile: lowering and code generation: 0.01s
 compile: layout: 2 words; 30/30 actions lowered, 30 fully typed; IR nodes 336 (0 boxed, 0 interpreter)
 compile: IR invariants: 2 lowered; IR nodes 94 (0 boxed, 0 interpreter)
 compile: IR action properties: 0 lowered; IR nodes 0 (0 boxed, 0 interpreter)
 compile: native code: 30/30 actions, 2/2 invariants, Init
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:56:34.
-compile: native code (JIT) ready after 0.006s (compile 0.006s)
+Finished computing initial states: 1 distinct state generated at 2026-12-25 08:11:07.
+compile: native code (JIT) ready after 0.007s (compile 0.007s)
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 3.1E-8
 2304538 states generated, 282251 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 23.
-The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 13 and the 95th percentile is 4).
-Finished in 00s at (2026-12-21 05:56:34)
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 4).
+Finished in 00s at (2026-12-25 08:11:07)

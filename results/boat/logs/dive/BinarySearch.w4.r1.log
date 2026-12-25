@@ -1,4 +1,4 @@
-dive check MCBinarySearch.tla: profile dive, store fingerprint (fp 0), seed -96938816855938045, 4 worker(s) requested, 4 used
+dive check MCBinarySearch.tla: profile dive, store fingerprint (fp 0), seed -6650237808482870780, 4 worker(s) requested, 4 used
 Worker width applies to source expansion. Initial states, ordered commits, temporal analysis and trace validation each use one thread when run.
 Complete final temporal analysis: no error has been found.
 Deterministic liveness: 0 prefix checks, final check true, exhausted true.

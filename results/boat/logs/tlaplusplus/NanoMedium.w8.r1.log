@@ -1,7 +1,7 @@
 Info: Transparent Huge Pages (THP) is set to 'madvise'.
 For best performance with large fingerprint stores, consider:
   echo always > /sys/kernel/mm/transparent_hugepage/enabled
-Starting... (2026-12-21 04:29:22)
+Starting... (2026-12-25 07:46:53)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Detected NUMA topology: 1 nodes, 8 CPU mappings
@@ -11,14 +11,14 @@ Worker distribution across NUMA nodes:
   Node 0: 8 workers (IDs: [0, 1, 2, 3, 4, 5, 6, 7])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 1 distinct state generated at 2026-12-21 04:29:22.
-Progress(1) at 2026-12-21 04:29:32: 95,637 states generated (573,606 s/min), 52,785 distinct states found (316,591 ds/min), 18,900 states left on queue.
-Progress(2) at 2026-12-21 04:29:42: 187,160 states generated (548,997 s/min), 93,108 distinct states found (241,876 ds/min), 15,136 states left on queue. ETA: 40s
-Progress(3) at 2026-12-21 04:29:52: 280,770 states generated (561,552 s/min), 132,001 distinct states found (233,313 ds/min), 5,054 states left on queue. ETA: 5s
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:46:53.
+Progress(1) at 2026-12-25 07:47:03: 88,325 states generated (529,631 s/min), 50,769 distinct states found (304,430 ds/min), 23,048 states left on queue.
+Progress(2) at 2026-12-25 07:47:13: 171,485 states generated (498,861 s/min), 87,424 distinct states found (219,886 ds/min), 18,481 states left on queue. ETA: 40s
+Progress(3) at 2026-12-25 07:47:23: 251,235 states generated (478,407 s/min), 119,943 distinct states found (195,076 ds/min), 8,222 states left on queue. ETA: 8s
 Exit checkpoint written and validated [keeping last 5]
 296,143 states generated, 136,539 distinct states found, 0 states left on queue.
 swallowed eval errors: 96
-Finished in 32s at (2026-12-21 04:29:54)
+Finished in 36s at (2026-12-25 07:47:29)
 violation=false
 
 Model checking completed successfully!

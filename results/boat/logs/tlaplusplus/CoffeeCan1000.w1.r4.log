@@ -5,7 +5,7 @@ Constraint propagation: 501500 valid records (from 1001x1001 = 1002001 total)
 Extracted 1 fairness constraints from specification
   WF_<<can>>(Next) - Weak fairness
 Warning: Could not evaluate ASSUME 'MaxBeanFact == MaxBeanCount \in Nat /\ MaxBeanCount >= 1': unexpected trailing tokens in expr: MaxBeanFact == MaxBeanCount
-Starting... (2026-12-21 06:42:52)
+Starting... (2026-12-25 05:17:47)
 Computing initial states...
 Detected NUMA topology: 1 nodes, 8 CPU mappings
 Fairness/graph-liveness properties detected - collecting labeled transitions
@@ -16,22 +16,22 @@ Worker distribution across NUMA nodes:
   Node 0: 1 workers (IDs: [0])
 Fingerprint store NUMA nodes: unknown (not on Linux or not yet allocated)
 =================================
-Finished computing initial states: 501500 distinct states generated at 2026-12-21 06:42:54.
+Finished computing initial states: 501500 distinct states generated at 2026-12-25 05:17:49.
 Exit checkpoint written and validated [keeping last 5]
 Checking fairness constraints on 501500 states with transitions...
-  Total transitions collected: 1498502 (flatten: 1.25s, parallel via 32 shards)
+  Total transitions collected: 1498502 (flatten: 825.84ms, parallel via 32 shards)
   Unique states in graph: 501500
-  Adjacency built in 276.73ms (1498502 edges, 501500 nodes)
-  Trivial-SCC pre-filter: 501500 → 501500 candidate nodes (3.99ms; avg-outdeg 2.99, trim skipped)
-  Found 501500 strongly connected components in 801.68ms
-  Non-trivial SCCs: 2 (filter: 154.53ms)
-  Per-action shard index: 4 actions (81.26ms)
+  Adjacency built in 156.44ms (1498502 edges, 501500 nodes)
+  Trivial-SCC pre-filter: 501500 → 501500 candidate nodes (2.65ms; avg-outdeg 2.99, trim skipped)
+  Found 501500 strongly connected components in 496.32ms
+  Non-trivial SCCs: 2 (filter: 79.17ms)
+  Per-action shard index: 4 actions (64.02ms)
   Checking 1 fairness constraints against 2 SCCs
-  Fairness check: 2 constraint-on-SCC checks in 36.71µs
+  Fairness check: 2 constraint-on-SCC checks in 12.18µs
   All fairness constraints satisfied
-  Liveness post-processing total: 2.57s
+  Liveness post-processing total: 1.63s
 2,000,002 states generated, 501,500 distinct states found, 0 states left on queue.
-Finished in 11s at (2026-12-21 06:43:07)
+Finished in 08s at (2026-12-25 05:17:58)
 Checking 4 temporal properties...
 violation=false
 

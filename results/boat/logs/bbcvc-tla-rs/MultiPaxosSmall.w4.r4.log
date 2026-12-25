@@ -1,12 +1,12 @@
 TLC2 Version 0.3.0 (rev: tla-rs)
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 42053] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
-Parsing file /bench/results/z05/work/bbcvc-tla-rs/MultiPaxosSmall/w4/spec/MultiPaxos_MC.tla
-Parsing file /bench/results/z05/work/bbcvc-tla-rs/MultiPaxosSmall/w4/spec/MultiPaxos.tla
-Parsing file /tmp/tlc-898917966549121394/FiniteSets.tla
-Parsing file /tmp/tlc-898917966549121394/Sequences.tla
-Parsing file /tmp/tlc-898917966549121394/Integers.tla
-Parsing file /tmp/tlc-898917966549121394/TLC.tla
-Parsing file /tmp/tlc-898917966549121394/Naturals.tla
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 4 workers on 8 cores with 0MB heap and 0MB offheap memory [pid: 12193] (linux x86_64, tla-rs, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/MultiPaxosSmall/w4/spec/MultiPaxos_MC.tla
+Parsing file /bench/results/part/r/work/bbcvc-tla-rs/MultiPaxosSmall/w4/spec/MultiPaxos.tla
+Parsing file /tmp/tlc-899083979669809443/FiniteSets.tla
+Parsing file /tmp/tlc-899083979669809443/Sequences.tla
+Parsing file /tmp/tlc-899083979669809443/Integers.tla
+Parsing file /tmp/tlc-899083979669809443/TLC.tla
+Parsing file /tmp/tlc-899083979669809443/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -16,9 +16,9 @@ Semantic processing of module MultiPaxos
 Semantic processing of module MultiPaxos_MC
 Linting of module MultiPaxos
 Linting of module MultiPaxos_MC
-Starting... (2026-12-21 06:52:13)
+Starting... (2026-12-25 03:05:59)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 06:52:13.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 03:05:59.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -26,4 +26,4 @@ Model checking completed. No error has been found.
 736012 states generated, 343796 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
-Finished in 08s at (2026-12-21 06:52:21)
+Finished in 10s at (2026-12-25 03:06:09)

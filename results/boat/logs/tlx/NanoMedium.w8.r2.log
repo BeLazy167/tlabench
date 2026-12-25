@@ -1,16 +1,16 @@
-tlx version 0.3.2
-Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 7993MB fingerprint memory [pid: 9961] (linux x86_64, tlx 0.3.2).
-Starting... (2026-12-21 05:12:42)
+tlx version 0.3.3
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 7993MB fingerprint memory [pid: 3787] (linux x86_64, tlx 0.3.3).
+Starting... (2026-12-25 07:59:13)
 Computing initial states...
-compile: pre-run: 0.04s, 7988 states (layout settled)
+compile: pre-run: 0.03s, 7762 states (layout settled)
 compile: lowering and code generation: 0.04s
-compile: layout: 79 words; 1/1 actions lowered, 1 fully typed; IR nodes 878 (0 boxed, 0 interpreter)
-compile: IR invariants: 2 lowered; IR nodes 3298 (0 boxed, 0 interpreter)
+compile: layout: 79 words; 1/1 actions lowered, 0 fully typed; IR nodes 1352 (16 boxed, 8 interpreter)
+compile: IR invariants: 2 lowered; IR nodes 3267 (0 boxed, 1 interpreter)
 compile: IR action properties: 0 lowered; IR nodes 0 (0 boxed, 0 interpreter)
-compile: native code: 1/1 actions, 2/2 invariants, Init
+compile: native code: 1/1 actions, 2/2 invariants, Init; mixed: 2 functions, 6 regions
 compile: view: projected variable-tuple fingerprint (2/4 vars, 70 words)
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:12:42.
-compile: native code (JIT) ready after 0.025s (compile 0.025s)
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:59:13.
+compile: native code (JIT) ready after 0.023s (compile 0.022s)
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -18,4 +18,4 @@ Model checking completed. No error has been found.
 1120079 states generated, 530587 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 11.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
-Finished in 00s at (2026-12-21 05:12:42)
+Finished in 00s at (2026-12-25 07:59:13)

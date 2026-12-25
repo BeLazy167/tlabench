@@ -1,13 +1,13 @@
-TLC2 Version 0.0.22 (rev: tla-ts)
-Running breadth-first search Model-Checking with fp 65 and seed -3908004123538360197 with 8 workers on 8 cores with 570MB heap and 64MB offheap memory [pid: 23622] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file /bench/results/z04/work/tla-ts-bun/SlushSmall/w8/spec/Slush.tla
-Parsing file /tmp/tlc-7666154489295571600/Naturals.tla
-Parsing file /tmp/tlc-7666154489295571600/FiniteSets.tla
-Parsing file /tmp/tlc-7666154489295571600/Sequences.tla
-Parsing file /tmp/tlc-7666154489295571600/_TLCTrace.tla
-Parsing file /tmp/tlc-7666154489295571600/TLC.tla
-Parsing file /tmp/tlc-7666154489295571600/TLCExt.tla
-Parsing file /tmp/tlc-7666154489295571600/Integers.tla
+TLC2 Version 0.0.24 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 24 and seed -5275312004723080975 with 8 workers on 8 cores with 572MB heap and 64MB offheap memory [pid: 11524] (Linux 7.0.0-44-generic x64, Node.js 26.3.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts-bun/SlushSmall/w8/spec/Slush.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/SlushSmall/w8/tmp/tlc-14148519669311006988/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/SlushSmall/w8/tmp/tlc-14148519669311006988/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/SlushSmall/w8/tmp/tlc-14148519669311006988/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/SlushSmall/w8/tmp/tlc-14148519669311006988/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/SlushSmall/w8/tmp/tlc-14148519669311006988/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/SlushSmall/w8/tmp/tlc-14148519669311006988/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts-bun/SlushSmall/w8/tmp/tlc-14148519669311006988/Integers.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -19,15 +19,15 @@ Semantic processing of module Slush
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module Slush
-Starting... (2026-12-21 05:35:44)
+Starting... (2026-12-25 07:44:52)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 05:35:45.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 07:44:52.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 2.0E-8
-  based on the actual fingerprints:  val = 1.5E-9
+  based on the actual fingerprints:  val = 1.0E-8
 1621541 states generated, 274678 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 43.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 2).
-Finished in 00s at (2026-12-21 05:35:45)
+Finished in 00s at (2026-12-25 07:44:52)

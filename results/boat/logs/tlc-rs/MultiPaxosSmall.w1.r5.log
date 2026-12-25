@@ -1,7 +1,7 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 72 and seed 8753114235284602616 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 52305] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.4.0 x86_64, HashFPSet, FifoStateQueue).
-Parsing file /bench/results/z05/work/tlc-rs/MultiPaxosSmall/w1/spec/MultiPaxos_MC.tla
-Parsing file /bench/results/z05/work/tlc-rs/MultiPaxosSmall/w1/spec/MultiPaxos.tla
+Running breadth-first search Model-Checking with fp 16 and seed 3170595033390841728 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory [pid: 14415] (Linux 7.0.0-44-generic x86_64, tlc-rs 0.6.0 x86_64, HashFPSet, FifoStateQueue).
+Parsing file /bench/results/part/r/work/tlc-rs/MultiPaxosSmall/w1/spec/MultiPaxos_MC.tla
+Parsing file /bench/results/part/r/work/tlc-rs/MultiPaxosSmall/w1/spec/MultiPaxos.tla
 !! WARNING: The PlusCal algorithm in module MultiPaxos has changed since its last translation.
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/FiniteSets.tla
 Parsing file jar:file:/bench/.tools/tlc-rs/bin/tlc-rs!/tla2sany/StandardModules/Sequences.tla
@@ -15,16 +15,16 @@ Semantic processing of module Integers
 Semantic processing of module TLC
 Semantic processing of module MultiPaxos
 Semantic processing of module MultiPaxos_MC
-Starting... (2026-12-21 07:18:58)
+Starting... (2026-12-25 03:16:11)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-21 07:18:58.
-Progress(18) at 2026-12-21 07:19:01: 231.240 states generated (4.589.593 s/min), 99.610 distinct states found (1.977.022 ds/min), 32.539 states left on queue.
+Finished computing initial states: 1 distinct state generated at 2026-12-25 03:16:11.
+Progress(18) at 2026-12-25 03:16:14: 210.390 states generated (4.175.765 s/min), 91.514 distinct states found (1.816.334 ds/min), 30.587 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 7.3E-9
-  based on the actual fingerprints:  val = 8.2E-9
+  based on the actual fingerprints:  val = 1.2E-8
 736012 states generated, 343796 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 28.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
-Finished in 10s at (2026-12-21 07:19:08)
+Finished in 12s at (2026-12-25 03:16:23)

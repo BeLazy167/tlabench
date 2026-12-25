@@ -11,52 +11,52 @@ Checking spec: TokenRing.tla
   Exploring states...
   Progress: 10 states explored, queue: 46646
   Progress: 100 states explored, queue: 46556
-  1000 states explored | 53834/s | depth: 1 | queue: 45656
-  2000 states explored | 69380/s | depth: 1 | queue: 44656
-  3000 states explored | 75545/s | depth: 1 | queue: 43656
-  4000 states explored | 79595/s | depth: 1 | queue: 42656
-  5000 states explored | 82230/s | depth: 1 | queue: 41656
-  6000 states explored | 84102/s | depth: 1 | queue: 40656
-  7000 states explored | 85734/s | depth: 1 | queue: 39656
-  8000 states explored | 86651/s | depth: 1 | queue: 38656
-  9000 states explored | 87331/s | depth: 1 | queue: 37656
-  10000 states explored | 88493/s | depth: 1 | queue: 36656
-  11000 states explored | 89235/s | depth: 1 | queue: 35656
-  12000 states explored | 89445/s | depth: 1 | queue: 34656
-  13000 states explored | 88952/s | depth: 1 | queue: 33656
-  14000 states explored | 89227/s | depth: 1 | queue: 32656
-  15000 states explored | 89386/s | depth: 1 | queue: 31656
-  16000 states explored | 89594/s | depth: 1 | queue: 30656
-  17000 states explored | 89399/s | depth: 1 | queue: 29656
-  18000 states explored | 89440/s | depth: 1 | queue: 28656
-  19000 states explored | 89634/s | depth: 1 | queue: 27656
-  20000 states explored | 89928/s | depth: 1 | queue: 26656
-  21000 states explored | 90083/s | depth: 1 | queue: 25656
-  22000 states explored | 89983/s | depth: 1 | queue: 24656
-  23000 states explored | 89977/s | depth: 1 | queue: 23656
-  24000 states explored | 90053/s | depth: 1 | queue: 22656
-  25000 states explored | 90145/s | depth: 1 | queue: 21656
-  26000 states explored | 90206/s | depth: 1 | queue: 20656
-  27000 states explored | 90280/s | depth: 1 | queue: 19656
-  28000 states explored | 90528/s | depth: 1 | queue: 18656
-  29000 states explored | 90659/s | depth: 1 | queue: 17656
-  30000 states explored | 90608/s | depth: 1 | queue: 16656
-  31000 states explored | 90407/s | depth: 1 | queue: 15656
-  32000 states explored | 90516/s | depth: 1 | queue: 14656
-  33000 states explored | 90569/s | depth: 1 | queue: 13656
-  34000 states explored | 90564/s | depth: 1 | queue: 12656
-  35000 states explored | 90578/s | depth: 1 | queue: 11656
-  36000 states explored | 90584/s | depth: 1 | queue: 10656
-  37000 states explored | 90723/s | depth: 1 | queue: 9656
-  38000 states explored | 90830/s | depth: 1 | queue: 8656
-  39000 states explored | 90871/s | depth: 1 | queue: 7656
-  40000 states explored | 90809/s | depth: 1 | queue: 6656
-  41000 states explored | 90778/s | depth: 1 | queue: 5656
-  42000 states explored | 90729/s | depth: 1 | queue: 4656
-  43000 states explored | 90652/s | depth: 1 | queue: 3656
-  44000 states explored | 90592/s | depth: 1 | queue: 2656
-  45000 states explored | 90477/s | depth: 1 | queue: 1656
-  46000 states explored | 90538/s | depth: 1 | queue: 656
+  1000 states explored | 33256/s | depth: 1 | queue: 45656
+  2000 states explored | 47723/s | depth: 1 | queue: 44656
+  3000 states explored | 56390/s | depth: 1 | queue: 43656
+  4000 states explored | 57829/s | depth: 1 | queue: 42656
+  5000 states explored | 59577/s | depth: 1 | queue: 41656
+  6000 states explored | 62117/s | depth: 1 | queue: 40656
+  7000 states explored | 63804/s | depth: 1 | queue: 39656
+  8000 states explored | 65020/s | depth: 1 | queue: 38656
+  9000 states explored | 64904/s | depth: 1 | queue: 37656
+  10000 states explored | 66114/s | depth: 1 | queue: 36656
+  11000 states explored | 66891/s | depth: 1 | queue: 35656
+  12000 states explored | 67832/s | depth: 1 | queue: 34656
+  13000 states explored | 68767/s | depth: 1 | queue: 33656
+  14000 states explored | 68195/s | depth: 1 | queue: 32656
+  15000 states explored | 68197/s | depth: 1 | queue: 31656
+  16000 states explored | 66948/s | depth: 1 | queue: 30656
+  17000 states explored | 67398/s | depth: 1 | queue: 29656
+  18000 states explored | 67246/s | depth: 1 | queue: 28656
+  19000 states explored | 67903/s | depth: 1 | queue: 27656
+  20000 states explored | 68395/s | depth: 1 | queue: 26656
+  21000 states explored | 68902/s | depth: 1 | queue: 25656
+  22000 states explored | 69312/s | depth: 1 | queue: 24656
+  23000 states explored | 69468/s | depth: 1 | queue: 23656
+  24000 states explored | 69978/s | depth: 1 | queue: 22656
+  25000 states explored | 70453/s | depth: 1 | queue: 21656
+  26000 states explored | 70512/s | depth: 1 | queue: 20656
+  27000 states explored | 70545/s | depth: 1 | queue: 19656
+  28000 states explored | 70765/s | depth: 1 | queue: 18656
+  29000 states explored | 70884/s | depth: 1 | queue: 17656
+  30000 states explored | 70909/s | depth: 1 | queue: 16656
+  31000 states explored | 71004/s | depth: 1 | queue: 15656
+  32000 states explored | 71145/s | depth: 1 | queue: 14656
+  33000 states explored | 71358/s | depth: 1 | queue: 13656
+  34000 states explored | 71493/s | depth: 1 | queue: 12656
+  35000 states explored | 71636/s | depth: 1 | queue: 11656
+  36000 states explored | 71418/s | depth: 1 | queue: 10656
+  37000 states explored | 71604/s | depth: 1 | queue: 9656
+  38000 states explored | 71826/s | depth: 1 | queue: 8656
+  39000 states explored | 71993/s | depth: 1 | queue: 7656
+  40000 states explored | 72107/s | depth: 1 | queue: 6656
+  41000 states explored | 71801/s | depth: 1 | queue: 5656
+  42000 states explored | 71668/s | depth: 1 | queue: 4656
+  43000 states explored | 71417/s | depth: 1 | queue: 3656
+  44000 states explored | 71335/s | depth: 1 | queue: 2656
+  45000 states explored | 71101/s | depth: 1 | queue: 1656
+  46000 states explored | 71264/s | depth: 1 | queue: 656
   Running liveness checking...
   Reusing 46656 collected forward edge lists...
 Model checking complete. No errors found.
@@ -66,4 +66,4 @@ Model checking complete. No errors found.
   Reachable states: 46656
   Transitions: 202176
   Max depth: 1
-  Time: 0.515s
+  Time: 0.653s
