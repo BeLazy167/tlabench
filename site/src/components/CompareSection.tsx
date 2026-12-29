@@ -24,7 +24,7 @@ function missingText(d: BenchData, w: Workers, c: Checker, m: Model): string {
 
 /**
  * A checker's time on a model for comparing with another checker, in seconds of the main run.
- * A checker timed later ran on slower machines, so its time is TLC's main-run time over its speed against TLC.
+ * A checker timed later ran on other machines, so its time is TLC's main-run time over its speed against TLC.
  */
 function comparableTime(d: BenchData, w: Workers, c: Checker, m: Model): number | null {
   const p = passCell(d, w, c.id, m.id);

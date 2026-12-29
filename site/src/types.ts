@@ -46,6 +46,8 @@ export interface Meta {
   started: string;
   generated_at: string;
   total_runs: number;
+  /** One paragraph for each later run whose rows replace or add to the main run. */
+  later_notes: string[];
   checker_count: number;
   model_count: number;
   workers: Workers[];

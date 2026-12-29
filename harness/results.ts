@@ -27,7 +27,10 @@ interface Environment {
   hyperfine: string;
   rounds: number;
   sources: Sources;
-  /** Checkers timed after this run. Each folder is a full results folder that also timed the reference. */
+  /**
+   * Checkers timed after this run. Each folder is a full results folder that also timed the reference.
+   * The newest folder that names a checker replaces all earlier rows of that checker.
+   */
   later?: { dir: string; checkers: string[] }[];
   shards?: {
     machine?: Machine; calibration_s?: number; cpu_steal_pct?: number;
@@ -61,7 +64,7 @@ export class Results {
   readonly workers: number[];
   readonly runs: Run[];
   readonly cells: Cell[];
-  /** The later run that timed a checker, for checkers that this run did not time. */
+  /** The newest later run that timed a checker, for checkers whose rows in this run it adds or replaces. */
   readonly later = new Map<string, Results>();
   private readonly index = new Map<string, Cell>();
   private readonly own: Run[];
@@ -69,15 +72,16 @@ export class Results {
   constructor(readonly out: string) {
     this.env = JSON.parse(read(join(out, "env.json")));
     this.own = read(join(out, "runs.jsonl")).trimEnd().split("\n").map(line => JSON.parse(line));
-    this.runs = [...this.own];
-    for (const { dir, checkers } of this.env.later ?? []) {
-      const res = new Results(join(out, dir));
-      for (const c of checkers) {
-        this.later.set(c, res);
-        this.env.checkers[c] = res.env.checkers[c];
-        this.runs.push(...res.runs.filter(r => r.checker === c));
-      }
+    const later = (this.env.later ?? []).map(({ dir, checkers }) => ({ checkers, res: new Results(join(out, dir)) }))
+      .sort((a,b) => Date.parse(a.res.env.started) - Date.parse(b.res.env.started));
+    for (const { checkers, res } of later) for (const c of checkers) {
+      if (c === reference) throw Error(`${res.out} replaces ${reference}, which needs a full rerun`);
+      if (!res.env.checkers[c]) throw Error(`${res.out} did not time ${c}`);
+      this.later.set(c, res);
+      this.env.checkers[c] = res.env.checkers[c];
     }
+    this.runs = this.own.filter(r => !this.later.has(r.checker));
+    for (const [c, res] of this.later) this.runs.push(...res.runs.filter(r => r.checker === c));
     const rows = Map.groupBy(this.runs, r => key(r.checker, r.model, r.workers));
     for (const [id, runs] of rows) this.index.set(id, summarize(runs));
     this.cells = [...this.index.values()];
@@ -88,6 +92,10 @@ export class Results {
     this.workers = [...new Set(this.runs.map(r => r.workers))].sort((a,b) => a-b);
   }
 
+  /** The folder with the rows and logs of a checker. */
+  folder(c: string) { return (this.later.get(c) ?? this).out; }
+  /** How many checkers this run timed itself, replaced ones included. */
+  get ownCheckers() { return new Set(this.own.map(r => r.checker)).size; }
   get one() { return this.workers.includes(1) ? 1 : this.workers[0]; }
   get many() { return this.workers.at(-1)!; }
   get loads() { return this.own.map(r => r.load_before); }
@@ -120,6 +128,22 @@ export class Results {
       const here = this.wall(reference,id,w), there = res.wall(reference,id,w);
       return here && there ? [there / here] : [];
     }))!;
+  }
+
+  /** One paragraph for each later run whose rows count: who was timed there, and how its machines compare. */
+  laterNotes() {
+    const runs = [...Map.groupBy(this.later.keys(), c => this.later.get(c)!)];
+    return runs.map(([run, checkers]) => {
+      const names = checkers.map(c => this.name(c));
+      const list = names.length > 1 ? `${names.slice(0,-1).join(", ")} and ${names.at(-1)} were` : `${names[0]} was`;
+      const against = this.workers.map(w => {
+        const pct = Math.round(100 * (this.laterSlowdown(run,w) - 1));
+        return `${pct ? `${Math.abs(pct)}% ${pct > 0 ? "more" : "less"}` : "the same"} time at ${workerLabel(w)}`;
+      });
+      return `${list} timed later than the others, on ${run.env.started.slice(0,10)}, on ${run.env.shards!.length} other VMs with AMD EPYC Zen 5 CPUs. `
+        + `${this.name(reference)} ran beside ${names.length > 1 ? "them" : "it"}, and the speeds against ${this.name(reference)} use those runs. `
+        + `Compared with the main run, ${this.name(reference)} took ${against.join(", ")} there. Times in seconds from the two runs differ by about as much.`;
+    });
   }
 
   ranked(w: number) {

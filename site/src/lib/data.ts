@@ -99,15 +99,17 @@ export function runsPhrase(d: BenchData): string {
   return large < d.meta.rounds ? `${base} (${large} on large models)` : base;
 }
 
-/** Says when and where a checker was timed if it was not part of the main run, or null. */
+/** Says when and where a checker was timed if its numbers are not from the main run, or null. */
 export function laterNote(d: BenchData, c: Checker): string | null {
   const t = c.timed_later;
   if (!t) return null;
-  const slower = d.meta.workers.map((w) => t.tlc_slower_pct[KEY[w]]);
-  const date = fmtDate(t.date);
+  const diffs = d.meta.workers.map((w) => t.tlc_slower_pct[KEY[w]]);
+  const signed = (n: number) => (n > 0 ? `${n}% more` : n < 0 ? `${-n}% less` : "the same");
+  const [lo, hi] = [Math.min(...diffs), Math.max(...diffs)];
   return (
-    `${c.name} was timed later, on ${date}, on ${t.vms} other machines with the same CPU model. Its speed against TLC uses the TLC runs beside it. ` +
-    `TLC was ${Math.min(...slower)}% to ${Math.max(...slower)}% slower on those machines, so the times in seconds for ${c.name} are a little high.`
+    `${c.name} was timed later than the main run, on ${fmtDate(t.date)}, on ${t.vms} other machines with AMD EPYC Zen 5 CPUs. ` +
+    `Its speed against TLC uses the TLC runs beside it. TLC took ${lo === hi ? signed(lo) : `${signed(lo)} to ${signed(hi)}`} time there compared with the main run, ` +
+    `so times in seconds differ by about as much.`
   );
 }
 

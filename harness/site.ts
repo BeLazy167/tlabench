@@ -94,7 +94,7 @@ function metrics(res: Results, c: string, w: number) {
   };
 }
 
-/** When and where a checker was timed, if it was not part of the main run. */
+/** When and where a checker was timed, if its rows are not from the main run. */
 function timedLater(res: Results, c: string) {
   const run = res.later.get(c);
   if (!run) return null;
@@ -175,7 +175,7 @@ function passedCell(res: Results, { summary: s, rows, prep }: Cell) {
 function failure(res: Results, m: Model, r: Run) {
   return {
     checker: r.checker, checker_name: res.name(r.checker), model: m.id, workers: r.workers, outcome: r.outcome,
-    why: r.why, distinct: r.distinct ?? null, expected: m.expect === "ok" ? m.distinct : m.expect, log_tail: logTail(res.out,r),
+    why: r.why, distinct: r.distinct ?? null, expected: m.expect === "ok" ? m.distinct : m.expect, log_tail: logTail(res.folder(r.checker),r),
   };
 }
 type Failure = ReturnType<typeof failure>;
@@ -212,7 +212,7 @@ function metadata(res: Results) {
     version: "v1", started: env.started, generated_at: new Date().toISOString().split(".")[0] + "Z",
     repos_fetched_at: reposFetchedAt(),
     total_runs: res.runs.length, checker_count: res.checkers.length, model_count: res.models.length,
-    workers: res.workers, rounds: env.rounds, hyperfine: env.hyperfine, reference, machine: env.machine,
+    later_notes: res.laterNotes(), workers: res.workers, rounds: env.rounds, hyperfine: env.hyperfine, reference, machine: env.machine,
     shards: {
       count: shards.length, cal_min_s: calibrations.length ? Math.min(...calibrations) : null,
       cal_max_s: calibrations.length ? Math.max(...calibrations) : null,
@@ -249,9 +249,7 @@ function llms(meta: ReturnType<typeof metadata>, checkers: SiteChecker[], wrong:
     `Hardware: ${m.cpu}, ${m.physical_cores} cores, ${m.memory_gb} GB RAM, ${m.os}, kernel ${m.kernel}.`,
     `Shards: ${s.count} Boat large VMs. Calibration loop ${fixed(s.cal_min_s!,3)}s to ${fixed(s.cal_max_s!,3)}s. CPU steal ${fixed(s.steal_min_pct!,2)}% to ${fixed(s.steal_max_pct!,2)}%. Median busy CPUs ${fixed(s.busy_median!,1)} (max ${fixed(s.busy_max!,1)}).`,
     `All checkers for a given model ran interleaved on the same VM with hyperfine 2.0.0${checkers.some(c => c.timed_later) ? ", except the ones named next" : ""}.`,
-    ...checkers.flatMap(({ name, timed_later: t }) => t ? [
-      `${name} was timed later, on ${t.date}, on ${t.vms} other VMs with the same CPU model. Its speeds compare with the TLC runs beside it. TLC was ${meta.workers.map(w => `${t.tlc_slower_pct[w]}% slower at ${w}w`).join(", ")} there than in the main run, so its times in seconds are a little high.`,
-    ] : []),
+    ...meta.later_notes,
     "Every time is whole process wall clock (startup, parsing, checking). Cells are timed only if every run gave the right answer.",
     "", "## Checkers passing all 25 models with zero wrong answers", "",
     "Speed is geometric mean of TLC time over checker time (higher is faster).", "",
