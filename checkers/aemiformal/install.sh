@@ -4,8 +4,8 @@
 set -euo pipefail
 : "${TOOLS:?}"
 REPO=https://github.com/g-cqd/AemiFormal
-TAG=v1.1.20
-COMMIT=305edcd80f1b82528af6d5912157eabe9552e1b2
+TAG=v1.1.21
+COMMIT=cc1cd89a3d494ec76aacd816cdcd38e7ad3e1545
 SWIFT_URL='https://download.swift.org/swift-6.4.0-release/ubuntu2604/swift-6.4.0-RELEASE/swift-6.4.0-RELEASE-ubuntu26.04.tar.gz'
 # swift.org publishes a PGP signature, not a SHA-256. This hash is of the file whose signature
 # checked as "Good signature from Swift 6.x Release Signing Key" on 2026-12-19.
