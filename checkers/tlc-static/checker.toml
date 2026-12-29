@@ -1,7 +1,7 @@
 id = "tlc-static"
 name = "tlc-static"
 repo = "https://github.com/yashikota/tlc-static"
-pinned = "v2026.12.16.021107 (04c1701), upstream tlaplus 7c00e6c"
+pinned = "v2026.12.24.195643 (64195d2), upstream tlaplus cc8aa01"
 language = "Java (GraalVM native-image)"
 engine = "interpreter"
 workers = true
