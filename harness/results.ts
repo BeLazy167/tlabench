@@ -32,6 +32,8 @@ interface Environment {
    * The newest folder that names a checker replaces all earlier rows of that checker.
    */
   later?: { dir: string; checkers: string[] }[];
+  /** Models whose part counts although it did not pass the acceptance rule. */
+  exceptions?: { model: string; cpu_steal_pct: number; unchanged_ratio: number; approved: string }[];
   shards?: {
     machine?: Machine; calibration_s?: number; cpu_steal_pct?: number;
     shard: string; models: string[]; rows?: number;
@@ -130,6 +132,18 @@ export class Results {
     }))!;
   }
 
+  /** Names the models of this run that count by an exception to its acceptance rule. */
+  exceptionNotes() {
+    const list = (this.env.exceptions ?? []).map(({ model, cpu_steal_pct, unchanged_ratio }) => {
+      const passed = [...Map.groupBy(this.own.filter(r => r.model === model), r => key(r.checker, model, r.workers)).values()]
+        .filter(rows => rows.every(r => r.outcome === "pass")).map(rows => rows.length);
+      const fewest = Math.min(...passed);
+      return `${model} (${fixed(unchanged_ratio,2)} times, CPU steal ${fixed(cpu_steal_pct,2)}%${fewest < this.env.rounds ? `, stopped early, so some cells have ${fewest} runs instead of ${this.env.rounds}` : ""})`;
+    });
+    return list.length ? [`The owner of this benchmark accepted ${list.join(" and ")} as ${list.length > 1 ? "exceptions" : "an exception"} after the times were seen. `
+      + `The rule fixed before the run asks that the entries without a new version take 0.8 to 1.25 times their published time at 1 worker.`] : [];
+  }
+
   /** One paragraph for each later run whose rows count: who was timed there, and how its machines compare. */
   laterNotes() {
     const runs = [...Map.groupBy(this.later.keys(), c => this.later.get(c)!)];
@@ -142,7 +156,7 @@ export class Results {
       });
       return `${list} timed later than the others, on ${run.env.started.slice(0,10)}, on ${run.env.shards!.length} other VMs with AMD EPYC Zen 5 CPUs. `
         + `${this.name(reference)} ran beside ${names.length > 1 ? "them" : "it"}, and the speeds against ${this.name(reference)} use those runs. `
-        + `Compared with the main run, ${this.name(reference)} took ${against.join(", ")} there. Times in seconds from the two runs differ by about as much.`;
+        + `Compared with the main run, ${this.name(reference)} took ${against.join(", ")} there. Times in seconds from the two runs differ by about as much.${run.exceptionNotes().map(n => ` ${n}`).join("")}`;
     });
   }
 
