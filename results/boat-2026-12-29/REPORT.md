@@ -10,7 +10,7 @@ Settings of single models in `models.toml`: PaxosCommit has 3 rounds, Philosophe
 
 15 attempts did not pass the acceptance rule of this run and do not count: PaxosCommit 1, Sailfish 2, NanoMedium 1, GameOfLife 1, SlushSmall 2, Philosophers 1, Deadlock 7.
 
-The rule fixed before this run accepts a model when the entries without a new version take 0.8 to 1.25 times their published time at 1 worker. The owner of this benchmark accepted Sailfish (1.41 times, with CPU steal of 0.20%; it was stopped early, so some cells have 4 runs instead of 5) and NanoMedium (0.79 times, with CPU steal of 1.02%) as exceptions after the times were seen.
+The rule fixed before this run accepts a model when other users of the VM's host took less than 2% of the CPU time (CPU steal) and TLC, everystate and fasttlc, which had no new version, took on average (geometric mean) 0.8 to 1.25 times their published time at 1 worker. On EWD998PCal the comparison uses only TLC and everystate, because fasttlc did not get it right. The owner of this benchmark accepted Sailfish (1.41 times, with CPU steal of 0.20%; it was stopped early, so some cells have 4 runs instead of 5) and NanoMedium (0.79 times, with CPU steal of 1.02%) as exceptions after the times were seen.
 
 Load average before each run: median 1.9, highest 6.8, on 8 threads.
 Busy CPUs before each run (sampled from `/proc/stat`): median 0.0, highest 1.3, on 8 threads.

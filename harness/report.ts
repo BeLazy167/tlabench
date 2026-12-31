@@ -41,7 +41,7 @@ function introduction(res: Results) {
     `${res.checkers.length} checkers, ${res.models.length} models, worker counts ${res.workers.join(", ")}, up to ${env.rounds} runs per cell. Started ${env.started}.\n`,
     `Machine: ${m.cpu}, ${m.physical_cores} cores (${m.logical_cpus} threads), ${m.memory_gb} GB, ${m.os}, kernel ${m.kernel}${m.in_container ? ", in a container" : ""}.\n`,
   ];
-  if (env.shards?.length) lines.push(shardNotes(res), ...res.settingNotes().map(note => `${note}\n`), ...res.exceptionNotes().map(note => `${note}\n`), ...res.laterNotes().map(note => `${note}\n`), ...laterFolders(res));
+  if (env.shards?.length) lines.push(shardNotes(res), ...res.settingNotes().map(note => `${note}\n`), ...res.ruleNotes().map(note => `${note}\n`), ...res.laterNotes().map(note => `${note}\n`), ...laterFolders(res));
   const usage = (values: number[]) => `median ${fixed(median(values),1)}, highest ${fixed(Math.max(...values),1)}, on ${m.logical_cpus} threads.`;
   lines.push("Load average before each run: " + usage(loads));
   const hasBusy = busy.length === loads.length;

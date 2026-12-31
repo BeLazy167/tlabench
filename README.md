@@ -20,7 +20,7 @@ The same rule applied, with TLC, everystate and fasttlc compared with the main r
 
 - `Sailfish` counts by an exception. The three unchanged entries took 1.41 times their published time, on a VM with 0.2% steal. The two other attempts gave 1.43 and 1.54 with more steal, so the published times look unusually fast. This attempt was stopped early, so six entries have 4 runs instead of 5 at 8 workers.
 - `NanoMedium` counts by an exception. The ratio was 0.79, just below the limit of 0.8. The other attempt gave 0.81 with too much steal.
-- `Deadlock` passed at its eighth attempt. It takes a few milliseconds, and everystate and fasttlc took anywhere from 2 to 26 ms from run to run, so the ratio moved between 0.78 and 2.12. Do not read much into its times.
+- `Deadlock` passed at its eighth attempt. It takes a few milliseconds, and everystate and fasttlc took anywhere from 2 to 26 ms from run to run, so the ratio moved between 0.77 and 2.12. Do not read much into its times.
 
 The owner of this benchmark approved both exceptions after the times were seen. Both use the first attempt with less than 2% steal.
 

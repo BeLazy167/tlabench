@@ -66,7 +66,7 @@ function answers(d: BenchData): QA[] {
   qa.push({
     q: "How are the checkers benchmarked?",
     a:
-      `All checkers for a given model ran interleaved on the same VM with ${m.hyperfine}. Every time is whole process wall clock, so it includes startup, parsing and checking. ` +
+      `In the main run, all checkers for a given model ran interleaved on the same VM with ${m.hyperfine}. Every time is whole process wall clock, so it includes startup, parsing and checking. ` +
       `A time is the ${runsPhrase(d)}, and a cell is timed only if every run gave the right answer. ` +
       `The main run used ${m.shards.count} Boat large VMs with ${m.machine.logical_cpus} cores and ${m.machine.memory_gb} GB of RAM each. The results shown come from ${fmtInt(m.total_runs)} runs${m.later_notes.length ? ", including the later ones" : ""}.` +
       m.later_notes.map((n) => ` ${n}`).join(""),

@@ -100,6 +100,7 @@ function timedLater(res: Results, c: string) {
   if (!run) return null;
   return {
     date: run.env.started.slice(0,10), vms: run.env.shards!.length,
+    tlc_range: res.laterRange(run).map(n => round(n,2)),
     tlc_slower_pct: Object.fromEntries(res.workers.map(w => [w, round(100 * (res.laterSlowdown(run,w) - 1))] as const)),
   };
 }

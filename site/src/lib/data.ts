@@ -38,7 +38,7 @@ export function comparableTime(d: BenchData, w: Workers, c: Checker, m: Model): 
 export function mainScale(d: BenchData, w: Workers, c: Checker, m: Model): number {
   const p = passCell(d, w, c.id, m.id);
   const tlc = passCell(d, w, d.meta.reference, m.id);
-  return c.timed_later && p && tlc ? tlc.wall[0] / (p.vs_tlc * p.wall[0]) : 1;
+  return c.timed_later && p?.vs_tlc && tlc ? tlc.wall[0] / (p.vs_tlc * p.wall[0]) : 1;
 }
 
 export function ran(c: Checker, w: Workers): boolean {
@@ -124,8 +124,8 @@ export function laterNote(d: BenchData, c: Checker): string | null {
   const [lo, hi] = [Math.min(...diffs), Math.max(...diffs)];
   return (
     `${c.name} was timed later than the main run, starting on ${fmtDate(t.date)}, on ${t.vms} other machines with AMD EPYC Zen 5 CPUs. ` +
-    `Its speed against TLC uses the TLC runs beside it. TLC took ${lo === hi ? signed(lo) : `${signed(lo)} to ${signed(hi)}`} time there compared with the main run, ` +
-    `so times in seconds differ by about as much.`
+    `Its speed against TLC uses the TLC runs beside it. TLC took ${lo === hi ? signed(lo) : `${signed(lo)} to ${signed(hi)}`} time there on average compared with the main run, ` +
+    `and ${t.tlc_range[0]} to ${t.tlc_range[1]} times as long on single models, so do not compare its seconds with other checkers directly.`
   );
 }
 

@@ -1,6 +1,5 @@
-import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { loadModels, read, type Checker, type Model, type Run, type Sources } from "./classify";
+import { buildFailed, loadModels, read, type Checker, type Model, type Run, type Sources } from "./classify";
 import { fixed } from "./numbers";
 
 export const reference = "tlc";
@@ -33,6 +32,8 @@ interface Environment {
    * The newest folder that names a checker replaces all earlier rows of that checker.
    */
   later?: { dir: string; checkers: string[] }[];
+  /** The entries without a new version that the acceptance rule compares with the published run. */
+  unchanged?: string[];
   /** Models whose part counts although it did not pass the acceptance rule. */
   /** Parts that did not pass the acceptance rule and were run again. */
   rejected?: { model: string }[];
@@ -124,7 +125,7 @@ export class Results {
   /** The log of a run inside a results folder. A failed build has only the log of the build step. */
   logFile(r: Run) {
     const log = `logs/${r.checker}/${r.model}.w${r.workers}.r${r.round}.log`;
-    return [log, `${log}.prepare`].find(f => existsSync(join(this.folder(r.checker), f))) ?? log;
+    return r.why === buildFailed ? `${log}.prepare` : log;
   }
   passed(c: string, w: number) { return this.models.filter(m => this.outcome(c,m.id,w) === "pass").length; }
   wrong(c: string) { return this.cells.filter(({summary: s}) => s.checker === c && s.outcome === "wrong").length; }
@@ -167,17 +168,35 @@ export class Results {
     ];
   }
 
-  /** Names the models of this run that count by an exception to its acceptance rule. */
-  exceptionNotes() {
-    const list = (this.env.exceptions ?? []).map(({ model, cpu_steal_pct, unchanged_ratio }) => {
+  /** The acceptance rule of a later run, the models where it had fewer entries to compare, and its exceptions. */
+  ruleNotes() {
+    const { unchanged = [], exceptions = [], rounds } = this.env;
+    if (!unchanged.length) return [];
+    const and = (l: string[]) => l.length > 1 ? `${l.slice(0,-1).join(", ")} and ${l.at(-1)}` : l[0];
+    const names = (ids: string[]) => and(ids.map(c => this.name(c)));
+    const fewer = this.models.flatMap(m => {
+      const without = unchanged.filter(c => this.wall(c,m.id,1) === null);
+      return without.length ? [`On ${m.id} the comparison uses only ${names(unchanged.filter(c => !without.includes(c)))}, because ${names(without)} did not get it right.`] : [];
+    });
+    const list = exceptions.map(({ model, cpu_steal_pct, unchanged_ratio }) => {
       const passed = [...Map.groupBy(this.own.filter(r => r.model === model), r => key(r.checker, model, r.workers)).values()]
         .filter(rows => rows.every(r => r.outcome === "pass")).map(rows => rows.length);
       const fewest = Math.min(...passed);
-      const short = fewest < this.env.rounds ? `; it was stopped early, so some cells have ${fewest} runs instead of ${this.env.rounds}` : "";
+      const short = fewest < rounds ? `; it was stopped early, so some cells have ${fewest} runs instead of ${rounds}` : "";
       return `${model} (${fixed(unchanged_ratio,2)} times, with CPU steal of ${fixed(cpu_steal_pct,2)}%${short})`;
     });
-    return list.length ? ["The rule fixed before this run accepts a model when the entries without a new version take 0.8 to 1.25 times their published time at 1 worker. "
-      + `The owner of this benchmark accepted ${list.join(" and ")} as ${list.length > 1 ? "exceptions" : "an exception"} after the times were seen.`] : [];
+    return [[`The rule fixed before this run accepts a model when other users of the VM's host took less than 2% of the CPU time (CPU steal) and ${names(unchanged)}, `
+      + "which had no new version, took on average (geometric mean) 0.8 to 1.25 times their published time at 1 worker.", ...fewer,
+      ...list.length ? [`The owner of this benchmark accepted ${and(list)} as ${list.length > 1 ? "exceptions" : "an exception"} after the times were seen.`] : []].join(" ")];
+  }
+
+  /** The lowest and highest ratio of the reference's time in a later run to its time in this one, over all models and worker counts. */
+  laterRange(res: Results) {
+    const ratios = this.models.flatMap(({ id }) => this.workers.flatMap(w => {
+      const here = this.wall(reference,id,w), there = res.wall(reference,id,w);
+      return here && there ? [there / here] : [];
+    }));
+    return [Math.min(...ratios), Math.max(...ratios)] as const;
   }
 
   /** One paragraph for each later run whose rows count: who was timed there, and how its machines compare. */
@@ -186,13 +205,15 @@ export class Results {
     return runs.map(([run, checkers]) => {
       const names = checkers.map(c => this.name(c));
       const list = names.length > 1 ? `${names.slice(0,-1).join(", ")} and ${names.at(-1)} were` : `${names[0]} was`;
+      const [lowest, highest] = this.laterRange(run);
       const against = this.workers.map(w => {
         const pct = Math.round(100 * (this.laterSlowdown(run,w) - 1));
         return `${pct ? `${Math.abs(pct)}% ${pct > 0 ? "more" : "less"}` : "the same"} time at ${workerLabel(w)}`;
       });
       return `${list} timed later than the others, ${run.days}, on ${run.env.shards!.length} other VMs with AMD EPYC Zen 5 CPUs. `
         + `${this.name(reference)} ran beside ${names.length > 1 ? "them" : "it"}, and the speeds against ${this.name(reference)} use those runs. `
-        + `Compared with the main run, ${this.name(reference)} took ${against.join(", ")} there. Times in seconds from the two runs differ by about as much.${run.exceptionNotes().map(n => ` ${n}`).join("")}`;
+        + `Compared with the main run, ${this.name(reference)} took ${against.join(", ")} there, on average over the models. On single models it took ${fixed(lowest,2)} to ${fixed(highest,2)} times as long, so do not compare seconds from the two runs directly. `
+        + [...run.ruleNotes(), ...run.settingNotes()].join(" ");
     });
   }
 
