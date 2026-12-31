@@ -1,0 +1,33 @@
+TLC2 Version 0.0.36 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 89 and seed -6234365887677955227 with 8 workers on 8 cores with 4192MB heap and 64MB offheap memory [pid: 1422] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/SlushSmall/w8/spec/Slush.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlushSmall/w8/tmp/tlc-9574677521082606632/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlushSmall/w8/tmp/tlc-9574677521082606632/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlushSmall/w8/tmp/tlc-9574677521082606632/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlushSmall/w8/tmp/tlc-9574677521082606632/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlushSmall/w8/tmp/tlc-9574677521082606632/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlushSmall/w8/tmp/tlc-9574677521082606632/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/SlushSmall/w8/tmp/tlc-9574677521082606632/Integers.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Slush
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Slush
+Starting... (2026-12-30 08:20:08)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-30 08:20:08.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 2.0E-8
+  based on the actual fingerprints:  val = 1.2E-8
+1621541 states generated, 274678 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 43.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 2).
+Finished in 00s at (2026-12-30 08:20:09)

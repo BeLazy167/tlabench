@@ -6,15 +6,27 @@ This repository compares 30 TLA+ model checker entries across 25 models in six s
 - Results as a report: [results/boat/REPORT.md](results/boat/REPORT.md), with the raw output of every run in `results/boat/logs/`
 - Add your checker or dispute a result: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-The published run is in `results/boat`: 9,362 runs on 5 cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider, on 2026-12-24 and 2026-12-25. Every checker ran at its newest version of 2026-12-24 19:28 UTC. Each model ran on one VM, with all checkers taking turns on it.
+The main run is in `results/boat`: 9,362 runs on 5 cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider, on 2026-12-24 and 2026-12-25. Every checker ran at its newest version of 2026-12-24 19:28 UTC, and entries with a newer version are timed again later (see below). Each model ran on one VM, with all checkers taking turns on it.
 
 A model's part of the run counts only when it passed a rule that was written down before: other users of the VM's host took less than 2% of the CPU time, and the entries without a new version took on average between 0.8 and 1.25 times as long as in the run of 21 December. Four parts did not pass and were run again.
 
 `Deadlock` is an exception. It did not pass in eight attempts on a quiet VM, because the entries were faster than the rule allows, 0.55 to 0.69 times the time of 21 December. The VM of that day started small programs slowly, so the comparison is wrong for this model. The first attempt counts. With any of the other seven, no entry in the first six places changes its place. `results/boat/env.json` lists all parts that do not count under `rejected`.
 
+### Entries timed again since then
+
+diodor, tlc-static, AemiFormal, tlx, tla-ts (Node and Bun) and tlac had a newer version on 2026-12-29 19:14 UTC. `results/boat-2026-12-29` holds their run: 3,321 runs on 10 VMs of the same kind, from 2026-12-29 to 2026-12-31. Its rows replace the older rows of these seven entries. TLC, everystate and fasttlc ran beside them, and the speeds against TLC use those TLC runs. Where checkers are ranked by seconds, the times of these entries are scaled by the speed of TLC on the two groups of VMs.
+
+The same rule applied, with TLC, everystate and fasttlc compared with the main run. Fifteen parts did not pass and were run again. `results/boat-2026-12-29/env.json` lists them under `rejected`. Three models need a note:
+
+- `Sailfish` counts by an exception. The three unchanged entries took 1.41 times their published time, on a VM with 0.2% steal. The two other attempts gave 1.43 and 1.54 with more steal, so the published times look unusually fast. This attempt was stopped early, so six entries have 4 runs instead of 5 at 8 workers.
+- `NanoMedium` counts by an exception. The ratio was 0.79, just below the limit of 0.8. The other attempt gave 0.81 with too much steal.
+- `Deadlock` passed at its eighth attempt. It takes a few milliseconds, and everystate and fasttlc took anywhere from 2 to 26 ms from run to run, so the ratio moved between 0.78 and 2.12. Do not read much into its times.
+
+The owner of this benchmark approved both exceptions after the times were seen. Both use the first attempt with less than 2% steal.
+
 The runs of 21 and 23 December are in the history of this repository, at commit `287a28d`.
 
-Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. [fuzz/README.md](fuzz/README.md) compares 11 of the checkers with TLC on 2,000 random specs each. Run-to-run spread was 22% to 59%, so a small gap between two checkers is not a difference.
+Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. [fuzz/README.md](fuzz/README.md) compares 11 of the checkers with TLC on 2,000 random specs each. Run-to-run spread was 15% to 61%, so a small gap between two checkers is not a difference.
 
 ## Methodology
 
@@ -159,6 +171,7 @@ To check the port against the published Boat files, start with a clean checkout.
 - `models.toml` and `models/`: model manifest and two local specs (`deadlock`, `philosophers7`).
 - `checkers/`: one folder per checker (`install.sh` and `checker.toml`, or `EXCLUDED.md`), `README.md`, and `_tla-lib.sh`.
 - `fuzz/`: the FuzzTLA results and three short specs that show bugs. `bun tlabench.ts fuzz` runs it again.
-- `results/boat/`: the published run: `runs.jsonl`, `env.json`, the report, the charts and one log per run.
+- `results/boat/`: the main run: `runs.jsonl`, `env.json`, the report, the charts and one log per run.
+- `results/boat-2026-12-29/`: the run of the entries timed again since then, in the same format.
 - `site/`: the website, a Vite app that reads `site/public/data.json`.
 - `.github/workflows/check.yml`: the pull request check.
