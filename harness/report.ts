@@ -1,6 +1,6 @@
 import { charts } from "./charts";
 import { writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 import { files, read } from "./classify";
 import { fixed, grouped } from "./numbers";
 import { geomean, median, multiple, reference, Results, scenarios, seconds, workerLabel } from "./results";
@@ -18,7 +18,7 @@ function shardNotes(res: Results) {
   const configs = new Set(shards.map(({ machine: m }) =>
     `${m?.cpu ?? "?"} (${m?.physical_cores ?? "?"}c/${m?.logical_cpus ?? "?"}t, ${m?.memory_gb ?? "?"} GB, kernel ${m?.kernel ?? "?"})`));
   const parts = [
-    `Models were sharded across ${shards.length} Boat \`large\` VMs; all ${res.checkers.length - res.later.size} checkers for each model ran interleaved on the same VM.`,
+    `Models were sharded across ${shards.length} Boat \`large\` VMs; all ${res.ownCheckers} checkers for each model ran interleaved on the same VM.`,
     configs.size === 1 ? "All shards reported the same CPU model, core count, RAM, and kernel."
       : `Shards reported ${configs.size} distinct hardware configs: ${[...configs].sort().join("; ")}.`,
   ];
@@ -28,11 +28,9 @@ function shardNotes(res: Results) {
   return parts.join(" ") + "\n";
 }
 
-function laterNotes(res: Results) {
-  return [...res.later].map(([c, run]) => {
-    const slower = res.workers.map(w => `${fixed(100 * (res.laterSlowdown(run,w) - 1),0)}% at ${workerLabel(w)}`);
-    return `**${res.name(c)} was timed later**, on ${run.env.started.slice(0,10)}, on ${run.env.shards!.length} other VMs with the same CPU model. ${res.name(reference)} ran beside it, and every speed against ${res.name(reference)} for ${res.name(c)} uses those runs. ${res.name(reference)} was slower there than in the main run: ${slower.join(", ")}. The times in seconds for ${res.name(c)} are therefore a little high beside the other checkers. The runs are in [${basename(run.out)}](../${basename(run.out)}/REPORT.md).\n`;
-  });
+function laterFolders(res: Results) {
+  const folders = [...new Set([...res.later.values()].map(run => relative(res.out, run.out)))];
+  return folders.length ? [`Reports of the later runs: ${folders.map(dir => `[${basename(dir)}](${dir}/REPORT.md)`).join(", ")}.\n`] : [];
 }
 
 function introduction(res: Results) {
@@ -43,7 +41,7 @@ function introduction(res: Results) {
     `${res.checkers.length} checkers, ${res.models.length} models, worker counts ${res.workers.join(", ")}, up to ${env.rounds} runs per cell. Started ${env.started}.\n`,
     `Machine: ${m.cpu}, ${m.physical_cores} cores (${m.logical_cpus} threads), ${m.memory_gb} GB, ${m.os}, kernel ${m.kernel}${m.in_container ? ", in a container" : ""}.\n`,
   ];
-  if (env.shards?.length) lines.push(shardNotes(res), ...laterNotes(res));
+  if (env.shards?.length) lines.push(shardNotes(res), ...res.settingNotes().map(note => `${note}\n`), ...res.ruleNotes().map(note => `${note}\n`), ...res.laterNotes().map(note => `${note}\n`), ...laterFolders(res));
   const usage = (values: number[]) => `median ${fixed(median(values),1)}, highest ${fixed(Math.max(...values),1)}, on ${m.logical_cpus} threads.`;
   lines.push("Load average before each run: " + usage(loads));
   const hasBusy = busy.length === loads.length;
@@ -104,12 +102,13 @@ function reportText(res: Results) {
     }), 99));
 
   for (const w of workers) {
-    lines.push(`\n## Wall time in seconds, ${workerLabel(w)}\n`, "Median. The fastest correct checker of each row is in bold.\n",
+    lines.push(`\n## Wall time in seconds, ${workerLabel(w)}\n`, `Median. The fastest correct checker of each row is in bold.${res.later.size ? " For this choice, the times of a later run are scaled by the speed of TLC on its VMs. The table shows the measured times." : ""}\n`,
       table(["Model", "Distinct states", ...names], models.map(m => {
         const times = order.map(c => res.wall(c,m.id,w));
-        const best = Math.min(...times.flatMap(t => t ?? []));
+        const ranks = order.map(c => res.comparableWall(c,m.id,w));
+        const best = Math.min(...ranks.flatMap(t => t ?? []));
         return [m.id, m.expect === "ok" ? grouped(m.distinct!) : m.expect, ...times.map((t,i) =>
-          t === null ? mark[res.outcome(order[i],m.id,w)] || "-" : t === best ? `**${seconds(t)}**` : seconds(t))];
+          t === null ? mark[res.outcome(order[i],m.id,w)] || "-" : ranks[i] === best ? `**${seconds(t)}**` : seconds(t))];
       })));
   }
   lines.push(`\n## Peak memory in MB, ${one} worker\n`,
@@ -141,7 +140,7 @@ function reportText(res: Results) {
   const failures: string[][] = [];
   for (const c of order) for (const { id } of models) for (const w of workers) {
     const bad = res.cell(c,id,w)?.bad;
-    if (bad) failures.push([res.name(c), id, String(w), bad.outcome, bad.why, `[log](logs/${c}/${id}.w${w}.r${bad.round}.log)`]);
+    if (bad) failures.push([res.name(c), id, String(w), bad.outcome, bad.why, `[log](${relative(res.out, join(res.folder(c), res.logFile(bad)))})`]);
   }
   lines.push("\n## Every cell that was not correct\n",
     failures.length ? table(["Checker", "Model", "Workers", "Outcome", "Reason", "Output"], failures, 99) : "None.");

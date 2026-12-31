@@ -46,6 +46,8 @@ export interface Meta {
   started: string;
   generated_at: string;
   total_runs: number;
+  /** One paragraph for each later run whose rows replace or add to the main run. */
+  later_notes: string[];
   checker_count: number;
   model_count: number;
   workers: Workers[];
@@ -136,7 +138,7 @@ export interface Checker {
   color: string;
   wrong_total: number;
   /** Set when the checker was timed after the main run, on other machines, with TLC beside it. */
-  timed_later: { date: string; vms: number; tlc_slower_pct: Record<WorkersKey, number> } | null;
+  timed_later: { date: string; vms: number; tlc_range: [number, number]; tlc_slower_pct: Record<WorkersKey, number> } | null;
   median_spread_pct: number | null;
   has_prepare_time: boolean;
   prepare_median_s: number | null;

@@ -1,7 +1,7 @@
 id = "diodor"
 name = "diodor"
 repo = "https://github.com/enode/diodor"
-pinned = "v0.1.0 (a6c84cf), release binary"
+pinned = "v0.2.1 (cdc4547), release binary"
 language = "Rust"
 engine = "interpreter"
 workers = true

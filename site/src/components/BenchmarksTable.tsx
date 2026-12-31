@@ -12,6 +12,7 @@ import {
   joinList,
   largeModels,
   laterNote,
+  mainScale,
   median,
   modelsIn,
   passCell,
@@ -30,8 +31,10 @@ type Col =
   | { key: string; kind: "model"; m: Model };
 
 interface View {
-  /** Raw value in the column's unit, used for sorting and the best box. */
+  /** Raw value in the column's unit. */
   value: number | null;
+  /** The value for sorting and the best box, when it differs: seconds at the speed of the main run's machines. */
+  rank?: number;
   text: string;
   /** How many times better than TLC, for the heat tint. */
   ratio: number | null;
@@ -73,7 +76,7 @@ function problemLabel(outcomes: string[]): string {
  * Returns:
  *   The checker's value and TLC's value on the models both passed, or nulls when none passed.
  */
-function aggregate(d: BenchData, w: Workers, c: Checker, models: Model[], o: Opts): { mine: number | null; tlc: number | null } {
+function aggregate(d: BenchData, w: Workers, c: Checker, models: Model[], o: Opts): { mine: number | null; tlc: number | null; rank?: number } {
   const ref = reference(d);
   const pairs = models.flatMap((m) => {
     const mine = passCell(d, w, c.id, m.id);
@@ -82,7 +85,7 @@ function aggregate(d: BenchData, w: Workers, c: Checker, models: Model[], o: Opt
   });
   const mineAll = models.flatMap((m) => {
     const p = passCell(d, w, c.id, m.id);
-    return p ? [p] : [];
+    return p ? [{ ...p, scale: mainScale(d, w, c, m) }] : [];
   });
   if (mineAll.length === 0) return { mine: null, tlc: null };
   if (o.mode === "memory") {
@@ -92,7 +95,7 @@ function aggregate(d: BenchData, w: Workers, c: Checker, models: Model[], o: Opt
   const mineSum = sum(mineAll.map(t));
   const pairMine = sum(pairs.map((p) => t(p.mine)));
   const pairTlc = sum(pairs.map((p) => p.mine.vs_tlc * p.mine.wall[0]));
-  return { mine: mineSum, tlc: pairMine > 0 ? (pairTlc / pairMine) * mineSum : null };
+  return { mine: mineSum, tlc: pairMine > 0 ? (pairTlc / pairMine) * mineSum : null, rank: sum(mineAll.map((p) => t(p) * p.scale)) };
 }
 
 function overallView(d: BenchData, w: Workers, c: Checker, o: Opts): View {
@@ -110,7 +113,7 @@ function overallView(d: BenchData, w: Workers, c: Checker, o: Opts): View {
     return v === null ? EMPTY : { value: v, text: fmtMB(v), ratio: tlc ? tlc / v : null, state: "value", muted: c.wrong_total > 0 };
   }
   const a = aggregate(d, w, c, d.models, o);
-  return a.mine === null ? EMPTY : { value: a.mine, text: fmtS(a.mine), ratio: a.tlc ? a.tlc / a.mine : null, state: "value", muted, star };
+  return a.mine === null ? EMPTY : { value: a.mine, rank: a.rank, text: fmtS(a.mine), ratio: a.tlc ? a.tlc / a.mine : null, state: "value", muted, star };
 }
 
 function scenarioView(d: BenchData, w: Workers, c: Checker, s: Scenario, o: Opts): View {
@@ -140,7 +143,7 @@ function scenarioView(d: BenchData, w: Workers, c: Checker, s: Scenario, o: Opts
   const a = aggregate(d, w, c, models, o);
   if (a.mine === null) return { ...EMPTY, frac };
   const ratio = a.tlc === null ? null : a.tlc / a.mine;
-  return { value: a.mine, text: fmtValue(o.mode, a.mine), ratio, state: "value", frac, star };
+  return { value: a.mine, rank: a.rank, text: fmtValue(o.mode, a.mine), ratio, state: "value", frac, star };
 }
 
 function modelView(d: BenchData, w: Workers, c: Checker, m: Model, o: Opts): View {
@@ -159,7 +162,7 @@ function modelView(d: BenchData, w: Workers, c: Checker, m: Model, o: Opts): Vie
   if (o.mode === "memory") {
     return { value: cell.rss, text: fmtMB(cell.rss), ratio: tlc ? tlc.rss / cell.rss : null, state: "value", open };
   }
-  return { value: time, text: fmtS(time), ratio: speed, state: "value", star, open };
+  return { value: time, rank: time * mainScale(d, w, c, m), text: fmtS(time), ratio: speed, state: "value", star, open };
 }
 
 function viewFor(d: BenchData, w: Workers, c: Checker, col: Col, o: Opts): View {
@@ -237,8 +240,9 @@ export function BenchmarksTable({
       const v = view(c, col);
       if (v.state !== "value" || v.muted) continue;
       if (v.ratio !== null) br = Math.max(br, v.ratio);
-      if (isFull(d, c, w) && v.value !== null && (bv === null || (higherBetter ? v.value > bv : v.value < bv))) {
-        bv = v.value;
+      const rank = v.rank ?? v.value;
+      if (isFull(d, c, w) && rank !== null && (bv === null || (higherBetter ? rank > bv : rank < bv))) {
+        bv = rank;
         bid = c.id;
       }
     }
@@ -257,7 +261,8 @@ export function BenchmarksTable({
       const vb = col ? view(b, col) : EMPTY;
       if (va.value === null || va.state !== "value") return vb.value === null || vb.state !== "value" ? 0 : 1;
       if (vb.value === null || vb.state !== "value") return -1;
-      diff = higherBetter ? vb.value - va.value : va.value - vb.value;
+      const [ra, rb] = [va.rank ?? va.value, vb.rank ?? vb.value];
+      diff = higherBetter ? rb - ra : ra - rb;
     }
     return reversed ? -diff : diff;
   });
@@ -435,6 +440,8 @@ export function BenchmarksTable({
         <p>
           A box and bold text mark the best value among the {fullCount} checkers that pass {total}/{total}. A fraction such as 4/5 counts the models
           passed in that scenario.
+          {d.checkers.some((c) => c.timed_later) &&
+            " Seconds are the measured ones. The order and the box count the seconds of a checker marked † at the speed of the main run's machines."}
         </p>
         <p>
           WRONG means the checker reported a result that differs from the expected one. Click any WRONG mark or model cell for its runs and log.

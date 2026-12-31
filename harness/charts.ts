@@ -19,7 +19,7 @@ function label(x: number, y: number, text: string, size = 18, color = ink, ancho
 // Without a font it writes the chart with no text and reports no error.
 function save(res: Results, name: string, width: number, height: number, items: string[]) {
   const { machine: m, rounds, started } = res.env;
-  const footer = `${m.cpu}, ${m.physical_cores} cores, ${fixed(m.memory_gb,0)} GB. Whole-process wall time, median of up to ${rounds} runs, checkers taking turns. ${started.slice(0,10)}.${[...res.later].map(([c,run]) => ` ${res.name(c)}: other VMs, ${run.env.started.slice(0,10)}.`).join("")}`;
+  const footer = `${m.cpu}, ${m.physical_cores} cores, ${fixed(m.memory_gb,0)} GB. Whole-process wall time, median of up to ${rounds} runs, checkers taking turns. ${started.slice(0,10)}.${[...Map.groupBy(res.later, ([,run]) => run.env.started.slice(0,10))].map(([day,l]) => ` Other VMs, ${day}: ${l.map(([c]) => res.name(c)).join(", ")}.`).join("")}`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" font-family="DejaVu Sans">
     ${rect(0,0,width,height,paper)}${items.join("")}${label(40,height-30,footer,16,muted)}</svg>`;
   const path = join(res.out,name);

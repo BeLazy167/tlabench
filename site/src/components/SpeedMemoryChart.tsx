@@ -1,13 +1,15 @@
 import { useState } from "react";
 import type { BenchData, CellRef, Checker, Workers } from "../types";
-import { fmtMB, fmtS, fmtStates, fmtX, isFull, joinList, largeModels, passCell, workersLabel, wr } from "../lib/data";
+import { comparableTime, fmtMB, fmtS, fmtStates, fmtX, isFull, joinList, largeModels, passCell, workersLabel, wr } from "../lib/data";
 import { fmtTick, makeScale, overlaps, textWidth, type Rect } from "../lib/chart";
 import { useElementWidth } from "../lib/hooks";
 import { Check, Pill, SectionHead } from "./ui";
 
 interface Point {
   c: Checker;
+  /** Seconds at the speed of the main run's machines, which place the dot. */
   t: number;
+  measured: number;
   mb: number;
   vs: number;
   hollow: boolean;
@@ -92,7 +94,7 @@ export function SpeedMemoryChart({ d, w, rows, onOpen }: { d: BenchData; w: Work
     const p = passCell(d, w, c.id, model.id);
     if (!p) return [];
     const hollow = c.has_prepare_time || c.wrong_total > 0 || wr(c, w).passed < d.meta.model_count;
-    return [{ c, t: p.wall[0], mb: p.rss, vs: p.vs_tlc, hollow }];
+    return [{ c, t: comparableTime(d, w, c, model) ?? p.wall[0], measured: p.wall[0], mb: p.rss, vs: p.vs_tlc, hollow }];
   });
   const missing = shown.filter((c) => !passCell(d, w, c.id, model.id));
 
@@ -173,7 +175,7 @@ export function SpeedMemoryChart({ d, w, rows, onOpen }: { d: BenchData; w: Work
                     className={`dot${dim ? " is-dim" : ""}`}
                     role="button"
                     tabIndex={0}
-                    aria-label={`${p.c.name}: ${fmtS(p.t)} s, ${fmtMB(p.mb)} MB. Open runs.`}
+                    aria-label={`${p.c.name}: ${fmtS(p.measured)} s, ${fmtMB(p.mb)} MB. Open runs.`}
                     onMouseEnter={() => setHover(p.c.id)}
                     onMouseLeave={() => setHover(null)}
                     onFocus={() => setHover(p.c.id)}
@@ -217,7 +219,7 @@ export function SpeedMemoryChart({ d, w, rows, onOpen }: { d: BenchData; w: Work
           >
             <strong>{hovered.c.name}</strong>
             <span>
-              {fmtS(hovered.t)} s · {fmtMB(hovered.mb)} MB
+              {fmtS(hovered.measured)} s · {fmtMB(hovered.mb)} MB
             </span>
             <span>{fmtX(hovered.vs)} against TLC</span>
             <span className="tooltip-hint">Click for runs</span>
@@ -230,6 +232,8 @@ export function SpeedMemoryChart({ d, w, rows, onOpen }: { d: BenchData; w: Work
         {log ? "Both axes are logarithmic, so equal distances are equal ratios. " : "Both axes are linear. "}
         {frontPts.length > 0 &&
           `The dashed line joins the checkers that nothing beats on both time and memory: ${joinList(frontPts.map((p) => p.c.name))}. `}
+        {pts.some((p) => p.c.timed_later) &&
+          "Checkers timed later, on other machines, stand at their time scaled to the main run's machines. Point at a dot for the measured time. "}
         {hollowNames.length > 0 &&
           `Hollow dots carry a caveat, because they fail some models, gave a wrong answer somewhere, or show check time only: ${joinList(hollowNames)}. `}
         {missing.length > 0 && `Not shown, no result on this model: ${joinList(missing.map((c) => c.name))}.`}

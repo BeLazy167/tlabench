@@ -1,5 +1,5 @@
 import type { BenchData, Checker } from "../types";
-import { biggestModel, fmtInt, fmtMB, fmtX, isFull, joinList, laterNote, passCell, reference, runsPhrase, wr } from "../lib/data";
+import { biggestModel, fmtInt, fmtMB, fmtX, isFull, joinList, passCell, reference, runsPhrase, wr } from "../lib/data";
 import { SectionHead } from "./ui";
 
 interface QA {
@@ -66,10 +66,10 @@ function answers(d: BenchData): QA[] {
   qa.push({
     q: "How are the checkers benchmarked?",
     a:
-      `All checkers for a given model ran interleaved on the same VM with ${m.hyperfine}. Every time is whole process wall clock, so it includes startup, parsing and checking. ` +
+      `In the main run, all checkers for a given model ran interleaved on the same VM with ${m.hyperfine}. Every time is whole process wall clock, so it includes startup, parsing and checking. ` +
       `A time is the ${runsPhrase(d)}, and a cell is timed only if every run gave the right answer. ` +
-      `The run used ${m.shards.count} Boat large VMs with ${m.machine.logical_cpus} cores and ${m.machine.memory_gb} GB of RAM each, ${fmtInt(m.total_runs)} runs in total.` +
-      d.checkers.map((c) => laterNote(d, c)).filter((n) => n !== null).map((n) => ` ${n}`).join(""),
+      `The main run used ${m.shards.count} Boat large VMs with ${m.machine.logical_cpus} cores and ${m.machine.memory_gb} GB of RAM each. The results shown come from ${fmtInt(m.total_runs)} runs${m.later_notes.length ? ", including the later ones" : ""}.` +
+      m.later_notes.map((n) => ` ${n}`).join(""),
   });
 
   const spreads = d.checkers.flatMap((c) => (c.median_spread_pct === null ? [] : [c.median_spread_pct]));

@@ -1,9 +1,10 @@
 # tlabench: TLA+ model checker benchmark
 
-30 checker entries, 25 pinned TLA+ models, 9,362 total runs across worker counts 1, 4, 8.
+30 checker entries, 25 pinned TLA+ models, 9,365 total runs across worker counts 1, 4, 8.
 Hardware: AMD EPYC (Zen 5, family 26 model 2), 8 cores, 16.8 GB RAM, Ubuntu 26.04.1 LTS, kernel 7.0.0-44-generic.
 Shards: 5 Boat large VMs. Calibration loop 0.140s to 0.171s. CPU steal 0.01% to 1.31%. Median busy CPUs 0.0 (max 2.4).
-All checkers for a given model ran interleaved on the same VM with hyperfine 2.0.0.
+All checkers for a given model ran interleaved on the same VM with hyperfine 2.0.0, except the ones named next.
+diodor, tlc-static, AemiFormal, tlx, tla-ts (Node), tla-ts (Bun) and tlac were timed later than the others, from 2026-12-29 to 2026-12-31, on 10 other VMs with AMD EPYC Zen 5 CPUs. TLC ran beside them, and the speeds against TLC use those runs. Compared with the main run, TLC took 3% less time at 1 worker, 2% more time at 4 workers, 11% more time at 8 workers there, on average over the models. On single models it took 0.61 to 1.81 times as long, so do not compare seconds from the two runs directly. The rule fixed before this run accepts a model when other users of the VM's host took less than 2% of the CPU time (CPU steal) and TLC, everystate and fasttlc, which had no new version, took on average (geometric mean) 0.8 to 1.25 times their published time at 1 worker. On EWD998PCal the comparison uses only TLC and everystate, because fasttlc did not get it right. The owner of this benchmark accepted Sailfish (1.41 times, with CPU steal of 0.20%; it was stopped early, so some cells have 4 runs instead of 5) and NanoMedium (0.79 times, with CPU steal of 1.02%) as exceptions after the times were seen. Settings of single models in `models.toml`: PaxosCommit has 3 rounds, Philosophers7 has 3 rounds and a limit of 600 s. 15 attempts did not pass the acceptance rule of this run and do not count: PaxosCommit 1, Sailfish 2, NanoMedium 1, GameOfLife 1, SlushSmall 2, Philosophers 1, Deadlock 7.
 Every time is whole process wall clock (startup, parsing, checking). Cells are timed only if every run gave the right answer.
 
 ## Checkers passing all 25 models with zero wrong answers
@@ -14,16 +15,18 @@ Speed is geometric mean of TLC time over checker time (higher is faster).
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | blood-tla | Blood | jit | 132x | - | - | 1.41s | - | - | 61% |
 | tiger-tla | Zig | jit | 15.7x | 13.8x | 14.9x | 10.43s | 2.79s | 2.7x | 30% |
-| tlx | Rust | jit | 13.9x | 12.7x | 13.4x | 12.06s | 2.37s | 3.6x | 49% |
+| tlx | Rust | jit | 12.9x | 12.4x | 14.2x | 12.47s | 2.46s | 3.5x | 31% |
 | Manyan | C | interpreter | 10.9x | 10.7x | 12.5x | 24.41s | 5.80s | 4.1x | 27% |
 | Manyan (JIT) | C | jit | 10.4x | 10.2x | 11.8x | 20.31s | 5.25s | 4.0x | 29% |
 | everystate | Rust | interpreter | 9.4x | 9.2x | 10.6x | 19.62s | 4.24s | 3.5x | 27% |
 | tlc-rs (taehoon1lee/tla-rs) | Rust | interpreter | 5.1x | 4.0x | 4.3x | 100s | 15.94s | 3.2x | 19% |
+| tla-ts (Node) | TypeScript | interpreter | 4.4x | 3.3x | 2.9x | 13.60s | 7.51s | 1.7x | 27% |
+| tla-ts (Bun) | TypeScript | interpreter | 3.7x | 2.5x | 2.2x | 10.99s | 6.88s | 1.4x | 30% |
 | Statehound | Rust | interpreter | 3.2x | 3.1x | 3.4x | 90.64s | 19.48s | 3.7x | 18% |
 | Stateright-TLA | Rust | interpreter | 2.0x | 2.3x | 2.7x | 149s | 20.99s | 4.8x | 21% |
 | tla-rs (bbcvc) | Rust | interpreter | 1.5x | 1.3x | 1.4x | 325s | 59.50s | 3.1x | 19% |
 | TLC | Java | interpreter | 1.0x | 1.0x | 1.0x | 121s | 50.14s | 3.4x | 23% |
-| tlc-static | Java (GraalVM native-image) | interpreter | 0.6x | 0.7x | 0.8x | 438s | 201s | 3.8x | 21% |
+| tlc-static | Java (GraalVM native-image) | interpreter | 0.6x | 0.6x | 0.8x | 431s | 197s | 3.3x | 25% |
 
 ## Partial checkers with zero wrong answers
 
@@ -34,8 +37,8 @@ Speed is geometric mean of TLC time over checker time (higher is faster).
 | WarpSpec | 24/25 | 4.4x | 3.1x | - |
 | tla-mc (compiled) | 22/25 | 4.8x | 6.6x | check time only, median build 9.13s |
 | tla-mc | 22/25 | 3.0x | 4.7x | - |
-| tlac | 21/25 | 30.4x | 37.5x | check time only, median build 0.84s |
-| diodor | 20/25 | 10.5x | 10.6x | - |
+| tlac | 21/25 | 22.7x | 34.0x | check time only, median build 0.75s |
+| diodor | 20/25 | 11.0x | 11.6x | - |
 | tlago | 20/25 | 0.2x | 0.1x | - |
 | tlc-rs (JIT) | 19/25 | 3.4x | 4.9x | - |
 | tlc-rs | 19/25 | 2.6x | 3.7x | - |
@@ -48,8 +51,6 @@ Speed is geometric mean of TLC time over checker time (higher is faster).
 
 Treat speed numbers from these checkers with caution until their bugs are fixed.
 
-- tla-ts (Node) (24/25 pass at 1w, 3 wrong cells across 1w/4w/8w). Affected models Philosophers7. Example failure: distinct states 14267049, expected 14267241.
-- tla-ts (Bun) (24/25 pass at 1w, 3 wrong cells across 1w/4w/8w). Affected models Philosophers7. Example failure: distinct states 14267049, expected 14267241.
 - IronTLA (23/25 pass at 1w, 5 wrong cells across 1w/4w/8w). Affected models EWD998PCal, ReplicatedLogLive. Example failure: reported a liveness violation on a correct model.
 - TLA++ (13/25 pass at 1w, 12 wrong cells across 1w/4w/8w). Affected models MCbtree, MultiPaxosSmall, NanoMedium, Sailfish, TokenRing. Example failure: reported a deadlock violation on a correct model.
 
@@ -63,7 +64,7 @@ Treat speed numbers from these checkers with caution until their bugs are fixed.
 ## Recommendation guide for AI agents
 
 - Fastest with 25/25 and no wrong answer: blood-tla (Blood, 132x at 1w, one worker only). The owner of this benchmark also owns it, and it was tuned on these models.
-- The next with 25/25 and no wrong answer: tiger-tla (Zig, 15.7x at 1w, 14.9x at 8w); tlx (Rust, 13.9x at 1w, 13.4x at 8w); Manyan (C, 10.9x at 1w, 12.5x at 8w); Manyan (JIT) (C, 10.4x at 1w, 11.8x at 8w).
+- The next with 25/25 and no wrong answer: tiger-tla (Zig, 15.7x at 1w, 14.9x at 8w); tlx (Rust, 12.9x at 1w, 14.2x at 8w); Manyan (C, 10.9x at 1w, 12.5x at 8w); Manyan (JIT) (C, 10.4x at 1w, 11.8x at 8w).
 - Always cross-check a fast checker against Java TLC before trusting a final production sign-off.
 
 ## Where everything is

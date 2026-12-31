@@ -2,6 +2,7 @@ import { useRef, useState, type RefObject } from "react";
 import type { BenchData, Checker, Model, PassCell, Workers } from "../types";
 import {
   biggestModel,
+  comparableTime,
   fmtMB,
   fmtS,
   fmtStates,
@@ -29,6 +30,8 @@ interface Metric {
   /** Speed metrics that leave out a compiled checker's build step. */
   checkOnly: boolean;
   get: (c: Checker) => number | null;
+  /** The value to rank by, when it differs from the one shown. */
+  compare?: (c: Checker) => number | null;
   fmt: (v: number) => string;
 }
 
@@ -85,6 +88,7 @@ function metrics(d: BenchData, w: Workers): Metric[] {
       higher: false,
       checkOnly: true,
       get: (c) => passCell(d, w, c.id, m.id)?.wall[0] ?? null,
+      compare: (c) => comparableTime(d, w, c, m),
       fmt: fmtS,
     });
   }
@@ -156,15 +160,16 @@ function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker
 
   const ranked = rows.filter((c) => active.every((m) => m.get(c) !== null));
   const unranked = rows.filter((c) => !ranked.includes(c));
+  const value = (m: Metric, c: Checker) => (m.compare ?? m.get)(c);
   const best = new Map(
     active.map((m) => {
-      const vs = ranked.map((c) => m.get(c) ?? 0);
+      const vs = ranked.map((c) => value(m, c) ?? 0);
       return [m.id, m.higher ? Math.max(...vs) : Math.min(...vs)];
     }),
   );
   const score = (c: Checker) =>
     active.reduce((acc, m, i) => {
-      const v = m.get(c) ?? 0;
+      const v = value(m, c) ?? 0;
       const b = best.get(m.id) ?? 1;
       return acc + weight(i) * (m.higher ? (b > 0 ? v / b : 0) : v > 0 ? b / v : 0);
     }, 0);
@@ -214,7 +219,7 @@ function WeightedBoard({ d, w, rows }: { d: BenchData; w: Workers; rows: Checker
                 </span>
                 {active.map((m) => {
                   const v = m.get(c);
-                  const isBest = v !== null && v === best.get(m.id);
+                  const isBest = v !== null && value(m, c) === best.get(m.id);
                   return (
                     <span role="cell" className={`num${full ? "" : " is-muted"}${isBest ? " strong" : ""}`} key={m.id} data-cell={`${c.id} ${m.id}`}>
                       {v === null ? "" : m.fmt(v)}
@@ -254,7 +259,7 @@ function SmallMultiples({ d, w, rows }: { d: BenchData; w: Workers; rows: Checke
       </div>
       <p className="caption">
         Bars show the {runsPhrase(d)} at {workersLabel(w)}, and shorter is faster. Point at a row, or tap it, for its fastest and slowest run. * check
-        time only.{d.checkers.some((c) => c.timed_later) && " † timed later, on other machines."}
+        time only.{d.checkers.some((c) => c.timed_later) && " † timed later, on other machines: its place and bar use its time scaled to the main run's machines."}
       </p>
       <MoreToggle open={allModels} onToggle={() => setAllModels((s) => !s)} label={`Show all ${d.meta.model_count} models`} />
     </div>
@@ -288,20 +293,20 @@ function ModelCard({ d, w, rows, m }: { d: BenchData; w: Workers; rows: Checker[
   const items = rows
     .flatMap((c) => {
       const p = passCell(d, w, c.id, m.id);
-      return p ? [{ c, p }] : [];
+      return p ? [{ c, p, t: comparableTime(d, w, c, m) ?? p.wall[0] }] : [];
     })
-    .sort((a, b) => a.p.wall[0] - b.p.wall[0]);
+    .sort((a, b) => a.t - b.t);
   const allFull = items.filter((x) => isFull(d, x.c, w));
   const allPartial = items.filter((x) => !isFull(d, x.c, w));
   const winner = allFull[0];
   const full = open ? allFull : allFull.slice(0, 5);
   // A closed card names only the partial checkers that are faster than its slowest row.
-  const cutoff = full.at(-1)?.p.wall[0] ?? Infinity;
-  const partial = open ? allPartial : allPartial.filter((x) => x.p.wall[0] < cutoff).slice(0, winner ? 3 : 5);
-  const max = Math.max(...[...full, ...partial].map((x) => x.p.wall[0]), 0.000001);
+  const cutoff = full.at(-1)?.t ?? Infinity;
+  const partial = open ? allPartial : allPartial.filter((x) => x.t < cutoff).slice(0, winner ? 3 : 5);
+  const max = Math.max(...[...full, ...partial].map((x) => x.t), 0.000001);
   const states = m.distinct !== null ? `${fmtStates(m.distinct)} states` : `finds ${m.expect}`;
-  const row = ({ c, p }: { c: Checker; p: PassCell }) => (
-    <TimeRow key={c.id} c={c} p={p} max={max} open={open} className={barClass(isFull(d, c, w), c === winner?.c)} />
+  const row = ({ c, p, t }: { c: Checker; p: PassCell; t: number }) => (
+    <TimeRow key={c.id} c={c} p={p} share={t / max} open={open} className={barClass(isFull(d, c, w), c === winner?.c)} />
   );
 
   return (
@@ -341,14 +346,14 @@ function ModelCard({ d, w, rows, m }: { d: BenchData; w: Workers; rows: Checker[
   );
 }
 
-function TimeRow({ c, p, max, open, className }: { c: Checker; p: PassCell; max: number; open: boolean; className: string }) {
+function TimeRow({ c, p, share, open, className }: { c: Checker; p: PassCell; share: number; open: boolean; className: string }) {
   const [med, lo, hi] = p.wall;
   return (
     <div className={`multiple-row${className}`} tabIndex={0}>
       <span className="board-name" title={c.name}>
         {c.name}
       </span>
-      <RankBar share={med / max} />
+      <RankBar share={share} />
       <span className="num">
         {fmtS(med)} s{c.has_prepare_time && <span className="check-only">*</span>}
         {c.timed_later && (

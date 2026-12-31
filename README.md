@@ -6,17 +6,31 @@ This repository compares 30 TLA+ model checker entries across 25 models in six s
 - Results as a report: [results/boat/REPORT.md](results/boat/REPORT.md), with the raw output of every run in `results/boat/logs/`
 - Add your checker or dispute a result: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-The published run is in `results/boat`: 9,362 runs on 5 cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider, on 2026-12-24 and 2026-12-25. Every checker ran at its newest version of 2026-12-24 19:28 UTC. Each model ran on one VM, with all checkers taking turns on it.
+The main run is in `results/boat`: 9,362 runs on 5 cloud VMs (AMD EPYC Zen 5, 8 cores, 16.8 GB) rented from Boat, a VM provider, on 2026-12-24 and 2026-12-25. Every checker ran at its newest version of 2026-12-24 19:28 UTC, and entries with a newer version are timed again later (see below). Each model ran on one VM, with all checkers taking turns on it.
 
 A model's part of the run counts only when it passed a rule that was written down before: other users of the VM's host took less than 2% of the CPU time, and the entries without a new version took on average between 0.8 and 1.25 times as long as in the run of 21 December. Four parts did not pass and were run again.
 
 `Deadlock` is an exception. It did not pass in eight attempts on a quiet VM, because the entries were faster than the rule allows, 0.55 to 0.69 times the time of 21 December. The VM of that day started small programs slowly, so the comparison is wrong for this model. The first attempt counts. With any of the other seven, no entry in the first six places changes its place. `results/boat/env.json` lists all parts that do not count under `rejected`.
 
+### Entries timed again since then
+
+diodor, tlc-static, AemiFormal, tlx, tla-ts (Node and Bun) and tlac had a newer version on 2026-12-29 19:14 UTC. `results/boat-2026-12-29` holds their run: 3,321 runs on 10 VMs of the same kind, from 2026-12-29 to 2026-12-31. Its rows replace the older rows of these seven entries. TLC, everystate and fasttlc ran beside them, and the speeds against TLC use those TLC runs. Where checkers are ranked by seconds, the times of these entries are scaled by the speed of TLC on the two groups of VMs.
+
+The same rule applied, with TLC, everystate and fasttlc compared with the main run. On `EWD998PCal` the comparison uses TLC and everystate only, because fasttlc fails on that model in both runs. Fifteen parts did not pass and were run again. `results/boat-2026-12-29/env.json` lists them under `rejected`. Three models need a note:
+
+- `Sailfish` counts by an exception. The three unchanged entries took 1.41 times their published time, on a VM with 0.2% steal. The two other attempts gave 1.43 and 1.54 with more steal, so the published times look unusually fast. This attempt was stopped early, so six entries have 4 runs instead of 5 at 8 workers.
+- `NanoMedium` counts by an exception. The ratio was 0.79, just below the limit of 0.8. The other attempt gave 0.81 with too much steal.
+- `Deadlock` passed at its eighth attempt. It takes a few milliseconds, and everystate and fasttlc took anywhere from 2 to 26 ms from run to run, so the ratio moved between 0.77 and 2.12. Do not read much into its times.
+
+The owner of this benchmark approved both exceptions after the times were seen. Both use the first attempt with less than 2% steal.
+
 The runs of 21 and 23 December are in the history of this repository, at commit `287a28d`.
 
-Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. [fuzz/README.md](fuzz/README.md) compares 11 of the checkers with TLC on 2,000 random specs each. Run-to-run spread was 22% to 59%, so a small gap between two checkers is not a difference.
+Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. [fuzz/README.md](fuzz/README.md) compares 11 of the checkers with TLC on 2,000 random specs each. Run-to-run spread was 15% to 61%, so a small gap between two checkers is not a difference.
 
 ## Methodology
+
+The published runs use 5 rounds and a time limit of 300 s. `models.toml` sets other values for two models: `PaxosCommit` has 3 rounds, and `Philosophers7` has 3 rounds and a limit of 600 s. tlc-static needs more than 400 s for `Philosophers7` at 1 worker, so with 300 s it would not pass there.
 
 1. **Correctness first.** A cell is timed only when every run in that cell gives the expected verdict. For a correct model, the distinct state count must also match `models.toml`. A wrong count, a missed violation, or a violation on a correct model is marked `wrong`.
 2. **Whole-process wall time.** `hyperfine` times each checker from start to exit, including start-up and parsing. Checkers take turns inside each round so drift or background activity hits them alike.
@@ -71,20 +85,20 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 | ID | Name | Language | Engine | Workers | Pinned version |
 |---|---|---|---|---|---|
 | `tlc` | TLC | Java | interpreter | yes | v1.8.0, build 2026.12.24.191811 (`a121004`), Temurin JDK 25.0.5.1+2 |
-| `tlc-static` | tlc-static | Java (GraalVM native-image) | interpreter | yes | v2026.12.16.021107 (`04c1701`), upstream tlaplus `7c00e6c` |
+| `tlc-static` | tlc-static | Java (GraalVM native-image) | interpreter | yes | v2026.12.24.195643 (`64195d2`), upstream tlaplus `cc8aa01` |
 | `everystate` | everystate | Rust | interpreter | yes | npm `everystate@0.4.14` |
-| `tla-ts` | tla-ts (Node) | TypeScript | interpreter | yes | npm `tla-ts@0.0.24` |
-| `tla-ts-bun` | tla-ts (Bun) | TypeScript | interpreter | yes | npm `tla-ts@0.0.24` |
+| `tla-ts` | tla-ts (Node) | TypeScript | interpreter | yes | npm `tla-ts@0.0.36` |
+| `tla-ts-bun` | tla-ts (Bun) | TypeScript | interpreter | yes | npm `tla-ts@0.0.36` |
 | `manyan` | Manyan | C | interpreter | yes | v0.35.2 (`333a64d`) |
 | `manyan-jit` | Manyan (JIT) | C | jit | yes | v0.35.2 (`333a64d`), `-jit` |
-| `tlx` | tlx | Rust | jit | yes | v0.3.3 (`0e81b1f`), `-tlc` |
+| `tlx` | tlx | Rust | jit | yes | v0.4.0 (`02b691a`), `-tlc` |
 | `warpspec` | WarpSpec | Rust | jit | yes | v0.4.0 (`67b6b00`), `--cpu` |
 | `ttla` | tiger-tla | Zig | jit | yes | v0.17.0 (`ecd346b`) |
 | `tla-mc` | tla-mc | Rust | interpreter | yes | v0.4.3 (`9ae9caf`) |
 | `tla-mc-compile` | tla-mc (compiled) | Rust | aot | yes | v0.4.3 (`9ae9caf`), `-codegen` |
 | `fasttlc` | fasttlc | Rust | interpreter | yes | v0.7.0 (`cf4fed2`) |
-| `tlac` | tlac | Java + C | aot | yes | `7f6087f`, JDK 21.0.13.1+2, `tla2tools.jar` v1.7.4 |
-| `diodor` | diodor | Rust | interpreter | yes | v0.1.0 (`a6c84cf`) |
+| `tlac` | tlac | Java + C | aot | yes | `32678ce`, JDK 21.0.13.1+2, `tla2tools.jar` v1.7.4 |
+| `diodor` | diodor | Rust | interpreter | yes | v0.2.1 (`cdc4547`) |
 | `statehound` | Statehound | Rust | interpreter | yes | v0.4.2 (`ace09df`), patched everystate `28fd7c5` |
 | `bbcvc-tla-rs` | tla-rs (bbcvc) | Rust | interpreter | yes | v0.3.0 (`eeb29b6`) |
 | `taehoon-tla-rs` | tlc-rs (taehoon1lee/tla-rs) | Rust | interpreter | yes | v0.0.2 (`5c63f22`) |
@@ -99,7 +113,7 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 | `tlago` | tlago | Go | interpreter | yes | v0.2.2 (`f33ad32`), Go 1.26.12 |
 | `tla-lean` | tla-lean | Lean 4 | interpreter | yes | v0.1.0 (`8500497`), Lean 4.36.0 |
 | `moon-tla` | moon-tla | MoonBit | interpreter | no | `main@cb965df` (0.9.0), MoonBit `1.0.0-rc2` |
-| `aemiformal` | AemiFormal | Swift | interpreter | yes | v1.1.20 (`305edcd`), Swift 6.4.0 |
+| `aemiformal` | AemiFormal | Swift | interpreter | yes | v1.1.21 (`cc1cd89`), Swift 6.4.0 |
 
 ### Checker caveats
 
@@ -108,7 +122,7 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 - **taehoon-tla-rs:** parallel search does not cover liveness checking, so liveness models fall back to one thread.
 - **irontla:** v1.3.1 still has the regressions that came after v1.0.8, also with the official release binaries. It reports a violation on the correct model `EWD998PCal`. With 2 or more workers it misses the violation in `ReplicatedLogLive`. `BinarySearch` does not finish within the time limit, and `NanoMedium` is much slower. Its native compiler, which failed to link on Linux x86-64 in v1.0.8, now links. By default it compiles none of the 25 models, so IronTLA runs as an interpreter; `--aot-cpu`, which forces compilation, compiles only `DieHard`. A compiled model would stay in `/tmp/irontla_aot9_<hash>.bin`.
 - **tlaplusplus:** reserves about 1.7 GB of memory even on a 58-state model. The adapter passes `--auto-tune false --bloom-auto-switch false` so worker count and exact state storage stay fixed.
-- **tlac:** compiles generated C with `-march=x86-64-v3` by default. `TLAC_NO_CACHE=1` and `TLAC_NO_DAEMON=1` disable its binary cache and resident Java front end.
+- **tlac:** compiles generated C for the x86-64 level of the CPU it runs on, `-march=x86-64-v4` (AVX-512) on the benchmark machines. Since `32678ce` it stores a 128-bit fingerprint of each state, not the state itself. This version is slower than `7f6087f`: over the 21 models it gets right, it went from 30.4 to 22.7 times the speed of TLC at 1 worker, and from 37.5 to 34.0 times at 8. Without the three models named in the notes above, whose times are less certain, it went from 33.5 to 28.0 and from 41.6 to 40.2. `TLAC_NO_CACHE=1` and `TLAC_NO_DAEMON=1` disable its cache of binaries, object files and precompiled headers, and its resident Java front end.
 - **tla-mc and tla-mc-compile:** upstream `.cargo/config.toml` sets `-C target-cpu=native`. `tla-mc-compile` compiles each model in `prepare` with a pre-warmed target dir inside `.tools/tla-mc-compile/compile-target` so `~/.cache/tla-mc` is never touched.
 - **manyan-jit:** sets `TMPDIR={tmp}` so generated C stays isolated per run. The crash of v0.31.1 (exit 136, SIGFPE, for example on `PaxosCommit`) is fixed since v0.33.2. `-jit` starts the compiler only after the check has run about twice as long as compiling would take, so short checks run in the interpreter.
 - **stateright-tla:** the `tlx` 0.3.0 crates parse the module and evaluate its expressions, so an error there affects both checkers. Stateright-TL does the state search and the temporal checking.
@@ -119,7 +133,7 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 - **tla-rs, tlc-rs and tlc-rs-jit:** none exposes a library-folder flag, so models that import external modules fail on them.
 - **aemiformal:** has no `Package.resolved` (resolved dependencies are recorded in `.tools/aemiformal/VERSION`). Its parser rejects standard TLA+ syntax in our models, though it passes its own example model `Proofs/models/TLCCheckerBFS`.
 - **tlc:** the project replaces `tla2tools.jar` under the same name `v1.8.0`, so `checkers/tlc/install.sh` checks the build that the file prints as well as its checksum. A copy of the pinned file is a release asset of this repository, for when the project has replaced its own.
-- **tlc-static:** its TLC is `7c00e6c`, four commits older than the `tlc` entry. They change how a liveness counterexample is printed and how `BagIn` of the module `Bags` is evaluated. It runs GraalVM's default garbage collector rather than `-XX:+UseParallelGC`.
+- **tlc-static:** its TLC is `cc8aa01`, one commit newer than the `tlc` entry. That commit only changes an error message. It runs GraalVM's default garbage collector rather than `-XX:+UseParallelGC`.
 - **fasttlc:** its bit-packed engine is on by default.
 
 ## Excluded checkers (7)
@@ -159,6 +173,7 @@ To check the port against the published Boat files, start with a clean checkout.
 - `models.toml` and `models/`: model manifest and two local specs (`deadlock`, `philosophers7`).
 - `checkers/`: one folder per checker (`install.sh` and `checker.toml`, or `EXCLUDED.md`), `README.md`, and `_tla-lib.sh`.
 - `fuzz/`: the FuzzTLA results and three short specs that show bugs. `bun tlabench.ts fuzz` runs it again.
-- `results/boat/`: the published run: `runs.jsonl`, `env.json`, the report, the charts and one log per run.
+- `results/boat/`: the main run: `runs.jsonl`, `env.json`, the report, the charts and one log per run.
+- `results/boat-2026-12-29/`: the run of the entries timed again since then, in the same format.
 - `site/`: the website, a Vite app that reads `site/public/data.json`.
 - `.github/workflows/check.yml`: the pull request check.

@@ -1,0 +1,34 @@
+TLC2 Version 0.0.36 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 102 and seed -1303373912461990203 with 1 worker on 8 cores with 4192MB heap and 64MB offheap memory [pid: 1273] (Linux 7.0.0-44-generic x64, Node.js 26.14.0 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tla-ts/Philosophers7/w1/spec/Philosophers.tla
+Parsing file /bench/results/part/r/work/tla-ts/Philosophers7/w1/tmp/tlc-5652760087944086617/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-ts/Philosophers7/w1/tmp/tlc-5652760087944086617/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-ts/Philosophers7/w1/tmp/tlc-5652760087944086617/TLC.tla
+Parsing file /bench/results/part/r/work/tla-ts/Philosophers7/w1/tmp/tlc-5652760087944086617/TLCExt.tla
+Parsing file /bench/results/part/r/work/tla-ts/Philosophers7/w1/tmp/tlc-5652760087944086617/Sequences.tla
+Parsing file /bench/results/part/r/work/tla-ts/Philosophers7/w1/tmp/tlc-5652760087944086617/FiniteSets.tla
+Parsing file /bench/results/part/r/work/tla-ts/Philosophers7/w1/tmp/tlc-5652760087944086617/Integers.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Philosophers
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Philosophers
+Starting... (2026-12-29 20:24:32)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-29 20:24:32.
+Progress(29) at 2026-12-29 20:24:35: 22,986,183 states generated (22,986,183 s/min), 4,111,268 distinct states found (4,111,268 ds/min), 555,875 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.2E-5
+  based on the actual fingerprints:  val = 8.2E-6
+81295747 states generated, 14267241 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 71.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 2).
+Finished in 13s at (2026-12-29 20:24:46)

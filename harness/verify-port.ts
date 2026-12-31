@@ -1,17 +1,23 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { classify, loadCheckers, loadModels, type Run } from "./classify";
 
 const root = join(import.meta.dir, "..");
 const boat = join(root, "results/boat");
 const temp = mkdtempSync(join(tmpdir(), "tlabench-"));
 const out = join(temp, "results/boat");
-const later: Record<string, number> = {};      // runs of folders that env.json names under `later`
 const lines: string[] = [];
 const read = (file: string) => readFileSync(file, "utf8");
 const runs = (dir: string): Run[] => read(join(dir, "runs.jsonl")).trimEnd().split("\n").map(line => JSON.parse(line));
 const recorded = runs(boat);
+const started = (dir: string): number => Date.parse(JSON.parse(read(join(dir, "env.json"))).started);
+/** The run folders that env.json names under `later`, oldest first, each with the checkers it timed. */
+const later: { dir: string; checkers: string[] }[] = (JSON.parse(read(join(boat, "env.json"))).later ?? [])
+  .map((l: { dir: string; checkers: string[] }) => ({ dir: join(boat, l.dir), checkers: l.checkers }))
+  .sort((a: { dir: string }, b: { dir: string }) => started(a.dir) - started(b.dir));
+const recordedRows = (dir: string): number => JSON.parse(read(join(dir, "env.json"))).shards
+  .reduce((sum: number, s: { rows: number }) => sum + s.rows, 0);
 
 function command(cmd: string[], env = process.env) {
   const result = Bun.spawnSync(cmd, { cwd: root, env });
@@ -55,13 +61,11 @@ function classification() {
   const specs = loadCheckers();
   const { model } = loadModels();
   let checked = 0, timeout = 0, missing = 0;
-  compare(9362, recorded.length, "Boat rows");
-  const rows = recorded.map(row => ({ row, dir: boat }));
-  for (const [folder, count] of Object.entries(later)) {
-    const dir = join(root, folder), added = runs(dir);
-    compare(count, added.length, `${folder} rows`);
-    rows.push(...added.map(row => ({ row, dir })));
-  }
+  const rows = [boat, ...later.map(l => l.dir)].flatMap(dir => {
+    const all = runs(dir);
+    compare(recordedRows(dir), all.length, `${dir} rows`);
+    return all.map(row => ({ row, dir }));
+  });
   for (const { row, dir } of rows) {
     const { checker, model: id, workers, round, outcome, why, verdict, distinct, generated } = row;
     const path = join(dir, "logs", checker, `${id}.w${workers}.r${round}.log`);
@@ -87,7 +91,8 @@ function live() {
   for (const checker of checkers) for (const model of models) for (const w of workers) {
     const cell = `${checker}/${model}/w${w}`;
     const match = (r: Run) => r.checker === checker && r.model === model && r.workers === w && r.round === 1;
-    const expected = recorded.find(match)!;
+    const newest = later.findLast(l => l.checkers.includes(checker));
+    const expected = (newest ? runs(newest.dir) : recorded).find(match)!;
     const actual = rows.find(match);
     compare(expected.outcome, actual?.outcome, cell);
     compare(Object.keys(expected).sort(), Object.keys(actual!).sort(), `${cell} keys`);
@@ -121,7 +126,7 @@ function setup() {
 mkdirSync(out, { recursive: true });
 for (const file of ["runs.jsonl", "env.json", "repos.json"]) if (existsSync(join(boat, file))) copyFileSync(join(boat, file), join(out, file));
 symlinkSync(join(boat, "logs"), join(out, "logs"));
-for (const folder of Object.keys(later)) symlinkSync(join(root, folder), join(temp, folder));
+for (const { dir } of later) symlinkSync(dir, join(temp, "results", basename(dir)));
 for (const file of ["models.toml", "checkers", "node_modules"]) symlinkSync(join(root, file), join(temp, file));
 gate("Report text", () => {
   for (const file of ["tlabench.ts", "harness"]) cpSync(join(root, file), join(temp, file), { recursive: true });

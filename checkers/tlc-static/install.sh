@@ -3,10 +3,10 @@
 # Installs the published Linux amd64 release, checked against the release's SHA256SUMS.
 set -euo pipefail
 : "${TOOLS:?}" "${CACHE:?}"
-TAG=v2026.12.16.021107
-COMMIT=04c170100cbf66eddf434068a3d6ab37fdc2611b
+TAG=v2026.12.24.195643
+COMMIT=64195d291497e81aec7b6d53f7dd34946e78a2b3
 URL="https://github.com/yashikota/tlc-static/releases/download/$TAG/tlc-linux-amd64.tar.gz"
-SHA=8d945e4182e7168cc10e9c8e79facaabec1c25fb66fdddfd0dd9fb703c2676a5
+SHA=cc9742e82507ffb9888e17927a76fa0afa310e7788d33d6fc75620fbb857096f
 
 cd "$TOOLS"
 if [ ! -f tlc-linux-amd64.tar.gz ]; then

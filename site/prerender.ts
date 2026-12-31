@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import type { Plugin } from "vite";
-import { laterNote } from "./src/lib/data";
 import type { BenchData, Checker } from "./src/types";
 
 const SITE = "https://tlabench.vercel.app";
@@ -28,6 +27,7 @@ function row(d: BenchData, c: Checker): string {
  */
 function staticBody(d: BenchData): string {
   const { meta } = d;
+  const spreads = d.checkers.flatMap((c) => c.median_spread_pct ?? []);
   const wrong = d.checkers.filter((c) => c.wrong_total > 0);
   const firstWrong = (id: string) => d.wrong_cells.find((cell) => cell.checker === id);
   return `
@@ -39,7 +39,7 @@ function staticBody(d: BenchData): string {
 <main class="wrap static-main">
   <section aria-labelledby="static-results">
     <h2 id="static-results">Results</h2>
-    <p>Speed is the geometric mean of Java TLC's time over the checker's time, on the models both get right. Higher is faster. Run-to-run spread was 22% to 59%, so a small gap is not a difference. Passing ${meta.model_count} models does not prove a checker correct.</p>
+    <p>Speed is the geometric mean of Java TLC's time over the checker's time, on the models both get right. Higher is faster. Run-to-run spread was ${Math.min(...spreads)}% to ${Math.max(...spreads)}%, so a small gap is not a difference. Passing ${meta.model_count} models does not prove a checker correct.</p>
     <table>
       <caption>Every checker entry, ordered by models answered correctly with 1 worker, then by speed</caption>
       <thead><tr><th scope="col">Checker</th><th scope="col">Language</th><th scope="col">Engine</th><th scope="col">Correct, 1 worker</th><th scope="col">Wrong answers</th><th scope="col">Speed, 1 worker</th><th scope="col">Speed, 4 workers</th><th scope="col">Speed, 8 workers</th></tr></thead>
@@ -52,7 +52,7 @@ function staticBody(d: BenchData): string {
   </section>
   <section aria-labelledby="static-method">
     <h2 id="static-method">Method</h2>
-    <p>${meta.shards.count} identical cloud VMs: ${esc(meta.machine.cpu)}, ${meta.machine.logical_cpus} cores, ${meta.machine.memory_gb} GB. Each model ran on one VM with all checkers taking turns. ${esc(meta.hyperfine)} timed the whole process: start-up, parsing and checking. Up to ${meta.rounds} runs per cell.${d.checkers.map((c) => laterNote(d, c)).filter((n) => n !== null).map((n) => ` ${esc(n)}`).join("")}</p>
+    <p>${meta.shards.count} identical cloud VMs: ${esc(meta.machine.cpu)}, ${meta.machine.logical_cpus} cores, ${meta.machine.memory_gb} GB. Each model ran on one VM with all checkers taking turns. ${esc(meta.hyperfine)} timed the whole process: start-up, parsing and checking. Up to ${meta.rounds} runs per cell.${meta.later_notes.map((n) => ` ${esc(n)}`).join("")}</p>
     <p>The ${meta.model_count} models: ${d.models.map((m) => `${esc(m.id)} (${esc(m.scenario)})`).join(", ")}.</p>
   </section>
   <section aria-labelledby="static-agents">

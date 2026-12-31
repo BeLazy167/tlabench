@@ -30,6 +30,9 @@ export interface Checker {
   parse: Patterns;
 }
 
+/** The reason of a run whose build step failed. Such a run has only the log of the build. */
+export const buildFailed = "the per-model build step failed";
+
 export interface Model {
   id: string;
   scenario: string;

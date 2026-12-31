@@ -1,6 +1,20 @@
 import { Fragment, useState } from "react";
 import type { BenchData, Checker, Model, Workers } from "../types";
-import { checkerById, fmtMB, fmtS, fmtX, getCell, joinList, largeModels, laterNote, passCell, shortVersion, workersLabel, wr } from "../lib/data";
+import {
+  checkerById,
+  comparableTime,
+  fmtMB,
+  fmtS,
+  fmtX,
+  getCell,
+  joinList,
+  largeModels,
+  laterNote,
+  passCell,
+  shortVersion,
+  workersLabel,
+  wr,
+} from "../lib/data";
 import { MoreToggle, SectionHead, Swatch } from "./ui";
 
 interface RowDef {
@@ -20,17 +34,6 @@ function missingText(d: BenchData, w: Workers, c: Checker, m: Model): string {
   const cell = getCell(d, w, c.id, m.id);
   if (!cell) return "not run";
   return cell.o === "wrong" ? "WRONG" : cell.o;
-}
-
-/**
- * A checker's time on a model for comparing with another checker, in seconds of the main run.
- * A checker timed later ran on slower machines, so its time is TLC's main-run time over its speed against TLC.
- */
-function comparableTime(d: BenchData, w: Workers, c: Checker, m: Model): number | null {
-  const p = passCell(d, w, c.id, m.id);
-  if (!p) return null;
-  const tlc = passCell(d, w, d.meta.reference, m.id);
-  return c.timed_later && tlc ? tlc.wall[0] / p.vs_tlc : p.wall[0];
 }
 
 function timeRow(d: BenchData, w: Workers, m: Model): RowDef {

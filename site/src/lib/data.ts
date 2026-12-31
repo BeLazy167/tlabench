@@ -25,6 +25,22 @@ export function passCell(d: BenchData, w: Workers, checker: string, model: strin
   return c && c.o === "pass" ? c : undefined;
 }
 
+/**
+ * A checker's time on a model for comparing with another checker, in seconds of the main run.
+ * A checker timed later ran on other machines, so its time is TLC's main-run time over its speed against TLC.
+ */
+export function comparableTime(d: BenchData, w: Workers, c: Checker, m: Model): number | null {
+  const p = passCell(d, w, c.id, m.id);
+  return p ? p.wall[0] * mainScale(d, w, c, m) : null;
+}
+
+/** What to multiply a checker's seconds on a model by to get seconds of the main run. */
+export function mainScale(d: BenchData, w: Workers, c: Checker, m: Model): number {
+  const p = passCell(d, w, c.id, m.id);
+  const tlc = passCell(d, w, d.meta.reference, m.id);
+  return c.timed_later && p?.vs_tlc && tlc ? tlc.wall[0] / (p.vs_tlc * p.wall[0]) : 1;
+}
+
 export function ran(c: Checker, w: Workers): boolean {
   return wr(c, w).ran;
 }
@@ -99,15 +115,17 @@ export function runsPhrase(d: BenchData): string {
   return large < d.meta.rounds ? `${base} (${large} on large models)` : base;
 }
 
-/** Says when and where a checker was timed if it was not part of the main run, or null. */
+/** Says when and where a checker was timed if its numbers are not from the main run, or null. */
 export function laterNote(d: BenchData, c: Checker): string | null {
   const t = c.timed_later;
   if (!t) return null;
-  const slower = d.meta.workers.map((w) => t.tlc_slower_pct[KEY[w]]);
-  const date = fmtDate(t.date);
+  const diffs = d.meta.workers.map((w) => t.tlc_slower_pct[KEY[w]]);
+  const signed = (n: number) => (n > 0 ? `${n}% more` : n < 0 ? `${-n}% less` : "the same");
+  const [lo, hi] = [Math.min(...diffs), Math.max(...diffs)];
   return (
-    `${c.name} was timed later, on ${date}, on ${t.vms} other machines with the same CPU model. Its speed against TLC uses the TLC runs beside it. ` +
-    `TLC was ${Math.min(...slower)}% to ${Math.max(...slower)}% slower on those machines, so the times in seconds for ${c.name} are a little high.`
+    `${c.name} was timed later than the main run, starting on ${fmtDate(t.date)}, on ${t.vms} other machines with AMD EPYC Zen 5 CPUs. ` +
+    `Its speed against TLC uses the TLC runs beside it. TLC took ${lo === hi ? signed(lo) : `${signed(lo)} to ${signed(hi)}`} time there on average compared with the main run, ` +
+    `and ${t.tlc_range[0]} to ${t.tlc_range[1]} times as long on single models, so do not compare its seconds with other checkers directly.`
   );
 }
 

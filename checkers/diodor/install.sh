@@ -2,10 +2,10 @@
 # diodor, the project's own release binary for x86_64 Linux. The SHA-256 is the one in the release's SHA256SUMS.txt.
 set -euo pipefail
 : "${TOOLS:?}" "${CACHE:?}"
-TAG=v0.1.0
-COMMIT=a6c84cf5c8e61f26ed93a54fdc0cc56da981d01b
+TAG=v0.2.1
+COMMIT=cdc4547a728a66e8eb58df7907074226900810b1
 ASSET="diodor-$TAG-x86_64-unknown-linux-gnu.tar.gz"
-SHA=61c5abdb18302d05bce771bf5d2b91462d6f330318190cfe64fbd62648e01a48
+SHA=3ddf4f0c2d7f371677f7df19210413f9f7f8b231c616726d8dad9198a9587c1f
 cd "$TOOLS"
 if [ ! -f "$ASSET" ]; then
   curl -fsSL --retry 3 -o "$ASSET.part" "https://github.com/enode/diodor/releases/download/$TAG/$ASSET"

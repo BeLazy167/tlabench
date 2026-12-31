@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { files, loadCheckers, loadModels, read, root, type Checker, type Model, type Run } from "./classify";
 import { fixed, grouped, round } from "./numbers";
@@ -41,8 +41,8 @@ const optional = (value: number | null, digits: number) => value === null ? null
 const wallTime = (value: number) => round(value, value < 1 ? 4 : 3);
 const short = (value: number | null) => value === null ? "-" : (value < 0.01 ? fixed(value,3) : seconds(value)) + "s";
 
-function logTail(out: string, r: Run) {
-  const file = join(out,"logs",r.checker,`${r.model}.w${r.workers}.r${r.round}.log`);
+function logTail(res: Results, r: Run) {
+  const file = join(res.folder(r.checker), res.logFile(r));
   if (!existsSync(file)) return "";
   const text = read(file).replace(/\x1b\[[0-9;]*[A-Za-z]/g, "").split(/\n|\v|\f|\x85|\u2028|\u2029/)
     .map(line => line.trimEnd()).filter(Boolean).join("\n");
@@ -94,12 +94,13 @@ function metrics(res: Results, c: string, w: number) {
   };
 }
 
-/** When and where a checker was timed, if it was not part of the main run. */
+/** When and where a checker was timed, if its rows are not from the main run. */
 function timedLater(res: Results, c: string) {
   const run = res.later.get(c);
   if (!run) return null;
   return {
     date: run.env.started.slice(0,10), vms: run.env.shards!.length,
+    tlc_range: res.laterRange(run).map(n => round(n,2)),
     tlc_slower_pct: Object.fromEntries(res.workers.map(w => [w, round(100 * (res.laterSlowdown(run,w) - 1))] as const)),
   };
 }
@@ -127,25 +128,33 @@ function checkerData(res: Results, spec: Checker, index: number) {
 }
 type SiteChecker = ReturnType<typeof checkerData>;
 
-/** Find the fastest fully correct checker and flag faster checkers with partial coverage. */
+/**
+ * Find the fastest fully correct checker and flag faster checkers with partial coverage.
+ * Times rank by comparableWall. The value shown is the measured time.
+ */
 function headlines(res: Results, checkers: SiteChecker[], w: number) {
   const total = res.models.length;
   function winner(metric: "speedup_vs_tlc" | "p7_wall_s" | "paxos_wall_s" | "p7_rss_mb") {
     const direction = metric === "speedup_vs_tlc" ? -1 : 1;
+    const model = { p7_wall_s: "Philosophers7", paxos_wall_s: "PaxosCommit" }[metric as string];
     const ranked = checkers.flatMap(c => {
       const stats = c.by_workers[w], value = stats[metric];
-      return value == null ? [] : [{ c, stats, value }];
-    }).sort((a,b) => direction * (a.value-b.value));
+      return value == null ? [] : [{ c, stats, value, rank: (model ? res.comparableWall(c.id,model,w) : null) ?? value }];
+    }).sort((a,b) => direction * (a.rank-b.rank));
     const best = ranked.find(r => r.stats.passed === total && r.stats.wrong === 0)!;
     const lead = ranked[0];
     const { id: checker_id, name: checker_name, repo, color } = best.c;
     let caveat = null;
-    if (lead.value !== best.value) {
+    if (lead !== best && lead.rank !== best.rank) {
       const extra = lead.c.has_prepare_time ? ", check time only" : "";
       const coverage = `${lead.stats.passed}/${total}`;
       caveat = metric === "speedup_vs_tlc"
         ? `${lead.c.name} hits ${multiple(lead.value)} on ${coverage}${extra}`
         : `${lead.c.name} is ${short(lead.value)} on ${coverage}`;
+    }
+    if (ranked.some(r => r.stats.passed === total && r.stats.wrong === 0 && direction * (r.value-best.value) < 0)) {
+      const scaled = `${fixed(best.rank,2)}s at the speed of the main run's VMs`;
+      caveat = caveat ? `${scaled}. ${caveat}` : scaled;
     }
     return { checker_id, checker_name, repo, color, value: best.value, caveat };
   }
@@ -175,7 +184,7 @@ function passedCell(res: Results, { summary: s, rows, prep }: Cell) {
 function failure(res: Results, m: Model, r: Run) {
   return {
     checker: r.checker, checker_name: res.name(r.checker), model: m.id, workers: r.workers, outcome: r.outcome,
-    why: r.why, distinct: r.distinct ?? null, expected: m.expect === "ok" ? m.distinct : m.expect, log_tail: logTail(res.out,r),
+    why: r.why, distinct: r.distinct ?? null, expected: m.expect === "ok" ? m.distinct : m.expect, log_tail: logTail(res,r),
   };
 }
 type Failure = ReturnType<typeof failure>;
@@ -212,7 +221,7 @@ function metadata(res: Results) {
     version: "v1", started: env.started, generated_at: new Date().toISOString().split(".")[0] + "Z",
     repos_fetched_at: reposFetchedAt(),
     total_runs: res.runs.length, checker_count: res.checkers.length, model_count: res.models.length,
-    workers: res.workers, rounds: env.rounds, hyperfine: env.hyperfine, reference, machine: env.machine,
+    later_notes: res.laterNotes(), workers: res.workers, rounds: env.rounds, hyperfine: env.hyperfine, reference, machine: env.machine,
     shards: {
       count: shards.length, cal_min_s: calibrations.length ? Math.min(...calibrations) : null,
       cal_max_s: calibrations.length ? Math.max(...calibrations) : null,
@@ -249,9 +258,7 @@ function llms(meta: ReturnType<typeof metadata>, checkers: SiteChecker[], wrong:
     `Hardware: ${m.cpu}, ${m.physical_cores} cores, ${m.memory_gb} GB RAM, ${m.os}, kernel ${m.kernel}.`,
     `Shards: ${s.count} Boat large VMs. Calibration loop ${fixed(s.cal_min_s!,3)}s to ${fixed(s.cal_max_s!,3)}s. CPU steal ${fixed(s.steal_min_pct!,2)}% to ${fixed(s.steal_max_pct!,2)}%. Median busy CPUs ${fixed(s.busy_median!,1)} (max ${fixed(s.busy_max!,1)}).`,
     `All checkers for a given model ran interleaved on the same VM with hyperfine 2.0.0${checkers.some(c => c.timed_later) ? ", except the ones named next" : ""}.`,
-    ...checkers.flatMap(({ name, timed_later: t }) => t ? [
-      `${name} was timed later, on ${t.date}, on ${t.vms} other VMs with the same CPU model. Its speeds compare with the TLC runs beside it. TLC was ${meta.workers.map(w => `${t.tlc_slower_pct[w]}% slower at ${w}w`).join(", ")} there than in the main run, so its times in seconds are a little high.`,
-    ] : []),
+    ...meta.later_notes,
     "Every time is whole process wall clock (startup, parsing, checking). Cells are timed only if every run gave the right answer.",
     "", "## Checkers passing all 25 models with zero wrong answers", "",
     "Speed is geometric mean of TLC time over checker time (higher is faster).", "",
@@ -349,7 +356,9 @@ export function site() {
   mkdirSync(dir,{ recursive: true });
   writeFileSync(join(dir,"data.json"), JSON.stringify(data));
   writeFileSync(join(dir,"llms.txt"), llms(meta,checkers,data.wrong_cells));
-  copyFileSync(join(res.out,"REPORT.md"), join(dir,"report.md"));
+  // The site has no other files of the results folder, so relative links point to the repository.
+  writeFileSync(join(dir,"report.md"), read(join(res.out,"REPORT.md")).replace(/\]\((?!https?:|#)([^)]+)\)/g,
+    (_, path) => `](${new URL(path, "https://github.com/BeLazy167/tlabench/blob/main/results/boat/")})`));
   console.log("Wrote " + ["data.json","llms.txt","report.md"].map(name => {
     const file = join(dir,name);
     return `${file} (${fixed(statSync(file).size / 1024,1)} KB)`;
