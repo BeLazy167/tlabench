@@ -127,25 +127,35 @@ function checkerData(res: Results, spec: Checker, index: number) {
 }
 type SiteChecker = ReturnType<typeof checkerData>;
 
-/** Find the fastest fully correct checker and flag faster checkers with partial coverage. */
+/**
+ * Find the fastest fully correct checker and flag faster checkers with partial coverage.
+ * Times rank in seconds of the main run: a checker timed later ran on other machines, so its time counts as
+ * TLC's main-run time over its speed against the TLC beside it. The value shown is the measured time.
+ */
 function headlines(res: Results, checkers: SiteChecker[], w: number) {
   const total = res.models.length;
   function winner(metric: "speedup_vs_tlc" | "p7_wall_s" | "paxos_wall_s" | "p7_rss_mb") {
     const direction = metric === "speedup_vs_tlc" ? -1 : 1;
+    const model = { p7_wall_s: "Philosophers7", paxos_wall_s: "PaxosCommit" }[metric as string];
+    const scale = (id: string) => model ? res.wall(reference,model,w)! / res.referenceWall(id,model,w)! : 1;
     const ranked = checkers.flatMap(c => {
       const stats = c.by_workers[w], value = stats[metric];
-      return value == null ? [] : [{ c, stats, value }];
-    }).sort((a,b) => direction * (a.value-b.value));
+      return value == null ? [] : [{ c, stats, value, rank: value * scale(c.id) }];
+    }).sort((a,b) => direction * (a.rank-b.rank));
     const best = ranked.find(r => r.stats.passed === total && r.stats.wrong === 0)!;
     const lead = ranked[0];
     const { id: checker_id, name: checker_name, repo, color } = best.c;
     let caveat = null;
-    if (lead.value !== best.value) {
+    if (lead !== best && lead.rank !== best.rank) {
       const extra = lead.c.has_prepare_time ? ", check time only" : "";
       const coverage = `${lead.stats.passed}/${total}`;
       caveat = metric === "speedup_vs_tlc"
         ? `${lead.c.name} hits ${multiple(lead.value)} on ${coverage}${extra}`
         : `${lead.c.name} is ${short(lead.value)} on ${coverage}`;
+    }
+    if (ranked.some(r => r.stats.passed === total && r.stats.wrong === 0 && direction * (r.value-best.value) < 0)) {
+      const scaled = `${fixed(best.rank,2)}s at the speed of the main run's VMs`;
+      caveat = caveat ? `${scaled}. ${caveat}` : scaled;
     }
     return { checker_id, checker_name, repo, color, value: best.value, caveat };
   }

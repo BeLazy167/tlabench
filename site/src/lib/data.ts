@@ -25,6 +25,17 @@ export function passCell(d: BenchData, w: Workers, checker: string, model: strin
   return c && c.o === "pass" ? c : undefined;
 }
 
+/**
+ * A checker's time on a model for comparing with another checker, in seconds of the main run.
+ * A checker timed later ran on other machines, so its time is TLC's main-run time over its speed against TLC.
+ */
+export function comparableTime(d: BenchData, w: Workers, c: Checker, m: Model): number | null {
+  const p = passCell(d, w, c.id, m.id);
+  if (!p) return null;
+  const tlc = passCell(d, w, d.meta.reference, m.id);
+  return c.timed_later && tlc ? tlc.wall[0] / p.vs_tlc : p.wall[0];
+}
+
 export function ran(c: Checker, w: Workers): boolean {
   return wr(c, w).ran;
 }

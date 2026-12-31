@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { BenchData, Checker, Workers } from "../types";
-import { fmtInt, fmtS, wr, workersLabel } from "../lib/data";
+import { comparableTime, fmtInt, fmtS, passCell, workersLabel } from "../lib/data";
 import { useInView, useReducedMotion } from "../lib/hooks";
 import { Swatch } from "./ui";
 
@@ -27,10 +27,14 @@ export function RaceReplay({ d, w, rows }: { d: BenchData; w: Workers; rows: Che
   const [seen, setSeen] = useState(false);
   if (inView && !seen) setSeen(true);
 
-  const states = d.models.find((m) => m.id === MODEL)?.distinct ?? 0;
+  const model = d.models.find((m) => m.id === MODEL);
+  const states = model?.distinct ?? 0;
   const timed = rows
-    .map((c) => ({ c, time: wr(c, w).p7_wall_s }))
-    .filter((x): x is { c: Checker; time: number } => x.time !== null)
+    .flatMap((c) => {
+      const time = model && comparableTime(d, w, c, model);
+      const measured = passCell(d, w, c.id, MODEL)?.wall[0];
+      return time && measured ? [{ c, time, measured }] : [];
+    })
     .sort((a, b) => a.time - b.time);
   const reference = timed.find((x) => x.c.id === d.meta.reference);
   const top = timed.slice(0, MAX_ROWS);
@@ -70,7 +74,7 @@ export function RaceReplay({ d, w, rows }: { d: BenchData; w: Workers; rows: Che
         t = {clock.toFixed(2)} s
       </p>
       <ol className="race-rows">
-        {shown.map(({ c, time }) => {
+        {shown.map(({ c, time, measured }) => {
           const share = Math.min(1, clock / time);
           const finalShare = Math.min(1, fastest / time);
           return (
@@ -89,7 +93,7 @@ export function RaceReplay({ d, w, rows }: { d: BenchData; w: Workers; rows: Che
                 <span className="sr-only">
                   {(finalShare * 100).toFixed(finalShare < 0.1 ? 1 : 0)}% explored when the fastest finished. Full run:{" "}
                 </span>
-                {fmtS(time)} s
+                {fmtS(measured)} s{c.timed_later && <span title="Timed later, on other machines">†</span>}
               </span>
             </li>
           );
@@ -97,6 +101,7 @@ export function RaceReplay({ d, w, rows }: { d: BenchData; w: Workers; rows: Che
       </ol>
       <p className="card-foot">
         Only checkers that report the right state count on this model are shown.{" "}
+        {shown.some((x) => x.c.timed_later) && "† timed later, on other machines: its bar uses its time scaled to the main run's machines. "}
         <button type="button" className="mc-replay" onClick={() => setRun((n) => n + 1)} disabled={reduced}>
           Replay
         </button>
