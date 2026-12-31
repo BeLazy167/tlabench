@@ -36,7 +36,7 @@ interface Environment {
   exceptions?: { model: string; cpu_steal_pct: number; unchanged_ratio: number; approved: string }[];
   shards?: {
     machine?: Machine; calibration_s?: number; cpu_steal_pct?: number;
-    shard: string; models: string[]; rows?: number;
+    shard: string; models: string[]; rows?: number; started?: string;
   }[];
 }
 
@@ -132,16 +132,23 @@ export class Results {
     }))!;
   }
 
+  /** The first and last day on which a machine of this run started, as "on DAY" or "from DAY to DAY". */
+  get days() {
+    const all = (this.env.shards ?? []).flatMap(s => s.started?.slice(0,10) ?? []).concat(this.env.started.slice(0,10)).sort();
+    return all[0] === all.at(-1) ? `on ${all[0]}` : `from ${all[0]} to ${all.at(-1)}`;
+  }
+
   /** Names the models of this run that count by an exception to its acceptance rule. */
   exceptionNotes() {
     const list = (this.env.exceptions ?? []).map(({ model, cpu_steal_pct, unchanged_ratio }) => {
       const passed = [...Map.groupBy(this.own.filter(r => r.model === model), r => key(r.checker, model, r.workers)).values()]
         .filter(rows => rows.every(r => r.outcome === "pass")).map(rows => rows.length);
       const fewest = Math.min(...passed);
-      return `${model} (${fixed(unchanged_ratio,2)} times, CPU steal ${fixed(cpu_steal_pct,2)}%${fewest < this.env.rounds ? `, stopped early, so some cells have ${fewest} runs instead of ${this.env.rounds}` : ""})`;
+      const short = fewest < this.env.rounds ? `; it was stopped early, so some cells have ${fewest} runs instead of ${this.env.rounds}` : "";
+      return `${model} (${fixed(unchanged_ratio,2)} times, with CPU steal of ${fixed(cpu_steal_pct,2)}%${short})`;
     });
-    return list.length ? [`The owner of this benchmark accepted ${list.join(" and ")} as ${list.length > 1 ? "exceptions" : "an exception"} after the times were seen. `
-      + `The rule fixed before the run asks that the entries without a new version take 0.8 to 1.25 times their published time at 1 worker.`] : [];
+    return list.length ? ["The rule fixed before this run accepts a model when the entries without a new version take 0.8 to 1.25 times their published time at 1 worker. "
+      + `The owner of this benchmark accepted ${list.join(" and ")} as ${list.length > 1 ? "exceptions" : "an exception"} after the times were seen.`] : [];
   }
 
   /** One paragraph for each later run whose rows count: who was timed there, and how its machines compare. */
@@ -154,7 +161,7 @@ export class Results {
         const pct = Math.round(100 * (this.laterSlowdown(run,w) - 1));
         return `${pct ? `${Math.abs(pct)}% ${pct > 0 ? "more" : "less"}` : "the same"} time at ${workerLabel(w)}`;
       });
-      return `${list} timed later than the others, on ${run.env.started.slice(0,10)}, on ${run.env.shards!.length} other VMs with AMD EPYC Zen 5 CPUs. `
+      return `${list} timed later than the others, ${run.days}, on ${run.env.shards!.length} other VMs with AMD EPYC Zen 5 CPUs. `
         + `${this.name(reference)} ran beside ${names.length > 1 ? "them" : "it"}, and the speeds against ${this.name(reference)} use those runs. `
         + `Compared with the main run, ${this.name(reference)} took ${against.join(", ")} there. Times in seconds from the two runs differ by about as much.${run.exceptionNotes().map(n => ` ${n}`).join("")}`;
     });

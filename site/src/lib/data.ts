@@ -107,7 +107,7 @@ export function laterNote(d: BenchData, c: Checker): string | null {
   const signed = (n: number) => (n > 0 ? `${n}% more` : n < 0 ? `${-n}% less` : "the same");
   const [lo, hi] = [Math.min(...diffs), Math.max(...diffs)];
   return (
-    `${c.name} was timed later than the main run, on ${fmtDate(t.date)}, on ${t.vms} other machines with AMD EPYC Zen 5 CPUs. ` +
+    `${c.name} was timed later than the main run, starting on ${fmtDate(t.date)}, on ${t.vms} other machines with AMD EPYC Zen 5 CPUs. ` +
     `Its speed against TLC uses the TLC runs beside it. TLC took ${lo === hi ? signed(lo) : `${signed(lo)} to ${signed(hi)}`} time there compared with the main run, ` +
     `so times in seconds differ by about as much.`
   );
