@@ -11,9 +11,11 @@ const lines: string[] = [];
 const read = (file: string) => readFileSync(file, "utf8");
 const runs = (dir: string): Run[] => read(join(dir, "runs.jsonl")).trimEnd().split("\n").map(line => JSON.parse(line));
 const recorded = runs(boat);
+const started = (dir: string): number => Date.parse(JSON.parse(read(join(dir, "env.json"))).started);
 /** The run folders that env.json names under `later`, oldest first, each with the checkers it timed. */
 const later: { dir: string; checkers: string[] }[] = (JSON.parse(read(join(boat, "env.json"))).later ?? [])
-  .map((l: { dir: string; checkers: string[] }) => ({ dir: join(boat, l.dir), checkers: l.checkers }));
+  .map((l: { dir: string; checkers: string[] }) => ({ dir: join(boat, l.dir), checkers: l.checkers }))
+  .sort((a: { dir: string }, b: { dir: string }) => started(a.dir) - started(b.dir));
 const recordedRows = (dir: string): number => JSON.parse(read(join(dir, "env.json"))).shards
   .reduce((sum: number, s: { rows: number }) => sum + s.rows, 0);
 

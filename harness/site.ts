@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { files, loadCheckers, loadModels, read, root, type Checker, type Model, type Run } from "./classify";
 import { fixed, grouped, round } from "./numbers";
@@ -41,8 +41,8 @@ const optional = (value: number | null, digits: number) => value === null ? null
 const wallTime = (value: number) => round(value, value < 1 ? 4 : 3);
 const short = (value: number | null) => value === null ? "-" : (value < 0.01 ? fixed(value,3) : seconds(value)) + "s";
 
-function logTail(out: string, r: Run) {
-  const file = join(out,"logs",r.checker,`${r.model}.w${r.workers}.r${r.round}.log`);
+function logTail(res: Results, r: Run) {
+  const file = join(res.folder(r.checker), res.logFile(r));
   if (!existsSync(file)) return "";
   const text = read(file).replace(/\x1b\[[0-9;]*[A-Za-z]/g, "").split(/\n|\v|\f|\x85|\u2028|\u2029/)
     .map(line => line.trimEnd()).filter(Boolean).join("\n");
@@ -129,18 +129,16 @@ type SiteChecker = ReturnType<typeof checkerData>;
 
 /**
  * Find the fastest fully correct checker and flag faster checkers with partial coverage.
- * Times rank in seconds of the main run: a checker timed later ran on other machines, so its time counts as
- * TLC's main-run time over its speed against the TLC beside it. The value shown is the measured time.
+ * Times rank by comparableWall. The value shown is the measured time.
  */
 function headlines(res: Results, checkers: SiteChecker[], w: number) {
   const total = res.models.length;
   function winner(metric: "speedup_vs_tlc" | "p7_wall_s" | "paxos_wall_s" | "p7_rss_mb") {
     const direction = metric === "speedup_vs_tlc" ? -1 : 1;
     const model = { p7_wall_s: "Philosophers7", paxos_wall_s: "PaxosCommit" }[metric as string];
-    const scale = (id: string) => model ? res.wall(reference,model,w)! / res.referenceWall(id,model,w)! : 1;
     const ranked = checkers.flatMap(c => {
       const stats = c.by_workers[w], value = stats[metric];
-      return value == null ? [] : [{ c, stats, value, rank: value * scale(c.id) }];
+      return value == null ? [] : [{ c, stats, value, rank: (model ? res.comparableWall(c.id,model,w) : null) ?? value }];
     }).sort((a,b) => direction * (a.rank-b.rank));
     const best = ranked.find(r => r.stats.passed === total && r.stats.wrong === 0)!;
     const lead = ranked[0];
@@ -185,7 +183,7 @@ function passedCell(res: Results, { summary: s, rows, prep }: Cell) {
 function failure(res: Results, m: Model, r: Run) {
   return {
     checker: r.checker, checker_name: res.name(r.checker), model: m.id, workers: r.workers, outcome: r.outcome,
-    why: r.why, distinct: r.distinct ?? null, expected: m.expect === "ok" ? m.distinct : m.expect, log_tail: logTail(res.folder(r.checker),r),
+    why: r.why, distinct: r.distinct ?? null, expected: m.expect === "ok" ? m.distinct : m.expect, log_tail: logTail(res,r),
   };
 }
 type Failure = ReturnType<typeof failure>;
@@ -357,7 +355,9 @@ export function site() {
   mkdirSync(dir,{ recursive: true });
   writeFileSync(join(dir,"data.json"), JSON.stringify(data));
   writeFileSync(join(dir,"llms.txt"), llms(meta,checkers,data.wrong_cells));
-  copyFileSync(join(res.out,"REPORT.md"), join(dir,"report.md"));
+  // The site has no other files of the results folder, so relative links point to the repository.
+  writeFileSync(join(dir,"report.md"), read(join(res.out,"REPORT.md")).replace(/\]\((?!https?:|#)([^)]+)\)/g,
+    (_, path) => `](${new URL(path, "https://github.com/BeLazy167/tlabench/blob/main/results/boat/")})`));
   console.log("Wrote " + ["data.json","llms.txt","report.md"].map(name => {
     const file = join(dir,name);
     return `${file} (${fixed(statSync(file).size / 1024,1)} KB)`;

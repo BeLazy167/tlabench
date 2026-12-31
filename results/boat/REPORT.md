@@ -6,6 +6,10 @@ Machine: AMD EPYC (Zen 5, family 26 model 2), 8 cores (8 threads), 16.8 GB, Ubun
 
 Models were sharded across 5 Boat `large` VMs; all 30 checkers for each model ran interleaved on the same VM. Shards reported 2 distinct hardware configs: AMD EPYC (Zen 5, family 26 model 2) (8c/8t, 16.8 GB, kernel 7.0.0-44-generic); AMD EPYC (Zen 5, family 26 model 68) (8c/8t, 16.8 GB, kernel 7.0.0-44-generic). Calibration loop time ranged from 0.140s to 0.171s. CPU steal (`%st`) ranged from 0.01% to 1.31%.
 
+Settings of single models in `models.toml`: PaxosCommit has 3 rounds, Philosophers7 has 3 rounds and a limit of 600 s.
+
+11 attempts did not pass the acceptance rule of this run and do not count: Sailfish 1, SlushSmall 1, ReplicatedLogLive 1, Deadlock 7, DiningPhilosophers 1.
+
 diodor, tlc-static, AemiFormal, tlx, tla-ts (Node), tla-ts (Bun) and tlac were timed later than the others, from 2026-12-29 to 2026-12-31, on 10 other VMs with AMD EPYC Zen 5 CPUs. TLC ran beside them, and the speeds against TLC use those runs. Compared with the main run, TLC took 3% less time at 1 worker, 2% more time at 4 workers, 11% more time at 8 workers there. Times in seconds from the two runs differ by about as much. The rule fixed before this run accepts a model when the entries without a new version take 0.8 to 1.25 times their published time at 1 worker. The owner of this benchmark accepted Sailfish (1.41 times, with CPU steal of 0.20%; it was stopped early, so some cells have 4 runs instead of 5) and NanoMedium (0.79 times, with CPU steal of 1.02%) as exceptions after the times were seen.
 
 Reports of the later runs: [boat-2026-12-29](../boat-2026-12-29/REPORT.md).
@@ -124,7 +128,7 @@ Blank means the right answer. 1 worker unless a cell says otherwise.
 
 ## Wall time in seconds, 1 worker
 
-Median. The fastest correct checker of each row is in bold.
+Median. The fastest correct checker of each row is in bold. For this choice, the times of a later run are scaled by the speed of TLC on its VMs. The table shows the measured times.
 
 | Model | Distinct states | blood-tla | tiger-tla | tlx | Manyan | Manyan (JIT) | everystate | tlc-rs (taehoon1lee/tla-rs) | tla-ts (Node) | tla-ts (Bun) | Statehound | Stateright-TLA | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | dive | WarpSpec | IronTLA | tla-mc (compiled) | tla-mc | tlac | diodor | tlago | tlc-rs (JIT) | tlc-rs | tla-lean | moon-tla | TLA++ | tla-rs | AemiFormal |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -156,7 +160,7 @@ Median. The fastest correct checker of each row is in bold.
 
 ## Wall time in seconds, 4 workers
 
-Median. The fastest correct checker of each row is in bold.
+Median. The fastest correct checker of each row is in bold. For this choice, the times of a later run are scaled by the speed of TLC on its VMs. The table shows the measured times.
 
 | Model | Distinct states | blood-tla | tiger-tla | tlx | Manyan | Manyan (JIT) | everystate | tlc-rs (taehoon1lee/tla-rs) | tla-ts (Node) | tla-ts (Bun) | Statehound | Stateright-TLA | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | dive | WarpSpec | IronTLA | tla-mc (compiled) | tla-mc | tlac | diodor | tlago | tlc-rs (JIT) | tlc-rs | tla-lean | moon-tla | TLA++ | tla-rs | AemiFormal |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -179,16 +183,16 @@ Median. The fastest correct checker of each row is in bold.
 | FastPaxos | 25,617 | not run | 0.32 | 0.82 | 0.38 | 0.41 | 0.53 | 1.63 | 1.33 | 1.49 | 2.57 | 3.83 | 15.31 | 6.98 | 9.16 | 2.72 | 2.60 | 2.19 | 1.18 | 13.64 | 14.32 | **0.28** | 0.43 | 62.39 | 5.16 | 5.14 | 223 | not run | 85.33 | not run | error |
 | MultiPaxosSmall | 343,796 | not run | 0.52 | 0.71 | 0.98 | 0.97 | 1.88 | 2.71 | 1.59 | 1.89 | 3.38 | 4.63 | 9.74 | 4.85 | 12.41 | 2.49 | 1.74 | 21.51 | 3.22 | 2.07 | 2.66 | **0.13** | error | timeout | 3.27 | 3.22 | 130 | not run | timeout | not run | error |
 | DieHard | invariant | not run | **0.00** | 0.02 | 0.00 | 0.01 | 0.00 | 0.00 | 0.24 | 0.33 | 0.03 | 0.04 | 0.01 | 0.39 | 0.08 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.01 | 0.01 | 0.00 | 0.09 | 0.02 | 0.02 | 0.01 | not run | 1.32 | not run | error |
-| SlidingPuzzles | invariant | not run | **0.16** | 0.19 | 0.22 | 0.21 | 0.25 | 1.09 | 0.77 | 0.80 | 0.39 | 0.53 | 2.79 | 0.82 | 1.16 | 0.30 | 0.29 | 0.77 | 0.29 | 0.18 | 0.33 | error | 0.21 | 40.65 | 0.63 | 0.64 | 5.97 | not run | 25.41 | not run | error |
+| SlidingPuzzles | invariant | not run | 0.16 | **0.19** | 0.22 | 0.21 | 0.25 | 1.09 | 0.77 | 0.80 | 0.39 | 0.53 | 2.79 | 0.82 | 1.16 | 0.30 | 0.29 | 0.77 | 0.29 | 0.18 | 0.33 | error | 0.21 | 40.65 | 0.63 | 0.64 | 5.97 | not run | 25.41 | not run | error |
 | CheckpointFailure | invariant | not run | 0.41 | 0.23 | 0.40 | 0.43 | 1.20 | 7.06 | 1.10 | 1.34 | 2.33 | 8.08 | 35.29 | 7.51 | 9.53 | 1.61 | 0.94 | error | 1.11 | 0.88 | 1.21 | **0.12** | 1.14 | 183 | 2.10 | 2.07 | 59.62 | not run | error | not run | error |
-| Deadlock | deadlock | not run | **0.00** | 0.02 | 0.00 | 0.00 | 0.00 | 0.00 | 0.19 | 0.30 | 0.03 | 0.03 | 0.01 | 0.31 | 0.07 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.00 | 0.01 | 0.00 | 0.08 | 0.02 | 0.02 | 0.01 | not run | 1.34 | not run | error |
+| Deadlock | deadlock | not run | 0.00 | 0.02 | 0.00 | 0.00 | 0.00 | 0.00 | 0.19 | 0.30 | 0.03 | 0.03 | 0.01 | 0.31 | 0.07 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.00 | 0.01 | **0.00** | 0.08 | 0.02 | 0.02 | 0.01 | not run | 1.34 | not run | error |
 | ReplicatedLogLive | liveness | not run | 0.01 | 0.06 | 0.01 | 0.02 | **0.01** | 0.01 | 0.26 | 0.37 | 0.03 | 0.13 | 0.06 | 0.45 | 0.13 | 0.01 | error | 0.68 | WRONG | error | error | error | error | 0.29 | error | error | error | not run | timeout | not run | error |
 | PaxosCommit | 1,321,761 | not run | 2.12 | **0.99** | 3.91 | 3.47 | 4.70 | 11.04 | 4.17 | 6.11 | 10.42 | 17.39 | 64.99 | 28.09 | 65.28 | 10.96 | 13.32 | 1.28 | 10.05 | 6.29 | 14.01 | 1.76 | 15.05 | timeout | 5.85 | 19.50 | timeout | not run | 188 | not run | error |
 | Philosophers7 | 14,267,241 | not run | 4.12 | 4.57 | 9.83 | 8.67 | 7.31 | 27.71 | 7.05 | 6.80 | 30.25 | 39.30 | 102 | 57.97 | 235 | **1.26** | 26.80 | 3.42 | 34.22 | 11.37 | 33.25 | 3.14 | 8.89 | timeout | 7.23 | 28.08 | 33.64 | not run | 466 | not run | error |
 
 ## Wall time in seconds, 8 workers
 
-Median. The fastest correct checker of each row is in bold.
+Median. The fastest correct checker of each row is in bold. For this choice, the times of a later run are scaled by the speed of TLC on its VMs. The table shows the measured times.
 
 | Model | Distinct states | blood-tla | tiger-tla | tlx | Manyan | Manyan (JIT) | everystate | tlc-rs (taehoon1lee/tla-rs) | tla-ts (Node) | tla-ts (Bun) | Statehound | Stateright-TLA | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | dive | WarpSpec | IronTLA | tla-mc (compiled) | tla-mc | tlac | diodor | tlago | tlc-rs (JIT) | tlc-rs | tla-lean | moon-tla | TLA++ | tla-rs | AemiFormal |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -210,7 +214,7 @@ Median. The fastest correct checker of each row is in bold.
 | CoffeeCan1000 | 501,500 | not run | 0.92 | **0.81** | 1.16 | 1.20 | 2.54 | 7.19 | 3.68 | 3.43 | 2.94 | 5.17 | 7.47 | 8.31 | 40.66 | 1.61 | 6.11 | 3.24 | 11.85 | 2.43 | 2.83 | 1.70 | 3.17 | 214 | 1.82 | 1.72 | error | not run | 8.00 | not run | error |
 | FastPaxos | 25,617 | not run | 0.20 | 0.71 | 0.28 | 0.28 | 0.33 | 1.01 | 1.35 | 2.21 | 1.92 | 2.52 | 10.41 | 4.08 | 6.74 | 1.56 | 1.57 | 2.13 | 0.85 | 7.35 | 7.65 | **0.18** | 0.37 | 55.55 | 2.66 | 2.74 | 225 | not run | 48.70 | not run | error |
 | MultiPaxosSmall | 343,796 | not run | 0.36 | 0.58 | 0.54 | 0.55 | 1.09 | 1.82 | 2.28 | 2.31 | 2.16 | 2.70 | 6.26 | 3.55 | 9.06 | 1.42 | 1.07 | 20.49 | 1.70 | 1.10 | 1.39 | **0.08** | error | timeout | 1.79 | 1.64 | 131 | not run | WRONG | not run | error |
-| DieHard | invariant | not run | 0.00 | 0.02 | 0.00 | 0.01 | 0.00 | **0.00** | 0.22 | 0.34 | 0.03 | 0.06 | 0.01 | 0.40 | 0.09 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.01 | 0.01 | 0.00 | 0.09 | 0.02 | 0.02 | 0.01 | not run | 1.40 | not run | error |
+| DieHard | invariant | not run | 0.00 | 0.02 | 0.00 | 0.01 | 0.00 | 0.00 | 0.22 | 0.34 | 0.03 | 0.06 | 0.01 | 0.40 | 0.09 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.01 | 0.01 | **0.00** | 0.09 | 0.02 | 0.02 | 0.01 | not run | 1.40 | not run | error |
 | SlidingPuzzles | invariant | not run | 0.11 | **0.10** | 0.19 | 0.19 | 0.18 | 0.89 | 0.74 | 0.90 | 0.31 | 0.34 | 2.55 | 0.86 | 0.78 | 0.22 | 0.19 | 0.59 | 0.19 | 0.11 | 0.16 | error | 0.14 | 43.91 | 0.36 | 0.35 | 5.74 | not run | 23.12 | not run | error |
 | CheckpointFailure | invariant | not run | 0.14 | 0.19 | 0.30 | 0.32 | 0.78 | 6.70 | 1.44 | 1.49 | 1.72 | 5.28 | 31.23 | 3.97 | 6.38 | 0.98 | 0.68 | error | 0.66 | 0.57 | 0.78 | **0.07** | 0.90 | 238 | 1.15 | 1.12 | 61.24 | not run | error | not run | error |
 | Deadlock | deadlock | not run | 0.00 | 0.02 | 0.00 | 0.00 | 0.00 | **0.00** | 0.20 | 0.31 | 0.03 | 0.03 | 0.01 | 0.32 | 0.07 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.00 | 0.01 | 0.00 | 0.08 | 0.02 | 0.02 | 0.01 | not run | 1.30 | not run | error |
@@ -359,15 +363,15 @@ These checkers build a program for the model before they check it. The tables ab
 | IronTLA | EWD998PCal | 8 | wrong | reported a liveness violation on a correct model | [log](logs/irontla/EWD998PCal.w8.r1.log) |
 | IronTLA | ReplicatedLogLive | 4 | wrong | missed the liveness violation | [log](logs/irontla/ReplicatedLogLive.w4.r1.log) |
 | IronTLA | ReplicatedLogLive | 8 | wrong | missed the liveness violation | [log](logs/irontla/ReplicatedLogLive.w8.r1.log) |
-| tla-mc (compiled) | Sailfish | 1 | error | the per-model build step failed | [log](logs/tla-mc-compile/Sailfish.w1.r1.log) |
-| tla-mc (compiled) | Sailfish | 4 | error | the per-model build step failed | [log](logs/tla-mc-compile/Sailfish.w4.r1.log) |
-| tla-mc (compiled) | Sailfish | 8 | error | the per-model build step failed | [log](logs/tla-mc-compile/Sailfish.w8.r1.log) |
-| tla-mc (compiled) | NanoMedium | 1 | error | the per-model build step failed | [log](logs/tla-mc-compile/NanoMedium.w1.r1.log) |
-| tla-mc (compiled) | NanoMedium | 4 | error | the per-model build step failed | [log](logs/tla-mc-compile/NanoMedium.w4.r1.log) |
-| tla-mc (compiled) | NanoMedium | 8 | error | the per-model build step failed | [log](logs/tla-mc-compile/NanoMedium.w8.r1.log) |
-| tla-mc (compiled) | ReplicatedLogLive | 1 | error | the per-model build step failed | [log](logs/tla-mc-compile/ReplicatedLogLive.w1.r1.log) |
-| tla-mc (compiled) | ReplicatedLogLive | 4 | error | the per-model build step failed | [log](logs/tla-mc-compile/ReplicatedLogLive.w4.r1.log) |
-| tla-mc (compiled) | ReplicatedLogLive | 8 | error | the per-model build step failed | [log](logs/tla-mc-compile/ReplicatedLogLive.w8.r1.log) |
+| tla-mc (compiled) | Sailfish | 1 | error | the per-model build step failed | [log](logs/tla-mc-compile/Sailfish.w1.r1.log.prepare) |
+| tla-mc (compiled) | Sailfish | 4 | error | the per-model build step failed | [log](logs/tla-mc-compile/Sailfish.w4.r1.log.prepare) |
+| tla-mc (compiled) | Sailfish | 8 | error | the per-model build step failed | [log](logs/tla-mc-compile/Sailfish.w8.r1.log.prepare) |
+| tla-mc (compiled) | NanoMedium | 1 | error | the per-model build step failed | [log](logs/tla-mc-compile/NanoMedium.w1.r1.log.prepare) |
+| tla-mc (compiled) | NanoMedium | 4 | error | the per-model build step failed | [log](logs/tla-mc-compile/NanoMedium.w4.r1.log.prepare) |
+| tla-mc (compiled) | NanoMedium | 8 | error | the per-model build step failed | [log](logs/tla-mc-compile/NanoMedium.w8.r1.log.prepare) |
+| tla-mc (compiled) | ReplicatedLogLive | 1 | error | the per-model build step failed | [log](logs/tla-mc-compile/ReplicatedLogLive.w1.r1.log.prepare) |
+| tla-mc (compiled) | ReplicatedLogLive | 4 | error | the per-model build step failed | [log](logs/tla-mc-compile/ReplicatedLogLive.w4.r1.log.prepare) |
+| tla-mc (compiled) | ReplicatedLogLive | 8 | error | the per-model build step failed | [log](logs/tla-mc-compile/ReplicatedLogLive.w8.r1.log.prepare) |
 | tla-mc | Sailfish | 1 | error | did not finish (exit 2) | [log](logs/tla-mc/Sailfish.w1.r1.log) |
 | tla-mc | Sailfish | 4 | error | did not finish (exit 2) | [log](logs/tla-mc/Sailfish.w4.r1.log) |
 | tla-mc | Sailfish | 8 | error | did not finish (exit 2) | [log](logs/tla-mc/Sailfish.w8.r1.log) |
@@ -377,18 +381,18 @@ These checkers build a program for the model before they check it. The tables ab
 | tla-mc | ReplicatedLogLive | 1 | error | did not finish (exit 2) | [log](logs/tla-mc/ReplicatedLogLive.w1.r1.log) |
 | tla-mc | ReplicatedLogLive | 4 | error | did not finish (exit 2) | [log](logs/tla-mc/ReplicatedLogLive.w4.r1.log) |
 | tla-mc | ReplicatedLogLive | 8 | error | did not finish (exit 2) | [log](logs/tla-mc/ReplicatedLogLive.w8.r1.log) |
-| tlac | TokenRing | 1 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/TokenRing.w1.r1.log) |
-| tlac | TokenRing | 4 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/TokenRing.w4.r1.log) |
-| tlac | TokenRing | 8 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/TokenRing.w8.r1.log) |
-| tlac | EWD998PCal | 1 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/EWD998PCal.w1.r1.log) |
-| tlac | EWD998PCal | 4 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/EWD998PCal.w4.r1.log) |
-| tlac | EWD998PCal | 8 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/EWD998PCal.w8.r1.log) |
+| tlac | TokenRing | 1 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/TokenRing.w1.r1.log.prepare) |
+| tlac | TokenRing | 4 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/TokenRing.w4.r1.log.prepare) |
+| tlac | TokenRing | 8 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/TokenRing.w8.r1.log.prepare) |
+| tlac | EWD998PCal | 1 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/EWD998PCal.w1.r1.log.prepare) |
+| tlac | EWD998PCal | 4 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/EWD998PCal.w4.r1.log.prepare) |
+| tlac | EWD998PCal | 8 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/EWD998PCal.w8.r1.log.prepare) |
 | tlac | SlidingPuzzles | 1 | error | did not finish (exit 6) | [log](../boat-2026-12-29/logs/tlac/SlidingPuzzles.w1.r1.log) |
 | tlac | SlidingPuzzles | 4 | error | did not finish (exit 6) | [log](../boat-2026-12-29/logs/tlac/SlidingPuzzles.w4.r1.log) |
 | tlac | SlidingPuzzles | 8 | error | did not finish (exit 6) | [log](../boat-2026-12-29/logs/tlac/SlidingPuzzles.w8.r1.log) |
-| tlac | ReplicatedLogLive | 1 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/ReplicatedLogLive.w1.r1.log) |
-| tlac | ReplicatedLogLive | 4 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/ReplicatedLogLive.w4.r1.log) |
-| tlac | ReplicatedLogLive | 8 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/ReplicatedLogLive.w8.r1.log) |
+| tlac | ReplicatedLogLive | 1 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/ReplicatedLogLive.w1.r1.log.prepare) |
+| tlac | ReplicatedLogLive | 4 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/ReplicatedLogLive.w4.r1.log.prepare) |
+| tlac | ReplicatedLogLive | 8 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/ReplicatedLogLive.w8.r1.log.prepare) |
 | diodor | MCBakery | 1 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/MCBakery.w1.r1.log) |
 | diodor | MCBakery | 4 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/MCBakery.w4.r1.log) |
 | diodor | MCBakery | 8 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/MCBakery.w8.r1.log) |

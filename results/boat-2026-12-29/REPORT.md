@@ -6,6 +6,10 @@ Machine: AMD EPYC (Zen 5, family 26 model 2), 8 cores (8 threads), 16.8 GB, Ubun
 
 Models were sharded across 10 Boat `large` VMs; all 10 checkers for each model ran interleaved on the same VM. Shards reported 2 distinct hardware configs: AMD EPYC (Zen 5, family 26 model 2) (8c/8t, 16.8 GB, kernel 7.0.0-44-generic); AMD EPYC (Zen 5, family 26 model 68) (8c/8t, 16.8 GB, kernel 7.0.0-44-generic). Calibration loop time ranged from 0.142s to 0.169s. CPU steal (`%st`) ranged from 0.01% to 1.74%.
 
+Settings of single models in `models.toml`: PaxosCommit has 3 rounds, Philosophers7 has 3 rounds and a limit of 600 s.
+
+15 attempts did not pass the acceptance rule of this run and do not count: PaxosCommit 1, Sailfish 2, NanoMedium 1, GameOfLife 1, SlushSmall 2, Philosophers 1, Deadlock 7.
+
 The rule fixed before this run accepts a model when the entries without a new version take 0.8 to 1.25 times their published time at 1 worker. The owner of this benchmark accepted Sailfish (1.41 times, with CPU steal of 0.20%; it was stopped early, so some cells have 4 runs instead of 5) and NanoMedium (0.79 times, with CPU steal of 1.02%) as exceptions after the times were seen.
 
 Load average before each run: median 1.9, highest 6.8, on 8 threads.
@@ -261,18 +265,18 @@ These checkers build a program for the model before they check it. The tables ab
 | fasttlc | EWD998PCal | 1 | error | did not finish (exit 151) | [log](logs/fasttlc/EWD998PCal.w1.r1.log) |
 | fasttlc | EWD998PCal | 4 | error | did not finish (exit 151) | [log](logs/fasttlc/EWD998PCal.w4.r1.log) |
 | fasttlc | EWD998PCal | 8 | error | did not finish (exit 151) | [log](logs/fasttlc/EWD998PCal.w8.r1.log) |
-| tlac | TokenRing | 1 | error | the per-model build step failed | [log](logs/tlac/TokenRing.w1.r1.log) |
-| tlac | TokenRing | 4 | error | the per-model build step failed | [log](logs/tlac/TokenRing.w4.r1.log) |
-| tlac | TokenRing | 8 | error | the per-model build step failed | [log](logs/tlac/TokenRing.w8.r1.log) |
-| tlac | EWD998PCal | 1 | error | the per-model build step failed | [log](logs/tlac/EWD998PCal.w1.r1.log) |
-| tlac | EWD998PCal | 4 | error | the per-model build step failed | [log](logs/tlac/EWD998PCal.w4.r1.log) |
-| tlac | EWD998PCal | 8 | error | the per-model build step failed | [log](logs/tlac/EWD998PCal.w8.r1.log) |
+| tlac | TokenRing | 1 | error | the per-model build step failed | [log](logs/tlac/TokenRing.w1.r1.log.prepare) |
+| tlac | TokenRing | 4 | error | the per-model build step failed | [log](logs/tlac/TokenRing.w4.r1.log.prepare) |
+| tlac | TokenRing | 8 | error | the per-model build step failed | [log](logs/tlac/TokenRing.w8.r1.log.prepare) |
+| tlac | EWD998PCal | 1 | error | the per-model build step failed | [log](logs/tlac/EWD998PCal.w1.r1.log.prepare) |
+| tlac | EWD998PCal | 4 | error | the per-model build step failed | [log](logs/tlac/EWD998PCal.w4.r1.log.prepare) |
+| tlac | EWD998PCal | 8 | error | the per-model build step failed | [log](logs/tlac/EWD998PCal.w8.r1.log.prepare) |
 | tlac | SlidingPuzzles | 1 | error | did not finish (exit 6) | [log](logs/tlac/SlidingPuzzles.w1.r1.log) |
 | tlac | SlidingPuzzles | 4 | error | did not finish (exit 6) | [log](logs/tlac/SlidingPuzzles.w4.r1.log) |
 | tlac | SlidingPuzzles | 8 | error | did not finish (exit 6) | [log](logs/tlac/SlidingPuzzles.w8.r1.log) |
-| tlac | ReplicatedLogLive | 1 | error | the per-model build step failed | [log](logs/tlac/ReplicatedLogLive.w1.r1.log) |
-| tlac | ReplicatedLogLive | 4 | error | the per-model build step failed | [log](logs/tlac/ReplicatedLogLive.w4.r1.log) |
-| tlac | ReplicatedLogLive | 8 | error | the per-model build step failed | [log](logs/tlac/ReplicatedLogLive.w8.r1.log) |
+| tlac | ReplicatedLogLive | 1 | error | the per-model build step failed | [log](logs/tlac/ReplicatedLogLive.w1.r1.log.prepare) |
+| tlac | ReplicatedLogLive | 4 | error | the per-model build step failed | [log](logs/tlac/ReplicatedLogLive.w4.r1.log.prepare) |
+| tlac | ReplicatedLogLive | 8 | error | the per-model build step failed | [log](logs/tlac/ReplicatedLogLive.w8.r1.log.prepare) |
 | diodor | MCBakery | 1 | error | did not finish (exit 3) | [log](logs/diodor/MCBakery.w1.r1.log) |
 | diodor | MCBakery | 4 | error | did not finish (exit 3) | [log](logs/diodor/MCBakery.w4.r1.log) |
 | diodor | MCBakery | 8 | error | did not finish (exit 3) | [log](logs/diodor/MCBakery.w8.r1.log) |

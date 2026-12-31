@@ -31,9 +31,14 @@ export function passCell(d: BenchData, w: Workers, checker: string, model: strin
  */
 export function comparableTime(d: BenchData, w: Workers, c: Checker, m: Model): number | null {
   const p = passCell(d, w, c.id, m.id);
-  if (!p) return null;
+  return p ? p.wall[0] * mainScale(d, w, c, m) : null;
+}
+
+/** What to multiply a checker's seconds on a model by to get seconds of the main run. */
+export function mainScale(d: BenchData, w: Workers, c: Checker, m: Model): number {
+  const p = passCell(d, w, c.id, m.id);
   const tlc = passCell(d, w, d.meta.reference, m.id);
-  return c.timed_later && tlc ? tlc.wall[0] / p.vs_tlc : p.wall[0];
+  return c.timed_later && p && tlc ? tlc.wall[0] / (p.vs_tlc * p.wall[0]) : 1;
 }
 
 export function ran(c: Checker, w: Workers): boolean {

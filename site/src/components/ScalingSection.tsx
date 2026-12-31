@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { BenchData, Workers } from "../types";
 import { WORKERS } from "../types";
-import { fmtS, fmtX, isFull, joinList, passCell, workersLabel, wr } from "../lib/data";
+import { comparableTime, fmtS, fmtX, isFull, joinList, passCell, workersLabel, wr } from "../lib/data";
 import { fmtTick, makeScale, spreadLabels, textWidth } from "../lib/chart";
 import { useElementWidth } from "../lib/hooks";
 import { Check, Pill, SectionHead, Swatch } from "./ui";
@@ -31,6 +31,8 @@ export function ScalingSection({ d, w }: { d: BenchData; w: Workers }) {
     }),
   }));
   const plotted = series.filter((s) => s.pts.length > 0);
+  // The legend's order, in seconds of the main run. The lines show the measured seconds.
+  const lastTime = (s: (typeof plotted)[number]) => comparableTime(d, s.pts.at(-1)?.n ?? 1, s.c, model) ?? 0;
   const all = plotted.flatMap((s) => s.pts.map((p) => p.t));
 
   const W = Math.max(300, width);
@@ -57,7 +59,7 @@ export function ScalingSection({ d, w }: { d: BenchData; w: Workers }) {
       <SectionHead
         id="scaling"
         title="Scaling"
-        lede={`${model.id} wall time at ${joinList(WORKERS.map(String))} workers for the ${full.length} checkers that pass ${total}/${total}. A steeper line gains more from extra cores.`}
+        lede={`${model.id} wall time at ${joinList(WORKERS.map(String))} workers for the ${full.length} checkers that pass ${total}/${total}. A steeper line gains more from extra cores.${full.some((c) => c.timed_later) ? " Times are the measured ones, and some checkers ran on other machines, so small gaps between lines say little." : ""}`}
       />
       <div className="scaling-grid">
         <div>
@@ -137,7 +139,7 @@ export function ScalingSection({ d, w }: { d: BenchData; w: Workers }) {
           {!direct && (
             <ul className="series-legend">
               {[...plotted]
-                .sort((a, b) => (a.pts.at(-1)?.t ?? 0) - (b.pts.at(-1)?.t ?? 0))
+                .sort((a, b) => lastTime(a) - lastTime(b))
                 .map((s) => (
                   <li key={s.c.id} onMouseEnter={() => setFocus(s.c.id)} onMouseLeave={() => setFocus(null)}>
                     <Swatch color={s.c.color} />

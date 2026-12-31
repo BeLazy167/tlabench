@@ -16,7 +16,7 @@ A model's part of the run counts only when it passed a rule that was written dow
 
 diodor, tlc-static, AemiFormal, tlx, tla-ts (Node and Bun) and tlac had a newer version on 2026-12-29 19:14 UTC. `results/boat-2026-12-29` holds their run: 3,321 runs on 10 VMs of the same kind, from 2026-12-29 to 2026-12-31. Its rows replace the older rows of these seven entries. TLC, everystate and fasttlc ran beside them, and the speeds against TLC use those TLC runs. Where checkers are ranked by seconds, the times of these entries are scaled by the speed of TLC on the two groups of VMs.
 
-The same rule applied, with TLC, everystate and fasttlc compared with the main run. Fifteen parts did not pass and were run again. `results/boat-2026-12-29/env.json` lists them under `rejected`. Three models need a note:
+The same rule applied, with TLC, everystate and fasttlc compared with the main run. On `EWD998PCal` the comparison uses TLC and everystate only, because fasttlc fails on that model in both runs. Fifteen parts did not pass and were run again. `results/boat-2026-12-29/env.json` lists them under `rejected`. Three models need a note:
 
 - `Sailfish` counts by an exception. The three unchanged entries took 1.41 times their published time, on a VM with 0.2% steal. The two other attempts gave 1.43 and 1.54 with more steal, so the published times look unusually fast. This attempt was stopped early, so six entries have 4 runs instead of 5 at 8 workers.
 - `NanoMedium` counts by an exception. The ratio was 0.79, just below the limit of 0.8. The other attempt gave 0.81 with too much steal.
@@ -29,6 +29,8 @@ The runs of 21 and 23 December are in the history of this repository, at commit 
 Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. [fuzz/README.md](fuzz/README.md) compares 11 of the checkers with TLC on 2,000 random specs each. Run-to-run spread was 15% to 61%, so a small gap between two checkers is not a difference.
 
 ## Methodology
+
+The published runs use 5 rounds and a time limit of 300 s. `models.toml` sets other values for two models: `PaxosCommit` has 3 rounds, and `Philosophers7` has 3 rounds and a limit of 600 s. tlc-static needs more than 400 s for `Philosophers7` at 1 worker, so with 300 s it would not pass there.
 
 1. **Correctness first.** A cell is timed only when every run in that cell gives the expected verdict. For a correct model, the distinct state count must also match `models.toml`. A wrong count, a missed violation, or a violation on a correct model is marked `wrong`.
 2. **Whole-process wall time.** `hyperfine` times each checker from start to exit, including start-up and parsing. Checkers take turns inside each round so drift or background activity hits them alike.

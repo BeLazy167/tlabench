@@ -6,9 +6,13 @@ Machine: AMD EPYC (Zen 5, family 26 model 2), 8 cores (8 threads), 16.8 GB, Ubun
 
 Models were sharded across 5 Boat `large` VMs; all 30 checkers for each model ran interleaved on the same VM. Shards reported 2 distinct hardware configs: AMD EPYC (Zen 5, family 26 model 2) (8c/8t, 16.8 GB, kernel 7.0.0-44-generic); AMD EPYC (Zen 5, family 26 model 68) (8c/8t, 16.8 GB, kernel 7.0.0-44-generic). Calibration loop time ranged from 0.140s to 0.171s. CPU steal (`%st`) ranged from 0.01% to 1.31%.
 
+Settings of single models in `models.toml`: PaxosCommit has 3 rounds, Philosophers7 has 3 rounds and a limit of 600 s.
+
+11 attempts did not pass the acceptance rule of this run and do not count: Sailfish 1, SlushSmall 1, ReplicatedLogLive 1, Deadlock 7, DiningPhilosophers 1.
+
 diodor, tlc-static, AemiFormal, tlx, tla-ts (Node), tla-ts (Bun) and tlac were timed later than the others, from 2026-12-29 to 2026-12-31, on 10 other VMs with AMD EPYC Zen 5 CPUs. TLC ran beside them, and the speeds against TLC use those runs. Compared with the main run, TLC took 3% less time at 1 worker, 2% more time at 4 workers, 11% more time at 8 workers there. Times in seconds from the two runs differ by about as much. The rule fixed before this run accepts a model when the entries without a new version take 0.8 to 1.25 times their published time at 1 worker. The owner of this benchmark accepted Sailfish (1.41 times, with CPU steal of 0.20%; it was stopped early, so some cells have 4 runs instead of 5) and NanoMedium (0.79 times, with CPU steal of 1.02%) as exceptions after the times were seen.
 
-Reports of the later runs: [boat-2026-12-29](../boat-2026-12-29/REPORT.md).
+Reports of the later runs: [boat-2026-12-29](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/REPORT.md).
 
 Load average before each run: median 1.8, highest 12.5, on 8 threads.
 Busy CPUs before each run (sampled from `/proc/stat`): median 0.0, highest 2.4, on 8 threads.
@@ -124,7 +128,7 @@ Blank means the right answer. 1 worker unless a cell says otherwise.
 
 ## Wall time in seconds, 1 worker
 
-Median. The fastest correct checker of each row is in bold.
+Median. The fastest correct checker of each row is in bold. For this choice, the times of a later run are scaled by the speed of TLC on its VMs. The table shows the measured times.
 
 | Model | Distinct states | blood-tla | tiger-tla | tlx | Manyan | Manyan (JIT) | everystate | tlc-rs (taehoon1lee/tla-rs) | tla-ts (Node) | tla-ts (Bun) | Statehound | Stateright-TLA | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | dive | WarpSpec | IronTLA | tla-mc (compiled) | tla-mc | tlac | diodor | tlago | tlc-rs (JIT) | tlc-rs | tla-lean | moon-tla | TLA++ | tla-rs | AemiFormal |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -156,7 +160,7 @@ Median. The fastest correct checker of each row is in bold.
 
 ## Wall time in seconds, 4 workers
 
-Median. The fastest correct checker of each row is in bold.
+Median. The fastest correct checker of each row is in bold. For this choice, the times of a later run are scaled by the speed of TLC on its VMs. The table shows the measured times.
 
 | Model | Distinct states | blood-tla | tiger-tla | tlx | Manyan | Manyan (JIT) | everystate | tlc-rs (taehoon1lee/tla-rs) | tla-ts (Node) | tla-ts (Bun) | Statehound | Stateright-TLA | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | dive | WarpSpec | IronTLA | tla-mc (compiled) | tla-mc | tlac | diodor | tlago | tlc-rs (JIT) | tlc-rs | tla-lean | moon-tla | TLA++ | tla-rs | AemiFormal |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -179,16 +183,16 @@ Median. The fastest correct checker of each row is in bold.
 | FastPaxos | 25,617 | not run | 0.32 | 0.82 | 0.38 | 0.41 | 0.53 | 1.63 | 1.33 | 1.49 | 2.57 | 3.83 | 15.31 | 6.98 | 9.16 | 2.72 | 2.60 | 2.19 | 1.18 | 13.64 | 14.32 | **0.28** | 0.43 | 62.39 | 5.16 | 5.14 | 223 | not run | 85.33 | not run | error |
 | MultiPaxosSmall | 343,796 | not run | 0.52 | 0.71 | 0.98 | 0.97 | 1.88 | 2.71 | 1.59 | 1.89 | 3.38 | 4.63 | 9.74 | 4.85 | 12.41 | 2.49 | 1.74 | 21.51 | 3.22 | 2.07 | 2.66 | **0.13** | error | timeout | 3.27 | 3.22 | 130 | not run | timeout | not run | error |
 | DieHard | invariant | not run | **0.00** | 0.02 | 0.00 | 0.01 | 0.00 | 0.00 | 0.24 | 0.33 | 0.03 | 0.04 | 0.01 | 0.39 | 0.08 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.01 | 0.01 | 0.00 | 0.09 | 0.02 | 0.02 | 0.01 | not run | 1.32 | not run | error |
-| SlidingPuzzles | invariant | not run | **0.16** | 0.19 | 0.22 | 0.21 | 0.25 | 1.09 | 0.77 | 0.80 | 0.39 | 0.53 | 2.79 | 0.82 | 1.16 | 0.30 | 0.29 | 0.77 | 0.29 | 0.18 | 0.33 | error | 0.21 | 40.65 | 0.63 | 0.64 | 5.97 | not run | 25.41 | not run | error |
+| SlidingPuzzles | invariant | not run | 0.16 | **0.19** | 0.22 | 0.21 | 0.25 | 1.09 | 0.77 | 0.80 | 0.39 | 0.53 | 2.79 | 0.82 | 1.16 | 0.30 | 0.29 | 0.77 | 0.29 | 0.18 | 0.33 | error | 0.21 | 40.65 | 0.63 | 0.64 | 5.97 | not run | 25.41 | not run | error |
 | CheckpointFailure | invariant | not run | 0.41 | 0.23 | 0.40 | 0.43 | 1.20 | 7.06 | 1.10 | 1.34 | 2.33 | 8.08 | 35.29 | 7.51 | 9.53 | 1.61 | 0.94 | error | 1.11 | 0.88 | 1.21 | **0.12** | 1.14 | 183 | 2.10 | 2.07 | 59.62 | not run | error | not run | error |
-| Deadlock | deadlock | not run | **0.00** | 0.02 | 0.00 | 0.00 | 0.00 | 0.00 | 0.19 | 0.30 | 0.03 | 0.03 | 0.01 | 0.31 | 0.07 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.00 | 0.01 | 0.00 | 0.08 | 0.02 | 0.02 | 0.01 | not run | 1.34 | not run | error |
+| Deadlock | deadlock | not run | 0.00 | 0.02 | 0.00 | 0.00 | 0.00 | 0.00 | 0.19 | 0.30 | 0.03 | 0.03 | 0.01 | 0.31 | 0.07 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.00 | 0.01 | **0.00** | 0.08 | 0.02 | 0.02 | 0.01 | not run | 1.34 | not run | error |
 | ReplicatedLogLive | liveness | not run | 0.01 | 0.06 | 0.01 | 0.02 | **0.01** | 0.01 | 0.26 | 0.37 | 0.03 | 0.13 | 0.06 | 0.45 | 0.13 | 0.01 | error | 0.68 | WRONG | error | error | error | error | 0.29 | error | error | error | not run | timeout | not run | error |
 | PaxosCommit | 1,321,761 | not run | 2.12 | **0.99** | 3.91 | 3.47 | 4.70 | 11.04 | 4.17 | 6.11 | 10.42 | 17.39 | 64.99 | 28.09 | 65.28 | 10.96 | 13.32 | 1.28 | 10.05 | 6.29 | 14.01 | 1.76 | 15.05 | timeout | 5.85 | 19.50 | timeout | not run | 188 | not run | error |
 | Philosophers7 | 14,267,241 | not run | 4.12 | 4.57 | 9.83 | 8.67 | 7.31 | 27.71 | 7.05 | 6.80 | 30.25 | 39.30 | 102 | 57.97 | 235 | **1.26** | 26.80 | 3.42 | 34.22 | 11.37 | 33.25 | 3.14 | 8.89 | timeout | 7.23 | 28.08 | 33.64 | not run | 466 | not run | error |
 
 ## Wall time in seconds, 8 workers
 
-Median. The fastest correct checker of each row is in bold.
+Median. The fastest correct checker of each row is in bold. For this choice, the times of a later run are scaled by the speed of TLC on its VMs. The table shows the measured times.
 
 | Model | Distinct states | blood-tla | tiger-tla | tlx | Manyan | Manyan (JIT) | everystate | tlc-rs (taehoon1lee/tla-rs) | tla-ts (Node) | tla-ts (Bun) | Statehound | Stateright-TLA | tla-rs (bbcvc) | TLC | tlc-static | fasttlc | dive | WarpSpec | IronTLA | tla-mc (compiled) | tla-mc | tlac | diodor | tlago | tlc-rs (JIT) | tlc-rs | tla-lean | moon-tla | TLA++ | tla-rs | AemiFormal |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -210,7 +214,7 @@ Median. The fastest correct checker of each row is in bold.
 | CoffeeCan1000 | 501,500 | not run | 0.92 | **0.81** | 1.16 | 1.20 | 2.54 | 7.19 | 3.68 | 3.43 | 2.94 | 5.17 | 7.47 | 8.31 | 40.66 | 1.61 | 6.11 | 3.24 | 11.85 | 2.43 | 2.83 | 1.70 | 3.17 | 214 | 1.82 | 1.72 | error | not run | 8.00 | not run | error |
 | FastPaxos | 25,617 | not run | 0.20 | 0.71 | 0.28 | 0.28 | 0.33 | 1.01 | 1.35 | 2.21 | 1.92 | 2.52 | 10.41 | 4.08 | 6.74 | 1.56 | 1.57 | 2.13 | 0.85 | 7.35 | 7.65 | **0.18** | 0.37 | 55.55 | 2.66 | 2.74 | 225 | not run | 48.70 | not run | error |
 | MultiPaxosSmall | 343,796 | not run | 0.36 | 0.58 | 0.54 | 0.55 | 1.09 | 1.82 | 2.28 | 2.31 | 2.16 | 2.70 | 6.26 | 3.55 | 9.06 | 1.42 | 1.07 | 20.49 | 1.70 | 1.10 | 1.39 | **0.08** | error | timeout | 1.79 | 1.64 | 131 | not run | WRONG | not run | error |
-| DieHard | invariant | not run | 0.00 | 0.02 | 0.00 | 0.01 | 0.00 | **0.00** | 0.22 | 0.34 | 0.03 | 0.06 | 0.01 | 0.40 | 0.09 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.01 | 0.01 | 0.00 | 0.09 | 0.02 | 0.02 | 0.01 | not run | 1.40 | not run | error |
+| DieHard | invariant | not run | 0.00 | 0.02 | 0.00 | 0.01 | 0.00 | 0.00 | 0.22 | 0.34 | 0.03 | 0.06 | 0.01 | 0.40 | 0.09 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.01 | 0.01 | **0.00** | 0.09 | 0.02 | 0.02 | 0.01 | not run | 1.40 | not run | error |
 | SlidingPuzzles | invariant | not run | 0.11 | **0.10** | 0.19 | 0.19 | 0.18 | 0.89 | 0.74 | 0.90 | 0.31 | 0.34 | 2.55 | 0.86 | 0.78 | 0.22 | 0.19 | 0.59 | 0.19 | 0.11 | 0.16 | error | 0.14 | 43.91 | 0.36 | 0.35 | 5.74 | not run | 23.12 | not run | error |
 | CheckpointFailure | invariant | not run | 0.14 | 0.19 | 0.30 | 0.32 | 0.78 | 6.70 | 1.44 | 1.49 | 1.72 | 5.28 | 31.23 | 3.97 | 6.38 | 0.98 | 0.68 | error | 0.66 | 0.57 | 0.78 | **0.07** | 0.90 | 238 | 1.15 | 1.12 | 61.24 | not run | error | not run | error |
 | Deadlock | deadlock | not run | 0.00 | 0.02 | 0.00 | 0.00 | 0.00 | **0.00** | 0.20 | 0.31 | 0.03 | 0.03 | 0.01 | 0.32 | 0.07 | 0.01 | 0.01 | 0.01 | 0.00 | 0.01 | 0.00 | 0.01 | 0.00 | 0.08 | 0.02 | 0.02 | 0.01 | not run | 1.30 | not run | error |
@@ -342,271 +346,271 @@ These checkers build a program for the model before they check it. The tables ab
 
 | Checker | Model | Workers | Outcome | Reason | Output |
 |---|---|---|---|---|---|
-| fasttlc | EWD998PCal | 1 | error | did not finish (exit 151) | [log](logs/fasttlc/EWD998PCal.w1.r1.log) |
-| fasttlc | EWD998PCal | 4 | error | did not finish (exit 151) | [log](logs/fasttlc/EWD998PCal.w4.r1.log) |
-| fasttlc | EWD998PCal | 8 | error | did not finish (exit 151) | [log](logs/fasttlc/EWD998PCal.w8.r1.log) |
-| dive | ReplicatedLogLive | 1 | error | did not finish (exit 3) | [log](logs/dive/ReplicatedLogLive.w1.r1.log) |
-| dive | ReplicatedLogLive | 4 | error | did not finish (exit 3) | [log](logs/dive/ReplicatedLogLive.w4.r1.log) |
-| dive | ReplicatedLogLive | 8 | error | did not finish (exit 3) | [log](logs/dive/ReplicatedLogLive.w8.r1.log) |
-| WarpSpec | CheckpointFailure | 1 | error | did not finish (exit 1) | [log](logs/warpspec/CheckpointFailure.w1.r1.log) |
-| WarpSpec | CheckpointFailure | 4 | error | did not finish (exit 1) | [log](logs/warpspec/CheckpointFailure.w4.r1.log) |
-| WarpSpec | CheckpointFailure | 8 | error | did not finish (exit 1) | [log](logs/warpspec/CheckpointFailure.w8.r1.log) |
-| IronTLA | BinarySearch | 1 | timeout | no result in 300 s | [log](logs/irontla/BinarySearch.w1.r1.log) |
-| IronTLA | BinarySearch | 4 | timeout | no result in 300 s | [log](logs/irontla/BinarySearch.w4.r1.log) |
-| IronTLA | BinarySearch | 8 | timeout | no result in 300 s | [log](logs/irontla/BinarySearch.w8.r1.log) |
-| IronTLA | EWD998PCal | 1 | wrong | reported a liveness violation on a correct model | [log](logs/irontla/EWD998PCal.w1.r1.log) |
-| IronTLA | EWD998PCal | 4 | wrong | reported a liveness violation on a correct model | [log](logs/irontla/EWD998PCal.w4.r1.log) |
-| IronTLA | EWD998PCal | 8 | wrong | reported a liveness violation on a correct model | [log](logs/irontla/EWD998PCal.w8.r1.log) |
-| IronTLA | ReplicatedLogLive | 4 | wrong | missed the liveness violation | [log](logs/irontla/ReplicatedLogLive.w4.r1.log) |
-| IronTLA | ReplicatedLogLive | 8 | wrong | missed the liveness violation | [log](logs/irontla/ReplicatedLogLive.w8.r1.log) |
-| tla-mc (compiled) | Sailfish | 1 | error | the per-model build step failed | [log](logs/tla-mc-compile/Sailfish.w1.r1.log) |
-| tla-mc (compiled) | Sailfish | 4 | error | the per-model build step failed | [log](logs/tla-mc-compile/Sailfish.w4.r1.log) |
-| tla-mc (compiled) | Sailfish | 8 | error | the per-model build step failed | [log](logs/tla-mc-compile/Sailfish.w8.r1.log) |
-| tla-mc (compiled) | NanoMedium | 1 | error | the per-model build step failed | [log](logs/tla-mc-compile/NanoMedium.w1.r1.log) |
-| tla-mc (compiled) | NanoMedium | 4 | error | the per-model build step failed | [log](logs/tla-mc-compile/NanoMedium.w4.r1.log) |
-| tla-mc (compiled) | NanoMedium | 8 | error | the per-model build step failed | [log](logs/tla-mc-compile/NanoMedium.w8.r1.log) |
-| tla-mc (compiled) | ReplicatedLogLive | 1 | error | the per-model build step failed | [log](logs/tla-mc-compile/ReplicatedLogLive.w1.r1.log) |
-| tla-mc (compiled) | ReplicatedLogLive | 4 | error | the per-model build step failed | [log](logs/tla-mc-compile/ReplicatedLogLive.w4.r1.log) |
-| tla-mc (compiled) | ReplicatedLogLive | 8 | error | the per-model build step failed | [log](logs/tla-mc-compile/ReplicatedLogLive.w8.r1.log) |
-| tla-mc | Sailfish | 1 | error | did not finish (exit 2) | [log](logs/tla-mc/Sailfish.w1.r1.log) |
-| tla-mc | Sailfish | 4 | error | did not finish (exit 2) | [log](logs/tla-mc/Sailfish.w4.r1.log) |
-| tla-mc | Sailfish | 8 | error | did not finish (exit 2) | [log](logs/tla-mc/Sailfish.w8.r1.log) |
-| tla-mc | NanoMedium | 1 | error | did not finish (exit 2) | [log](logs/tla-mc/NanoMedium.w1.r1.log) |
-| tla-mc | NanoMedium | 4 | error | did not finish (exit 2) | [log](logs/tla-mc/NanoMedium.w4.r1.log) |
-| tla-mc | NanoMedium | 8 | error | did not finish (exit 2) | [log](logs/tla-mc/NanoMedium.w8.r1.log) |
-| tla-mc | ReplicatedLogLive | 1 | error | did not finish (exit 2) | [log](logs/tla-mc/ReplicatedLogLive.w1.r1.log) |
-| tla-mc | ReplicatedLogLive | 4 | error | did not finish (exit 2) | [log](logs/tla-mc/ReplicatedLogLive.w4.r1.log) |
-| tla-mc | ReplicatedLogLive | 8 | error | did not finish (exit 2) | [log](logs/tla-mc/ReplicatedLogLive.w8.r1.log) |
-| tlac | TokenRing | 1 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/TokenRing.w1.r1.log) |
-| tlac | TokenRing | 4 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/TokenRing.w4.r1.log) |
-| tlac | TokenRing | 8 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/TokenRing.w8.r1.log) |
-| tlac | EWD998PCal | 1 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/EWD998PCal.w1.r1.log) |
-| tlac | EWD998PCal | 4 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/EWD998PCal.w4.r1.log) |
-| tlac | EWD998PCal | 8 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/EWD998PCal.w8.r1.log) |
-| tlac | SlidingPuzzles | 1 | error | did not finish (exit 6) | [log](../boat-2026-12-29/logs/tlac/SlidingPuzzles.w1.r1.log) |
-| tlac | SlidingPuzzles | 4 | error | did not finish (exit 6) | [log](../boat-2026-12-29/logs/tlac/SlidingPuzzles.w4.r1.log) |
-| tlac | SlidingPuzzles | 8 | error | did not finish (exit 6) | [log](../boat-2026-12-29/logs/tlac/SlidingPuzzles.w8.r1.log) |
-| tlac | ReplicatedLogLive | 1 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/ReplicatedLogLive.w1.r1.log) |
-| tlac | ReplicatedLogLive | 4 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/ReplicatedLogLive.w4.r1.log) |
-| tlac | ReplicatedLogLive | 8 | error | the per-model build step failed | [log](../boat-2026-12-29/logs/tlac/ReplicatedLogLive.w8.r1.log) |
-| diodor | MCBakery | 1 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/MCBakery.w1.r1.log) |
-| diodor | MCBakery | 4 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/MCBakery.w4.r1.log) |
-| diodor | MCBakery | 8 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/MCBakery.w8.r1.log) |
-| diodor | BinarySearch | 1 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/BinarySearch.w1.r1.log) |
-| diodor | BinarySearch | 4 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/BinarySearch.w4.r1.log) |
-| diodor | BinarySearch | 8 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/BinarySearch.w8.r1.log) |
-| diodor | EWD998PCal | 1 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/EWD998PCal.w1.r1.log) |
-| diodor | EWD998PCal | 4 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/EWD998PCal.w4.r1.log) |
-| diodor | EWD998PCal | 8 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/EWD998PCal.w8.r1.log) |
-| diodor | MultiPaxosSmall | 1 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/MultiPaxosSmall.w1.r1.log) |
-| diodor | MultiPaxosSmall | 4 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/MultiPaxosSmall.w4.r1.log) |
-| diodor | MultiPaxosSmall | 8 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/MultiPaxosSmall.w8.r1.log) |
-| diodor | ReplicatedLogLive | 1 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/ReplicatedLogLive.w1.r1.log) |
-| diodor | ReplicatedLogLive | 4 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/ReplicatedLogLive.w4.r1.log) |
-| diodor | ReplicatedLogLive | 8 | error | did not finish (exit 3) | [log](../boat-2026-12-29/logs/diodor/ReplicatedLogLive.w8.r1.log) |
-| tlago | Sailfish | 1 | timeout | no result in 300 s | [log](logs/tlago/Sailfish.w1.r1.log) |
-| tlago | Sailfish | 4 | timeout | no result in 300 s | [log](logs/tlago/Sailfish.w4.r1.log) |
-| tlago | Sailfish | 8 | timeout | no result in 300 s | [log](logs/tlago/Sailfish.w8.r1.log) |
-| tlago | SlushSmall | 8 | timeout | no result in 300 s | [log](logs/tlago/SlushSmall.w8.r1.log) |
-| tlago | NanoMedium | 1 | error | did not finish (exit 75) | [log](logs/tlago/NanoMedium.w1.r1.log) |
-| tlago | NanoMedium | 4 | error | did not finish (exit 75) | [log](logs/tlago/NanoMedium.w4.r1.log) |
-| tlago | NanoMedium | 8 | error | did not finish (exit 75) | [log](logs/tlago/NanoMedium.w8.r1.log) |
-| tlago | MCLamportMutex | 8 | timeout | no result in 300 s | [log](logs/tlago/MCLamportMutex.w8.r1.log) |
-| tlago | EWD998PCal | 1 | timeout | no result in 300 s | [log](logs/tlago/EWD998PCal.w1.r1.log) |
-| tlago | EWD998PCal | 4 | timeout | no result in 300 s | [log](logs/tlago/EWD998PCal.w4.r1.log) |
-| tlago | EWD998PCal | 8 | timeout | no result in 300 s | [log](logs/tlago/EWD998PCal.w8.r1.log) |
-| tlago | MultiPaxosSmall | 4 | timeout | no result in 300 s | [log](logs/tlago/MultiPaxosSmall.w4.r1.log) |
-| tlago | MultiPaxosSmall | 8 | timeout | no result in 300 s | [log](logs/tlago/MultiPaxosSmall.w8.r1.log) |
-| tlago | PaxosCommit | 1 | timeout | no result in 300 s | [log](logs/tlago/PaxosCommit.w1.r1.log) |
-| tlago | PaxosCommit | 4 | timeout | no result in 300 s | [log](logs/tlago/PaxosCommit.w4.r1.log) |
-| tlago | PaxosCommit | 8 | timeout | no result in 300 s | [log](logs/tlago/PaxosCommit.w8.r1.log) |
-| tlago | Philosophers7 | 1 | timeout | no result in 600 s | [log](logs/tlago/Philosophers7.w1.r1.log) |
-| tlago | Philosophers7 | 4 | timeout | no result in 600 s | [log](logs/tlago/Philosophers7.w4.r1.log) |
-| tlago | Philosophers7 | 8 | timeout | no result in 600 s | [log](logs/tlago/Philosophers7.w8.r1.log) |
-| tlc-rs (JIT) | MCbtree | 1 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/MCbtree.w1.r1.log) |
-| tlc-rs (JIT) | MCbtree | 4 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/MCbtree.w4.r1.log) |
-| tlc-rs (JIT) | MCbtree | 8 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/MCbtree.w8.r1.log) |
-| tlc-rs (JIT) | MCBakery | 1 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/MCBakery.w1.r1.log) |
-| tlc-rs (JIT) | MCBakery | 4 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/MCBakery.w4.r1.log) |
-| tlc-rs (JIT) | MCBakery | 8 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/MCBakery.w8.r1.log) |
-| tlc-rs (JIT) | BinarySearch | 1 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/BinarySearch.w1.r1.log) |
-| tlc-rs (JIT) | BinarySearch | 4 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/BinarySearch.w4.r1.log) |
-| tlc-rs (JIT) | BinarySearch | 8 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/BinarySearch.w8.r1.log) |
-| tlc-rs (JIT) | TokenRing | 1 | error | did not finish (exit 151) | [log](logs/tlc-rs-jit/TokenRing.w1.r1.log) |
-| tlc-rs (JIT) | TokenRing | 4 | error | did not finish (exit 151) | [log](logs/tlc-rs-jit/TokenRing.w4.r1.log) |
-| tlc-rs (JIT) | TokenRing | 8 | error | did not finish (exit 151) | [log](logs/tlc-rs-jit/TokenRing.w8.r1.log) |
-| tlc-rs (JIT) | EWD998PCal | 1 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/EWD998PCal.w1.r1.log) |
-| tlc-rs (JIT) | EWD998PCal | 4 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/EWD998PCal.w4.r1.log) |
-| tlc-rs (JIT) | EWD998PCal | 8 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/EWD998PCal.w8.r1.log) |
-| tlc-rs (JIT) | ReplicatedLogLive | 1 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/ReplicatedLogLive.w1.r1.log) |
-| tlc-rs (JIT) | ReplicatedLogLive | 4 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/ReplicatedLogLive.w4.r1.log) |
-| tlc-rs (JIT) | ReplicatedLogLive | 8 | error | did not finish (exit 150) | [log](logs/tlc-rs-jit/ReplicatedLogLive.w8.r1.log) |
-| tlc-rs | MCbtree | 1 | error | did not finish (exit 150) | [log](logs/tlc-rs/MCbtree.w1.r1.log) |
-| tlc-rs | MCbtree | 4 | error | did not finish (exit 150) | [log](logs/tlc-rs/MCbtree.w4.r1.log) |
-| tlc-rs | MCbtree | 8 | error | did not finish (exit 150) | [log](logs/tlc-rs/MCbtree.w8.r1.log) |
-| tlc-rs | MCBakery | 1 | error | did not finish (exit 150) | [log](logs/tlc-rs/MCBakery.w1.r1.log) |
-| tlc-rs | MCBakery | 4 | error | did not finish (exit 150) | [log](logs/tlc-rs/MCBakery.w4.r1.log) |
-| tlc-rs | MCBakery | 8 | error | did not finish (exit 150) | [log](logs/tlc-rs/MCBakery.w8.r1.log) |
-| tlc-rs | BinarySearch | 1 | error | did not finish (exit 150) | [log](logs/tlc-rs/BinarySearch.w1.r1.log) |
-| tlc-rs | BinarySearch | 4 | error | did not finish (exit 150) | [log](logs/tlc-rs/BinarySearch.w4.r1.log) |
-| tlc-rs | BinarySearch | 8 | error | did not finish (exit 150) | [log](logs/tlc-rs/BinarySearch.w8.r1.log) |
-| tlc-rs | TokenRing | 1 | error | did not finish (exit 151) | [log](logs/tlc-rs/TokenRing.w1.r1.log) |
-| tlc-rs | TokenRing | 4 | error | did not finish (exit 151) | [log](logs/tlc-rs/TokenRing.w4.r1.log) |
-| tlc-rs | TokenRing | 8 | error | did not finish (exit 151) | [log](logs/tlc-rs/TokenRing.w8.r1.log) |
-| tlc-rs | EWD998PCal | 1 | error | did not finish (exit 150) | [log](logs/tlc-rs/EWD998PCal.w1.r1.log) |
-| tlc-rs | EWD998PCal | 4 | error | did not finish (exit 150) | [log](logs/tlc-rs/EWD998PCal.w4.r1.log) |
-| tlc-rs | EWD998PCal | 8 | error | did not finish (exit 150) | [log](logs/tlc-rs/EWD998PCal.w8.r1.log) |
-| tlc-rs | ReplicatedLogLive | 1 | error | did not finish (exit 150) | [log](logs/tlc-rs/ReplicatedLogLive.w1.r1.log) |
-| tlc-rs | ReplicatedLogLive | 4 | error | did not finish (exit 150) | [log](logs/tlc-rs/ReplicatedLogLive.w4.r1.log) |
-| tlc-rs | ReplicatedLogLive | 8 | error | did not finish (exit 150) | [log](logs/tlc-rs/ReplicatedLogLive.w8.r1.log) |
-| tla-lean | Sailfish | 1 | timeout | no result in 300 s | [log](logs/tla-lean/Sailfish.w1.r1.log) |
-| tla-lean | Sailfish | 4 | timeout | no result in 300 s | [log](logs/tla-lean/Sailfish.w4.r1.log) |
-| tla-lean | Sailfish | 8 | timeout | no result in 300 s | [log](logs/tla-lean/Sailfish.w8.r1.log) |
-| tla-lean | NanoMedium | 1 | error | did not finish (exit 75) | [log](logs/tla-lean/NanoMedium.w1.r1.log) |
-| tla-lean | NanoMedium | 4 | error | did not finish (exit 75) | [log](logs/tla-lean/NanoMedium.w4.r1.log) |
-| tla-lean | NanoMedium | 8 | error | did not finish (exit 75) | [log](logs/tla-lean/NanoMedium.w8.r1.log) |
-| tla-lean | BinarySearch | 1 | timeout | no result in 300 s | [log](logs/tla-lean/BinarySearch.w1.r1.log) |
-| tla-lean | BinarySearch | 4 | timeout | no result in 300 s | [log](logs/tla-lean/BinarySearch.w4.r1.log) |
-| tla-lean | BinarySearch | 8 | timeout | no result in 300 s | [log](logs/tla-lean/BinarySearch.w8.r1.log) |
-| tla-lean | EWD998PCal | 1 | error | did not finish (exit 75) | [log](logs/tla-lean/EWD998PCal.w1.r1.log) |
-| tla-lean | EWD998PCal | 4 | error | did not finish (exit 75) | [log](logs/tla-lean/EWD998PCal.w4.r1.log) |
-| tla-lean | EWD998PCal | 8 | error | did not finish (exit 75) | [log](logs/tla-lean/EWD998PCal.w8.r1.log) |
-| tla-lean | CoffeeCan1000 | 1 | error | did not finish (exit 152) | [log](logs/tla-lean/CoffeeCan1000.w1.r1.log) |
-| tla-lean | CoffeeCan1000 | 4 | error | did not finish (exit 152) | [log](logs/tla-lean/CoffeeCan1000.w4.r1.log) |
-| tla-lean | CoffeeCan1000 | 8 | error | did not finish (exit 152) | [log](logs/tla-lean/CoffeeCan1000.w8.r1.log) |
-| tla-lean | ReplicatedLogLive | 1 | error | did not finish (exit 75) | [log](logs/tla-lean/ReplicatedLogLive.w1.r1.log) |
-| tla-lean | ReplicatedLogLive | 4 | error | did not finish (exit 75) | [log](logs/tla-lean/ReplicatedLogLive.w4.r1.log) |
-| tla-lean | ReplicatedLogLive | 8 | error | did not finish (exit 75) | [log](logs/tla-lean/ReplicatedLogLive.w8.r1.log) |
-| tla-lean | PaxosCommit | 1 | timeout | no result in 300 s | [log](logs/tla-lean/PaxosCommit.w1.r2.log) |
-| tla-lean | PaxosCommit | 4 | timeout | no result in 300 s | [log](logs/tla-lean/PaxosCommit.w4.r1.log) |
-| tla-lean | PaxosCommit | 8 | timeout | no result in 300 s | [log](logs/tla-lean/PaxosCommit.w8.r1.log) |
-| moon-tla | Sailfish | 1 | error | did not finish (exit 2) | [log](logs/moon-tla/Sailfish.w1.r1.log) |
-| moon-tla | MCbtree | 1 | error | did not finish (exit 2) | [log](logs/moon-tla/MCbtree.w1.r1.log) |
-| moon-tla | NanoMedium | 1 | error | did not finish (exit 2) | [log](logs/moon-tla/NanoMedium.w1.r1.log) |
-| moon-tla | BinarySearch | 1 | error | did not finish (exit 2) | [log](logs/moon-tla/BinarySearch.w1.r1.log) |
-| moon-tla | EWD998PCal | 1 | error | did not finish (exit 2) | [log](logs/moon-tla/EWD998PCal.w1.r1.log) |
-| moon-tla | CoffeeCan1000 | 1 | error | did not finish (exit 2) | [log](logs/moon-tla/CoffeeCan1000.w1.r1.log) |
-| moon-tla | FastPaxos | 1 | timeout | no result in 300 s | [log](logs/moon-tla/FastPaxos.w1.r1.log) |
-| moon-tla | MultiPaxosSmall | 1 | error | did not finish (exit 2) | [log](logs/moon-tla/MultiPaxosSmall.w1.r1.log) |
-| TLA++ | Sailfish | 1 | wrong | reported a deadlock violation on a correct model | [log](logs/tlaplusplus/Sailfish.w1.r1.log) |
-| TLA++ | Sailfish | 4 | wrong | reported a deadlock violation on a correct model | [log](logs/tlaplusplus/Sailfish.w4.r1.log) |
-| TLA++ | Sailfish | 8 | wrong | reported a deadlock violation on a correct model | [log](logs/tlaplusplus/Sailfish.w8.r1.log) |
-| TLA++ | SlushSmall | 1 | error | did not finish (exit 1) | [log](logs/tlaplusplus/SlushSmall.w1.r1.log) |
-| TLA++ | SlushSmall | 4 | error | did not finish (exit 1) | [log](logs/tlaplusplus/SlushSmall.w4.r1.log) |
-| TLA++ | SlushSmall | 8 | error | did not finish (exit 1) | [log](logs/tlaplusplus/SlushSmall.w8.r1.log) |
-| TLA++ | MCbtree | 1 | wrong | reported a deadlock violation on a correct model | [log](logs/tlaplusplus/MCbtree.w1.r1.log) |
-| TLA++ | MCbtree | 4 | wrong | reported a deadlock violation on a correct model | [log](logs/tlaplusplus/MCbtree.w4.r1.log) |
-| TLA++ | MCbtree | 8 | wrong | reported a deadlock violation on a correct model | [log](logs/tlaplusplus/MCbtree.w8.r1.log) |
-| TLA++ | NanoMedium | 1 | timeout | no result in 300 s | [log](logs/tlaplusplus/NanoMedium.w1.r1.log) |
-| TLA++ | NanoMedium | 4 | wrong | distinct states 136539, expected 530587 | [log](logs/tlaplusplus/NanoMedium.w4.r1.log) |
-| TLA++ | NanoMedium | 8 | wrong | distinct states 136539, expected 530587 | [log](logs/tlaplusplus/NanoMedium.w8.r1.log) |
-| TLA++ | MCLamportMutex | 1 | error | did not finish (exit 1) | [log](logs/tlaplusplus/MCLamportMutex.w1.r1.log) |
-| TLA++ | MCLamportMutex | 4 | error | did not finish (exit 1) | [log](logs/tlaplusplus/MCLamportMutex.w4.r1.log) |
-| TLA++ | MCLamportMutex | 8 | error | did not finish (exit 1) | [log](logs/tlaplusplus/MCLamportMutex.w8.r1.log) |
-| TLA++ | TokenRing | 1 | wrong | reported a liveness violation on a correct model | [log](logs/tlaplusplus/TokenRing.w1.r1.log) |
-| TLA++ | TokenRing | 4 | wrong | reported a liveness violation on a correct model | [log](logs/tlaplusplus/TokenRing.w4.r1.log) |
-| TLA++ | TokenRing | 8 | wrong | reported a liveness violation on a correct model | [log](logs/tlaplusplus/TokenRing.w8.r1.log) |
-| TLA++ | FastPaxos | 1 | timeout | no result in 300 s | [log](logs/tlaplusplus/FastPaxos.w1.r1.log) |
-| TLA++ | MultiPaxosSmall | 1 | timeout | no result in 300 s | [log](logs/tlaplusplus/MultiPaxosSmall.w1.r1.log) |
-| TLA++ | MultiPaxosSmall | 4 | timeout | no result in 300 s | [log](logs/tlaplusplus/MultiPaxosSmall.w4.r1.log) |
-| TLA++ | MultiPaxosSmall | 8 | wrong | distinct states 2062561, expected 343796 | [log](logs/tlaplusplus/MultiPaxosSmall.w8.r1.log) |
-| TLA++ | CheckpointFailure | 1 | error | did not finish (exit 1) | [log](logs/tlaplusplus/CheckpointFailure.w1.r1.log) |
-| TLA++ | CheckpointFailure | 4 | error | did not finish (exit 1) | [log](logs/tlaplusplus/CheckpointFailure.w4.r1.log) |
-| TLA++ | CheckpointFailure | 8 | error | did not finish (exit 1) | [log](logs/tlaplusplus/CheckpointFailure.w8.r1.log) |
-| TLA++ | ReplicatedLogLive | 1 | timeout | no result in 300 s | [log](logs/tlaplusplus/ReplicatedLogLive.w1.r1.log) |
-| TLA++ | ReplicatedLogLive | 4 | timeout | no result in 300 s | [log](logs/tlaplusplus/ReplicatedLogLive.w4.r1.log) |
-| TLA++ | ReplicatedLogLive | 8 | timeout | no result in 300 s | [log](logs/tlaplusplus/ReplicatedLogLive.w8.r1.log) |
-| TLA++ | PaxosCommit | 1 | timeout | no result in 300 s | [log](logs/tlaplusplus/PaxosCommit.w1.r1.log) |
-| TLA++ | Philosophers7 | 1 | timeout | no result in 600 s | [log](logs/tlaplusplus/Philosophers7.w1.r1.log) |
-| tla-rs | GameOfLife | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/GameOfLife.w1.r1.log) |
-| tla-rs | Sailfish | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/Sailfish.w1.r1.log) |
-| tla-rs | MCbtree | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/MCbtree.w1.r1.log) |
-| tla-rs | NanoMedium | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/NanoMedium.w1.r1.log) |
-| tla-rs | MCBakery | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/MCBakery.w1.r1.log) |
-| tla-rs | BinarySearch | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/BinarySearch.w1.r1.log) |
-| tla-rs | EWD998PCal | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/EWD998PCal.w1.r1.log) |
-| tla-rs | CoffeeCan1000 | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/CoffeeCan1000.w1.r1.log) |
-| tla-rs | FastPaxos | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/FastPaxos.w1.r1.log) |
-| tla-rs | MultiPaxosSmall | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/MultiPaxosSmall.w1.r1.log) |
-| tla-rs | CheckpointFailure | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/CheckpointFailure.w1.r1.log) |
-| tla-rs | ReplicatedLogLive | 1 | error | did not finish (exit 1) | [log](logs/tla-rs/ReplicatedLogLive.w1.r1.log) |
-| tla-rs | PaxosCommit | 1 | timeout | no result in 300 s | [log](logs/tla-rs/PaxosCommit.w1.r1.log) |
-| tla-rs | Philosophers7 | 1 | timeout | no result in 600 s | [log](logs/tla-rs/Philosophers7.w1.r1.log) |
-| AemiFormal | DiningPhilosophers | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/DiningPhilosophers.w1.r1.log) |
-| AemiFormal | DiningPhilosophers | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/DiningPhilosophers.w4.r1.log) |
-| AemiFormal | DiningPhilosophers | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/DiningPhilosophers.w8.r1.log) |
-| AemiFormal | Queue | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Queue.w1.r1.log) |
-| AemiFormal | Queue | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Queue.w4.r1.log) |
-| AemiFormal | Queue | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Queue.w8.r1.log) |
-| AemiFormal | GameOfLife | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/GameOfLife.w1.r1.log) |
-| AemiFormal | GameOfLife | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/GameOfLife.w4.r1.log) |
-| AemiFormal | GameOfLife | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/GameOfLife.w8.r1.log) |
-| AemiFormal | Sailfish | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Sailfish.w1.r1.log) |
-| AemiFormal | Sailfish | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Sailfish.w4.r1.log) |
-| AemiFormal | Sailfish | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Sailfish.w8.r1.log) |
-| AemiFormal | Philosophers | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Philosophers.w1.r1.log) |
-| AemiFormal | Philosophers | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Philosophers.w4.r1.log) |
-| AemiFormal | Philosophers | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Philosophers.w8.r1.log) |
-| AemiFormal | SlushSmall | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/SlushSmall.w1.r1.log) |
-| AemiFormal | SlushSmall | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/SlushSmall.w4.r1.log) |
-| AemiFormal | SlushSmall | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/SlushSmall.w8.r1.log) |
-| AemiFormal | Commit | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Commit.w1.r1.log) |
-| AemiFormal | Commit | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Commit.w4.r1.log) |
-| AemiFormal | Commit | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Commit.w8.r1.log) |
-| AemiFormal | MCbtree | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MCbtree.w1.r1.log) |
-| AemiFormal | MCbtree | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MCbtree.w4.r1.log) |
-| AemiFormal | MCbtree | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MCbtree.w8.r1.log) |
-| AemiFormal | NanoMedium | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/NanoMedium.w1.r1.log) |
-| AemiFormal | NanoMedium | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/NanoMedium.w4.r1.log) |
-| AemiFormal | NanoMedium | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/NanoMedium.w8.r1.log) |
-| AemiFormal | MCBakery | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MCBakery.w1.r1.log) |
-| AemiFormal | MCBakery | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MCBakery.w4.r1.log) |
-| AemiFormal | MCBakery | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MCBakery.w8.r1.log) |
-| AemiFormal | MCLamportMutex | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MCLamportMutex.w1.r1.log) |
-| AemiFormal | MCLamportMutex | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MCLamportMutex.w4.r1.log) |
-| AemiFormal | MCLamportMutex | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MCLamportMutex.w8.r1.log) |
-| AemiFormal | BinarySearch | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/BinarySearch.w1.r1.log) |
-| AemiFormal | BinarySearch | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/BinarySearch.w4.r1.log) |
-| AemiFormal | BinarySearch | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/BinarySearch.w8.r1.log) |
-| AemiFormal | TokenRing | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/TokenRing.w1.r1.log) |
-| AemiFormal | TokenRing | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/TokenRing.w4.r1.log) |
-| AemiFormal | TokenRing | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/TokenRing.w8.r1.log) |
-| AemiFormal | ACP_SB | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/ACP_SB.w1.r1.log) |
-| AemiFormal | ACP_SB | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/ACP_SB.w4.r1.log) |
-| AemiFormal | ACP_SB | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/ACP_SB.w8.r1.log) |
-| AemiFormal | EWD998PCal | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/EWD998PCal.w1.r1.log) |
-| AemiFormal | EWD998PCal | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/EWD998PCal.w4.r1.log) |
-| AemiFormal | EWD998PCal | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/EWD998PCal.w8.r1.log) |
-| AemiFormal | CoffeeCan1000 | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/CoffeeCan1000.w1.r1.log) |
-| AemiFormal | CoffeeCan1000 | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/CoffeeCan1000.w4.r1.log) |
-| AemiFormal | CoffeeCan1000 | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/CoffeeCan1000.w8.r1.log) |
-| AemiFormal | FastPaxos | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/FastPaxos.w1.r1.log) |
-| AemiFormal | FastPaxos | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/FastPaxos.w4.r1.log) |
-| AemiFormal | FastPaxos | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/FastPaxos.w8.r1.log) |
-| AemiFormal | MultiPaxosSmall | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MultiPaxosSmall.w1.r1.log) |
-| AemiFormal | MultiPaxosSmall | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MultiPaxosSmall.w4.r1.log) |
-| AemiFormal | MultiPaxosSmall | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/MultiPaxosSmall.w8.r1.log) |
-| AemiFormal | DieHard | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/DieHard.w1.r1.log) |
-| AemiFormal | DieHard | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/DieHard.w4.r1.log) |
-| AemiFormal | DieHard | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/DieHard.w8.r1.log) |
-| AemiFormal | SlidingPuzzles | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/SlidingPuzzles.w1.r1.log) |
-| AemiFormal | SlidingPuzzles | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/SlidingPuzzles.w4.r1.log) |
-| AemiFormal | SlidingPuzzles | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/SlidingPuzzles.w8.r1.log) |
-| AemiFormal | CheckpointFailure | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/CheckpointFailure.w1.r1.log) |
-| AemiFormal | CheckpointFailure | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/CheckpointFailure.w4.r1.log) |
-| AemiFormal | CheckpointFailure | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/CheckpointFailure.w8.r1.log) |
-| AemiFormal | Deadlock | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Deadlock.w1.r1.log) |
-| AemiFormal | Deadlock | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Deadlock.w4.r1.log) |
-| AemiFormal | Deadlock | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Deadlock.w8.r1.log) |
-| AemiFormal | ReplicatedLogLive | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/ReplicatedLogLive.w1.r1.log) |
-| AemiFormal | ReplicatedLogLive | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/ReplicatedLogLive.w4.r1.log) |
-| AemiFormal | ReplicatedLogLive | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/ReplicatedLogLive.w8.r1.log) |
-| AemiFormal | PaxosCommit | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/PaxosCommit.w1.r1.log) |
-| AemiFormal | PaxosCommit | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/PaxosCommit.w4.r1.log) |
-| AemiFormal | PaxosCommit | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/PaxosCommit.w8.r1.log) |
-| AemiFormal | Philosophers7 | 1 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Philosophers7.w1.r1.log) |
-| AemiFormal | Philosophers7 | 4 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Philosophers7.w4.r1.log) |
-| AemiFormal | Philosophers7 | 8 | error | did not finish (exit 1) | [log](../boat-2026-12-29/logs/aemiformal/Philosophers7.w8.r1.log) |
+| fasttlc | EWD998PCal | 1 | error | did not finish (exit 151) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/fasttlc/EWD998PCal.w1.r1.log) |
+| fasttlc | EWD998PCal | 4 | error | did not finish (exit 151) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/fasttlc/EWD998PCal.w4.r1.log) |
+| fasttlc | EWD998PCal | 8 | error | did not finish (exit 151) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/fasttlc/EWD998PCal.w8.r1.log) |
+| dive | ReplicatedLogLive | 1 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/dive/ReplicatedLogLive.w1.r1.log) |
+| dive | ReplicatedLogLive | 4 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/dive/ReplicatedLogLive.w4.r1.log) |
+| dive | ReplicatedLogLive | 8 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/dive/ReplicatedLogLive.w8.r1.log) |
+| WarpSpec | CheckpointFailure | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/warpspec/CheckpointFailure.w1.r1.log) |
+| WarpSpec | CheckpointFailure | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/warpspec/CheckpointFailure.w4.r1.log) |
+| WarpSpec | CheckpointFailure | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/warpspec/CheckpointFailure.w8.r1.log) |
+| IronTLA | BinarySearch | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/irontla/BinarySearch.w1.r1.log) |
+| IronTLA | BinarySearch | 4 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/irontla/BinarySearch.w4.r1.log) |
+| IronTLA | BinarySearch | 8 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/irontla/BinarySearch.w8.r1.log) |
+| IronTLA | EWD998PCal | 1 | wrong | reported a liveness violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/irontla/EWD998PCal.w1.r1.log) |
+| IronTLA | EWD998PCal | 4 | wrong | reported a liveness violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/irontla/EWD998PCal.w4.r1.log) |
+| IronTLA | EWD998PCal | 8 | wrong | reported a liveness violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/irontla/EWD998PCal.w8.r1.log) |
+| IronTLA | ReplicatedLogLive | 4 | wrong | missed the liveness violation | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/irontla/ReplicatedLogLive.w4.r1.log) |
+| IronTLA | ReplicatedLogLive | 8 | wrong | missed the liveness violation | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/irontla/ReplicatedLogLive.w8.r1.log) |
+| tla-mc (compiled) | Sailfish | 1 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc-compile/Sailfish.w1.r1.log.prepare) |
+| tla-mc (compiled) | Sailfish | 4 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc-compile/Sailfish.w4.r1.log.prepare) |
+| tla-mc (compiled) | Sailfish | 8 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc-compile/Sailfish.w8.r1.log.prepare) |
+| tla-mc (compiled) | NanoMedium | 1 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc-compile/NanoMedium.w1.r1.log.prepare) |
+| tla-mc (compiled) | NanoMedium | 4 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc-compile/NanoMedium.w4.r1.log.prepare) |
+| tla-mc (compiled) | NanoMedium | 8 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc-compile/NanoMedium.w8.r1.log.prepare) |
+| tla-mc (compiled) | ReplicatedLogLive | 1 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc-compile/ReplicatedLogLive.w1.r1.log.prepare) |
+| tla-mc (compiled) | ReplicatedLogLive | 4 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc-compile/ReplicatedLogLive.w4.r1.log.prepare) |
+| tla-mc (compiled) | ReplicatedLogLive | 8 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc-compile/ReplicatedLogLive.w8.r1.log.prepare) |
+| tla-mc | Sailfish | 1 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc/Sailfish.w1.r1.log) |
+| tla-mc | Sailfish | 4 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc/Sailfish.w4.r1.log) |
+| tla-mc | Sailfish | 8 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc/Sailfish.w8.r1.log) |
+| tla-mc | NanoMedium | 1 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc/NanoMedium.w1.r1.log) |
+| tla-mc | NanoMedium | 4 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc/NanoMedium.w4.r1.log) |
+| tla-mc | NanoMedium | 8 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc/NanoMedium.w8.r1.log) |
+| tla-mc | ReplicatedLogLive | 1 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc/ReplicatedLogLive.w1.r1.log) |
+| tla-mc | ReplicatedLogLive | 4 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc/ReplicatedLogLive.w4.r1.log) |
+| tla-mc | ReplicatedLogLive | 8 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-mc/ReplicatedLogLive.w8.r1.log) |
+| tlac | TokenRing | 1 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/TokenRing.w1.r1.log.prepare) |
+| tlac | TokenRing | 4 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/TokenRing.w4.r1.log.prepare) |
+| tlac | TokenRing | 8 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/TokenRing.w8.r1.log.prepare) |
+| tlac | EWD998PCal | 1 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/EWD998PCal.w1.r1.log.prepare) |
+| tlac | EWD998PCal | 4 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/EWD998PCal.w4.r1.log.prepare) |
+| tlac | EWD998PCal | 8 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/EWD998PCal.w8.r1.log.prepare) |
+| tlac | SlidingPuzzles | 1 | error | did not finish (exit 6) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/SlidingPuzzles.w1.r1.log) |
+| tlac | SlidingPuzzles | 4 | error | did not finish (exit 6) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/SlidingPuzzles.w4.r1.log) |
+| tlac | SlidingPuzzles | 8 | error | did not finish (exit 6) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/SlidingPuzzles.w8.r1.log) |
+| tlac | ReplicatedLogLive | 1 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/ReplicatedLogLive.w1.r1.log.prepare) |
+| tlac | ReplicatedLogLive | 4 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/ReplicatedLogLive.w4.r1.log.prepare) |
+| tlac | ReplicatedLogLive | 8 | error | the per-model build step failed | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/tlac/ReplicatedLogLive.w8.r1.log.prepare) |
+| diodor | MCBakery | 1 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/MCBakery.w1.r1.log) |
+| diodor | MCBakery | 4 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/MCBakery.w4.r1.log) |
+| diodor | MCBakery | 8 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/MCBakery.w8.r1.log) |
+| diodor | BinarySearch | 1 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/BinarySearch.w1.r1.log) |
+| diodor | BinarySearch | 4 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/BinarySearch.w4.r1.log) |
+| diodor | BinarySearch | 8 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/BinarySearch.w8.r1.log) |
+| diodor | EWD998PCal | 1 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/EWD998PCal.w1.r1.log) |
+| diodor | EWD998PCal | 4 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/EWD998PCal.w4.r1.log) |
+| diodor | EWD998PCal | 8 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/EWD998PCal.w8.r1.log) |
+| diodor | MultiPaxosSmall | 1 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/MultiPaxosSmall.w1.r1.log) |
+| diodor | MultiPaxosSmall | 4 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/MultiPaxosSmall.w4.r1.log) |
+| diodor | MultiPaxosSmall | 8 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/MultiPaxosSmall.w8.r1.log) |
+| diodor | ReplicatedLogLive | 1 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/ReplicatedLogLive.w1.r1.log) |
+| diodor | ReplicatedLogLive | 4 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/ReplicatedLogLive.w4.r1.log) |
+| diodor | ReplicatedLogLive | 8 | error | did not finish (exit 3) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/diodor/ReplicatedLogLive.w8.r1.log) |
+| tlago | Sailfish | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/Sailfish.w1.r1.log) |
+| tlago | Sailfish | 4 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/Sailfish.w4.r1.log) |
+| tlago | Sailfish | 8 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/Sailfish.w8.r1.log) |
+| tlago | SlushSmall | 8 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/SlushSmall.w8.r1.log) |
+| tlago | NanoMedium | 1 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/NanoMedium.w1.r1.log) |
+| tlago | NanoMedium | 4 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/NanoMedium.w4.r1.log) |
+| tlago | NanoMedium | 8 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/NanoMedium.w8.r1.log) |
+| tlago | MCLamportMutex | 8 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/MCLamportMutex.w8.r1.log) |
+| tlago | EWD998PCal | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/EWD998PCal.w1.r1.log) |
+| tlago | EWD998PCal | 4 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/EWD998PCal.w4.r1.log) |
+| tlago | EWD998PCal | 8 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/EWD998PCal.w8.r1.log) |
+| tlago | MultiPaxosSmall | 4 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/MultiPaxosSmall.w4.r1.log) |
+| tlago | MultiPaxosSmall | 8 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/MultiPaxosSmall.w8.r1.log) |
+| tlago | PaxosCommit | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/PaxosCommit.w1.r1.log) |
+| tlago | PaxosCommit | 4 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/PaxosCommit.w4.r1.log) |
+| tlago | PaxosCommit | 8 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/PaxosCommit.w8.r1.log) |
+| tlago | Philosophers7 | 1 | timeout | no result in 600 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/Philosophers7.w1.r1.log) |
+| tlago | Philosophers7 | 4 | timeout | no result in 600 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/Philosophers7.w4.r1.log) |
+| tlago | Philosophers7 | 8 | timeout | no result in 600 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlago/Philosophers7.w8.r1.log) |
+| tlc-rs (JIT) | MCbtree | 1 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/MCbtree.w1.r1.log) |
+| tlc-rs (JIT) | MCbtree | 4 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/MCbtree.w4.r1.log) |
+| tlc-rs (JIT) | MCbtree | 8 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/MCbtree.w8.r1.log) |
+| tlc-rs (JIT) | MCBakery | 1 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/MCBakery.w1.r1.log) |
+| tlc-rs (JIT) | MCBakery | 4 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/MCBakery.w4.r1.log) |
+| tlc-rs (JIT) | MCBakery | 8 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/MCBakery.w8.r1.log) |
+| tlc-rs (JIT) | BinarySearch | 1 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/BinarySearch.w1.r1.log) |
+| tlc-rs (JIT) | BinarySearch | 4 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/BinarySearch.w4.r1.log) |
+| tlc-rs (JIT) | BinarySearch | 8 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/BinarySearch.w8.r1.log) |
+| tlc-rs (JIT) | TokenRing | 1 | error | did not finish (exit 151) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/TokenRing.w1.r1.log) |
+| tlc-rs (JIT) | TokenRing | 4 | error | did not finish (exit 151) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/TokenRing.w4.r1.log) |
+| tlc-rs (JIT) | TokenRing | 8 | error | did not finish (exit 151) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/TokenRing.w8.r1.log) |
+| tlc-rs (JIT) | EWD998PCal | 1 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/EWD998PCal.w1.r1.log) |
+| tlc-rs (JIT) | EWD998PCal | 4 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/EWD998PCal.w4.r1.log) |
+| tlc-rs (JIT) | EWD998PCal | 8 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/EWD998PCal.w8.r1.log) |
+| tlc-rs (JIT) | ReplicatedLogLive | 1 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/ReplicatedLogLive.w1.r1.log) |
+| tlc-rs (JIT) | ReplicatedLogLive | 4 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/ReplicatedLogLive.w4.r1.log) |
+| tlc-rs (JIT) | ReplicatedLogLive | 8 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs-jit/ReplicatedLogLive.w8.r1.log) |
+| tlc-rs | MCbtree | 1 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/MCbtree.w1.r1.log) |
+| tlc-rs | MCbtree | 4 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/MCbtree.w4.r1.log) |
+| tlc-rs | MCbtree | 8 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/MCbtree.w8.r1.log) |
+| tlc-rs | MCBakery | 1 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/MCBakery.w1.r1.log) |
+| tlc-rs | MCBakery | 4 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/MCBakery.w4.r1.log) |
+| tlc-rs | MCBakery | 8 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/MCBakery.w8.r1.log) |
+| tlc-rs | BinarySearch | 1 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/BinarySearch.w1.r1.log) |
+| tlc-rs | BinarySearch | 4 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/BinarySearch.w4.r1.log) |
+| tlc-rs | BinarySearch | 8 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/BinarySearch.w8.r1.log) |
+| tlc-rs | TokenRing | 1 | error | did not finish (exit 151) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/TokenRing.w1.r1.log) |
+| tlc-rs | TokenRing | 4 | error | did not finish (exit 151) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/TokenRing.w4.r1.log) |
+| tlc-rs | TokenRing | 8 | error | did not finish (exit 151) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/TokenRing.w8.r1.log) |
+| tlc-rs | EWD998PCal | 1 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/EWD998PCal.w1.r1.log) |
+| tlc-rs | EWD998PCal | 4 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/EWD998PCal.w4.r1.log) |
+| tlc-rs | EWD998PCal | 8 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/EWD998PCal.w8.r1.log) |
+| tlc-rs | ReplicatedLogLive | 1 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/ReplicatedLogLive.w1.r1.log) |
+| tlc-rs | ReplicatedLogLive | 4 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/ReplicatedLogLive.w4.r1.log) |
+| tlc-rs | ReplicatedLogLive | 8 | error | did not finish (exit 150) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlc-rs/ReplicatedLogLive.w8.r1.log) |
+| tla-lean | Sailfish | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/Sailfish.w1.r1.log) |
+| tla-lean | Sailfish | 4 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/Sailfish.w4.r1.log) |
+| tla-lean | Sailfish | 8 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/Sailfish.w8.r1.log) |
+| tla-lean | NanoMedium | 1 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/NanoMedium.w1.r1.log) |
+| tla-lean | NanoMedium | 4 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/NanoMedium.w4.r1.log) |
+| tla-lean | NanoMedium | 8 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/NanoMedium.w8.r1.log) |
+| tla-lean | BinarySearch | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/BinarySearch.w1.r1.log) |
+| tla-lean | BinarySearch | 4 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/BinarySearch.w4.r1.log) |
+| tla-lean | BinarySearch | 8 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/BinarySearch.w8.r1.log) |
+| tla-lean | EWD998PCal | 1 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/EWD998PCal.w1.r1.log) |
+| tla-lean | EWD998PCal | 4 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/EWD998PCal.w4.r1.log) |
+| tla-lean | EWD998PCal | 8 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/EWD998PCal.w8.r1.log) |
+| tla-lean | CoffeeCan1000 | 1 | error | did not finish (exit 152) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/CoffeeCan1000.w1.r1.log) |
+| tla-lean | CoffeeCan1000 | 4 | error | did not finish (exit 152) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/CoffeeCan1000.w4.r1.log) |
+| tla-lean | CoffeeCan1000 | 8 | error | did not finish (exit 152) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/CoffeeCan1000.w8.r1.log) |
+| tla-lean | ReplicatedLogLive | 1 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/ReplicatedLogLive.w1.r1.log) |
+| tla-lean | ReplicatedLogLive | 4 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/ReplicatedLogLive.w4.r1.log) |
+| tla-lean | ReplicatedLogLive | 8 | error | did not finish (exit 75) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/ReplicatedLogLive.w8.r1.log) |
+| tla-lean | PaxosCommit | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/PaxosCommit.w1.r2.log) |
+| tla-lean | PaxosCommit | 4 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/PaxosCommit.w4.r1.log) |
+| tla-lean | PaxosCommit | 8 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-lean/PaxosCommit.w8.r1.log) |
+| moon-tla | Sailfish | 1 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/moon-tla/Sailfish.w1.r1.log) |
+| moon-tla | MCbtree | 1 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/moon-tla/MCbtree.w1.r1.log) |
+| moon-tla | NanoMedium | 1 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/moon-tla/NanoMedium.w1.r1.log) |
+| moon-tla | BinarySearch | 1 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/moon-tla/BinarySearch.w1.r1.log) |
+| moon-tla | EWD998PCal | 1 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/moon-tla/EWD998PCal.w1.r1.log) |
+| moon-tla | CoffeeCan1000 | 1 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/moon-tla/CoffeeCan1000.w1.r1.log) |
+| moon-tla | FastPaxos | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/moon-tla/FastPaxos.w1.r1.log) |
+| moon-tla | MultiPaxosSmall | 1 | error | did not finish (exit 2) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/moon-tla/MultiPaxosSmall.w1.r1.log) |
+| TLA++ | Sailfish | 1 | wrong | reported a deadlock violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/Sailfish.w1.r1.log) |
+| TLA++ | Sailfish | 4 | wrong | reported a deadlock violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/Sailfish.w4.r1.log) |
+| TLA++ | Sailfish | 8 | wrong | reported a deadlock violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/Sailfish.w8.r1.log) |
+| TLA++ | SlushSmall | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/SlushSmall.w1.r1.log) |
+| TLA++ | SlushSmall | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/SlushSmall.w4.r1.log) |
+| TLA++ | SlushSmall | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/SlushSmall.w8.r1.log) |
+| TLA++ | MCbtree | 1 | wrong | reported a deadlock violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/MCbtree.w1.r1.log) |
+| TLA++ | MCbtree | 4 | wrong | reported a deadlock violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/MCbtree.w4.r1.log) |
+| TLA++ | MCbtree | 8 | wrong | reported a deadlock violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/MCbtree.w8.r1.log) |
+| TLA++ | NanoMedium | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/NanoMedium.w1.r1.log) |
+| TLA++ | NanoMedium | 4 | wrong | distinct states 136539, expected 530587 | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/NanoMedium.w4.r1.log) |
+| TLA++ | NanoMedium | 8 | wrong | distinct states 136539, expected 530587 | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/NanoMedium.w8.r1.log) |
+| TLA++ | MCLamportMutex | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/MCLamportMutex.w1.r1.log) |
+| TLA++ | MCLamportMutex | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/MCLamportMutex.w4.r1.log) |
+| TLA++ | MCLamportMutex | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/MCLamportMutex.w8.r1.log) |
+| TLA++ | TokenRing | 1 | wrong | reported a liveness violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/TokenRing.w1.r1.log) |
+| TLA++ | TokenRing | 4 | wrong | reported a liveness violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/TokenRing.w4.r1.log) |
+| TLA++ | TokenRing | 8 | wrong | reported a liveness violation on a correct model | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/TokenRing.w8.r1.log) |
+| TLA++ | FastPaxos | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/FastPaxos.w1.r1.log) |
+| TLA++ | MultiPaxosSmall | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/MultiPaxosSmall.w1.r1.log) |
+| TLA++ | MultiPaxosSmall | 4 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/MultiPaxosSmall.w4.r1.log) |
+| TLA++ | MultiPaxosSmall | 8 | wrong | distinct states 2062561, expected 343796 | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/MultiPaxosSmall.w8.r1.log) |
+| TLA++ | CheckpointFailure | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/CheckpointFailure.w1.r1.log) |
+| TLA++ | CheckpointFailure | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/CheckpointFailure.w4.r1.log) |
+| TLA++ | CheckpointFailure | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/CheckpointFailure.w8.r1.log) |
+| TLA++ | ReplicatedLogLive | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/ReplicatedLogLive.w1.r1.log) |
+| TLA++ | ReplicatedLogLive | 4 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/ReplicatedLogLive.w4.r1.log) |
+| TLA++ | ReplicatedLogLive | 8 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/ReplicatedLogLive.w8.r1.log) |
+| TLA++ | PaxosCommit | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/PaxosCommit.w1.r1.log) |
+| TLA++ | Philosophers7 | 1 | timeout | no result in 600 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tlaplusplus/Philosophers7.w1.r1.log) |
+| tla-rs | GameOfLife | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/GameOfLife.w1.r1.log) |
+| tla-rs | Sailfish | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/Sailfish.w1.r1.log) |
+| tla-rs | MCbtree | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/MCbtree.w1.r1.log) |
+| tla-rs | NanoMedium | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/NanoMedium.w1.r1.log) |
+| tla-rs | MCBakery | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/MCBakery.w1.r1.log) |
+| tla-rs | BinarySearch | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/BinarySearch.w1.r1.log) |
+| tla-rs | EWD998PCal | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/EWD998PCal.w1.r1.log) |
+| tla-rs | CoffeeCan1000 | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/CoffeeCan1000.w1.r1.log) |
+| tla-rs | FastPaxos | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/FastPaxos.w1.r1.log) |
+| tla-rs | MultiPaxosSmall | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/MultiPaxosSmall.w1.r1.log) |
+| tla-rs | CheckpointFailure | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/CheckpointFailure.w1.r1.log) |
+| tla-rs | ReplicatedLogLive | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/ReplicatedLogLive.w1.r1.log) |
+| tla-rs | PaxosCommit | 1 | timeout | no result in 300 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/PaxosCommit.w1.r1.log) |
+| tla-rs | Philosophers7 | 1 | timeout | no result in 600 s | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat/logs/tla-rs/Philosophers7.w1.r1.log) |
+| AemiFormal | DiningPhilosophers | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/DiningPhilosophers.w1.r1.log) |
+| AemiFormal | DiningPhilosophers | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/DiningPhilosophers.w4.r1.log) |
+| AemiFormal | DiningPhilosophers | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/DiningPhilosophers.w8.r1.log) |
+| AemiFormal | Queue | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Queue.w1.r1.log) |
+| AemiFormal | Queue | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Queue.w4.r1.log) |
+| AemiFormal | Queue | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Queue.w8.r1.log) |
+| AemiFormal | GameOfLife | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/GameOfLife.w1.r1.log) |
+| AemiFormal | GameOfLife | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/GameOfLife.w4.r1.log) |
+| AemiFormal | GameOfLife | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/GameOfLife.w8.r1.log) |
+| AemiFormal | Sailfish | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Sailfish.w1.r1.log) |
+| AemiFormal | Sailfish | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Sailfish.w4.r1.log) |
+| AemiFormal | Sailfish | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Sailfish.w8.r1.log) |
+| AemiFormal | Philosophers | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Philosophers.w1.r1.log) |
+| AemiFormal | Philosophers | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Philosophers.w4.r1.log) |
+| AemiFormal | Philosophers | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Philosophers.w8.r1.log) |
+| AemiFormal | SlushSmall | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/SlushSmall.w1.r1.log) |
+| AemiFormal | SlushSmall | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/SlushSmall.w4.r1.log) |
+| AemiFormal | SlushSmall | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/SlushSmall.w8.r1.log) |
+| AemiFormal | Commit | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Commit.w1.r1.log) |
+| AemiFormal | Commit | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Commit.w4.r1.log) |
+| AemiFormal | Commit | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Commit.w8.r1.log) |
+| AemiFormal | MCbtree | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MCbtree.w1.r1.log) |
+| AemiFormal | MCbtree | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MCbtree.w4.r1.log) |
+| AemiFormal | MCbtree | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MCbtree.w8.r1.log) |
+| AemiFormal | NanoMedium | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/NanoMedium.w1.r1.log) |
+| AemiFormal | NanoMedium | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/NanoMedium.w4.r1.log) |
+| AemiFormal | NanoMedium | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/NanoMedium.w8.r1.log) |
+| AemiFormal | MCBakery | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MCBakery.w1.r1.log) |
+| AemiFormal | MCBakery | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MCBakery.w4.r1.log) |
+| AemiFormal | MCBakery | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MCBakery.w8.r1.log) |
+| AemiFormal | MCLamportMutex | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MCLamportMutex.w1.r1.log) |
+| AemiFormal | MCLamportMutex | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MCLamportMutex.w4.r1.log) |
+| AemiFormal | MCLamportMutex | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MCLamportMutex.w8.r1.log) |
+| AemiFormal | BinarySearch | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/BinarySearch.w1.r1.log) |
+| AemiFormal | BinarySearch | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/BinarySearch.w4.r1.log) |
+| AemiFormal | BinarySearch | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/BinarySearch.w8.r1.log) |
+| AemiFormal | TokenRing | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/TokenRing.w1.r1.log) |
+| AemiFormal | TokenRing | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/TokenRing.w4.r1.log) |
+| AemiFormal | TokenRing | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/TokenRing.w8.r1.log) |
+| AemiFormal | ACP_SB | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/ACP_SB.w1.r1.log) |
+| AemiFormal | ACP_SB | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/ACP_SB.w4.r1.log) |
+| AemiFormal | ACP_SB | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/ACP_SB.w8.r1.log) |
+| AemiFormal | EWD998PCal | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/EWD998PCal.w1.r1.log) |
+| AemiFormal | EWD998PCal | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/EWD998PCal.w4.r1.log) |
+| AemiFormal | EWD998PCal | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/EWD998PCal.w8.r1.log) |
+| AemiFormal | CoffeeCan1000 | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/CoffeeCan1000.w1.r1.log) |
+| AemiFormal | CoffeeCan1000 | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/CoffeeCan1000.w4.r1.log) |
+| AemiFormal | CoffeeCan1000 | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/CoffeeCan1000.w8.r1.log) |
+| AemiFormal | FastPaxos | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/FastPaxos.w1.r1.log) |
+| AemiFormal | FastPaxos | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/FastPaxos.w4.r1.log) |
+| AemiFormal | FastPaxos | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/FastPaxos.w8.r1.log) |
+| AemiFormal | MultiPaxosSmall | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MultiPaxosSmall.w1.r1.log) |
+| AemiFormal | MultiPaxosSmall | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MultiPaxosSmall.w4.r1.log) |
+| AemiFormal | MultiPaxosSmall | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/MultiPaxosSmall.w8.r1.log) |
+| AemiFormal | DieHard | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/DieHard.w1.r1.log) |
+| AemiFormal | DieHard | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/DieHard.w4.r1.log) |
+| AemiFormal | DieHard | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/DieHard.w8.r1.log) |
+| AemiFormal | SlidingPuzzles | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/SlidingPuzzles.w1.r1.log) |
+| AemiFormal | SlidingPuzzles | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/SlidingPuzzles.w4.r1.log) |
+| AemiFormal | SlidingPuzzles | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/SlidingPuzzles.w8.r1.log) |
+| AemiFormal | CheckpointFailure | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/CheckpointFailure.w1.r1.log) |
+| AemiFormal | CheckpointFailure | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/CheckpointFailure.w4.r1.log) |
+| AemiFormal | CheckpointFailure | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/CheckpointFailure.w8.r1.log) |
+| AemiFormal | Deadlock | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Deadlock.w1.r1.log) |
+| AemiFormal | Deadlock | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Deadlock.w4.r1.log) |
+| AemiFormal | Deadlock | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Deadlock.w8.r1.log) |
+| AemiFormal | ReplicatedLogLive | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/ReplicatedLogLive.w1.r1.log) |
+| AemiFormal | ReplicatedLogLive | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/ReplicatedLogLive.w4.r1.log) |
+| AemiFormal | ReplicatedLogLive | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/ReplicatedLogLive.w8.r1.log) |
+| AemiFormal | PaxosCommit | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/PaxosCommit.w1.r1.log) |
+| AemiFormal | PaxosCommit | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/PaxosCommit.w4.r1.log) |
+| AemiFormal | PaxosCommit | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/PaxosCommit.w8.r1.log) |
+| AemiFormal | Philosophers7 | 1 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Philosophers7.w1.r1.log) |
+| AemiFormal | Philosophers7 | 4 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Philosophers7.w4.r1.log) |
+| AemiFormal | Philosophers7 | 8 | error | did not finish (exit 1) | [log](https://github.com/BeLazy167/tlabench/blob/main/results/boat-2026-12-29/logs/aemiformal/Philosophers7.w8.r1.log) |
 
 ## Run-to-run spread
 
@@ -684,10 +688,10 @@ For each checker, the median over its timed cells of (slowest run minus fastest 
 
 ## Checkers that could not take part
 
-- **bboxy450-tlc**: bboxy450-tlc (https://github.com/bboxy450/bboxy450-tlc) is a Rust library. It checks models that are ([details](../../checkers/bboxy450-tlc/EXCLUDED.md))
-- **formal-verification**: `danialhasan/formal-verification` is the predecessor repository of `danialhasan/fasttlc`, not a ([details](../../checkers/formal-verification/EXCLUDED.md))
-- **jdanger-tla-mc**: `launchdarkly-labs/jdanger-tla-mc` is a copy of `ddalton/tla-mc`, not a separate checker. It builds and ([details](../../checkers/jdanger-tla-mc/EXCLUDED.md))
-- **spectacle**: Spectacle (https://github.com/will62794/spectacle) is a browser app for exploring TLA+ specs. Its ([details](../../checkers/spectacle/EXCLUDED.md))
-- **tla2**: tla2 (https://github.com/joweeba/tla2, "TLA2 0.9.1" by Andrew Yates) has a `tla2 check` command for ([details](../../checkers/tla2/EXCLUDED.md))
-- **tlzig**: tlzig (https://github.com/pfeodrippe/tlzig) has a command that checks a `.tla` file with a `.cfg` file ([details](../../checkers/tlzig/EXCLUDED.md))
-- **ttla-aot**: `ttla-aot` ran tiger-tla (`voiys/tiger-tla`) with `--aot`, which wrote C for each model and compiled it with ([details](../../checkers/ttla-aot/EXCLUDED.md))
+- **bboxy450-tlc**: bboxy450-tlc (https://github.com/bboxy450/bboxy450-tlc) is a Rust library. It checks models that are ([details](https://github.com/BeLazy167/tlabench/blob/main/checkers/bboxy450-tlc/EXCLUDED.md))
+- **formal-verification**: `danialhasan/formal-verification` is the predecessor repository of `danialhasan/fasttlc`, not a ([details](https://github.com/BeLazy167/tlabench/blob/main/checkers/formal-verification/EXCLUDED.md))
+- **jdanger-tla-mc**: `launchdarkly-labs/jdanger-tla-mc` is a copy of `ddalton/tla-mc`, not a separate checker. It builds and ([details](https://github.com/BeLazy167/tlabench/blob/main/checkers/jdanger-tla-mc/EXCLUDED.md))
+- **spectacle**: Spectacle (https://github.com/will62794/spectacle) is a browser app for exploring TLA+ specs. Its ([details](https://github.com/BeLazy167/tlabench/blob/main/checkers/spectacle/EXCLUDED.md))
+- **tla2**: tla2 (https://github.com/joweeba/tla2, "TLA2 0.9.1" by Andrew Yates) has a `tla2 check` command for ([details](https://github.com/BeLazy167/tlabench/blob/main/checkers/tla2/EXCLUDED.md))
+- **tlzig**: tlzig (https://github.com/pfeodrippe/tlzig) has a command that checks a `.tla` file with a `.cfg` file ([details](https://github.com/BeLazy167/tlabench/blob/main/checkers/tlzig/EXCLUDED.md))
+- **ttla-aot**: `ttla-aot` ran tiger-tla (`voiys/tiger-tla`) with `--aot`, which wrote C for each model and compiled it with ([details](https://github.com/BeLazy167/tlabench/blob/main/checkers/ttla-aot/EXCLUDED.md))

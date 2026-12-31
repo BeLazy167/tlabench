@@ -41,7 +41,7 @@ function introduction(res: Results) {
     `${res.checkers.length} checkers, ${res.models.length} models, worker counts ${res.workers.join(", ")}, up to ${env.rounds} runs per cell. Started ${env.started}.\n`,
     `Machine: ${m.cpu}, ${m.physical_cores} cores (${m.logical_cpus} threads), ${m.memory_gb} GB, ${m.os}, kernel ${m.kernel}${m.in_container ? ", in a container" : ""}.\n`,
   ];
-  if (env.shards?.length) lines.push(shardNotes(res), ...res.exceptionNotes().map(note => `${note}\n`), ...res.laterNotes().map(note => `${note}\n`), ...laterFolders(res));
+  if (env.shards?.length) lines.push(shardNotes(res), ...res.settingNotes().map(note => `${note}\n`), ...res.exceptionNotes().map(note => `${note}\n`), ...res.laterNotes().map(note => `${note}\n`), ...laterFolders(res));
   const usage = (values: number[]) => `median ${fixed(median(values),1)}, highest ${fixed(Math.max(...values),1)}, on ${m.logical_cpus} threads.`;
   lines.push("Load average before each run: " + usage(loads));
   const hasBusy = busy.length === loads.length;
@@ -102,12 +102,13 @@ function reportText(res: Results) {
     }), 99));
 
   for (const w of workers) {
-    lines.push(`\n## Wall time in seconds, ${workerLabel(w)}\n`, "Median. The fastest correct checker of each row is in bold.\n",
+    lines.push(`\n## Wall time in seconds, ${workerLabel(w)}\n`, `Median. The fastest correct checker of each row is in bold.${res.later.size ? " For this choice, the times of a later run are scaled by the speed of TLC on its VMs. The table shows the measured times." : ""}\n`,
       table(["Model", "Distinct states", ...names], models.map(m => {
         const times = order.map(c => res.wall(c,m.id,w));
-        const best = Math.min(...times.flatMap(t => t ?? []));
+        const ranks = order.map(c => res.comparableWall(c,m.id,w));
+        const best = Math.min(...ranks.flatMap(t => t ?? []));
         return [m.id, m.expect === "ok" ? grouped(m.distinct!) : m.expect, ...times.map((t,i) =>
-          t === null ? mark[res.outcome(order[i],m.id,w)] || "-" : t === best ? `**${seconds(t)}**` : seconds(t))];
+          t === null ? mark[res.outcome(order[i],m.id,w)] || "-" : ranks[i] === best ? `**${seconds(t)}**` : seconds(t))];
       })));
   }
   lines.push(`\n## Peak memory in MB, ${one} worker\n`,
@@ -139,7 +140,7 @@ function reportText(res: Results) {
   const failures: string[][] = [];
   for (const c of order) for (const { id } of models) for (const w of workers) {
     const bad = res.cell(c,id,w)?.bad;
-    if (bad) failures.push([res.name(c), id, String(w), bad.outcome, bad.why, `[log](${relative(res.out, res.folder(c))}${res.later.has(c) ? "/" : ""}logs/${c}/${id}.w${w}.r${bad.round}.log)`]);
+    if (bad) failures.push([res.name(c), id, String(w), bad.outcome, bad.why, `[log](${relative(res.out, join(res.folder(c), res.logFile(bad)))})`]);
   }
   lines.push("\n## Every cell that was not correct\n",
     failures.length ? table(["Checker", "Model", "Workers", "Outcome", "Reason", "Output"], failures, 99) : "None.");

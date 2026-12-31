@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { loadModels, read, type Checker, type Model, type Run, type Sources } from "./classify";
 import { fixed } from "./numbers";
@@ -33,6 +34,8 @@ interface Environment {
    */
   later?: { dir: string; checkers: string[] }[];
   /** Models whose part counts although it did not pass the acceptance rule. */
+  /** Parts that did not pass the acceptance rule and were run again. */
+  rejected?: { model: string }[];
   exceptions?: { model: string; cpu_steal_pct: number; unchanged_ratio: number; approved: string }[];
   shards?: {
     machine?: Machine; calibration_s?: number; cpu_steal_pct?: number;
@@ -110,6 +113,19 @@ export class Results {
   wall(c: string, m: string, w: number) { return this.cell(c,m,w)?.summary.wall_s?.median ?? null; }
   /** The reference's time on the machines that timed this checker. */
   referenceWall(c: string, m: string, w: number) { return (this.later.get(c) ?? this).wall(reference,m,w); }
+  /**
+   * A median in seconds of the main run, for ranking checkers. A checker timed later ran on other machines,
+   * so its time counts as the reference's main-run time over its speed against the reference beside it.
+   */
+  comparableWall(c: string, m: string, w: number) {
+    const own = this.wall(c,m,w), here = this.wall(reference,m,w), beside = this.referenceWall(c,m,w);
+    return own !== null && here && beside ? own * here / beside : own;
+  }
+  /** The log of a run inside a results folder. A failed build has only the log of the build step. */
+  logFile(r: Run) {
+    const log = `logs/${r.checker}/${r.model}.w${r.workers}.r${r.round}.log`;
+    return [log, `${log}.prepare`].find(f => existsSync(join(this.folder(r.checker), f))) ?? log;
+  }
   passed(c: string, w: number) { return this.models.filter(m => this.outcome(c,m.id,w) === "pass").length; }
   wrong(c: string) { return this.cells.filter(({summary: s}) => s.checker === c && s.outcome === "wrong").length; }
 
@@ -136,6 +152,19 @@ export class Results {
   get days() {
     const all = (this.env.shards ?? []).flatMap(s => s.started?.slice(0,10) ?? []).concat(this.env.started.slice(0,10)).sort();
     return all[0] === all.at(-1) ? `on ${all[0]}` : `from ${all[0]} to ${all.at(-1)}`;
+  }
+
+  /** Models with their own number of rounds or time limit, and the parts that were run again. */
+  settingNotes() {
+    const own = this.models.flatMap(m => {
+      const parts = [m.rounds && m.rounds < this.env.rounds ? `${m.rounds} rounds` : "", m.timeout ? `a limit of ${m.timeout} s` : ""].filter(Boolean);
+      return parts.length ? [`${m.id} has ${parts.join(" and ")}`] : [];
+    });
+    const again = Map.groupBy(this.env.rejected ?? [], r => r.model);
+    return [
+      ...own.length ? [`Settings of single models in \`models.toml\`: ${own.join(", ")}.`] : [],
+      ...again.size ? [`${this.env.rejected!.length} attempts did not pass the acceptance rule of this run and do not count: ${[...again].map(([m,l]) => `${m} ${l.length}`).join(", ")}.`] : [],
+    ];
   }
 
   /** Names the models of this run that count by an exception to its acceptance rule. */
