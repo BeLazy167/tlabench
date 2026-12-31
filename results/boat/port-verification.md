@@ -1,4 +1,4 @@
-- PASS Report text. All 83024 bytes match.
+- PASS Report text. All 83615 bytes match.
 - PASS Summary data. The environment and all 2100 cells match exactly.
 - PASS Site data. Both text files match byte for byte. All data matches except the generation timestamp.
 - PASS Classification. Checked 12589 of 12683 rows. Skipped 40 timeouts and 54 missing logs.
