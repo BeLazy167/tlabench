@@ -1,0 +1,15 @@
+id = "spectretlc"
+name = "SpectreTLC"
+repo = "https://github.com/akkeshavan/SpectreTLC"
+pinned = "main 4aed463"
+language = "Rust"
+engine = "interpreter"
+workers = true
+run = ["{tools}/target/release/spectre-tlc", "check", "{module}", "--config", "{config}", "--workers", "{workers}"]
+
+[parse]
+distinct  = 'distinct states: (\d+)'
+ok        = 'result: ok'
+invariant = 'result: violation'
+deadlock  = 'result: deadlock'
+liveness  = 'result: liveness'

@@ -1,0 +1,9 @@
+id = "seirei-tla"
+name = "seirei-tla"
+repo = "https://github.com/seirei-app/seirei-tla"
+pinned = "main ecfc51b"
+language = "Blood"
+engine = "interpreter"
+# It searches with one worker and has no worker option.
+workers = false
+run = ["{tools}/seirei-tla", "check", "-I", "{tools}/tla-library", "--metadir", "{tmp}/states", "--config", "{config}", "{module}"]

@@ -1,0 +1,10 @@
+id = "stlaplus"
+name = "sTLA+"
+repo = "https://github.com/vjeux/stlaplus"
+pinned = "v1.55.0 (3712a8c)"
+language = "Blood"
+# It turns the specification into machine code inside its own process while it runs. That is its default.
+engine = "jit"
+workers = true
+run = ["{tools}/stla/stla", "-DTLA-Library={tools}/tla-library", "tlc", "-metadir", "{tmp}/states",
+       "-workers", "{workers}", "-config", "{config}", "{module}"]

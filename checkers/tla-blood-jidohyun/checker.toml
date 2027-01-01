@@ -1,0 +1,13 @@
+id = "tla-blood-jidohyun"
+name = "tla-blood (jidohyun)"
+repo = "https://github.com/jidohyun/tla-blood"
+pinned = "main 2e8b740"
+language = "Blood"
+engine = "interpreter"
+workers = true
+run = ["{tools}/tla-blood", "{module}", "-config", "{config}", "-workers", "{workers}"]
+
+# It finishes with TLC's "No error" line after it has left out the temporal properties of the config.
+# That is no answer for the model.
+[parse]
+ok = '^(?![\s\S]*temporal PROPERTIES are not yet checked)[\s\S]*No error has been found'

@@ -1,0 +1,9 @@
+id = "tla-next"
+name = "tla-next"
+repo = "https://github.com/erdos-ai/tla-next"
+pinned = "v0.5.0 (adde7d8)"
+language = "Rust"
+engine = "interpreter"
+workers = true
+run = ["{tools}/tla-next", "-DTLA-Library={tools}/tla-library", "tlc2.TLC", "-metadir", "{tmp}/states",
+       "-workers", "{workers}", "-config", "{config}", "{module}"]
