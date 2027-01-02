@@ -1,0 +1,5 @@
+tlz: path=interp
+Model checking completed. No error has been found.
+218352 states generated, 54944 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 21.
+Finished in 0.11 s (2.0 M states/s).

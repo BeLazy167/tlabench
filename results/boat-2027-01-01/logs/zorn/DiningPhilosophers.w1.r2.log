@@ -1,0 +1,2 @@
+[zorn] Compiled 'DiningPhilosophers' in 1.46 ms | 6 vars (30 bits) | 15 actions | 0 action props | 2 liveness (0 WF, 5 SF) | POR independence: 0.0%
+[zorn] SAFE (exhaustive parallel-bfs+liveness) in 0.47 ms (liveness: 0.25 ms, 2 props) | 58 states | 173 transitions (0.37M trans/s) | 0 POR cuts

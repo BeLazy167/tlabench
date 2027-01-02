@@ -1,0 +1,34 @@
+tla-blood v0.1.0 (native Blood TLA+ model checker)
+Running breadth-first search Model-Checking with 4 worker(s)
+Error: Invariant NotSolved is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ big = 0
+/\ small = 0
+
+State 2: <Action>
+/\ big = 5
+/\ small = 0
+
+State 3: <Action>
+/\ big = 2
+/\ small = 3
+
+State 4: <Action>
+/\ big = 2
+/\ small = 0
+
+State 5: <Action>
+/\ big = 0
+/\ small = 2
+
+State 6: <Action>
+/\ big = 5
+/\ small = 2
+
+State 7: <Action>
+/\ big = 4
+/\ small = 3
+
+73 states generated, 14 distinct states found.
+Finished in 0ms

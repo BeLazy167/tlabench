@@ -1,7 +1,7 @@
 import { appendFileSync, closeSync, cpSync, existsSync, mkdirSync, openSync, rmSync, writeFileSync } from "node:fs";
 import { cpus, loadavg, release, totalmem } from "node:os";
 import { join, resolve } from "node:path";
-import { buildFailed, classify, lastInt, loadCheckers, loadModels, read, root, type Checker, type Model, type Run } from "./classify";
+import { buildError, classify, lastInt, loadCheckers, loadModels, read, root, type Checker, type Model, type Run } from "./classify";
 import { fixed, round } from "./numbers";
 
 const cache = resolve(process.env.TLABENCH_CACHE || join(root, ".cache"));
@@ -164,7 +164,7 @@ async function runCell(hyperfine: string, options: Options, spec: Checker, model
     const start = performance.now();
     const code = await execute(fill(spec.prepare), cwd, timeout, log + ".prepare");
     build = { prepare_s: round((performance.now() - start) / 1000, 3) };
-    if (code !== 0) return { ...row, ...build, outcome: "error", why: buildFailed,
+    if (code !== 0) return { ...row, ...build, outcome: "error", why: buildError(spec.parse, read(log + ".prepare")),
       verdict: "none", distinct: null, generated: null };
   }
   const timing = await measure(hyperfine, fill(spec.run), dir, log, timeout);

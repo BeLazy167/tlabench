@@ -1,0 +1,18 @@
+tla-blood v0.1.0 (native Blood TLA+ model checker)
+Running breadth-first search Model-Checking with 1 worker(s)
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ owner = (1 :> 0 @@ 2 :> 0)
+/\ pc = (1 :> "start" @@ 2 :> "start")
+
+State 2: <Action>
+/\ owner = (1 :> 1 @@ 2 :> 0)
+/\ pc = (1 :> "one" @@ 2 :> "start")
+
+State 3: <Action>
+/\ owner = (1 :> 1 @@ 2 :> 2)
+/\ pc = (1 :> "one" @@ 2 :> "one")
+
+8 states generated, 6 distinct states found.
+Finished in 0ms

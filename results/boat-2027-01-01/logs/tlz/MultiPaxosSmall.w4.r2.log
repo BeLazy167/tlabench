@@ -1,0 +1,6 @@
+tlz: path=interp (not compiled: MultiPaxos_MC.tla:0: a record whose field votes holds a record of the same kind (records with different fields that meet)
+tlz: checking MultiPaxos_MC.tla with MultiPaxos_MC_small.cfg on 4 worker(s)
+Model checking completed. No error has been found.
+736012 states generated, 343796 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+Finished in 2.87 s (0.3 M states/s).

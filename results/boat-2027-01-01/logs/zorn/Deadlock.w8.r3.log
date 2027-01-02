@@ -1,0 +1,17 @@
+[zorn] Compiled 'Deadlock' in 0.41 ms | 4 vars (132 bits) | 6 actions | 0 action props | 0 liveness (0 WF, 0 SF) | POR independence: 0.0%
+[zorn] UNSAFE: violated DEADLOCK (found via parallel-bfs in 0.73 ms after 7 transitions)
+--- State 0 (Init) ---
+  owner[1] = 0
+  owner[2] = 0
+  pc[1] = "start"
+  pc[2] = "start"
+--- State 1 (via TakeFirst(1)) ---
+  owner[1] = 1
+  owner[2] = 0
+  pc[1] = "one"
+  pc[2] = "start"
+--- State 2 (via TakeFirst(2)) ---
+  owner[1] = 1
+  owner[2] = 2
+  pc[1] = "one"
+  pc[2] = "one"

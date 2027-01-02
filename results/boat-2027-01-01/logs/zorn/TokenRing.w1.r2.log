@@ -1,0 +1,3 @@
+[zorn] Compiled 'TokenRing' in 0.44 ms | 6 vars (384 bits) | 6 actions | 0 action props | 0 liveness (0 WF, 0 SF) | POR independence: 60.0%
+[zorn] Note: skipped 1 liveness/temporal properties (not checked yet): Stab
+[zorn] SAFE (exhaustive bfs) in 16.54 ms | 46656 states | 202176 transitions (12.22M trans/s) | 0 POR cuts

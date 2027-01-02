@@ -1,0 +1,39 @@
+TLC2 Version 2026.12.24.191811 (rev: a121004)
+Running breadth-first search Model-Checking with fp 20 and seed 8203390059973623465 with 8 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 2231] (Linux 7.0.0-44-generic amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/tlc/NanoMedium/w8/spec/MCNano.tla
+Parsing file /tmp/tlc-8772663900782818635/Naturals.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-8772663900782818635/FiniteSets.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-8772663900782818635/_TLCTrace.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /bench/results/part/r/work/tlc/NanoMedium/w8/spec/Nano.tla
+Parsing file /tmp/tlc-8772663900782818635/Bags.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Bags.tla)
+Parsing file /tmp/tlc-8772663900782818635/Sequences.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-8772663900782818635/TLC.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-8772663900782818635/TLCExt.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-8772663900782818635/Integers.tla (jar:file:/bench/.tools/tlc/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Bags
+Semantic processing of module Nano
+Semantic processing of module MCNano
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Nano
+Linting of module MCNano
+Starting... (2027-01-02 04:44:03)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2027-01-02 04:44:03.
+Progress(11) at 2027-01-02 04:44:06: 719,155 states generated (719,155 s/min), 405,713 distinct states found (405,713 ds/min), 136,362 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.7E-8
+  based on the actual fingerprints:  val = 1.0E-8
+1120079 states generated, 530587 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 11.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
+Finished in 04s at (2027-01-02 04:44:07)

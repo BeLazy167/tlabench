@@ -1,0 +1,34 @@
+TLC2 Version 0.5.0 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 15987MB heap and 0MB offheap memory [pid: 3355] (Linux 7.0.0-44-generic x64, tla-next native 64bit, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/tla-next/Philosophers7/w8/spec/Philosophers.tla
+Parsing file /tmp/tlc-5925856576251596874/Naturals.tla
+Parsing file /tmp/tlc-5925856576251596874/_TLCTrace.tla
+Parsing file /tmp/tlc-5925856576251596874/TLC.tla
+Parsing file /tmp/tlc-5925856576251596874/TLCExt.tla
+Parsing file /tmp/tlc-5925856576251596874/Sequences.tla
+Parsing file /tmp/tlc-5925856576251596874/FiniteSets.tla
+Parsing file /tmp/tlc-5925856576251596874/Integers.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Philosophers
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Philosophers
+Starting... (2027-01-02 05:33:28)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2027-01-02 05:33:28.
+Progress(38) at 2027-01-02 05:33:31: 54,722,157 states generated (1,091,532,386 s/min), 9,567,289 distinct states found (190,836,881 ds/min), 572,369 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.2E-5
+  based on the actual fingerprints:  val = 5.6E-6
+81295747 states generated, 14267241 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 71.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 2).
+Finished in 04s at (2027-01-02 05:33:33)

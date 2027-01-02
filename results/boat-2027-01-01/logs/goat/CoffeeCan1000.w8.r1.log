@@ -1,0 +1,12 @@
+TLC2 Version 2.19 of 08 August 2024 (goat 0.0.2)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory (goat 0.0.2, Go, ShardedFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/goat/CoffeeCan1000/w8/spec/CoffeeCan.tla
+Semantic processing of module CoffeeCan
+Starting... (2027-01-02 04:05:38)
+Computing initial states...
+Error: TLC threw an unexpected exception.
+This was probably caused by an error in the spec or model.
+See the User Output or TLC Console for clues to what happened.
+The exception was a java.lang.RuntimeException
+: TLC cannot handle the temporal formula at line 101, col 5 to line 103, col 43 of module CoffeeCan
+Finished in 00s at (2027-01-02 04:05:38)

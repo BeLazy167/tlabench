@@ -1,0 +1,5 @@
+tla-blood AOT checker (MCLamportMutex)
+Running breadth-first search Model-Checking with 1 worker(s)
+Model checking completed. No error has been found.
+2496351 states generated, 724274 distinct states found, 0 states left on queue.
+Finished in 300ms

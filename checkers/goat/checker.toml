@@ -1,0 +1,8 @@
+id = "goat"
+name = "goat"
+repo = "https://github.com/taigrr/goat"
+pinned = "v0.0.2 (2c21cc8)"
+language = "Go"
+engine = "interpreter"
+workers = true
+run = ["{tools}/goat", "-workers", "{workers}", "-config", "{config}", "{module}"]

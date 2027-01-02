@@ -1,0 +1,5 @@
+Compile error: Expected identifier, found And at 52:34
+   --> SlidingPuzzles.tla:52:34
+    |
+ 52 |                                  /\ m \cap (UNION (board \ {pc})) = {}
+    |                                  ^

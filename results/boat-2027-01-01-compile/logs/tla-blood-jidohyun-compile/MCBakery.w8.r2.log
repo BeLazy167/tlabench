@@ -1,0 +1,5 @@
+tla-blood AOT checker (MCBakery)
+Running breadth-first search Model-Checking with 8 worker(s)
+Model checking completed. No error has been found.
+3403584 states generated, 655200 distinct states found, 0 states left on queue.
+Finished in 147ms

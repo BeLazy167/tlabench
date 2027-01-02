@@ -1,0 +1,43 @@
+TLC2 Version 2.19 of 08 August 2024 (goat 0.0.2)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory (goat 0.0.2, Go, ShardedFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/goat/ReplicatedLogLive/w1/spec/MCDistributedReplicatedLog.tla
+Parsing file /bench/results/part/r/work/goat/ReplicatedLogLive/w1/spec/DistributedReplicatedLog.tla
+Semantic processing of module Folds
+Semantic processing of module Functions
+Semantic processing of module FiniteSetsExt
+Semantic processing of module SequencesExt
+Semantic processing of module DistributedReplicatedLog
+Semantic processing of module MCDistributedReplicatedLog
+Starting... (2027-01-02 04:51:59)
+Implied-temporal checking--satisfiability problem has 12 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2027-01-02 04:51:59.
+Progress(4) at 2027-01-02 04:51:59: 271 states generated, 37 distinct states found, 0 states left on queue.
+Checking 12 branches of temporal properties for the complete state space with 444 total distinct states at (2027-01-02 04:51:59)
+Error: Temporal properties were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+cLogs = (n1 :> <<>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 2: <Extend(n2) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<>>)
+
+State 3: <Copy(n3) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v>>)
+
+State 4: <Extend(n3) line 35, col 5 to line 38, col 49 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v, v>>)
+
+State 5: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<>> @@ n2 :> <<v>> @@ n3 :> <<v, v, v>>)
+
+State 6: <Copy(n2) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+cLogs = (n1 :> <<>> @@ n2 :> <<v, v, v>> @@ n3 :> <<v, v, v>>)
+
+Back to state 1: <Copy(n1) line 26, col 9 to line 32, col 96 of module DistributedReplicatedLog>
+
+Finished checking temporal properties in 00s at 2027-01-02 04:51:59
+271 states generated, 37 distinct states found, 0 states left on queue.
+Finished in 00s at (2027-01-02 04:51:59)

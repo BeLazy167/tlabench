@@ -1,0 +1,15 @@
+distinct states: 6
+result: deadlock
+trace:
+State 1: <Initial predicate>
+/\ owner = <<0, 0>>
+/\ pc = <<"start", "start">>
+
+State 2:
+/\ owner = <<0, 2>>
+/\ pc = <<"start", "one">>
+
+State 3:
+/\ owner = <<1, 2>>
+/\ pc = <<"one", "one">>
+

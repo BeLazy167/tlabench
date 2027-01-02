@@ -1,0 +1,11 @@
+id = "tlz"
+name = "tlz"
+repo = "https://github.com/nevindra/tlz"
+pinned = "v0.7.0 (0f34eb8)"
+language = "Zig"
+# Its default: a bytecode interpreter starts at once, and Zig compiles longer runs in the background.
+engine = "jit"
+workers = true
+# The default time limit of 60 s is raised above the benchmark's. No daemon and an empty cache: each run is cold.
+run = ["/usr/bin/env", "TLZ_CACHE={tmp}/cache", "TLZ_NO_DAEMON=1", "PATH={tools}/zig:/usr/bin:/bin",
+       "{tools}/tlz", "check", "--timeout", "3600", "--max-mem", "90%", "-I", "{tools}/tla-library", "--workers", "{workers}", "-config", "{config}", "{module}"]

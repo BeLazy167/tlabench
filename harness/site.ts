@@ -76,7 +76,7 @@ function metrics(res: Results, c: string, w: number) {
   const byScenario = scenarios.map(sc => {
     const subset = res.models.filter(m => m.scenario === sc);
     const { ratio, n } = res.speedup(c,w,subset);
-    const walls = subset.flatMap(m => res.wall(c,m.id,w) ?? []);
+    const walls = subset.flatMap(m => res.comparableWall(c,m.id,w) ?? []);
     return [sc, {
       speedup: optional(ratio,3), speedup_incl_build: optional(res.speedup(c,w,subset,true).ratio,3),
       passed: c === reference ? subset.filter(m => res.outcome(c,m.id,w) === "pass").length : n,
@@ -109,7 +109,8 @@ function checkerData(res: Results, spec: Checker, index: number) {
   const { id } = spec;
   const info = res.env.checkers[id];
   const builds = res.cells.filter(cell => cell.summary.checker === id && cell.prep !== null);
-  const times = builds.filter(cell => cell.summary.workers === res.one).map(cell => cell.prep!);
+  // Only models it got right: a build that fails ends early and would make the median too small.
+  const times = builds.filter(cell => cell.summary.workers === res.one && res.wall(id,cell.summary.model,res.one)).map(cell => cell.prep!);
   const spreads = res.spreads(id);
   const ratios = res.scaling(id);
   return {
@@ -290,7 +291,7 @@ function llms(meta: ReturnType<typeof metadata>, checkers: SiteChecker[], wrong:
     "## Measurement caveats",
     "",
     `- Run-to-run spread is high (median ${Math.min(...spreads)}% to ${Math.max(...spreads)}% across checkers). Ignore small gaps.`,
-    "- tlac and tla-mc (compiled) compile each model before checking. The main table times the check alone; data.json stores median build time in `prep`.",
+    `- ${checkers.filter(c => c.has_prepare_time).map(c => c.name).join(", ")} compile each model before checking. The main table times the check alone; data.json stores median build time in \`prep\`.`,
     `- ${checkers.filter(c => !c.supports_workers).map(c => c.name).join(", ")} search with 1 worker only, so 4w and 8w show as not run.`,
     `- ${files("checkers/*/EXCLUDED.md").length} other entries were excluded and documented in data.json under \`excluded\`.`,
     "",

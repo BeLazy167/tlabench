@@ -1,0 +1,3 @@
+[zorn] Compiled 'FastPaxos' in 137.65 ms | 498 vars (1020 bits) | 506 actions | 1 action props | 0 liveness (0 WF, 0 SF) | POR independence: 68.9%
+[zorn] Symmetry reduction active: Values(3), Replicas(4)
+[zorn] SAFE (exhaustive parallel-bfs+sym) in 550.71 ms | 25617 states | 320052 transitions (0.58M trans/s) | 0 POR cuts

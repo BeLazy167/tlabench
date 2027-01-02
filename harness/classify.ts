@@ -6,7 +6,8 @@ export const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n?/
 export const files = (pattern: string) => [...new Bun.Glob(pattern).scanSync({ cwd: root, absolute: true })].sort();
 const violations = ["invariant", "deadlock", "liveness"] as const;
 type Expected = "ok" | typeof violations[number];
-type Patterns = Record<Expected | "distinct" | "generated", string>;
+/** `skipped` marks a log that says the checker left out a temporal property of the config. */
+type Patterns = Record<Expected | "distinct" | "generated", string> & { skipped?: string };
 const defaults: Patterns = {
   distinct: String.raw`([\d,]+) distinct states found`,
   generated: String.raw`([\d,]+) states generated`,
@@ -32,6 +33,13 @@ export interface Checker {
 
 /** The reason of a run whose build step failed. Such a run has only the log of the build. */
 export const buildFailed = "the per-model build step failed";
+
+/** Whether a log says that the checker left out a temporal property. Its "no error" is then no answer for the model. */
+const skips = (parse: Patterns, text: string) => parse.skipped !== undefined && new RegExp(parse.skipped).test(text);
+export const skippedProperty = "left out a temporal property of the config, so it gave no answer for this model";
+
+/** The reason of a run whose build step ended with an error, from the log of the build. */
+export const buildError = (parse: Patterns, log: string) => skips(parse, log) ? skippedProperty : buildFailed;
 
 export interface Model {
   id: string;
@@ -117,9 +125,11 @@ export function classify(log: string, exit: number | null, parse: Patterns, mode
   const distinct = lastInt(parse.distinct, text);
   const generated = lastInt(parse.generated, text);
   const found = violations.filter(kind => new RegExp(parse[kind]).test(text));
-  const verdict = found.at(0) ?? (new RegExp(parse.ok).test(text) ? "ok" : "none");
+  const finished = new RegExp(parse.ok).test(text), skipped = !found.length && finished && skips(parse, text);
+  const verdict = found.at(0) ?? (finished && !skipped ? "ok" : "none");
   const result = (outcome: Result["outcome"], why = ""): Result => ({ outcome, why, verdict, distinct, generated });
   const { expect } = model;
+  if (skipped) return result("error", skippedProperty);
   if (verdict === "none") return result("error", `did not finish (exit ${exit ?? "None"})`);
   if (expect === "ok") {
     if (found.length) return result("wrong", `reported a ${verdict} violation on a correct model`);
@@ -127,5 +137,6 @@ export function classify(log: string, exit: number | null, parse: Patterns, mode
   } else if (!found.includes(expect)) {
     return result("wrong", found.length ? `reported a ${verdict} violation, expected ${expect}` : `missed the ${expect} violation`);
   }
+  if (skips(parse, text)) return result("error", skippedProperty);
   return result("pass");
 }

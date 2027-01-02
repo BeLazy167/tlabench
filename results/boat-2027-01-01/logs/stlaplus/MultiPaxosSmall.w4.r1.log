@@ -1,0 +1,32 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 43 and seed -3764534941457235127 with 4 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 206] (Linux 7.0.0-44-generic amd64, sTLA+ 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/stlaplus/MultiPaxosSmall/w4/spec/MultiPaxos_MC.tla
+Parsing file /bench/results/part/r/work/stlaplus/MultiPaxosSmall/w4/spec/MultiPaxos.tla
+Parsing file /tmp/tlc-12336289584139311212/_TLCTrace.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-12336289584139311212/FiniteSets.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-12336289584139311212/Sequences.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-12336289584139311212/Integers.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-12336289584139311212/TLC.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-12336289584139311212/Naturals.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-12336289584139311212/TLCExt.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Integers
+Semantic processing of module TLC
+Semantic processing of module MultiPaxos
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MultiPaxos_MC
+Linting of module MultiPaxos
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MultiPaxos_MC
+Starting... (2027-01-01 21:40:08)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2027-01-01 21:40:08.
+Model checking completed. No error has been found.
+736012 states generated, 343796 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
+Finished in 00s at (2027-01-01 21:40:09)

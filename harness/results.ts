@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { buildFailed, loadModels, read, type Checker, type Model, type Run, type Sources } from "./classify";
+import { buildFailed, loadModels, read, skippedProperty, type Checker, type Model, type Run, type Sources } from "./classify";
 import { fixed } from "./numbers";
 
 export const reference = "tlc";
@@ -125,7 +125,8 @@ export class Results {
   /** The log of a run inside a results folder. A failed build has only the log of the build step. */
   logFile(r: Run) {
     const log = `logs/${r.checker}/${r.model}.w${r.workers}.r${r.round}.log`;
-    return r.why === buildFailed ? `${log}.prepare` : log;
+    const build = r.why === buildFailed || r.why === skippedProperty && r.prepare_s !== undefined && r.wall_s === undefined;
+    return build ? `${log}.prepare` : log;
   }
   passed(c: string, w: number) { return this.models.filter(m => this.outcome(c,m.id,w) === "pass").length; }
   wrong(c: string) { return this.cells.filter(({summary: s}) => s.checker === c && s.outcome === "wrong").length; }

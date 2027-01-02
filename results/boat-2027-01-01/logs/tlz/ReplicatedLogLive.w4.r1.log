@@ -1,0 +1,82 @@
+tlz: path=interp
+Error: Temporal properties were violated.
+Property InSync is violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ cLogs = (n1 :> <<>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 2: <Next>
+/\ cLogs = (n1 :> <<v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 3: <Next>
+/\ cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<>>)
+
+State 4: <Next>
+/\ cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v>>)
+
+State 5: <Next>
+/\ cLogs = (n1 :> <<v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 6: <Next>
+/\ cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<>> @@ n3 :> <<v, v, v>>)
+
+State 7: <Next>
+/\ cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<v, v>> @@ n3 :> <<v, v, v>>)
+
+State 8: <Next>
+/\ cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<v, v>> @@ n3 :> <<v, v, v, v>>)
+
+State 9: <Next>
+/\ cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<v, v, v, v>> @@ n3 :> <<v, v, v, v>>)
+
+State 10: <Next>
+/\ cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<v, v, v, v, v>> @@ n3 :> <<v, v, v, v>>)
+
+State 11: <Next>
+/\ cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v>>)
+
+State 12: <Next>
+/\ cLogs = (n1 :> <<v, v, v>> @@ n2 :> <<v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v>>)
+
+State 13: <Next>
+/\ cLogs = (n1 :> <<v, v, v, v, v, v>> @@ n2 :> <<v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v>>)
+
+State 14: <Next>
+/\ cLogs = (n1 :> <<v, v, v, v, v, v, v, v>> @@ n2 :> <<v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v>>)
+
+State 15: <Next>
+/\ cLogs = (n1 :> <<v, v, v, v, v, v, v, v>> @@ n2 :> <<v, v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v>>)
+
+State 16: <Next>
+/\ cLogs = (n1 :> <<v, v, v, v, v, v, v, v>> @@ n2 :> <<v, v, v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v>>)
+
+State 17: <Next>
+/\ cLogs = (n1 :> <<v, v, v, v, v, v, v, v>> @@ n2 :> <<v, v, v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v, v, v>>)
+
+State 18: <Next>
+/\ cLogs = (n1 :> <<v, v, v, v, v, v, v, v>> @@ n2 :> <<v, v, v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v, v, v, v>>)
+
+State 19: <Next>
+/\ cLogs = (n1 :> <<v, v, v, v, v, v, v, v, v>> @@ n2 :> <<v, v, v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v, v, v, v>>)
+
+State 20: <Next>
+/\ cLogs = (n1 :> <<v, v, v, v, v, v, v, v, v, v>> @@ n2 :> <<v, v, v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v, v, v, v>>)
+
+State 21: <Next>
+/\ cLogs = (n1 :> <<v, v, v, v, v, v, v, v, v, v>> @@ n2 :> <<v, v, v, v, v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v, v, v, v>>)
+
+State 22: <Next>
+/\ cLogs = (n1 :> <<v, v, v, v, v, v, v, v, v, v>> @@ n2 :> <<v, v, v, v, v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v, v, v, v, v>>)
+
+State 23: <Next>
+/\ cLogs = (n1 :> <<v, v, v, v, v, v, v, v, v, v, v>> @@ n2 :> <<v, v, v, v, v, v, v, v, v>> @@ n3 :> <<v, v, v, v, v, v, v, v, v, v>>)
+
+Back to state 2: <Next>
+
+Note: VIEW merges states that are not alike: a step of this trace leads to a state with the same view as the next one shown, not to that state, so the violation may not be a behavior of the spec. Check without the VIEW to be sure.
+
+271 states generated, 37 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 0.01 s (0.0 M states/s).

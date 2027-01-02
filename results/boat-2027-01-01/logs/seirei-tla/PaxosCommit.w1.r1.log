@@ -1,0 +1,7 @@
+Computing initial states...
+Finished computing initial states: 1 distinct state generated.
+Progress(10): 93104 states generated, 18487 distinct states found, 9528 states left on queue.
+Progress(15): 1960180 states generated, 265853 distinct states found, 94334 states left on queue.
+Progress(16): 3718259 states generated, 457365 distinct states found, 139158 states left on queue.
+Progress(17): 5632571 states generated, 644675 distinct states found, 170564 states left on queue.
+Progress(18): 7551875 states generated, 811273 distinct states found, 182794 states left on queue.

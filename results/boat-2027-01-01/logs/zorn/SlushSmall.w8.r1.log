@@ -1,0 +1,1 @@
+Compile error: Unsupported aggregate expression: RecordSet([("type", SetEnum([Ident("TerminationMessageType")])), ("pid", Ident("SlushLoopProcess"))])

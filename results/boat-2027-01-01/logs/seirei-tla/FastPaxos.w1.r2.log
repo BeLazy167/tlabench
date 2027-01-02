@@ -1,0 +1,8 @@
+FastPaxos.cfg: warning: 4:5: the specification does not define `r1`, so its value is not used
+FastPaxos.cfg: warning: 5:5: the specification does not define `r2`, so its value is not used
+FastPaxos.cfg: warning: 6:5: the specification does not define `r3`, so its value is not used
+FastPaxos.cfg: warning: 7:5: the specification does not define `r4`, so its value is not used
+FastPaxos.cfg: warning: 9:5: the specification does not define `v1`, so its value is not used
+FastPaxos.cfg: warning: 10:5: the specification does not define `v2`, so its value is not used
+FastPaxos.cfg: warning: 11:5: the specification does not define `v3`, so its value is not used
+Error: seirei-tla does not check SYMMETRY PaxosSymmetry yet.

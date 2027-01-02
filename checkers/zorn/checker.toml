@@ -1,0 +1,19 @@
+id = "zorn"
+name = "Zorn"
+repo = "https://github.com/athif23/zorn"
+pinned = "v0.3.1 (5f10cd5)"
+language = "Rust"
+engine = "interpreter"
+workers = true
+# --no-por and --max-states: every state is searched and counted, as TLC does.
+run = ["{tools}/zorn", "check", "{module}", "-config", "{config}", "-workers", "{workers}", "--no-por", "--max-states", "unlimited"]
+
+# It names a violation in its own words. It also finishes with SAFE after it has left out a temporal property
+# of the config ("skipped N liveness/temporal properties (not checked yet)"). That is no answer for the model.
+[parse]
+distinct  = '([\d,]+) states \|'
+ok        = '\] SAFE \(exhaustive'
+skipped   = 'skipped \d+ liveness/temporal properties'
+invariant = 'UNSAFE: violated INVARIANT'
+deadlock  = 'UNSAFE: violated DEADLOCK'
+liveness  = 'UNSAFE: violated (?!INVARIANT|DEADLOCK)'

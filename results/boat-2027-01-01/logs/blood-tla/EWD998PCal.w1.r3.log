@@ -1,0 +1,15 @@
+Parsing module EWD998PCal
+Parsing module BagsExt
+Parsing module EWD998
+Parsing module Functions
+Parsing module TLAPS
+Parsing module Folds
+Parsing module AsyncTerminationDetection
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Finished computing initial states: 8 distinct states generated.
+Model checking completed. No error has been found.
+2808396 states generated, 321370 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 47.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).

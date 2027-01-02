@@ -11,7 +11,7 @@ import {
   isFull,
   joinList,
   largeModels,
-  laterNote,
+  laterNotes,
   mainScale,
   median,
   modelsIn,
@@ -432,10 +432,9 @@ export function BenchmarksTable({
             {joinList(compiled.map((c) => `${c.prepare_median_s === null ? "unknown" : `${c.prepare_median_s.toFixed(2)}s`} for ${c.name}`))}.
           </p>
         )}
-        {d.checkers.map((c) => {
-          const note = laterNote(d, c);
-          return note && <p key={c.id}>† {note}</p>;
-        })}
+        {laterNotes(d, d.checkers).map((note) => (
+          <p key={note}>† {note}</p>
+        ))}
         <p>The owner of this benchmark also owns blood-tla, and it was built and tuned on these {total} models.</p>
         <p>
           A box and bold text mark the best value among the {fullCount} checkers that pass {total}/{total}. A fraction such as 4/5 counts the models

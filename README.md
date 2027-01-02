@@ -1,6 +1,6 @@
 # TLA+ model checker benchmark
 
-This repository compares 30 TLA+ model checker entries across 25 models in six scenarios, with Java TLC v1.8.0 as the reference. Every checker runs at a pinned version on the same machine, and `hyperfine` times the whole process.
+This repository compares 39 TLA+ model checker entries across 25 models in six scenarios, with Java TLC v1.8.0 as the reference. Every checker runs at a pinned version on the same machine, and `hyperfine` times the whole process.
 
 - Results as a website: https://tlabench.vercel.app/gh
 - Results as a report: [results/boat/REPORT.md](results/boat/REPORT.md), with the raw output of every run in `results/boat/logs/`
@@ -24,6 +24,15 @@ The same rule applied, with TLC, everystate and fasttlc compared with the main r
 
 The owner of this benchmark approved both exceptions after the times were seen. Both use the first attempt with less than 2% steal.
 
+### Entries added on 1 January 2027
+
+sTLA+, tla-next, goat, Zorn, tlz, SpectreTLC, tla-blood (jidohyun), its compile mode and seirei-tla joined the benchmark at their newest versions of 2027-01-01. They ran on 8 VMs of the same kind, on 2027-01-01 and 2027-01-02, with TLC, everystate, fasttlc and blood-tla taking turns beside them. The times of blood-tla in the tables stay those of the main run.
+
+- `results/boat-2027-01-01`: 3,407 runs of all these entries except the compile mode.
+- `results/boat-2027-01-01-compile`: 1,308 runs of the compile mode of tla-blood (jidohyun), with TLC, everystate and fasttlc beside it. This entry joined when five models had started. Four of them (PaxosCommit, FastPaxos, BinarySearch and MultiPaxosSmall) got a separate short part for it, so its speeds use the TLC times of its own parts. The plan named `Sailfish` for a short part too. Its first two full parts did not pass, and the full part that passed already held this entry, so that one counts. The compile mode fails on `Sailfish` in any case, with `unknown operator: Max`.
+
+The same rule applied as on 29 December, and no model needed an exception. The times of the new entries and of blood-tla were not used to accept or reject a part. Eighteen parts did not pass and were run again, and each `env.json` lists those of its run under `rejected`. `MCLamportMutex` passed at its sixth attempt: four of the five before it ran on one VM that was slower than the others. `DieHard` passed at its fourth attempt. It takes a few milliseconds, so do not read much into its times.
+
 The runs of 21 and 23 December are in the history of this repository, at commit `287a28d`.
 
 Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. [fuzz/README.md](fuzz/README.md) compares 11 of the checkers with TLC on 2,000 random specs each. Run-to-run spread was 15% to 61%, so a small gap between two checkers is not a difference.
@@ -34,10 +43,10 @@ The published runs use 5 rounds and a time limit of 300 s. `models.toml` sets ot
 
 1. **Correctness first.** A cell is timed only when every run in that cell gives the expected verdict. For a correct model, the distinct state count must also match `models.toml`. A wrong count, a missed violation, or a violation on a correct model is marked `wrong`.
 2. **Whole-process wall time.** `hyperfine` times each checker from start to exit, including start-up and parsing. Checkers take turns inside each round so drift or background activity hits them alike.
-3. **Cold runs and isolated caches.** Every run starts in a fresh copy of the model folder with an empty temp folder `{tmp}`. Checkers that cache compiled models or results (`tlx`, `warpspec`, `tla-mc-compile`, `manyan-jit`, `tlac`, `statehound`, `tla-ts`, `tla-ts-bun`) point their cache at `{tmp}` or disable caching.
+3. **Cold runs and isolated caches.** Every run starts in a fresh copy of the model folder with an empty temp folder `{tmp}`. Checkers that cache compiled models or results (`tlx`, `warpspec`, `tla-mc-compile`, `manyan-jit`, `tlac`, `statehound`, `tla-ts`, `tla-ts-bun`, `tlz`, `tla-blood-jidohyun-compile`) point their cache at `{tmp}` or disable caching.
 4. **Exact reductions off.** Automatic symmetry and projection modes stay off unless the model's `.cfg` declares `SYMMETRY` (`tlx` passes `-tlc`, `tlaplusplus` passes `--auto-tune false --bloom-auto-switch false`).
 5. **Uniform libraries.** Java TLC gets `CommunityModules-deps.jar` (tag `202612160103`) and `tlapm/library` (commit `342a744`), matching `tlaplus/Examples` CI. Every other checker with a documented library-folder flag receives `tla-library` via `checkers/_tla-lib.sh`. Both exclude `Bags.tla`, `FiniteSets.tla`, and `RealTime.tla` from `tlapm/library` so built-in standard modules are not shadowed. Checkers with no library-folder flag run as they ship.
-6. **Build time separate from check time.** Ahead-of-time compilers with a separate build step (`tlac`, `tla-mc-compile`) run their build in `prepare`. The report shows check time alone and build plus check time in separate tables.
+6. **Build time separate from check time.** Ahead-of-time compilers with a separate build step (`tlac`, `tla-mc-compile`, `tla-blood-jidohyun-compile`) run their build in `prepare`. The report shows check time alone and build plus check time in separate tables.
 7. **Memory and scaling.** Every timed run records peak resident memory (RSS). Checkers with a worker option run at several worker counts. The published run used 1, 4 and 8, because its machines have 8 cores.
 
 ## Scenarios and models
@@ -78,9 +87,9 @@ docker run --rm -v "$PWD/results:/bench/results" tlabench bash -c \
 
 Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image; that build takes over an hour. The container runs as root, so the files it writes in `results/` belong to root.
 
-## Participating checkers (30 entries)
+## Participating checkers (39 entries)
 
-27 base checkers plus 3 opt-in fast modes (`tla-mc-compile`, `manyan-jit`, `tlc-rs-jit`).
+35 base checkers plus 4 opt-in fast modes (`tla-mc-compile`, `manyan-jit`, `tlc-rs-jit`, `tla-blood-jidohyun-compile`).
 
 | ID | Name | Language | Engine | Workers | Pinned version |
 |---|---|---|---|---|---|
@@ -114,6 +123,15 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 | `tla-lean` | tla-lean | Lean 4 | interpreter | yes | v0.1.0 (`8500497`), Lean 4.36.0 |
 | `moon-tla` | moon-tla | MoonBit | interpreter | no | `main@cb965df` (0.9.0), MoonBit `1.0.0-rc2` |
 | `aemiformal` | AemiFormal | Swift | interpreter | yes | v1.1.21 (`cc1cd89`), Swift 6.4.0 |
+| `stlaplus` | sTLA+ | Blood | jit | yes | v1.55.0 (`3712a8c`) |
+| `tla-next` | tla-next | Rust | interpreter | yes | v0.5.0 (`adde7d8`) |
+| `tlz` | tlz | Zig | jit | yes | v0.7.0 (`0f34eb8`), Zig 0.17.1 |
+| `spectretlc` | SpectreTLC | Rust | interpreter | yes | `main@4aed463` |
+| `goat` | goat | Go | interpreter | yes | v0.0.2 (`2c21cc8`) |
+| `zorn` | Zorn | Rust | interpreter | yes | v0.3.1 (`5f10cd5`), `--no-por` |
+| `seirei-tla` | seirei-tla | Blood | interpreter | no | `main@ecfc51b`, Blood 0.0.30 |
+| `tla-blood-jidohyun` | tla-blood (jidohyun) | Blood | interpreter | yes | `main@2e8b740`, Blood 0.0.26 |
+| `tla-blood-jidohyun-compile` | tla-blood (jidohyun, compiled) | Blood | aot | yes | `main@2e8b740`, `-compile` |
 
 ### Checker caveats
 
@@ -135,6 +153,13 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 - **tlc:** the project replaces `tla2tools.jar` under the same name `v1.8.0`, so `checkers/tlc/install.sh` checks the build that the file prints as well as its checksum. A copy of the pinned file is a release asset of this repository, for when the project has replaced its own.
 - **tlc-static:** its TLC is `cc8aa01`, one commit newer than the `tlc` entry. That commit only changes an error message. It runs GraalVM's default garbage collector rather than `-XX:+UseParallelGC`.
 - **fasttlc:** its bit-packed engine is on by default.
+- **stlaplus:** its author says that its compiler for specifications follows the design of blood-tla. It also prints TLC's output and takes TLC's options.
+- **tla-blood-jidohyun and tla-blood-jidohyun-compile:** not related to `blood-tla`, in spite of the name. The checker leaves out temporal properties, says so, and then prints "No error has been found". That is no answer for a model with such a property, so these runs count as errors. `-compile` builds a program for each model. The build is timed on its own. Its compiler cache starts with what the build of one tiny warm-up model leaves there, mainly the standard library, and with nothing from a benchmark model. This spares it work that `tlz` does in each run that compiles the model, so do not compare the build times of the two.
+- **zorn:** also leaves out some temporal properties with a note, and these runs count as errors. `--no-por` turns its partial order reduction off, so that it counts every state.
+- **seirei-tla:** refuses models with temporal properties or `SYMMETRY`. It has no worker option.
+- **tla-next:** a fork of tla-ts, rewritten in Rust. With 2 or more workers it stops with "not native yet" on some models whose expected answer is a violation.
+- **tlz:** starts in its interpreter and compiles longer runs in the background. The adapter raises its time limit of 60 s, turns its daemon off and gives each run an empty cache, which also holds Zig's own compiler cache.
+- **goat, zorn, spectretlc and both tla-blood entries:** none has an option for a library folder, so models that import external modules can fail on them.
 
 ## Excluded checkers (7)
 
@@ -175,5 +200,6 @@ To check the port against the published Boat files, start with a clean checkout.
 - `fuzz/`: the FuzzTLA results and three short specs that show bugs. `bun tlabench.ts fuzz` runs it again.
 - `results/boat/`: the main run: `runs.jsonl`, `env.json`, the report, the charts and one log per run.
 - `results/boat-2026-12-29/`: the run of the entries timed again since then, in the same format.
+- `results/boat-2027-01-01/` and `results/boat-2027-01-01-compile/`: the runs of the entries added on 1 January 2027, in the same format.
 - `site/`: the website, a Vite app that reads `site/public/data.json`.
 - `.github/workflows/check.yml`: the pull request check.

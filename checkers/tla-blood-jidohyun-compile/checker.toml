@@ -1,0 +1,15 @@
+id = "tla-blood-jidohyun-compile"
+name = "tla-blood (jidohyun, compiled)"
+repo = "https://github.com/jidohyun/tla-blood"
+pinned = "main 2e8b740, -compile"
+language = "Blood"
+engine = "aot"
+workers = true
+# `tla-blood -compile` builds a program for each model. That is `prepare`, timed on its own.
+# The build fails here when tla-blood says that it leaves out the config's temporal properties,
+# because the program would then report "No error" without an answer for the model.
+prepare = ["{tools}/bin/tla-blood-build", "{module}", "{config}", "{tmp}"]
+run = ["{tmp}/model", "-workers", "{workers}"]
+
+[parse]
+skipped = 'temporal PROPERTIES are not yet checked[\s\S]*\nCompiled '

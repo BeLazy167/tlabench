@@ -1,0 +1,5 @@
+TLC2 Version 2.19 of 08 August 2024 (goat 0.0.2)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 0MB heap and 0MB offheap memory (goat 0.0.2, Go, ShardedFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/goat/ACP_SB/w1/spec/ACP_SB_TLC.tla
+Error: line 36, col 1: PROPERTIES expects a name
+Finished in 00s at (2027-01-02 04:51:48)

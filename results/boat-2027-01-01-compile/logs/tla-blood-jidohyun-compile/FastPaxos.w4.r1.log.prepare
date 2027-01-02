@@ -1,0 +1,2 @@
+Note: temporal PROPERTIES are not yet checked; verifying safety INVARIANTS only.
+Error: specification 'FastPaxos.tla' cannot be packed for AOT compilation
