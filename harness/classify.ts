@@ -36,7 +36,7 @@ export const buildFailed = "the per-model build step failed";
 
 /** Whether a log says that the checker left out a temporal property. Its "no error" is then no answer for the model. */
 const skips = (parse: Patterns, text: string) => parse.skipped !== undefined && new RegExp(parse.skipped).test(text);
-const skippedProperty = "left out a temporal property of the config, so it gave no answer for this model";
+export const skippedProperty = "left out a temporal property of the config, so it gave no answer for this model";
 
 /** The reason of a run whose build step ended with an error, from the log of the build. */
 export const buildError = (parse: Patterns, log: string) => skips(parse, log) ? skippedProperty : buildFailed;
@@ -137,5 +137,6 @@ export function classify(log: string, exit: number | null, parse: Patterns, mode
   } else if (!found.includes(expect)) {
     return result("wrong", found.length ? `reported a ${verdict} violation, expected ${expect}` : `missed the ${expect} violation`);
   }
+  if (skips(parse, text)) return result("error", skippedProperty);
   return result("pass");
 }
