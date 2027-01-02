@@ -117,16 +117,28 @@ export function runsPhrase(d: BenchData): string {
 
 /** Says when and where a checker was timed if its numbers are not from the main run, or null. */
 export function laterNote(d: BenchData, c: Checker): string | null {
-  const t = c.timed_later;
-  if (!t) return null;
-  const diffs = d.meta.workers.map((w) => t.tlc_slower_pct[KEY[w]]);
-  const signed = (n: number) => (n > 0 ? `${n}% more` : n < 0 ? `${-n}% less` : "the same");
-  const [lo, hi] = [Math.min(...diffs), Math.max(...diffs)];
-  return (
-    `${c.name} was timed later than the main run, starting on ${fmtDate(t.date)}, on ${t.vms} other machines with AMD EPYC Zen 5 CPUs. ` +
-    `Its speed against TLC uses the TLC runs beside it. TLC took ${lo === hi ? signed(lo) : `${signed(lo)} to ${signed(hi)}`} time there on average compared with the main run, ` +
-    `and ${t.tlc_range[0]} to ${t.tlc_range[1]} times as long on single models, so do not compare its seconds with other checkers directly.`
-  );
+  return laterNotes(d, [c])[0] ?? null;
+}
+
+/** One note for each later run that timed some of these checkers, in the order of its first checker. */
+export function laterNotes(d: BenchData, checkers: Checker[]): string[] {
+  const runs = new Map<string, { t: NonNullable<Checker["timed_later"]>; names: string[] }>();
+  for (const { name, timed_later: t } of checkers) {
+    if (!t) continue;
+    const key = JSON.stringify(t);
+    runs.set(key, { t, names: [...(runs.get(key)?.names ?? []), name] });
+  }
+  return [...runs.values()].map(({ t, names }) => {
+    const one = names.length === 1;
+    const diffs = d.meta.workers.map((w) => t.tlc_slower_pct[KEY[w]]);
+    const signed = (n: number) => (n > 0 ? `${n}% more` : n < 0 ? `${-n}% less` : "the same");
+    const [lo, hi] = [Math.min(...diffs), Math.max(...diffs)];
+    return (
+      `${joinList(names)} ${one ? "was" : "were"} timed later than the main run, starting on ${fmtDate(t.date)}, on ${t.vms} other machines with AMD EPYC Zen 5 CPUs. ` +
+      `${one ? "Its" : "Their"} speed against TLC uses the TLC runs beside ${one ? "it" : "them"}. TLC took ${lo === hi ? signed(lo) : `${signed(lo)} to ${signed(hi)}`} time there on average compared with the main run, ` +
+      `and ${t.tlc_range[0]} to ${t.tlc_range[1]} times as long on single models, so do not compare ${one ? "its" : "their"} seconds with other checkers directly.`
+    );
+  });
 }
 
 /* ---------- formatting ---------- */
