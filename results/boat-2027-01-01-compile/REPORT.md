@@ -266,9 +266,9 @@ These checkers build a program for the model before they check it. The tables ab
 | tla-blood (jidohyun, compiled) | BinarySearch | 1 | error | the per-model build step failed | [log](logs/tla-blood-jidohyun-compile/BinarySearch.w1.r1.log.prepare) |
 | tla-blood (jidohyun, compiled) | BinarySearch | 4 | error | the per-model build step failed | [log](logs/tla-blood-jidohyun-compile/BinarySearch.w4.r1.log.prepare) |
 | tla-blood (jidohyun, compiled) | BinarySearch | 8 | error | the per-model build step failed | [log](logs/tla-blood-jidohyun-compile/BinarySearch.w8.r1.log.prepare) |
-| tla-blood (jidohyun, compiled) | TokenRing | 1 | error | the per-model build step failed | [log](logs/tla-blood-jidohyun-compile/TokenRing.w1.r1.log.prepare) |
-| tla-blood (jidohyun, compiled) | TokenRing | 4 | error | the per-model build step failed | [log](logs/tla-blood-jidohyun-compile/TokenRing.w4.r1.log.prepare) |
-| tla-blood (jidohyun, compiled) | TokenRing | 8 | error | the per-model build step failed | [log](logs/tla-blood-jidohyun-compile/TokenRing.w8.r1.log.prepare) |
+| tla-blood (jidohyun, compiled) | TokenRing | 1 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun-compile/TokenRing.w1.r1.log.prepare) |
+| tla-blood (jidohyun, compiled) | TokenRing | 4 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun-compile/TokenRing.w4.r1.log.prepare) |
+| tla-blood (jidohyun, compiled) | TokenRing | 8 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun-compile/TokenRing.w8.r1.log.prepare) |
 | tla-blood (jidohyun, compiled) | ACP_SB | 1 | error | the per-model build step failed | [log](logs/tla-blood-jidohyun-compile/ACP_SB.w1.r1.log.prepare) |
 | tla-blood (jidohyun, compiled) | ACP_SB | 4 | error | the per-model build step failed | [log](logs/tla-blood-jidohyun-compile/ACP_SB.w4.r1.log.prepare) |
 | tla-blood (jidohyun, compiled) | ACP_SB | 8 | error | the per-model build step failed | [log](logs/tla-blood-jidohyun-compile/ACP_SB.w8.r1.log.prepare) |

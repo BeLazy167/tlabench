@@ -304,9 +304,9 @@ Time with 1 worker over time with 8 workers, on models of at least 250,000 disti
 | seirei-tla | CheckpointFailure | 1 | error | did not finish (exit 255) | [log](logs/seirei-tla/CheckpointFailure.w1.r1.log) |
 | seirei-tla | ReplicatedLogLive | 1 | error | did not finish (exit 255) | [log](logs/seirei-tla/ReplicatedLogLive.w1.r1.log) |
 | seirei-tla | PaxosCommit | 1 | timeout | no result in 300 s | [log](logs/seirei-tla/PaxosCommit.w1.r1.log) |
-| tla-blood (jidohyun) | DiningPhilosophers | 1 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/DiningPhilosophers.w1.r1.log) |
-| tla-blood (jidohyun) | DiningPhilosophers | 4 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/DiningPhilosophers.w4.r1.log) |
-| tla-blood (jidohyun) | DiningPhilosophers | 8 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/DiningPhilosophers.w8.r1.log) |
+| tla-blood (jidohyun) | DiningPhilosophers | 1 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/DiningPhilosophers.w1.r1.log) |
+| tla-blood (jidohyun) | DiningPhilosophers | 4 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/DiningPhilosophers.w4.r1.log) |
+| tla-blood (jidohyun) | DiningPhilosophers | 8 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/DiningPhilosophers.w8.r1.log) |
 | tla-blood (jidohyun) | Sailfish | 1 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/Sailfish.w1.r1.log) |
 | tla-blood (jidohyun) | Sailfish | 4 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/Sailfish.w4.r1.log) |
 | tla-blood (jidohyun) | Sailfish | 8 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/Sailfish.w8.r1.log) |
@@ -316,18 +316,18 @@ Time with 1 worker over time with 8 workers, on models of at least 250,000 disti
 | tla-blood (jidohyun) | BinarySearch | 1 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/BinarySearch.w1.r1.log) |
 | tla-blood (jidohyun) | BinarySearch | 4 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/BinarySearch.w4.r1.log) |
 | tla-blood (jidohyun) | BinarySearch | 8 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/BinarySearch.w8.r1.log) |
-| tla-blood (jidohyun) | TokenRing | 1 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/TokenRing.w1.r1.log) |
-| tla-blood (jidohyun) | TokenRing | 4 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/TokenRing.w4.r1.log) |
-| tla-blood (jidohyun) | TokenRing | 8 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/TokenRing.w8.r1.log) |
+| tla-blood (jidohyun) | TokenRing | 1 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/TokenRing.w1.r1.log) |
+| tla-blood (jidohyun) | TokenRing | 4 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/TokenRing.w4.r1.log) |
+| tla-blood (jidohyun) | TokenRing | 8 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/TokenRing.w8.r1.log) |
 | tla-blood (jidohyun) | EWD998PCal | 1 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/EWD998PCal.w1.r1.log) |
 | tla-blood (jidohyun) | EWD998PCal | 4 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/EWD998PCal.w4.r1.log) |
 | tla-blood (jidohyun) | EWD998PCal | 8 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/EWD998PCal.w8.r1.log) |
-| tla-blood (jidohyun) | CoffeeCan1000 | 1 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/CoffeeCan1000.w1.r1.log) |
-| tla-blood (jidohyun) | CoffeeCan1000 | 4 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/CoffeeCan1000.w4.r1.log) |
-| tla-blood (jidohyun) | CoffeeCan1000 | 8 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/CoffeeCan1000.w8.r1.log) |
-| tla-blood (jidohyun) | FastPaxos | 1 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/FastPaxos.w1.r1.log) |
-| tla-blood (jidohyun) | FastPaxos | 4 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/FastPaxos.w4.r1.log) |
-| tla-blood (jidohyun) | FastPaxos | 8 | error | did not finish (exit 0) | [log](logs/tla-blood-jidohyun/FastPaxos.w8.r1.log) |
+| tla-blood (jidohyun) | CoffeeCan1000 | 1 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/CoffeeCan1000.w1.r1.log) |
+| tla-blood (jidohyun) | CoffeeCan1000 | 4 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/CoffeeCan1000.w4.r1.log) |
+| tla-blood (jidohyun) | CoffeeCan1000 | 8 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/CoffeeCan1000.w8.r1.log) |
+| tla-blood (jidohyun) | FastPaxos | 1 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/FastPaxos.w1.r1.log) |
+| tla-blood (jidohyun) | FastPaxos | 4 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/FastPaxos.w4.r1.log) |
+| tla-blood (jidohyun) | FastPaxos | 8 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/tla-blood-jidohyun/FastPaxos.w8.r1.log) |
 | tla-blood (jidohyun) | MultiPaxosSmall | 1 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/MultiPaxosSmall.w1.r1.log) |
 | tla-blood (jidohyun) | MultiPaxosSmall | 4 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/MultiPaxosSmall.w4.r1.log) |
 | tla-blood (jidohyun) | MultiPaxosSmall | 8 | error | did not finish (exit 1) | [log](logs/tla-blood-jidohyun/MultiPaxosSmall.w8.r1.log) |
@@ -367,9 +367,9 @@ Time with 1 worker over time with 8 workers, on models of at least 250,000 disti
 | Zorn | BinarySearch | 1 | error | did not finish (exit 1) | [log](logs/zorn/BinarySearch.w1.r1.log) |
 | Zorn | BinarySearch | 4 | error | did not finish (exit 1) | [log](logs/zorn/BinarySearch.w4.r1.log) |
 | Zorn | BinarySearch | 8 | error | did not finish (exit 1) | [log](logs/zorn/BinarySearch.w8.r1.log) |
-| Zorn | TokenRing | 1 | error | did not finish (exit 0) | [log](logs/zorn/TokenRing.w1.r1.log) |
-| Zorn | TokenRing | 4 | error | did not finish (exit 0) | [log](logs/zorn/TokenRing.w4.r1.log) |
-| Zorn | TokenRing | 8 | error | did not finish (exit 0) | [log](logs/zorn/TokenRing.w8.r1.log) |
+| Zorn | TokenRing | 1 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/zorn/TokenRing.w1.r1.log) |
+| Zorn | TokenRing | 4 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/zorn/TokenRing.w4.r1.log) |
+| Zorn | TokenRing | 8 | error | left out a temporal property of the config, so it gave no answer for this model | [log](logs/zorn/TokenRing.w8.r1.log) |
 | Zorn | EWD998PCal | 1 | error | did not finish (exit 1) | [log](logs/zorn/EWD998PCal.w1.r1.log) |
 | Zorn | EWD998PCal | 4 | error | did not finish (exit 1) | [log](logs/zorn/EWD998PCal.w4.r1.log) |
 | Zorn | EWD998PCal | 8 | error | did not finish (exit 1) | [log](logs/zorn/EWD998PCal.w8.r1.log) |

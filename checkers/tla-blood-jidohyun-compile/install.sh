@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # tla-blood (jidohyun) in its compile mode: built like checkers/tla-blood-jidohyun, and it keeps the Blood compiler for
-# the build of each model. The compiler's cache holds the standard library only, so that every model's build is cold.
+# the build of each model. The compiler's cache holds what the build of one
+# tiny warm-up model leaves there: the standard library and that model's own objects. No benchmark model is in it.
 set -euo pipefail
 : "${TOOLS:?}" "${CACHE:?}"
 COMMIT=2e8b7401341f1b1aa7748009626a2ac6cdbe1c4f

@@ -79,7 +79,7 @@ export function WrongAndErrors({ d, onOpen }: { d: BenchData; onOpen: (c: CellRe
           </p>
         </header>
         <ErrorCard d={d} onOpen={onOpen} />
-        <p className="caption">An error is a run that did not finish. A timeout is a run with no result inside the time limit of its model.</p>
+        <p className="caption">An error is a run that gave no answer for the model. A timeout is a run with no result inside the time limit of its model.</p>
       </div>
     </section>
   );

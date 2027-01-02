@@ -10,3 +10,6 @@ workers = true
 # because the program would then report "No error" without an answer for the model.
 prepare = ["{tools}/bin/tla-blood-build", "{module}", "{config}", "{tmp}"]
 run = ["{tmp}/model", "-workers", "{workers}"]
+
+[parse]
+skipped = 'temporal PROPERTIES are not yet checked[\s\S]*\nCompiled '

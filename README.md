@@ -29,7 +29,7 @@ The owner of this benchmark approved both exceptions after the times were seen. 
 sTLA+, tla-next, goat, Zorn, tlz, SpectreTLC, tla-blood (jidohyun), its compile mode and seirei-tla joined the benchmark at their newest versions of 2027-01-01. They ran on 8 VMs of the same kind, on 2027-01-01 and 2027-01-02, with TLC, everystate, fasttlc and blood-tla taking turns beside them. The times of blood-tla in the tables stay those of the main run.
 
 - `results/boat-2027-01-01`: 3,407 runs of all these entries except the compile mode.
-- `results/boat-2027-01-01-compile`: 1,308 runs of the compile mode of tla-blood (jidohyun), with TLC, everystate and fasttlc beside it. This entry joined when five models had started. Four of them got a separate short part for it, so its speeds use the TLC times of its own parts.
+- `results/boat-2027-01-01-compile`: 1,308 runs of the compile mode of tla-blood (jidohyun), with TLC, everystate and fasttlc beside it. This entry joined when five models had started. Four of them (PaxosCommit, FastPaxos, BinarySearch and MultiPaxosSmall) got a separate short part for it, so its speeds use the TLC times of its own parts. The plan named `Sailfish` for a short part too. Its first two full parts did not pass, and the full part that passed already held this entry, so that one counts. The compile mode fails on `Sailfish` in any case, with `unknown operator: Max`.
 
 The same rule applied as on 29 December, and no model needed an exception. The times of the new entries and of blood-tla were not used to accept or reject a part. Eighteen parts did not pass and were run again, and each `env.json` lists those of its run under `rejected`. `MCLamportMutex` passed at its sixth attempt: four of the five before it ran on one VM that was slower than the others. `DieHard` passed at its fourth attempt. It takes a few milliseconds, so do not read much into its times.
 
@@ -154,11 +154,11 @@ Pass `--build-arg INSTALL_CHECKERS=all` to install every entry inside the image;
 - **tlc-static:** its TLC is `cc8aa01`, one commit newer than the `tlc` entry. That commit only changes an error message. It runs GraalVM's default garbage collector rather than `-XX:+UseParallelGC`.
 - **fasttlc:** its bit-packed engine is on by default.
 - **stlaplus:** its author says that its compiler for specifications follows the design of blood-tla. It also prints TLC's output and takes TLC's options.
-- **tla-blood-jidohyun and tla-blood-jidohyun-compile:** not related to `blood-tla`, in spite of the name. The checker leaves out temporal properties, says so, and then prints "No error has been found". That is no answer for a model with such a property, so these runs count as errors. `-compile` builds a program for each model. The build is timed on its own, with a compiler cache that holds only the standard library.
+- **tla-blood-jidohyun and tla-blood-jidohyun-compile:** not related to `blood-tla`, in spite of the name. The checker leaves out temporal properties, says so, and then prints "No error has been found". That is no answer for a model with such a property, so these runs count as errors. `-compile` builds a program for each model. The build is timed on its own. Its compiler cache starts with what the build of one tiny warm-up model leaves there, mainly the standard library, and with nothing from a benchmark model. This spares it work that `tlz` does in every run, so do not compare the build times of the two.
 - **zorn:** also leaves out some temporal properties with a note, and these runs count as errors. `--no-por` turns its partial order reduction off, so that it counts every state.
 - **seirei-tla:** refuses models with temporal properties or `SYMMETRY`. It has no worker option.
 - **tla-next:** a fork of tla-ts, rewritten in Rust. With 2 or more workers it stops with "not native yet" on some models whose expected answer is a violation.
-- **tlz:** starts in its interpreter and compiles longer runs in the background. The adapter raises its time limit of 60 s, turns its daemon off and gives each run an empty cache.
+- **tlz:** starts in its interpreter and compiles longer runs in the background. The adapter raises its time limit of 60 s, turns its daemon off and gives each run an empty cache, which also holds Zig's own compiler cache.
 - **goat, zorn, spectretlc and both tla-blood entries:** none has an option for a library folder, so models that import external modules can fail on them.
 
 ## Excluded checkers (7)

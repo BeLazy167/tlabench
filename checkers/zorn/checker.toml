@@ -12,7 +12,8 @@ run = ["{tools}/zorn", "check", "{module}", "-config", "{config}", "-workers", "
 # of the config ("skipped N liveness/temporal properties (not checked yet)"). That is no answer for the model.
 [parse]
 distinct  = '([\d,]+) states \|'
-ok        = '^(?![\s\S]*skipped \d+ liveness/temporal properties)[\s\S]*\] SAFE \(exhaustive'
+ok        = '\] SAFE \(exhaustive'
+skipped   = 'skipped \d+ liveness/temporal properties'
 invariant = 'UNSAFE: violated INVARIANT'
 deadlock  = 'UNSAFE: violated DEADLOCK'
 liveness  = 'UNSAFE: violated (?!INVARIANT|DEADLOCK)'

@@ -10,4 +10,4 @@ run = ["{tools}/tla-blood", "{module}", "-config", "{config}", "-workers", "{wor
 # It finishes with TLC's "No error" line after it has left out the temporal properties of the config.
 # That is no answer for the model.
 [parse]
-ok = '^(?![\s\S]*temporal PROPERTIES are not yet checked)[\s\S]*No error has been found'
+skipped = 'temporal PROPERTIES are not yet checked'

@@ -76,7 +76,7 @@ function metrics(res: Results, c: string, w: number) {
   const byScenario = scenarios.map(sc => {
     const subset = res.models.filter(m => m.scenario === sc);
     const { ratio, n } = res.speedup(c,w,subset);
-    const walls = subset.flatMap(m => res.wall(c,m.id,w) ?? []);
+    const walls = subset.flatMap(m => res.comparableWall(c,m.id,w) ?? []);
     return [sc, {
       speedup: optional(ratio,3), speedup_incl_build: optional(res.speedup(c,w,subset,true).ratio,3),
       passed: c === reference ? subset.filter(m => res.outcome(c,m.id,w) === "pass").length : n,
