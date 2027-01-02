@@ -1,0 +1,1 @@
+Compile error: Unsupported Init value set: SetFilter { var: "c", domain: Ident("Can"), pred: Binary { op: In, lhs: Binary { op: Add, lhs: FieldAccess { base: Ident("c"), field: "black" }, rhs: FieldAccess { base: Ident("c"), field: "white" } }, rhs: Range { lo: Int(1), hi: Ident("MaxBeanCount") } } }

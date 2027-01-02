@@ -1,0 +1,2 @@
+[zorn] Compiled 'Philosophers' in 1.70 ms | 21 vars (910 bits) | 70 actions | 0 action props | 0 liveness (0 WF, 0 SF) | POR independence: 60.0%
+[zorn] SAFE (exhaustive parallel-bfs) in 4900.37 ms | 14267241 states | 81295746 transitions (16.59M trans/s) | 0 POR cuts

@@ -1,0 +1,34 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 19 and seed -727166235049697147 with 8 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 2093] (Linux 7.0.0-44-generic amd64, sTLA+ 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/stlaplus/NanoMedium/w8/spec/MCNano.tla
+Parsing file /tmp/tlc-11352009114661764851/Naturals.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-11352009114661764851/FiniteSets.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-11352009114661764851/_TLCTrace.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /bench/results/part/r/work/stlaplus/NanoMedium/w8/spec/Nano.tla
+Parsing file /tmp/tlc-11352009114661764851/Bags.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/Bags.tla)
+Parsing file /tmp/tlc-11352009114661764851/Sequences.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-11352009114661764851/TLC.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-11352009114661764851/TLCExt.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-11352009114661764851/Integers.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Bags
+Semantic processing of module Nano
+Semantic processing of module MCNano
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Nano
+Linting of module MCNano
+Starting... (2027-01-02 04:43:59)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2027-01-02 04:43:59.
+Model checking completed. No error has been found.
+1120079 states generated, 530587 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 11.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
+Finished in 00s at (2027-01-02 04:43:59)

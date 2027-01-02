@@ -24,6 +24,15 @@ The same rule applied, with TLC, everystate and fasttlc compared with the main r
 
 The owner of this benchmark approved both exceptions after the times were seen. Both use the first attempt with less than 2% steal.
 
+### Entries added on 1 January 2027
+
+sTLA+, tla-next, goat, Zorn, tlz, SpectreTLC, tla-blood (jidohyun), its compile mode and seirei-tla joined the benchmark at their newest versions of 2027-01-01. They ran on 8 VMs of the same kind, on 2027-01-01 and 2027-01-02, with TLC, everystate, fasttlc and blood-tla taking turns beside them. The times of blood-tla in the tables stay those of the main run.
+
+- `results/boat-2027-01-01`: 3,407 runs of all these entries except the compile mode.
+- `results/boat-2027-01-01-compile`: 1,308 runs of the compile mode of tla-blood (jidohyun), with TLC, everystate and fasttlc beside it. This entry joined when five models had started. Four of them got a separate short part for it, so its speeds use the TLC times of its own parts.
+
+The same rule applied as on 29 December, and no model needed an exception. The times of the new entries and of blood-tla were not used to accept or reject a part. Eighteen parts did not pass and were run again, and each `env.json` lists those of its run under `rejected`. `MCLamportMutex` passed at its sixth attempt: four of the five before it ran on one VM that was slower than the others. `DieHard` passed at its fourth attempt. It takes a few milliseconds, so do not read much into its times.
+
 The runs of 21 and 23 December are in the history of this repository, at commit `287a28d`.
 
 Passing all 25 models does not prove a checker correct. It means the checker gave the expected answer on these 25 models. [fuzz/README.md](fuzz/README.md) compares 11 of the checkers with TLC on 2,000 random specs each. Run-to-run spread was 15% to 61%, so a small gap between two checkers is not a difference.
@@ -191,5 +200,6 @@ To check the port against the published Boat files, start with a clean checkout.
 - `fuzz/`: the FuzzTLA results and three short specs that show bugs. `bun tlabench.ts fuzz` runs it again.
 - `results/boat/`: the main run: `runs.jsonl`, `env.json`, the report, the charts and one log per run.
 - `results/boat-2026-12-29/`: the run of the entries timed again since then, in the same format.
+- `results/boat-2027-01-01/` and `results/boat-2027-01-01-compile/`: the runs of the entries added on 1 January 2027, in the same format.
 - `site/`: the website, a Vite app that reads `site/public/data.json`.
 - `.github/workflows/check.yml`: the pull request check.

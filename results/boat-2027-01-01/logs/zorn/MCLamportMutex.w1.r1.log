@@ -1,0 +1,1 @@
+Compile error: Unsupported value expression: Record([("type", Str("req")), ("clock", Ident("c"))])

@@ -1,0 +1,2 @@
+[zorn] Compiled 'Commit' in 0.73 ms | 18 vars (48 bits) | 30 actions | 0 action props | 0 liveness (0 WF, 0 SF) | POR independence: 82.1%
+[zorn] SAFE (exhaustive bfs) in 358.48 ms | 282251 states | 2304537 transitions (6.43M trans/s) | 0 POR cuts

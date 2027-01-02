@@ -1,0 +1,17 @@
+Computing initial states...
+Finished computing initial states: 1 distinct state generated.
+Progress(14): 558635 states generated, 115742 distinct states found, 39455 states left on queue.
+Progress(26): 13644967 states generated, 2478461 distinct states found, 417918 states left on queue.
+Progress(30): 26218270 states generated, 4676339 distinct states found, 588020 states left on queue.
+Progress(33): 38621275 states generated, 6820677 distinct states found, 657734 states left on queue.
+Progress(37): 51040590 states generated, 8967073 distinct states found, 632482 states left on queue.
+Progress(40): 62375401 states generated, 10932686 distinct states found, 525519 states left on queue.
+Progress(45): 73477385 states generated, 12870242 distinct states found, 310883 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that seirei-tla did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.2E-5
+  based on the actual fingerprints:  val = 3.5E-7
+81295747 states generated, 14267241 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 71.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 2).

@@ -1,0 +1,6 @@
+tlz: path=interp (not compiled: btree.tla:84: f[a, b] is not supported when compiling)
+tlz: checking MCbtree.tla with MCbtree.cfg on 1 worker(s)
+Model checking completed. No error has been found.
+2820091 states generated, 374727 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 38.
+Finished in 7.47 s (0.4 M states/s).

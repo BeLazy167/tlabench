@@ -1,0 +1,5 @@
+tla-blood AOT checker (Philosophers)
+Running breadth-first search Model-Checking with 1 worker(s)
+Model checking completed. No error has been found.
+524551 states generated, 128889 distinct states found, 0 states left on queue.
+Finished in 20ms

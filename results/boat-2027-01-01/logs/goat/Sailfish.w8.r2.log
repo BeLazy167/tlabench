@@ -1,0 +1,69 @@
+TLC2 Version 2.19 of 08 August 2024 (goat 0.0.2)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 8 workers on 8 cores with 0MB heap and 0MB offheap memory (goat 0.0.2, Go, ShardedFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/goat/Sailfish/w8/spec/TLCSailfish1.tla
+panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x18 pc=0x531bd8]
+
+goroutine 1 [running]:
+github.com/taigrr/goat/tla/eval.Load.func1()
+	github.com/taigrr/goat/tla/eval/load.go:238 +0x22f
+panic({0x8cde00?, 0x915cc0?})
+	runtime/panic.go:859 +0x125
+github.com/taigrr/goat/tla/eval.(*Spec).splitActions.func1.1()
+	github.com/taigrr/goat/tla/eval/gen.go:488 +0x45
+panic({0x8cde00?, 0x915cc0?})
+	runtime/panic.go:859 +0x125
+github.com/taigrr/goat/tla/value.kindClass({0x0?, 0x0?})
+	github.com/taigrr/goat/tla/value/ops.go:205 +0x18
+github.com/taigrr/goat/tla/value.Compare({0x0, 0x0}, {0x0, 0x0})
+	github.com/taigrr/goat/tla/value/ops.go:265 +0x3f
+github.com/taigrr/goat/tla/value.NewSet({0x34900d76ac00, 0x3, 0x3})
+	github.com/taigrr/goat/tla/value/ops.go:18 +0xf6
+github.com/taigrr/goat/tla/eval.(*nSetEnum).eval(0x34900d766a20, 0x921c20, 0x34900d8cd130)
+	github.com/taigrr/goat/tla/eval/eval.go:478 +0xe5
+github.com/taigrr/goat/tla/eval.eval(...)
+	github.com/taigrr/goat/tla/eval/eval.go:43
+github.com/taigrr/goat/tla/eval.(*nConst).eval(0x34900d766a80, 0x921c20, 0x34900d8cd130)
+	github.com/taigrr/goat/tla/eval/eval.go:774 +0x67
+github.com/taigrr/goat/tla/eval.eval(...)
+	github.com/taigrr/goat/tla/eval/eval.go:43
+github.com/taigrr/goat/tla/eval.evalDef(0x34900d6d4ff0, 0x34900d8cd130)
+	github.com/taigrr/goat/tla/eval/eval.go:95 +0xab
+github.com/taigrr/goat/tla/eval.(*nDef).eval(0x799?, 0x2e?, 0x14?)
+	github.com/taigrr/goat/tla/eval/eval.go:391 +0x1a
+github.com/taigrr/goat/tla/eval.eval(...)
+	github.com/taigrr/goat/tla/eval/eval.go:43
+github.com/taigrr/goat/tla/eval.coreOpTable.func3(0x34900d8cd130, 0x921c20, {0x34900d7fd400, 0x2, 0x923400?})
+	github.com/taigrr/goat/tla/eval/stdlib.go:419 +0x5e
+github.com/taigrr/goat/tla/eval.(*nBuiltin).eval(0x10?, 0x8cf150?, 0x65d?)
+	github.com/taigrr/goat/tla/eval/eval.go:415 +0x2a
+github.com/taigrr/goat/tla/eval.eval(...)
+	github.com/taigrr/goat/tla/eval/eval.go:43
+github.com/taigrr/goat/tla/eval.(*nConst).eval(0x34900d8ac960, 0x921c20, 0x34900d8cd130)
+	github.com/taigrr/goat/tla/eval/eval.go:774 +0x67
+github.com/taigrr/goat/tla/eval.eval(...)
+	github.com/taigrr/goat/tla/eval/eval.go:43
+github.com/taigrr/goat/tla/eval.forBindings({0x34900d76a1b0?, 0x34900d82e770?, 0x1}, 0x921c20, 0x34900d8cd130, 0x34900d82e788)
+	github.com/taigrr/goat/tla/eval/eval.go:190 +0x1a2
+github.com/taigrr/goat/tla/eval.(*Spec).splitActions.func1(0x34900d76aab0?, 0x34900d82eab0?, 0x60e708?, 0x8b65e8?, 0x34900d76a0c0?, {0x34900d7b4ce9?, 0x34900d8db340?}, {0x34900d7b4ce9?, 0x340000000000?}, {0x34900d7b2025, ...}, ...)
+	github.com/taigrr/goat/tla/eval/gen.go:493 +0xe5
+github.com/taigrr/goat/tla/eval.(*Spec).splitActions(0x34900d6f6288, {0x8fcf18, 0x34900d8ab880}, 0x921c20, {0x34900d7b4ce9, 0x4}, {0x34900d7b4ce9, 0x4}, {0x34900d7b2025, 0x8}, ...)
+	github.com/taigrr/goat/tla/eval/gen.go:497 +0x6cb
+github.com/taigrr/goat/tla/eval.(*Spec).splitActions(0x34900d6f6288, {0x8fce58, 0x34900d8d4a80}, 0x921c20, {0x34900d7b4ce9, 0x4}, {0x34900d7b4ce9, 0x4}, {0x34900d7b2025, 0x8}, ...)
+	github.com/taigrr/goat/tla/eval/gen.go:447 +0xc11
+github.com/taigrr/goat/tla/eval.(*Spec).splitActions(0x34900d6f6288, {0x8fcd38, 0x34900d8cc460}, 0x921c20, {0x681448, 0x4}, {0x681448, 0x4}, {0x34900d72c425, 0xc}, ...)
+	github.com/taigrr/goat/tla/eval/gen.go:455 +0x385
+github.com/taigrr/goat/tla/eval.(*Spec).splitActions(0x34900d6f6288, {0x8fce58, 0x34900d8d4e40}, 0x921c20, {0x681448, 0x4}, {0x681448, 0x4}, {0x34900d72c425, 0xc}, ...)
+	github.com/taigrr/goat/tla/eval/gen.go:447 +0xc11
+github.com/taigrr/goat/tla/eval.(*Spec).bindConfig(0x34900d6f6288)
+	github.com/taigrr/goat/tla/eval/load.go:810 +0x1bba
+github.com/taigrr/goat/tla/eval.Load({0x7ffce2f994c8, 0x10}, {0x34900d6b69c0, 0xb6})
+	github.com/taigrr/goat/tla/eval/load.go:246 +0x75f
+github.com/taigrr/goat/internal/run.check1({0x8fd6f8, 0x942180}, {0x0, 0x0, {0x7ffce2f994c8, 0x10}, {0x7ffce2f994b7, 0x10}, 0x0, 0x0, ...}, ...)
+	github.com/taigrr/goat/internal/run/run.go:167 +0x8c6
+github.com/taigrr/goat/internal/run.Run({0x8fd6f8, 0x942180}, {0x0, 0x0, {0x7ffce2f994c8, 0x10}, {0x7ffce2f994b7, 0x10}, 0x0, 0x0, ...}, ...)
+	github.com/taigrr/goat/internal/run/run.go:110 +0x678
+main.runCLI({0x34900d55c1f0, 0x5, 0x0?}, 0x34900d5747c0)
+	github.com/taigrr/goat/cmd/goat/main.go:184 +0xf65
+main.main()
+	github.com/taigrr/goat/cmd/goat/main.go:48 +0x15e

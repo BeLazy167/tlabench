@@ -1,0 +1,23 @@
+[zorn] Compiled 'DieHard' in 0.30 ms | 2 vars (128 bits) | 6 actions | 0 action props | 0 liveness (0 WF, 0 SF) | POR independence: 26.7%
+[zorn] UNSAFE: violated INVARIANT (found via parallel-bfs in 0.80 ms after 72 transitions)
+--- State 0 (Init) ---
+  big = 0
+  small = 0
+--- State 1 (via FillBigJug) ---
+  big = 5
+  small = 0
+--- State 2 (via BigToSmall) ---
+  big = 2
+  small = 3
+--- State 3 (via EmptySmallJug) ---
+  big = 2
+  small = 0
+--- State 4 (via BigToSmall) ---
+  big = 0
+  small = 2
+--- State 5 (via FillBigJug) ---
+  big = 5
+  small = 2
+--- State 6 (via BigToSmall) ---
+  big = 4
+  small = 3

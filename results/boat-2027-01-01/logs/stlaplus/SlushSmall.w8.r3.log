@@ -1,0 +1,29 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 40 and seed -729203009395791709 with 8 workers on 8 cores with 3554MB heap and 64MB offheap memory [pid: 1998] (Linux 7.0.0-44-generic amd64, sTLA+ 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /bench/results/part/r/work/stlaplus/SlushSmall/w8/spec/Slush.tla
+Parsing file /tmp/tlc-5883592591459372581/Naturals.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-5883592591459372581/FiniteSets.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-5883592591459372581/Sequences.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-5883592591459372581/_TLCTrace.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-5883592591459372581/TLC.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-5883592591459372581/TLCExt.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-5883592591459372581/Integers.tla (jar:file:/bench/.tools/stlaplus/stla/stla!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Slush
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Slush
+Starting... (2027-01-02 04:49:38)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2027-01-02 04:49:38.
+Model checking completed. No error has been found.
+1621541 states generated, 274678 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 43.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 2).
+Finished in 00s at (2027-01-02 04:49:38)

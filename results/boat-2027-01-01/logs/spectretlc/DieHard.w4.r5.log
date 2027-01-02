@@ -1,0 +1,32 @@
+distinct states: 12
+result: violation
+property: NotSolved
+trace:
+State 1: <Initial predicate>
+/\ big = 0
+/\ small = 0
+
+State 2:
+/\ big = 5
+/\ small = 0
+
+State 3:
+/\ big = 2
+/\ small = 3
+
+State 4:
+/\ big = 2
+/\ small = 0
+
+State 5:
+/\ big = 0
+/\ small = 2
+
+State 6:
+/\ big = 5
+/\ small = 2
+
+State 7:
+/\ big = 4
+/\ small = 3
+

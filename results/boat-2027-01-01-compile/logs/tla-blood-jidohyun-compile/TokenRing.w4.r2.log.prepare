@@ -1,0 +1,2 @@
+Note: temporal PROPERTIES are not yet checked; verifying safety INVARIANTS only.
+Compiled TokenRing.tla -> /bench/results/part/r/work/tla-blood-jidohyun-compile/TokenRing/w4/tmp/model in 1290ms

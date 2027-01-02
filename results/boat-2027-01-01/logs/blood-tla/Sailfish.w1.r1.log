@@ -1,0 +1,11 @@
+Parsing module TLCSailfish1
+Parsing module Sailfish
+Parsing module BlockDag
+Parsing module Utils
+Parsing module Digraph
+Computing initial states...
+Finished computing initial states: 1 distinct state generated.
+Model checking completed. No error has been found.
+314144 states generated, 109604 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 5).

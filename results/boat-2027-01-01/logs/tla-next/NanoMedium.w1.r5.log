@@ -1,0 +1,38 @@
+TLC2 Version 0.5.0 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 15987MB heap and 0MB offheap memory [pid: 1879] (Linux 7.0.0-44-generic x64, tla-next native 64bit, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/tla-next/NanoMedium/w1/spec/MCNano.tla
+Parsing file /tmp/tlc-3101591996784881419/Naturals.tla
+Parsing file /tmp/tlc-3101591996784881419/FiniteSets.tla
+Parsing file /tmp/tlc-3101591996784881419/_TLCTrace.tla
+Parsing file /bench/results/part/r/work/tla-next/NanoMedium/w1/spec/Nano.tla
+Parsing file /tmp/tlc-3101591996784881419/Bags.tla
+Parsing file /tmp/tlc-3101591996784881419/Sequences.tla
+Parsing file /tmp/tlc-3101591996784881419/TLC.tla
+Parsing file /tmp/tlc-3101591996784881419/TLCExt.tla
+Parsing file /tmp/tlc-3101591996784881419/Integers.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Bags
+Semantic processing of module Nano
+Semantic processing of module MCNano
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Nano
+Linting of module MCNano
+Starting... (2027-01-02 04:42:56)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2027-01-02 04:42:56.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.7E-8
+  based on the actual fingerprints:  val = 4.2E-8
+1120079 states generated, 530587 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 11.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 0).
+Finished in 01s at (2027-01-02 04:42:57)

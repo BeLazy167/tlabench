@@ -1,0 +1,2 @@
+[zorn] Compiled 'ACP_SB_TLC' in 1.56 ms | 27 vars (53 bits) | 32 actions | 0 action props | 0 liveness (0 WF, 0 SF) | POR independence: 71.4%
+[zorn] SAFE (exhaustive parallel-bfs) in 7.04 ms | 54944 states | 218344 transitions (31.04M trans/s) | 0 POR cuts

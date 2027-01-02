@@ -1,0 +1,37 @@
+TLC2 Version 0.5.0 (rev: tla-ts)
+Running breadth-first search Model-Checking with fp 0 and seed 0 with 1 worker on 8 cores with 15987MB heap and 0MB offheap memory [pid: 1680] (Linux 7.0.0-44-generic x64, tla-next native 64bit, MemFPSet, MemStateQueue).
+Parsing file /bench/results/part/r/work/tla-next/PaxosCommit/w1/spec/PaxosCommit.tla
+Parsing file /tmp/tlc-4179858317735940265/Integers.tla
+Parsing file /tmp/tlc-4179858317735940265/_TLCTrace.tla
+Parsing file /tmp/tlc-4179858317735940265/Naturals.tla
+Parsing file /bench/results/part/r/work/tla-next/PaxosCommit/w1/spec/TCommit.tla
+Parsing file /tmp/tlc-4179858317735940265/TLC.tla
+Parsing file /tmp/tlc-4179858317735940265/TLCExt.tla
+Parsing file /tmp/tlc-4179858317735940265/Sequences.tla
+Parsing file /tmp/tlc-4179858317735940265/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module TCommit
+Semantic processing of module PaxosCommit
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module TCommit
+Linting of module PaxosCommit
+Starting... (2027-01-01 20:53:13)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2027-01-01 20:53:13.
+Progress(16) at 2027-01-01 20:53:16: 3,664,223 states generated (72,919,860 s/min), 452,578 distinct states found (9,006,527 ds/min), 138,977 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.1E-6
+  based on the actual fingerprints:  val = 2.8E-7
+16959159 states generated, 1321761 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 3).
+Finished in 11s at (2027-01-01 20:53:24)

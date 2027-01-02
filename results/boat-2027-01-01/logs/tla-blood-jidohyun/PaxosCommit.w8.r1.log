@@ -1,0 +1,5 @@
+tla-blood v0.1.0 (native Blood TLA+ model checker)
+Running breadth-first search Model-Checking with 8 worker(s)
+Model checking completed. No error has been found.
+16375079 states generated, 1321761 distinct states found, 0 states left on queue.
+Finished in 1250ms

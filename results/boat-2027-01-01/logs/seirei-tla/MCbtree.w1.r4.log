@@ -1,0 +1,12 @@
+Computing initial states...
+Finished computing initial states: 1 distinct state generated.
+Progress(14): 63103 states generated, 19228 distinct states found, 7453 states left on queue.
+Progress(32): 2222083 states generated, 324343 distinct states found, 25336 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that seirei-tla did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.0E-8
+  based on the actual fingerprints:  val = 2.0E-9
+2820091 states generated, 374727 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 38.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 28 and the 95th percentile is 1).

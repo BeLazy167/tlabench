@@ -1,0 +1,5 @@
+tla-blood AOT checker (PaxosCommit)
+Running breadth-first search Model-Checking with 1 worker(s)
+Model checking completed. No error has been found.
+16375079 states generated, 1321761 distinct states found, 0 states left on queue.
+Finished in 726ms

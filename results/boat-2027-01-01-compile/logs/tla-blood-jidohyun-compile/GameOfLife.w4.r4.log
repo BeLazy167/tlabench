@@ -1,0 +1,5 @@
+tla-blood AOT checker (GameOfLife)
+Running breadth-first search Model-Checking with 4 worker(s)
+Model checking completed. No error has been found.
+131072 states generated, 65536 distinct states found, 0 states left on queue.
+Finished in 12ms

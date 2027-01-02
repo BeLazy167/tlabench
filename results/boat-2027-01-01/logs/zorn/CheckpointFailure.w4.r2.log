@@ -1,0 +1,5 @@
+Compile error: Unexpected token Instance in expression at 15:13
+   --> MCCheckpointCoordination.tla:15:13
+    |
+ 15 |   LET CC == INSTANCE CheckpointCoordination IN
+    |             ^
